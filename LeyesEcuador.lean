@@ -88,6 +88,9 @@ import LeyesEcuador.CodigoTrabajo.ContratoColectivoVigencia
 import LeyesEcuador.CodigoTrabajo.TrabajoDelHogar
 import LeyesEcuador.CodigoTrabajo.TrabajoADomicilio
 import LeyesEcuador.CodigoTrabajo.Artesanos
+import LeyesEcuador.CodigoTrabajo.CuadroValorativo
+import LeyesEcuador.CodigoTrabajo.ComisionesYPrevencion
+import LeyesEcuador.CodigoTrabajo.AsociacionesYEmbargos
 import LeyesEcuador.LOGJCC.NormasComunes
 import LeyesEcuador.LOGJCC.MedidasCautelares
 import LeyesEcuador.LOGJCC.AccionProteccion

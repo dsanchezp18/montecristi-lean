@@ -1,10 +1,10 @@
 articulo,estado,archivo,nota
-1,sin_regla,,declaración general o remisión a otras leyes; sin regla computable
-2,sin_regla,,declaración general o remisión a otras leyes; sin regla computable
-3,sin_regla,,declaración general o remisión a otras leyes; sin regla computable
+1,sin_regla,,ámbito del Código: relaciones entre empleadores y trabajadores; las leyes especiales y convenios se aplican a los casos que ellos nombran
+2,sin_regla,,"el trabajo es derecho y deber social, obligatorio en la forma que digan la Constitución y las leyes; cuándo se puede imponer está en el Art. 3"
+3,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,"cuándo se puede obligar a trabajar: urgencia, o trabajo remunerado impuesto por la ley"
 4,formalizado,LeyesEcuador/CodigoTrabajo/Principios.lean,
-5,sin_regla,,declaración general o remisión a otras leyes; sin regla computable
-6,sin_regla,,declaración general o remisión a otras leyes; sin regla computable
+5,sin_regla,,"jueces y funcionarios deben ""oportuna y debida protección"" al trabajador; la oportunidad no tiene plazo"
+6,sin_regla,,en lo no previsto se aplican el Código Civil y el COGEP; decidir qué falta en el Código es tarea del juez
 7,formalizado,LeyesEcuador/CodigoTrabajo/Principios.lean,
 8,sin_regla,,Definición del contrato individual
 9,sin_regla,,Definición de trabajador
@@ -441,17 +441,17 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 401,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,Crédito de las indemnizaciones antes que el hipotecario (I-192)
 402,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,"Plazo de 30 a 60 días, recargo del 50 % y rentas dobladas (I-191)"
 403,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,Prescripción de tres años y tope de cuatro (I-190)
-404,sin_regla,,"Integración y funciones de las comisiones de riesgos, sin cifra calculable"
-405,sin_regla,,"Integración y funciones de las comisiones de riesgos, sin cifra calculable"
-406,sin_regla,,"Integración y funciones de las comisiones de riesgos, sin cifra calculable"
-407,sin_regla,,"Integración y funciones de las comisiones de riesgos, sin cifra calculable"
-408,sin_regla,,"Integración y funciones de las comisiones de riesgos, sin cifra calculable"
+404,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,comisión calificadora de tres miembros (I-1811)
+405,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,informe que sirve de base; en caso de muerte basta el del médico
+406,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,"comisión especial donde no hay calificadora, de uno o más miembros (I-1811)"
+407,sin_regla,,"el informe pericial se basa en exámenes clínicos y, ""si fuese menester"", de laboratorio; qué exámenes hacen falta es criterio médico"
+408,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,comisiones centrales de tres miembros en cuatro ciudades (I-1811)
 409,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,Revisión central si la cuantía pasa de US$ 200 (I-200); lo demás es organización
 410,sin_regla,,Obligación de prevención y causa de terminación; sin cifra
 411,sin_regla,,Aprobación de planos por la autoridad
 412,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Numeral 5: ficha de salud y treinta días (I-194); los demás numerales son preceptos sin cifra
-413,sin_regla,,Prohibición o deber sin cifra calculable
-414,sin_regla,,Prohibición o deber sin cifra calculable
+413,sin_regla,,"prohíbe fumar en los locales de trabajo de las fábricas, sin excepción ni sanción propia"
+414,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,quién paga los medios que protegen la vista
 415,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Andamios de más de tres metros y pasamano de 90 cm (I-195)
 416,sin_regla,,Prohibición sin cifra
 417,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Tope de 175 libras en el transporte manual (I-196)
@@ -460,47 +460,47 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 420,sin_regla,,"Contenido del certificado médico, sin cifra"
 421,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,"Validez del certificado: un año bajo los 21, dos desde los 21 (I-197)"
 422,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Gasto del pescador por el examen: cero
-423,sin_regla,,Deber de prevención o trámite sin cifra calculable
-424,sin_regla,,Deber de prevención o trámite sin cifra calculable
-425,sin_regla,,Deber de prevención o trámite sin cifra calculable
-426,sin_regla,,Deber de prevención o trámite sin cifra calculable
-427,sin_regla,,Deber de prevención o trámite sin cifra calculable
-428,sin_regla,,Deber de prevención o trámite sin cifra calculable
+423,sin_regla,,"ventilación ""eficaz"" antes de trabajar en canales y pozos; no fija caudal ni tiempo de ventilación"
+424,sin_regla,,"vestidos ""adecuados"" para labores peligrosas y maquinaria; la adecuación depende del trabajo"
+425,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,la máquina paralizada vuelve a funcionar cuando la autoridad comprueba la reparación
+426,sin_regla,,señal convenida antes de poner en marcha una máquina; las partes acuerdan cuál
+427,sin_regla,,"instrucción y aisladores para quienes operan con electricidad, sin voltaje ni lista de equipos"
+428,sin_regla,,la Dirección Regional dicta los reglamentos de prevención; entre tanto rigen las medidas que se creyeren necesarias
 429,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Seis dosis de suero antiofídico
 430,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,"Botiquín, enfermería desde 25 y servicio médico sobre 100 (I-198)"
 431,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Peso marcado en fardos de más de mil kilogramos
-432,sin_regla,,"Remisión a normas del IESS y deber de difusión, sin cifra"
-433,sin_regla,,"Remisión a normas del IESS y deber de difusión, sin cifra"
+432,sin_regla,,"las empresas con seguro de riesgos cumplen también las normas de prevención del IESS, que están fuera del Código"
+433,sin_regla,,"prensa, radio, cine y televisión deben cooperar en difundir la higiene y seguridad, sin tiempo ni espacio mínimo"
 434,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,"Reglamento de higiene sobre diez trabajadores, renovado cada dos años (I-199)"
-435,sin_regla,,Atribuciones y sanciones de la autoridad; la multa remite al Art. 628
-436,sin_regla,,Atribuciones y sanciones de la autoridad; la multa remite al Art. 628
-437,sin_regla,,"Cuadro de valoración que el texto remite al R.O.-S. 167, fuera de Lexis (I-193)"
-438,sin_regla,,"Cuadro de valoración que el texto remite al R.O.-S. 167, fuera de Lexis (I-193)"
+435,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,"multa solo por reincidencia o negligencia, con el tope del Art. 628"
+436,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,cierre de locales con dictamen previo
+437,formalizado,LeyesEcuador/CodigoTrabajo/CuadroValorativo.lean,"modificación proporcional de los porcentajes, solo a favor del trabajador (I-1810)"
+438,formalizado,LeyesEcuador/CodigoTrabajo/CuadroValorativo.lean,"cuadro de 221 lesiones con rango, ajustes y tabla de agudeza visual (I-193, I-1807 a I-1809)"
 439,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Deformación estética indemnizable solo si baja la capacidad
 440,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Afiliación desde los quince años (I-201) y 30 trabajadores por sucursal
-441,sin_regla,,"Fines protegidos y personería, sin regla calculable"
-442,sin_regla,,"Fines protegidos y personería, sin regla calculable"
+441,sin_regla,,"el Estado protege a las asociaciones con fines de capacitación, cultura o ayuda mutua; el cuarto fin es abierto (mejoramiento económico o social)"
+442,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,la personería se retrotrae al acto posterior a la remisión de documentos (I-1812)
 443,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Treinta fundadores trabajadores o tres empleadores
 444,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Personería reconocida de hecho si el Ministro no responde en treinta días (I-202)
-445,sin_regla,,"Negativa de registro y reforma de estatutos, trámite sin cifra"
-446,sin_regla,,"Negativa de registro y reforma de estatutos, trámite sin cifra"
+445,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,se niega el registro si los estatutos contrarían la Constitución o la ley
+446,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,"reforma de estatutos: asamblea general, certificación y tres copias"
 447,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Cuota mínima del uno por ciento (I-203)
-448,sin_regla,,"Voluntad de asociarse, directivas y fomento, sin cifra calculable"
-449,sin_regla,,"Voluntad de asociarse, directivas y fomento, sin cifra calculable"
-450,sin_regla,,"Voluntad de asociarse, directivas y fomento, sin cifra calculable"
-451,sin_regla,,"Voluntad de asociarse, directivas y fomento, sin cifra calculable"
+448,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,la afiliación exige declaración escrita y no se presume
+449,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,directiva integrada solo por trabajadores de la empresa
+450,sin_regla,,"extiende las reglas del parágrafo a federaciones, confederaciones y asociaciones de empleados privados"
+451,sin_regla,,las autoridades del trabajo fomentan la organización sindical; no dice con qué medios
 452,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,"Protección contra el despido y junta del comité de empresa (I-204, I-206)"
 453,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Treinta días de proceso y cinco de extensión (I-204)
 454,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Notificación al empleador en veinticuatro horas
 455,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Indemnización de un año de remuneración (I-205)
-456,sin_regla,,"Registro y reconocimiento de asociaciones, sin cifra"
-457,sin_regla,,"Registro y reconocimiento de asociaciones, sin cifra"
-458,sin_regla,,"Registro y reconocimiento de asociaciones, sin cifra"
+456,sin_regla,,"aprobados los estatutos, se anota la asociación en el registro regional; el plazo es el del Art. 444"
+457,sin_regla,,"los trabajadores de industrias del Estado, consejos provinciales y municipios pueden asociarse según el mismo capítulo"
+458,sin_regla,,reconoce las asociaciones de empleadores que defiendan sus intereses; el mínimo de tres fundadores está en el Art. 443
 459,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,"Comité desde treinta trabajadores y directiva (I-206, I-207)"
-460,sin_regla,,"Derechos, funciones y obligaciones del comité, sin cifra calculable"
-461,sin_regla,,"Derechos, funciones y obligaciones del comité, sin cifra calculable"
-462,sin_regla,,"Derechos, funciones y obligaciones del comité, sin cifra calculable"
-463,sin_regla,,"Derechos, funciones y obligaciones del comité, sin cifra calculable"
+460,sin_regla,,"todos los trabajadores de la empresa pueden integrar el comité, con sujeción a los estatutos"
+461,sin_regla,,"seis funciones del comité de empresa, desde celebrar contratos colectivos hasta representar a los afiliados"
+462,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,numerales 1 y 5: contrato colectivo aprobado en asamblea y rendición de cuentas anual
+463,sin_regla,,"la asamblea general puede remover a la directiva, en todo o en parte; la mayoría la fijan los estatutos"
 464,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Bajar de treinta miembros no disuelve el comité (I-208)
 465,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Disolución bajo el veinticinco por ciento de los trabajadores (I-208)
 466,sin_regla,,"Fraccionamiento de la empresa, sin regla calculable"
@@ -526,18 +526,18 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 486,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,Sedes y provincias; Santo Domingo de los Tsáchilas y Santa Elena sin tribunal (I-217)
 487,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,Cinco vocales del tribunal superior (I-218)
 488,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,Plazos de la segunda instancia
-489,sin_regla,,"Efectos, ejecución y sanciones; la multa remite al Art. 628"
-490,sin_regla,,"Efectos, ejecución y sanciones; la multa remite al Art. 628"
-491,sin_regla,,"Efectos, ejecución y sanciones; la multa remite al Art. 628"
-492,sin_regla,,"Efectos, ejecución y sanciones; la multa remite al Art. 628"
-493,sin_regla,,"Efectos, ejecución y sanciones; la multa remite al Art. 628"
-494,sin_regla,,"Efectos, ejecución y sanciones; la multa remite al Art. 628"
+489,sin_regla,,los fallos y actas de conflictos colectivos obligan como un contrato colectivo; los efectos de este están en su propio capítulo
+490,sin_regla,,la justicia no se sacrifica por la sola omisión de formalidades; si la omisión es grave lo valora el tribunal
+491,sin_regla,,"el Ministerio hace cumplir los fallos por medio de quien presidió el tribunal, con el COGEP como norma supletoria"
+492,sin_regla,,"multa por incumplir el fallo, ""concordante"" con el Art. 628 y graduada por la gravedad y el tamaño de la empresa; la obligación subsiste"
+493,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,"el embargo laboral cancela el no laboral anterior, salvo el de alimentos"
+494,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,destitución del registrador que omite cancelar e inscribir (I-1813)
 495,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,Depósito del trabajador en el remate (I-216)
 496,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,La ejecución solo se suspende con pago en efectivo o cheque certificado
 497,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,"Las siete causales de huelga (I-210, I-211, I-212, I-213)"
 498,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,Declaratoria por el comité o por la mitad más uno (I-214)
-499,sin_regla,,"Providencias de seguridad y permanencia de huelguistas, sin cifra"
-500,sin_regla,,"Providencias de seguridad y permanencia de huelguistas, sin cifra"
+499,sin_regla,,"la policía cuida el orden en la huelga e impide la entrada de rompehuelgas, y el inspector levanta un acta inventario, sin plazo"
+500,sin_regla,,"los huelguistas pueden permanecer en los lugares de trabajo, vigilados por la policía; no limita cuántos ni cuánto tiempo"
 501,sin_regla,,"prohibición de sustitutos durante la huelga, sin cifra"
 502,sin_regla,,"formas de terminar la huelga, enumeración"
 503,formalizado,LeyesEcuador/CodigoTrabajo/Huelga.lean,permanencia de un año tras la huelga; I-220

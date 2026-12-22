@@ -574,6 +574,17 @@ ArtesanosYEmpleadosPrivados.lean,176,codigo-trabajo,27,sí,no,1.0,310,310,sí,es
 ArtesanosYEmpleadosPrivados.lean,178,codigo-trabajo,13,sí,sí,1.0,310,310,sí,cuando el empleado revele secretos o haga divulgaciones que ocasionen perjuicios al empleador
 ArtesanosYEmpleadosPrivados.lean,180,codigo-trabajo,14,sí,sí,1.0,310,310,sí,cuando el empleado haya inducido al empleador a celebrar el contrato mediante certificados falsos
 ArtesanosYEmpleadosPrivados.lean,199,codigo-trabajo,20,sí,sí,1.0,315,315,sí,las obligaciones laborales de éstas se regularán a prorrata del valor de las comisiones pagadas por cada una de ellas
+AsociacionesYEmbargos.lean,22,codigo-trabajo,42,sí,sí,1.0,442,442,sí,ha realizado actos jurídicos antes de su inscripción en el registro y luego de la remisión de los documentos de que trat
+AsociacionesYEmbargos.lean,42,codigo-trabajo,33,sí,sí,1.0,445,445,sí,si los estatutos contuvieren disposiciones contrarias a la constitución política de la república o a las leyes el minist
+AsociacionesYEmbargos.lean,54,codigo-trabajo,38,sí,sí,1.0,446,446,sí,toda modificación de los estatutos será aprobada por la asamblea general de la asociación profesional o sindicato el mis
+AsociacionesYEmbargos.lean,66,codigo-trabajo,24,sí,sí,1.0,448,448,sí,para pertenecer a cualquier asociación legalmente constituida es indispensable que conste por escrito la declaración exp
+AsociacionesYEmbargos.lean,67,codigo-trabajo,7,sí,sí,1.0,448,448,sí,carecen de valor legal las disposiciones estatutarias
+AsociacionesYEmbargos.lean,75,codigo-trabajo,14,sí,sí,1.0,449,449,sí,deberán estar integradas únicamente por trabajadores propios de la empresa a la cual pertenezcan
+AsociacionesYEmbargos.lean,86,codigo-trabajo,9,sí,sí,1.0,462,462,sí,deberán ser aprobados por el comité en asamblea general
+AsociacionesYEmbargos.lean,90,codigo-trabajo,23,sí,no,1.0,462,462,sí,responder y rendir cuentas ante la asamblea general de trabajadores de manera anual por el uso y administración de los f
+AsociacionesYEmbargos.lean,106,codigo-trabajo,36,sí,sí,1.0,493,493,sí,el embargo de bienes que ya estuviesen embargados por providencia dictada en un juicio no laboral exceptuado el de alime
+AsociacionesYEmbargos.lean,117,codigo-trabajo,13,sí,sí,1.0,493,493,sí,el acreedor cuyo embargo se canceló conservará el derecho de presentarse como tercerista
+AsociacionesYEmbargos.lean,121,codigo-trabajo,26,sí,sí,1.0,494,494,sí,que no cancelare la inscripción del embargo anterior cuando se trate de inmuebles y no inscribiere el embargo ordenado p
 AutoridadesTrabajo.lean,21,codigo-trabajo,34,sí,sí,1.0,518,518,sí,para desempeñar el cargo de director regional del trabajo se requiere estar en ejercicio de los derechos políticos ser a
 AutoridadesTrabajo.lean,32,codigo-trabajo,40,sí,sí,1.0,518,518,sí,para desempeñar la función de secretario de la dirección regional del trabajo o de los tribunales superiores de concilia
 AutoridadesTrabajo.lean,37,codigo-trabajo,31,sí,sí,1.0,522,522,sí,de estas resoluciones se podrá apelar dentro de dos días ante el subsecretario de trabajo de la respectiva jurisdicción
@@ -672,6 +683,21 @@ ClasesContrato.lean,348,codigo-trabajo,9,sí,no,1.0,innumerado-tras-16-1,innumer
 ClasesContrato.lean,357,codigo-trabajo,29,sí,no,1.0,innumerado-tras-16-1,innumerado-tras-16-1,sí,no se considerará teletrabajo si el trabajador presta servicios en lugares designados y habilitados por el empleador aun
 ClasesContrato.lean,370,codigo-trabajo,18,sí,no,1.0,innumerado-tras-16-1,innumerado-tras-16-1,sí,el tiempo de desconexión deberá ser de al menos doce horas continuas en un periodo de veinticuatro horas
 ClasesContrato.lean,376,codigo-trabajo,25,sí,no,1.0,innumerado-tras-16-1,innumerado-tras-16-1,sí,en ningún caso el empleador podrá establecer comunicaciones ni formular órdenes u otros requerimientos en días de descan
+ComisionesYPrevencion.lean,20,codigo-trabajo,30,sí,sí,1.0,3,3,sí,ninguna persona podrá ser obligada a realizar trabajos gratuitos ni remunerados que no sean impuestos por la ley salvo l
+ComisionesYPrevencion.lean,44,codigo-trabajo,11,sí,sí,1.0,404 406 408,408,sí,en quito guayaquil cuenca y ambato funcionarán comisiones centrales de calificación
+ComisionesYPrevencion.lean,45,codigo-trabajo,13,sí,sí,1.0,404 406 408,404,sí,en los lugares en que el ministerio de trabajo y empleo creyere conveniente
+ComisionesYPrevencion.lean,46,codigo-trabajo,14,sí,sí,1.0,404 406 408,406,sí,en los lugares en que no hubiere comisión calificadora se constituirá una comisión especial
+ComisionesYPrevencion.lean,53,codigo-trabajo,14,sí,sí,1.0,404 406 408,404,sí,de un médico del instituto ecuatoriano de seguridad social y de un médico municipal
+ComisionesYPrevencion.lean,55,codigo-trabajo,13,sí,sí,1.0,404 406 408,408,sí,y por un profesional médico del departamento de seguridad e higiene del trabajo
+ComisionesYPrevencion.lean,56,codigo-trabajo,14,sí,sí,1.0,404 406 408,406,sí,por uno o más facultativos o personas entendidas en la materia de la reclamación
+ComisionesYPrevencion.lean,66,codigo-trabajo,9,sí,sí,1.0,405,405,sí,será la base para determinar la responsabilidad del empleador
+ComisionesYPrevencion.lean,67,codigo-trabajo,13,sí,sí,1.0,405,405,sí,en caso de muerte bastará el informe del médico que atendió al paciente
+ComisionesYPrevencion.lean,84,codigo-trabajo,25,sí,sí,1.0,414,414,sí,si lo hicieren independientemente deberán usar por su cuenta medios preventivos adecuados si trabajaren por cuenta de un
+ComisionesYPrevencion.lean,95,codigo-trabajo,6,sí,sí,1.0,425,425,sí,ordenará la paralización de dicha máquina
+ComisionesYPrevencion.lean,96,codigo-trabajo,17,sí,sí,1.0,425,425,sí,después de cerciorarse de que el funcionamiento no ofrece peligro permitirá que la máquina continúe su trabajo
+ComisionesYPrevencion.lean,107,codigo-trabajo,25,sí,no,1.0,435,435,sí,prevendrán a los remisos y en caso de reincidencia o negligencia impondrán multas de conformidad con lo previsto en el a
+ComisionesYPrevencion.lean,119,codigo-trabajo,28,sí,sí,1.0,436,436,sí,en los que se atentare o afectare a la salud y seguridad e higiene de los trabajadores o se contraviniere a las medidas
+ComisionesYPrevencion.lean,121,codigo-trabajo,15,sí,sí,1.0,436,436,sí,tal decisión requerirá dictamen previo del jefe del departamento de seguridad e higiene del trabajo
 ConflictoColectivo.lean,33,codigo-trabajo,5,sí,sí,1.0,468,227 468,sí,concediéndole tres días para contestar
 ConflictoColectivo.lean,48,codigo-trabajo,6,sí,sí,1.0,497,497,sí,no contestare en el término legal
 ConflictoColectivo.lean,52,codigo-trabajo,27,sí,sí,1.0,469,469,sí,si la contestación fuere favorable a las peticiones de los trabajadores se extenderá un acta firmada por las partes ante
@@ -773,6 +799,13 @@ ContratoGrupo.lean,106,codigo-trabajo,18,sí,sí,1.0,34,34,sí,si el empleador p
 Contratos.lean,11,codigo-trabajo,70,sí,no,1.0,3 15,15,sí,en todo contrato de plazo indefinido cuando se celebre por primera vez podrá señalarse un tiempo de prueba de duración m
 Contratos.lean,11,codigo-trabajo,62,sí,no,1.0,3 15,15,sí,el empleador no podrá mantener simultáneamente trabajadores con período a prueba por un número que exceda al quince por
 Contratos.lean,62,codigo-trabajo,22,sí,no,1.0,15,15,sí,el excedente de trabajadores del porcentaje antes indicado pasen a ser trabajadores permanentes en orden de antigüedad e
+CuadroValorativo.lean,21,codigo-trabajo,13,sí,sí,1.0,438,438,sí,la disminución de capacidad para el trabajo se valorará según el cuadro siguiente
+CuadroValorativo.lean,149,codigo-trabajo,13,sí,sí,1.0,438,438,sí,si el miembro lesionado es el menos útil se reducirá la indemnización calculada
+CuadroValorativo.lean,150,codigo-trabajo,8,sí,sí,1.0,438,438,sí,en caso de prótesis con mejoría funcional comprobada
+CuadroValorativo.lean,151,codigo-trabajo,18,sí,sí,1.0,438,438,sí,en los músicos mecanógrafos linotipistas la pérdida anquilosis pseudoartrosis parálisis retracciones cicatriciales y rig
+CuadroValorativo.lean,177,codigo-trabajo,14,sí,sí,1.0,438,438,sí,disminución permanente de la agudeza visual cuando ya no puede ser mejorada con anteojos
+CuadroValorativo.lean,209,codigo-trabajo,22,sí,sí,1.0,438,438,sí,se sumará el porcentaje de incapacidad que corresponde a cada ojo considerando como si el otro tuviera visión igual a la
+CuadroValorativo.lean,232,codigo-trabajo,20,sí,sí,1.0,437,437,sí,podrán modificarse favorablemente al trabajador en la misma proporción en que lo fueren por el instituto ecuatoriano de
 Decimos.lean,31,codigo-trabajo,26,sí,no,1.0,111,111,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el veinte y cuatr
 Decimos.lean,37,codigo-trabajo,23,sí,sí,1.0,95 111,111,sí,la remuneración a que se refiere el inciso anterior se calculará de acuerdo a lo dispuesto en el artículo 95 de este cód
 Decimos.lean,59,codigo-trabajo,62,sí,no,1.0,112,112,sí,el goce de la decimotercera remuneración no se considerará como parte de la remuneración anual para el efecto del pago d
