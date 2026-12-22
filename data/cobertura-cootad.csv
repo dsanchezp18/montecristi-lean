@@ -49,7 +49,7 @@ articulo,estado,archivo,nota
 48,sin_regla,,"atribuciones de los consejeros provinciales y deber de rendir cuentas, sin periodicidad fijada"
 49,sin_regla,,"define al prefecto, elegido en binomio con el viceprefecto según la ley electoral"
 50,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-51,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+51,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,"el viceprefecto no puede tener otra función, salvo la cátedra universitaria"
 52,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 53,sin_regla,,califica al GAD municipal como persona jurídica de derecho público con sede en la cabecera cantonal
 54,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
@@ -162,35 +162,35 @@ articulo,estado,archivo,nota
 160,sin_regla,,"el gobierno interventor rinde cuentas al terminar ante el Consejo, el intervenido y la ciudadanía; no hay plazo para hacerlo"
 161,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,la gestión intervenida vuelve por resolución o al vencer el cronograma
 162,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,destitución del funcionario central que no atiende la exigencia en el plazo fijado
-163,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-164,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-165,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+163,sin_regla,,los GAD generan recursos propios y participan de las rentas del Estado; las proporciones están en el Art. 192
+164,sin_regla,,finanzas públicas sostenibles y transparentes; las reglas fiscales y de endeudamiento las da la ley de finanzas públicas
+165,sin_regla,,"declara públicos los recursos de los GAD y los sujeta a transparencia y control, sin plazo ni sanción propios"
 166,sin_regla,,"exige que toda norma que cree una obligación indique su fuente de financiamiento, sin cifra"
 167,sin_regla,,manda manejar los depósitos en subcuentas del Banco Central y prohíbe invertir en el exterior sin ley
 168,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
 169,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-170,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-171,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-172,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-173,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-174,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-175,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+170,sin_regla,,"ordena subsidios cruzados en los servicios básicos según los ingresos de los usuarios, sin decir cómo se calculan"
+171,sin_regla,,"enumera las cinco fuentes de recursos de los GAD, desde la gestión propia hasta el financiamiento"
+172,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,solo las regiones organizan loterías; tasas sin duplicar en un territorio
+173,sin_regla,,dice qué comprenden las transferencias del presupuesto del Estado; los montos salen de los Arts. 192 y 204
+174,sin_regla,,"define los ingresos por legados, donaciones y cooperación no reembolsable como fondos sin contraprestación"
+175,sin_regla,,reconoce el derecho a participar en las rentas de recursos no renovables; el porcentaje lo ponen las leyes de cada sector
 176,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-177,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-178,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-179,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+177,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,"ICE de vehículos, naves y aeronaves no comerciales para las regiones; restitución por resolución o sentencia"
+178,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,reparto entre regiones según el domicilio registrado en la matrícula
+179,sin_regla,,"facultad tributaria de las regiones y distritos; la Corte Constitucional declaró inconstitucional su inciso segundo (R.O.-S. 852, 24-I-2017)"
 180,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-181,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+181,sin_regla,,"las provincias crean tasas y contribuciones por norma provincial, sin tope en este artículo"
 182,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-183,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-184,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-185,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+183,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,sin contribución de mejoras si la comunidad aporta dinero o trabajo
+184,sin_regla,,"contribución por mejoramiento vial sobre el valor de la matrícula; la tarifa la fija la provincia y el reparto con el distrito es solo ""equitativo"""
+185,sin_regla,,los municipios se benefician de los impuestos que establece la ley; no crea ninguno
 186,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-187,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-188,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-189,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-190,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-191,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+187,sin_regla,,"nombra los ingresos propios de la parroquia rural: infraestructura comunitaria, espacio público, delegaciones y donaciones"
+188,sin_regla,,"repite los principios de subsidiariedad, solidaridad y equidad para las rentas del Estado que ya da el Art. 163"
+189,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,ingresos no permanentes: los de capital menos los de financiamiento
+190,sin_regla,,encarga al ente rector de finanzas poner las transferencias en la proforma anual según la Constitución y el Código
+191,sin_regla,,objetivo de las transferencias: servicios equitativos sin importar el lugar de residencia
 192,formalizado,LeyesEcuador/COOTAD/TransferenciasGAD.lean,"21 % y 10 %, reparto 27/67/6 y sanción del Art. 198.6 (I-701 a I-703)"
 193,formalizado,LeyesEcuador/COOTAD/TransferenciasGAD.lean,dos tramos (I-704)
 194,sin_regla,,"la fórmula está en el R.O.-S. 303, p. 49; Lexis no la reproduce"
@@ -207,46 +207,46 @@ articulo,estado,archivo,nota
 199,formalizado,LeyesEcuador/COOTAD/TransferenciasGAD.lean,promedio de los últimos tres años
 200,sin_regla,,transferencias mensuales que crecen con los ingresos; sin monto propio
 201,formalizado,LeyesEcuador/COOTAD/TransferenciasGAD.lean,piso del monto de 2008
-202,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-203,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+202,sin_regla,,"encarga al Consejo costear las competencias y proponer una fórmula futura basada en una canasta estándar, que el artículo no define"
+203,sin_regla,,objetivo de las transferencias por nuevas competencias; su piso está en el Art. 204
 204,formalizado,LeyesEcuador/COOTAD/TransferenciasGAD.lean,piso: promedio de cuatro años
-205,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-206,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-207,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+205,sin_regla,,destina estas transferencias solo a las nuevas competencias y prohíbe duplicarlas; qué gasto corresponde a cada competencia lo define su resolución
+206,sin_regla,,"criterios que la comisión de costeo toma en cuenta (estándares, ingresos posibles, gasto actual), sin peso ni fórmula"
+207,sin_regla,,"objetivo de las compensaciones por explotar recursos no renovables, entre ellas la pérdida de patrimonio nacional"
 208,sin_regla,,remite a leyes sectoriales
 209,sin_regla,,destino de las transferencias sin cifra
-210,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-211,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-212,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+210,sin_regla,,las leyes sectoriales dicen qué GAD reciben la compensación por recursos no renovables y cómo se reparte
+211,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,la deuda solo paga gastos no permanentes priorizados en los planes
+212,sin_regla,,"remite el endeudamiento de los GAD a la ley de finanzas públicas y a reglas ""análogas"" a las del Estado"
 213,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,deuda flotante y último semestre (I-712)
-214,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-215,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+214,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,requisitos para que el gobierno central subrogue deuda
+215,sin_regla,,el presupuesto se ajusta a los planes de desarrollo y se elabora participativamente; los plazos de esa elaboración están en los Arts. 233 a 248
 216,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,"ejercicio del 1 de enero al 31 de diciembre, sin prórroga"
-217,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-218,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+217,sin_regla,,manda un fondo general único de ingresos y suprime las destinaciones especiales de rentas
+218,sin_regla,,el legislativo aprueba el presupuesto y conoce los de sus empresas; votación y fechas están en los Arts. 245 y 323
 219,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-220,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-221,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-222,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-223,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-224,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-225,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-226,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-227,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-228,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-229,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-230,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-231,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-232,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+220,sin_regla,,"dice qué normas rigen la estructura del presupuesto: el Código, la ley, el reglamento general y la norma local"
+221,sin_regla,,"partes del presupuesto: ingresos, egresos y disposiciones generales, con anexo de sueldos y fondos para contratos colectivos y sentencias"
+222,sin_regla,,agrupa ingresos por títulos y capítulos y egresos por programas y proyectos
+223,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,tres títulos de ingresos
+224,sin_regla,,deja las formas de clasificar los ingresos a la normativa de cada GAD
+225,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,capítulos de los ingresos tributarios; excluye las tasas de las empresas públicas
+226,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,"capítulos de los ingresos no tributarios, base del diez por ciento del Art. 249"
+227,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,empréstitos internos y externos
+228,sin_regla,,"agrupa los egresos en áreas, programas y actividades, y separa gasto corriente e inversión por su naturaleza predominante"
+229,sin_regla,,"todo gasto va en una unidad de asignación: programa, subprograma, proyecto o actividad"
+230,sin_regla,,"describe las cinco áreas del gasto; ""servicios inclasificables"" recoge lo que no cabe en las otras"
+231,sin_regla,,deja la clasificación de los gastos a la normativa local y a la de finanzas públicas
+232,sin_regla,,"permite suprimir o crear programas según las necesidades del GAD, sin trámite ni límite"
 233,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,plan operativo antes del 10 de septiembre (I-709)
-234,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+234,sin_regla,,"contenido del plan operativo anual y programas alternativos de corto, mediano y largo plazo, sin decir cuántos años es cada uno"
 235,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,estimación antes del 30 de julio (I-709)
 236,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,base de la estimación de ingresos (I-710)
 237,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,límites del gasto hasta el 15 de agosto
-238,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+238,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,cálculo definitivo de ingresos ante la asamblea local hasta el 15 de agosto
 239,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,proyectos hasta el 30 de septiembre
 240,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,anteproyecto hasta el 20 de octubre
-241,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+241,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,resolución de conformidad de la asamblea antes de ir al legislativo
 242,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,proyecto definitivo hasta el 31 de octubre
 243,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,gastos no exceden ingresos más financiamiento complementario
 244,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,informe de la comisión hasta el 20 de noviembre
@@ -256,72 +256,72 @@ articulo,estado,archivo,nota
 248,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,"sanción en tres días, vigencia el 1 de enero"
 249,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,10 % de ingresos no tributarios a grupos de atención prioritaria
 249.1,derogado,,"agregado por la Ley Orgánica de Solidaridad Nacional (R.O.-6S. 56, 10-VI-2025), declarada inconstitucional por la forma (R.O. E.C. 96, 3-X-2025)"
-250,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+250,sin_regla,,calendario de actividades detallado por trimestres tras sancionar el presupuesto; no dice en cuántos días se elabora
 251,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,cupos en los primeros ocho días; compromisos anulados al 31 de diciembre
-252,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-253,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-254,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-255,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+252,sin_regla,,remite la contabilidad presupuestaria a la normativa de finanzas públicas
+253,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,"responsabilidad por desviar fondos de terceros, con o sin orden"
+254,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,egresos solo con el presupuesto del ejercicio vigente
+255,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,"solo traspasos, suplementos y reducciones reforman el presupuesto"
 256,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,quién autoriza los traspasos
 257,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,traspasos prohibidos
-258,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+258,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,informe de los traspasos en la sesión siguiente
 259,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,condiciones de los suplementos de crédito
 260,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,suplementos en el segundo semestre o por emergencia
-261,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-262,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+261,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,reducción de créditos si los ingresos efectivos caen bajo lo presupuestado
+262,sin_regla,,el ejecutivo consulta a los responsables de los programas qué partidas reducir; su opinión no obliga
 263,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,ingresos posteriores al cierre
-264,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
+264,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,lo recibido antes del cierre se paga con la partida de deudas del nuevo presupuesto
 265,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,liquidación hasta el 31 de enero; superávit o déficit (I-713)
-266,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-267,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-268,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-269,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-270,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-271,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-272,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-273,sin_regla,,principio o procedimiento presupuestario sin cifra ni plazo
-274,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-275,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-276,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-277,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-278,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-279,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+266,sin_regla,,"el ejecutivo convoca a la asamblea ""al final del ejercicio fiscal"" para informar de la ejecución; no da fecha"
+267,sin_regla,,"los presupuestos de las empresas públicas van como anexos, con las partidas de su deuda, y los aprueba su directorio"
+268,sin_regla,,"remite el presupuesto de las empresas al Código, a la Ley de Empresas Públicas y a la norma territorial"
+269,sin_regla,,"cada empresa forma un fondo general con todos sus ingresos, como el del Art. 217 para el GAD"
+270,sin_regla,,"divide el presupuesto de gastos de las empresas en programas, actividades, proyectos y partidas"
+271,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,"traspasos en las empresas: el gerente dentro de un programa, con informe del directorio entre programas"
+272,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,el excedente que no se reinvierte entra al presupuesto del GAD
+273,sin_regla,,define los fondos de terceros como recaudaciones y retenciones por cuenta ajena y manda depositarlos en cuentas especiales
+274,sin_regla,,"responsabilidad de los GAD por servicios y obras, y deber de zonificar la infraestructura para evitar desplazamientos"
+275,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,modalidades de gestión por nivel de gobierno
+276,sin_regla,,define la gestión directa como la que hace el GAD con sus propias unidades
+277,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,niveles que pueden crear empresas públicas por acto normativo
+278,sin_regla,,remite las compras y obras por contrato a la ley de contratación pública
+279,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,"delegación a otro nivel con acto normativo y convenio, sin subdelegar"
 280,sin_regla,,"permite convenios de cogestión de obras y lista su contenido, sin cifra ni plazo"
-281,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+281,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,la cogestión no paga contribución ni alza del predial por el tiempo acordado
 282,formalizado,LeyesEcuador/COOTAD/CootadGestionTesoreria.lean,
-283,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-284,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-285,sin_regla,,define mancomunidades y consorcios; el financiamiento estatal depende de la aprobación del gobierno central
-286,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+283,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,cuándo se delega a la iniciativa privada y excepción al concurso público
+284,sin_regla,,encarga al ejecutivo controlar obras y servicios y promover el control social
+285,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,"consorcio si los GAD no son contiguos o son de distinto nivel; si no, mancomunidad"
+286,sin_regla,,da personalidad jurídica de derecho público a mancomunidades y consorcios
 287,formalizado,LeyesEcuador/COOTAD/CootadGestionTesoreria.lean,
 288,formalizado,LeyesEcuador/COOTAD/CootadGestionTesoreria.lean,
-289,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-290,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-291,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-292,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-293,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-294,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+289,sin_regla,,los GAD mancomunados pueden crear empresas públicas; directorio y aportes los fijan los estatutos
+290,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,consorcios entre GAD de distinto nivel o no contiguos
+291,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,el consorcio sigue el trámite de la mancomunidad
+292,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,para separarse hay que asumir antes los compromisos económicos
+293,sin_regla,,"promueve hermanamientos con gobiernos de otros países, sobre todo en zonas fronterizas"
+294,sin_regla,,promueve la participación de actores públicos y de la economía solidaria en proyectos de los planes de desarrollo
 295,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 296,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 297,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 298,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 299,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
-300,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-301,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-302,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-303,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+300,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,resolución favorable del consejo de planificación como requisito del plan
+301,sin_regla,,la máxima autoridad convoca y preside los consejos de planificación; frecuencia y quórum los da la ley
+302,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,"participación ciudadana sin costo, salvo lo previsto por ley"
+303,sin_regla,,lista los mecanismos de democracia directa y la consulta a los pueblos; umbrales y trámites están en la Constitución y la ley
 304,sin_regla,,manda conformar un sistema de participación ciudadana y enumera sus fines
-305,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-306,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-307,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-308,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-309,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-310,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-311,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-312,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+305,sin_regla,,"promesa general de abrir espacios de participación, incluso los que no prevé la ley"
+306,sin_regla,,reconoce barrios y parroquias urbanas como unidades de participación; eligen a sus directivos por voto universal de los empadronados
+307,sin_regla,,"funciones de los consejos barriales, del control social a la prevención de drogas"
+308,sin_regla,,reconoce comunas y recintos con propiedad colectiva como forma de organización ancestral y los remite a la Ley de Comunas
+309,sin_regla,,reconoce la iniciativa popular normativa; el respaldo mínimo está en la Constitución y la ley
+310,sin_regla,,permite revocar el mandato de las autoridades de los GAD en los términos de la ley de participación
+311,sin_regla,,silla vacía en las sesiones públicas; cuándo vota quien la ocupa lo dice la ordenanza de cada GAD
+312,sin_regla,,"el incumplimiento de las reglas de participación puede costar el cargo ""conforme a la ley"", que fija la causal y el trámite"
 313,formalizado,LeyesEcuador/COOTAD/CootadGestionTesoreria.lean,
-314,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-315,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+314,sin_regla,,"responsabilidades de las entidades asociativas: representación, asistencia técnica y defensa de la autonomía"
+315,sin_regla,,deja la denominación y los directivos de las entidades asociativas a su estatuto
 316,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 317,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 318,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,"frecuencia de sesiones, 72 horas, orden del día (I-714)"
@@ -332,25 +332,25 @@ articulo,estado,archivo,nota
 323,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,simple mayoría; dos sesiones en las juntas (I-716)
 324,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,remisión en noventa días
 325,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,hasta dos representantes por organización
-326,sin_regla,,procedimiento sin cifra ni plazo propio
+326,sin_regla,,crea comisiones de trabajo cuyas conclusiones sirven de base a la discusión; no fija número de miembros ni votación
 327,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 328,formalizado,LeyesEcuador/COOTAD/PresupuestoGAD.lean,diez por ciento del presupuesto a grupos de atención prioritaria (I-719)
-329,sin_regla,,lista de prohibiciones o incompatibilidades sin cifra
-330,sin_regla,,lista de prohibiciones o incompatibilidades sin cifra
-331,sin_regla,,lista de prohibiciones o incompatibilidades sin cifra
+329,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,incompatibilidades de los legisladores: otros cargos y gestión para parientes
+330,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,el legislador o su pariente puede contratar sobre el bien que se le expropia
+331,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,prohibiciones al ejecutivo: otros cargos y contratos a parientes
 332,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,remoción con dos tercios
 333,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 334,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,inasistencia a tres sesiones seguidas
-335,sin_regla,,procedimiento sin cifra ni plazo propio
+335,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,ante quién se denuncia y terna para reemplazar al viceprefecto
 336,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,"términos, dos tercios con el ejecutivo, consulta al TCE, nueva elección (I-717)"
-337,sin_regla,,procedimiento sin cifra ni plazo propio
-338,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-339,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-340,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+337,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,sigue en funciones mientras el TCE resuelve la consulta pedida a tiempo
+338,sin_regla,,"estructura administrativa ""mínima indispensable"" que define cada GAD; incluye en el sector público a las entidades que cree"
+339,sin_regla,,"crea la unidad financiera, de tamaño acorde a los ingresos; en las parroquias la suple el tesorero, que es contador público autorizado"
+340,sin_regla,,la autoridad financiera puede dar de baja créditos incobrables con autorización del ejecutivo; la caución la fija la Contraloría
 341,sin_regla,,enumera las atribuciones de control interno de la máxima autoridad financiera
 342,sin_regla,,asigna la recaudación a la unidad financiera y separa caja y contabilidad
-343,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-344,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+343,sin_regla,,"el ejecutivo designa al tesorero, que responde ante la autoridad financiera"
+344,sin_regla,,"el tesorero recauda, paga y lleva la coactiva; su caución la fija la Contraloría"
 345,formalizado,LeyesEcuador/COOTAD/CootadGestionTesoreria.lean,
 346,sin_regla,,obliga al tesorero a recibir pagos totales o parciales; el registro lo fija un reglamento
 347,formalizado,LeyesEcuador/COOTAD/CootadGestionTesoreria.lean,
@@ -360,16 +360,16 @@ articulo,estado,archivo,nota
 351,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
 352,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
 353,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
-354,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-355,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-356,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-357,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+354,sin_regla,,remite el régimen de los servidores a la LOSEP y permite planes de carrera por ordenanza
+355,sin_regla,,"declara obligatoria la función de legislador, como el inciso primero del Art. 329; no prevé consecuencia por no ejercerla"
+356,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,"el ejecutivo no ejerce otro cargo ni su profesión, salvo la cátedra y el caso parroquial"
+357,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,"secretario abogado, de terna y de fuera del órgano; regla propia de la parroquia"
 358,formalizado,LeyesEcuador/COOTAD/SesionesGAD.lean,"topes de remuneración y dietas: 50 %, 40 %, 80 %, 10 % (I-718)"
-359,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-360,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-361,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+359,formalizado,LeyesEcuador/COOTAD/CootadGestionYFunciones.lean,puestos de libre remoción y regreso del servidor de carrera a su puesto
+360,sin_regla,,la administración del talento humano es autónoma y se rige por la ley del servicio público y las ordenanzas
+361,sin_regla,,"aplicación progresiva del gobierno digital, sin etapas ni fechas"
 361.1,sin_regla,,define el gobierno para resultados; la certificación la dan los entes asociativos con su propia metodología
-362,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+362,sin_regla,,fomento del uso de las tecnologías de la información por la ciudadanía y los sectores productivos
 363,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 364,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
 365,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"

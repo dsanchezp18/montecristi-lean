@@ -3258,6 +3258,71 @@ CootadGestionTesoreria.lean,104,cootad,12,sí,no,1.0,347,347,sí,serán sanciona
 CootadGestionTesoreria.lean,112,cootad,14,sí,no,1.0,348 349,348,sí,los fondos de los gobiernos autónomos descentralizados serán depositados diariamente en la subcuenta propia
 CootadGestionTesoreria.lean,113,cootad,9,sí,no,1.0,348 349,349,sí,el tesorero depositará diariamente los fondos correspondientes a terceros
 CootadGestionTesoreria.lean,114,cootad,22,sí,no,1.0,348 349,349,sí,en los lugares en que no existieren sucursales o agencias de los prenombrados bancos se transferirán vía electrónica los
+CootadGestionYFunciones.lean,28,cootad,24,sí,no,1.0,275,275,sí,en forma directa por contrato gestión compartida por delegación a otro nivel de gobierno o cogestión con la comunidad y
+CootadGestionYFunciones.lean,31,cootad,24,sí,no,1.0,275,275,sí,en forma directa por contrato o gestión compartida mediante la suscripción de convenios con los gobiernos provinciales m
+CootadGestionYFunciones.lean,39,cootad,11,sí,no,1.0,277,277,sí,los gobiernos regional provincial metropolitano o municipal podrán crear empresas públicas
+CootadGestionYFunciones.lean,40,cootad,14,sí,no,1.0,277,277,sí,la creación de estas empresas se realizará por acto normativo del órgano de legislación
+CootadGestionYFunciones.lean,50,cootad,9,sí,no,1.0,279,279,sí,esta delegación requerirá acto normativo del órgano legislativo correspondiente
+CootadGestionYFunciones.lean,51,cootad,5,sí,no,1.0,279,279,sí,las partes suscribirán un convenio
+CootadGestionYFunciones.lean,51,cootad,19,sí,no,1.0,279,279,sí,ningún nivel de gobierno podrá delegar la prestación de servicios públicos que le hubiere delegado otro nivel de gobiern
+CootadGestionYFunciones.lean,65,cootad,29,sí,no,1.0,283,283,sí,cuando el gobierno autónomo descentralizado respectivo no se encuentre en capacidad técnica y económica de gestionar dir
+CootadGestionYFunciones.lean,68,cootad,7,sí,no,1.0,283,283,sí,será debidamente justificada por la autoridad ejecutiva
+CootadGestionYFunciones.lean,78,cootad,25,sí,no,1.0,283,283,sí,la selección correspondiente deberá realizarse mediante concurso público con excepción de la delegación de las competenc
+CootadGestionYFunciones.lean,95,cootad,15,sí,no,1.0,285 290,290,sí,los gobiernos autónomos descentralizados de distintos niveles o que no fueren contiguos podrán formar consorcios
+CootadGestionYFunciones.lean,96,cootad,5,sí,no,1.0,285 290,285,sí,podrán formar mancomunidades entre sí
+CootadGestionYFunciones.lean,97,cootad,20,sí,no,1.0,285 290,285,sí,del mismo nivel de gobierno que no fueran contiguos o entre gobiernos autónomos descentralizados de distintos niveles se
+CootadGestionYFunciones.lean,106,cootad,23,sí,no,1.0,287 291,291,sí,las normas para la conformación y el funcionamiento de los consorcios serán similares a las establecidas en el presente
+CootadGestionYFunciones.lean,114,cootad,21,sí,no,1.0,292,292,sí,deberá previamente asumir los compromisos económicos que le correspondan derivados de la gestión compartida y en ningún
+CootadGestionYFunciones.lean,125,cootad,20,sí,no,1.0,300,300,sí,emitirán resolución favorable sobre las prioridades estratégicas de desarrollo como requisito indispensable para su apro
+CootadGestionYFunciones.lean,134,cootad,25,sí,no,1.0,302,302,sí,no se podrá cobrar valor alguno por peticiones o reuniones ni por ejercer ningún derecho de participación ciudadana salv
+CootadGestionYFunciones.lean,156,cootad,14,sí,no,1.0,51 329 331 356,329,sí,desempeñar cualquier otro cargo público aún cuando no fuere remunerado excepto la cátedra universitaria
+CootadGestionYFunciones.lean,158,cootad,12,sí,no,1.0,51 329 331 356,329,sí,podrán ejercer cualquier otra función como servidor o servidora pública o docente
+CootadGestionYFunciones.lean,160,cootad,27,sí,no,1.0,51 329 331 356,331,sí,ejercer su profesión o desempeñar otro cargo público aún cuando no fuere remunerado excepto la cátedra universitaria con
+CootadGestionYFunciones.lean,162,cootad,13,sí,no,1.0,51 329 331 356,356,sí,no podrán desempeñar otros cargos ni ejercer la profesión excepto la cátedra universitaria
+CootadGestionYFunciones.lean,164,cootad,11,sí,no,1.0,51 329 331 356,51,sí,no podrá desempeñar otra función con excepción de la cátedra universitaria
+CootadGestionYFunciones.lean,190,cootad,21,sí,no,1.0,329 331,329,sí,gestionar en su propio interés de terceros o de personas incluidas hasta el cuarto grado de consanguinidad y segundo de
+CootadGestionYFunciones.lean,193,cootad,25,sí,no,1.0,329 331,331,sí,asignar cargos y contratos a parientes que se encuentren dentro del cuarto grado de consanguinidad y segundo de afinidad
+CootadGestionYFunciones.lean,206,cootad,44,sí,no,1.0,330,330,sí,dentro del cuarto grado de consanguinidad o segundo de afinidad cuyos bienes fueren expropiados por el respectivo gobier
+CootadGestionYFunciones.lean,231,cootad,7,sí,no,1.0,335,335,sí,ésta se la presentará ante su subrogante
+CootadGestionYFunciones.lean,232,cootad,18,sí,no,1.0,335,335,sí,si la denuncia es en contra del viceprefecto o viceprefecta ésta será sustanciada por el prefecto o prefecta
+CootadGestionYFunciones.lean,238,cootad,19,sí,no,1.0,335,335,sí,será designado por el consejo de fuera de su seno de una terna presentada por el prefecto o prefecta
+CootadGestionYFunciones.lean,245,cootad,29,sí,no,1.0,336 337,337,sí,dentro del término previsto solicita la consulta sobre el cumplimiento de formalidades y procedimiento seguirá en el eje
+CootadGestionYFunciones.lean,261,cootad,27,sí,no,1.0,357,357,sí,designarán de fuera de su seno de una terna presentada por el respectivo ejecutivo a la secretaria o el secretario que s
+CootadGestionYFunciones.lean,264,cootad,11,sí,no,1.0,357,357,sí,un profesional en el área relacionada con el cargo a desempeñar
+CootadGestionYFunciones.lean,283,cootad,25,sí,no,1.0,359,359,sí,el procurador síndico el tesorero los asesores y los directores de los gobiernos regional provincial metropolitano y mun
+CootadGestionYFunciones.lean,289,cootad,28,sí,no,1.0,359,359,sí,volverá a ocupar el puesto o cargo que estuvo ocupando con anterioridad a la designación del cargo de libre remoción ind
+CootadIngresosPresupuesto.lean,20,cootad,12,sí,no,1.0,172,172,sí,sólo los gobiernos autónomos regionales podrán organizar loterías para generarse ingresos propios
+CootadIngresosPresupuesto.lean,24,cootad,24,sí,no,1.0,172,172,sí,las tasas que por un concepto determinado creen los gobiernos autónomos descentralizados en ejercicio de sus competencia
+CootadIngresosPresupuesto.lean,44,cootad,34,sí,no,1.0,177,177 178,sí,el impuesto a los consumos especiales sobre vehículos motorizados y aviones avionetas y helicópteros excepto aquellas de
+CootadIngresosPresupuesto.lean,57,cootad,14,sí,no,1.0,178,178,sí,será distribuida entre los gobiernos regionales en razón del domicilio de los sujetos incididos
+CootadIngresosPresupuesto.lean,76,cootad,14,sí,no,1.0,177,177,sí,previa resolución del servicio de rentas internas o sentencia judicial que así lo determine
+CootadIngresosPresupuesto.lean,83,cootad,22,sí,no,1.0,183 570,183,sí,con la participación pecuniaria o aportación de trabajo de las comunidades organizadas en cuyo caso éstas no pagarán con
+CootadIngresosPresupuesto.lean,86,cootad,6,sí,no,1.0,183 570,570,sí,éstas no pagarán contribución de mejoras
+CootadIngresosPresupuesto.lean,91,cootad,23,sí,no,1.0,281,281,sí,estará exenta del pago de la contribución especial por mejoras y del incremento del impuesto predial por un tiempo acord
+CootadIngresosPresupuesto.lean,104,cootad,26,sí,no,1.0,189,189,sí,los ingresos de capital que administra el tesoro nacional exceptuando los de financiamiento entre los cuales consta la c
+CootadIngresosPresupuesto.lean,122,cootad,32,sí,no,1.0,211,211,sí,únicamente financiarán egresos no permanentes es decir programas y proyectos de mediano y largo plazo debidamente priori
+CootadIngresosPresupuesto.lean,136,cootad,21,sí,no,1.0,214,214,sí,únicamente en situaciones excepcionales calificadas por el presidente de la república y previo dictamen favorable del co
+CootadIngresosPresupuesto.lean,139,cootad,22,sí,no,1.0,214,214,sí,para la restitución de los valores al gobierno central y de contra garantías necesarias así como un plan de reducción de
+CootadIngresosPresupuesto.lean,176,cootad,13,sí,no,1.0,223 225 226 227,223,sí,título i ingresos tributarios título ii ingresos no tributarios y título iii empréstitos
+CootadIngresosPresupuesto.lean,178,cootad,6,sí,no,1.0,223 225 226 227,225,sí,únicamente las que recaude la tesorería
+CootadIngresosPresupuesto.lean,179,cootad,15,sí,no,1.0,223 225 226 227,225,sí,no incluyéndose por consiguiente las tasas que recauden las empresas de los gobiernos autónomos descentralizados
+CootadIngresosPresupuesto.lean,181,cootad,5,sí,no,1.0,223 225 226 227,226,sí,capítulo ii transferencias y aportes
+CootadIngresosPresupuesto.lean,181,cootad,5,sí,no,1.0,223 225 226 227,226,sí,capítulo iii venta de activos
+CootadIngresosPresupuesto.lean,182,cootad,6,sí,no,1.0,223 225 226 227,227,sí,capítulo i internos capítulo ii externos
+CootadIngresosPresupuesto.lean,211,cootad,21,sí,no,1.0,237 238,238,sí,el cálculo definitivo de ingresos será presentado en el mismo plazo del artículo anterior por el ejecutivo en la asamble
+CootadIngresosPresupuesto.lean,219,cootad,19,sí,no,1.0,241 242,241,sí,antes de su presentación al órgano legislativo correspondiente y emitirá mediante resolución su conformidad con las prio
+CootadIngresosPresupuesto.lean,221,cootad,10,sí,no,1.0,241 242,241,sí,la resolución de dicho organismo se adjuntará a la documentación
+CootadIngresosPresupuesto.lean,232,cootad,26,sí,no,1.0,253,253,sí,los fondos de terceros no podrán servir para cubrir egresos que no sean los que correspondan a las entregas que deben ha
+CootadIngresosPresupuesto.lean,241,cootad,10,sí,no,1.0,253,253,sí,y el tesorero que lo hiciere con o sin orden
+CootadIngresosPresupuesto.lean,253,cootad,30,sí,no,1.0,264,264,sí,legalmente recibidos antes del cierre del ejercicio financiero conservarán su validez en el próximo año presupuestario d
+CootadIngresosPresupuesto.lean,260,cootad,14,sí,no,1.0,254,254,sí,no se podrá efectuar ningún egreso sino con cargo al presupuesto del ejercicio vigente
+CootadIngresosPresupuesto.lean,281,cootad,16,sí,no,1.0,255,255,sí,sólo podrá ser reformado por alguno de los siguientes medios traspasos suplementos y reducciones de créditos
+CootadIngresosPresupuesto.lean,285,cootad,17,sí,no,1.0,258,258,sí,deberá informar al legislativo correspondiente en la sesión más próxima acerca de los traspasos que hubiere autorizado
+CootadIngresosPresupuesto.lean,290,cootad,14,sí,no,1.0,261,261,sí,los ingresos efectivos tienden a ser inferiores a las cantidades asignadas en el presupuesto
+CootadIngresosPresupuesto.lean,291,cootad,23,sí,no,1.0,261,261,sí,a petición del ejecutivo y previo informe de la persona responsable de la unidad financiera resolverá la reducción de la
+CootadIngresosPresupuesto.lean,312,cootad,21,sí,no,1.0,271,271,sí,facultad del gerente de la empresa autorizar los traspasos suplementos y reducciones de créditos de las partidas de un m
+CootadIngresosPresupuesto.lean,314,cootad,10,sí,no,1.0,271,271,sí,requerirán además del informe favorable del directorio de la empresa
+CootadIngresosPresupuesto.lean,323,cootad,29,sí,no,1.0,272,272,sí,los excedentes correspondientes a los gobiernos autónomos descentralizados que no fueren invertidos ni reinvertidos se c
 CootadOrganizacion.lean,42,cootad,15,sí,no,1.0,7 8,7,sí,la capacidad para dictar normas de carácter general a través de ordenanzas acuerdos y resoluciones
 CootadOrganizacion.lean,44,cootad,7,sí,no,1.0,7 8,8,sí,tienen capacidad para dictar acuerdos y resoluciones
 CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,18,sí,la creación de provincias se realizará mediante ley
