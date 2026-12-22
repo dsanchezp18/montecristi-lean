@@ -353,6 +353,15 @@ Notas sobre el texto:
   dentro del Art. 476. El ledger les da una fila propia.
 - **Art. 192.** El inciso primero (21 % de ingresos permanentes y 10 % de no permanentes) es el que
   sustituyó la ley del R.O.-6S. 229 (23-II-2026).
+- **Art. 31.** Lexis repite los literales i) y j): deja la versión anterior y la que puso la ley del
+  R.O.-S. 266 (13-VIII-2020).
+- **Art. 179.** La Corte Constitucional (Resolución 58, R.O.-S. 852, 24-I-2017) declaró
+  inconstitucional el inciso segundo, que permitía a las regiones fijar un monto adicional sobre los
+  consumos especiales, los vehículos y los combustibles. Lexis conserva el inciso y lo anota.
+- **Arts. 547 y 553.** Dos leyes los interpretan sin cambiar su texto: la de Incentivos Tributarios
+  (Art. 5, R.O.-S. 860, 12-X-2016), que excluye de la patente a los productores agropecuarios,
+  acuícolas y forestales (ver I-738), y la de Simplificación y Progresividad Tributaria (Art. 60,
+  R.O.-S. 111, 31-XII-2019), que define domicilio y establecimiento.
 ## Ley Orgánica del Servicio Público (LOSEP)
 
 R.O.-2S. 294, 6-X-2010.
