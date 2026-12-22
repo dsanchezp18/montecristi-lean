@@ -1,167 +1,167 @@
 articulo,estado,archivo,nota
-1,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+1,sin_regla,,"fija la materia del Código: organización territorial, regímenes especiales, competencias y financiamiento; solo delimita el ámbito"
 2,sin_regla,,"enumera los objetivos del Código, sin cifra ni plazo"
 3,sin_regla,,"define los principios de unidad, solidaridad, subsidiariedad y los demás, sin regla computable"
-4,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-5,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+4,sin_regla,,"enumera los fines de los GAD, de la autonomía al hábitat y la economía popular; son metas de gestión que no condicionan ningún acto"
+5,sin_regla,,"define las tres autonomías (política, administrativa y financiera) y descarta la secesión; qué es intervenir en otro nivel queda a la valoración del caso"
 6,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-7,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-8,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-9,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-10,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-11,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-12,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-13,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-14,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+7,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,"regiones, provincias y cantones dictan ordenanzas, acuerdos y resoluciones"
+8,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,"las parroquias rurales dictan acuerdos y resoluciones, no ordenanzas"
+9,sin_regla,,"atribuye la facultad ejecutiva al gobernador, prefecto, alcalde y presidente de junta; no fija cómo se ejerce"
+10,sin_regla,,nombra los cuatro niveles territoriales y los regímenes especiales; los requisitos para crearlos están en los Arts. 15 a 27 y siguientes
+11,sin_regla,,manda regir la Amazonía por una ley especial con participación de sus pueblos; el contenido lo da esa ley
+12,sin_regla,,encarga políticas de desarrollo sustentable y compensación para la Amazonía sin decir cuánto ni a quién
+13,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,la creación de una circunscripción sin los requisitos es nula
+14,sin_regla,,define la región como el conjunto de provincias que se constituyan como tal; los umbrales están en el Art. 15
 15,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 16,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-17,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-18,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+17,sin_regla,,define la provincia por los cantones que la ley le asigna
+18,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,"provincias por ley, con iniciativa del Presidente y contenido del proyecto"
 19,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-20,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-21,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+20,sin_regla,,"define el cantón por su cabecera, sus parroquias urbanas y las rurales de su ley de creación"
+21,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,"cantones por ley, con iniciativa del Presidente y contenido del proyecto"
 22,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 23,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-24,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-25,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+24,sin_regla,,define la parroquia rural como circunscripción integrada a un cantón por ordenanza; el trámite está en el Art. 25
+25,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,parroquias rurales por ordenanza del concejo; contenido del proyecto
 26,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 27,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-28,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+28,sin_regla,,"asigna un GAD a cada región, provincia, cantón o distrito y parroquia rural, y un consejo de gobierno a Galápagos"
 29,sin_regla,,nombra las tres funciones de cada GAD
-30,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-31,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-32,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+30,sin_regla,,califica al GAD regional como persona jurídica de derecho público y remite su sede al estatuto de autonomía
+31,sin_regla,,enumera las funciones del GAD regional; la copia de Lexis repite los literales i) y j) antes y después de la reforma de 2020
+32,sin_regla,,"lista las competencias exclusivas de la región (cuencas, vialidad, tránsito, fomento); el literal f) está derogado"
 33,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 34,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-35,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-36,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-37,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-38,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+35,sin_regla,,"atribuciones de los consejeros regionales: voz y voto, iniciativa y fiscalización, sin número mínimo de proponentes"
+36,sin_regla,,define al gobernador regional y remite su elección a la ley electoral
+37,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,voto dirimente del gobernador regional en caso de empate; las demás atribuciones no tienen cifra
+38,sin_regla,,el consejo regional elige al vicegobernador entre sus miembros sin decir la votación; el reemplazo por más de tres días está en el Art. 39
 39,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-40,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+40,sin_regla,,califica al GAD provincial como persona jurídica de derecho público con sede en la capital de la provincia
 41,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 42,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-43,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-44,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+43,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,integración del consejo provincial y voto dirimente del prefecto
+44,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,un representante por cantón en el consejo provincial
 45,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
 46,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
 47,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-48,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-49,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+48,sin_regla,,"atribuciones de los consejeros provinciales y deber de rendir cuentas, sin periodicidad fijada"
+49,sin_regla,,"define al prefecto, elegido en binomio con el viceprefecto según la ley electoral"
 50,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 51,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
 52,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-53,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+53,sin_regla,,califica al GAD municipal como persona jurídica de derecho público con sede en la cabecera cantonal
 54,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 55,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-56,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+56,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,voto dirimente del alcalde en el concejo; el número de concejales lo da la ley electoral
 57,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 58,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-59,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+59,sin_regla,,"define al alcalde como primera autoridad del ejecutivo municipal, elegida según la ley electoral"
 60,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 61,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
 62,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-63,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+63,sin_regla,,califica al GAD parroquial rural como persona jurídica de derecho público con sede en la cabecera parroquial
 64,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-65,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-66,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+65,sin_regla,,"lista las competencias exclusivas de la parroquia rural (infraestructura, vialidad rural, organizaciones de base)"
+66,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,"preside la junta el vocal más votado, con voto dirimente"
 67,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-68,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-69,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+68,sin_regla,,"atribuciones de los vocales de la junta parroquial: voz y voto, proyectos, comisiones y fiscalización"
+69,sin_regla,,define al presidente de la junta como primera autoridad del ejecutivo parroquial; quién lo es sale del Art. 66
 70,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 71,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-72,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-73,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+72,sin_regla,,explica qué son los regímenes especiales y nombra los tres; no pone requisitos para formarlos
+73,sin_regla,,define el distrito metropolitano por concentración demográfica y conurbación; el umbral de población está en el Art. 74
 74,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 75,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 76,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-77,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+77,sin_regla,,lista el contenido mínimo del estatuto metropolitano; si basta lo verifica la Corte Constitucional
 78,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 79,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 80,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 81,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-82,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-83,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+82,sin_regla,,pide dictamen favorable de la Corte para reformar el estatuto metropolitano y deja el procedimiento al propio estatuto
+83,sin_regla,,naturaleza y sede del gobierno metropolitano; aclara que su territorio sigue siendo parte de la provincia
 84,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-85,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-86,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+85,sin_regla,,"suma a las competencias cantonales las provinciales y regionales que el distrito pueda asumir, sin decir cuáles"
+86,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,voto dirimente del alcalde metropolitano en su concejo
 87,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
 88,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-89,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+89,sin_regla,,define al alcalde metropolitano y remite su elección a la ley electoral
 90,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-91,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+91,sin_regla,,"el concejo metropolitano elige al vicealcalde de entre sus miembros, que no pierde su concejalía; no fija la votación"
 92,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
-93,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+93,sin_regla,,"naturaleza de las circunscripciones indígenas, afroecuatorianas y montubias; el dictamen y la consulta se tramitan en los artículos siguientes"
 94,formalizado,LeyesEcuador/COOTAD/CootadAutoridades.lean,
 95,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
 96,formalizado,LeyesEcuador/COOTAD/CreacionCircunscripciones.lean,
-97,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-98,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-99,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-100,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-101,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-102,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-103,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-104,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-105,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-106,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-107,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-108,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-109,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-110,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-111,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-112,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-113,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-114,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+97,sin_regla,,reconoce los derechos colectivos de los pueblos que no forman una circunscripción y permite delegarles competencias
+98,sin_regla,,"la circunscripción indígena tiene gobierno del nivel provincial, cantonal o parroquial en que se constituya, con sus propias normas"
+99,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,los niveles cuyas competencias asume la circunscripción dejan de existir en ella
+100,sin_regla,,"mantiene la administración comunitaria de los territorios ancestrales en áreas protegidas, de acuerdo con los planes de conservación"
+101,sin_regla,,"protege a los pueblos de contacto reciente y veda toda actividad extractiva en los territorios de aislamiento, sin excepción ni cuantía"
+102,sin_regla,,"manda financiar desde el presupuesto del Estado la conformación de las circunscripciones indígenas, sin monto ni porcentaje"
+103,formalizado,LeyesEcuador/COOTAD/CootadOrganizacion.lean,"tierras comunitarias sin enajenación, embargo ni tributos; igual al Art. 57.4 de la Constitución"
+104,sin_regla,,régimen especial de Galápagos por razones ambientales; su consejo de gobierno se rige por otra ley
+105,sin_regla,,"define la descentralización como transferencia obligatoria, progresiva y definitiva; el calendario lo fija el Consejo Nacional de Competencias"
+106,sin_regla,,declara para qué se descentraliza: equidad territorial y calidad de vida similar entre territorios
+107,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,los recursos transferidos no bajan de los que destinaba el gobierno central
+108,sin_regla,,"define el sistema nacional de competencias como conjunto de instituciones, planes y políticas"
+109,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,tres clases de sectores
+110,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,"sectores privativos, que no se descentralizan"
+111,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,"sectores estratégicos, con rectoría exclusiva del gobierno central"
+112,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,los demás sectores son comunes
+113,sin_regla,,define la competencia como capacidad de acción en un sector que se ejerce por facultades
+114,sin_regla,,define la competencia exclusiva por su titular único y admite que varios niveles la gestionen a la vez
 115,sin_regla,,define las competencias concurrentes y remite su ejercicio al modelo de gestión de cada sector
 116,sin_regla,,"define las facultades de rectoría, planificación, regulación, control y gestión"
 117,sin_regla,,crea el Consejo Nacional de Competencias como persona jurídica; su reglamento interno lo organiza
 118,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
 119,sin_regla,,enumera las funciones del Consejo Nacional de Competencias
-120,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+120,sin_regla,,"manda dar al Consejo Nacional de Competencias los recursos que necesite, sin monto"
 121,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-122,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+122,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,secretario ejecutivo elegido de una terna del presidente del Consejo
 123,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-124,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-125,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+124,sin_regla,,obliga a respetar la autonomía al organizar las competencias; no dice qué la vulnera
+125,sin_regla,,deja la implementación de las nuevas competencias al ritmo que determine el Consejo Nacional de Competencias
 126,sin_regla,,"permite la gestión concurrente de competencias exclusivas mediante convenio, sin cifra ni plazo"
-127,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-128,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+127,sin_regla,,"limita las competencias exclusivas al propio territorio y pide coordinar las obras que sirven a una población mayor, sin umbral de población"
+128,sin_regla,,describe la gestión de las competencias como sistema integral y permite convenios de ventanilla única
 129,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-130,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-131,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-132,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-133,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-134,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-135,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-136,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+130,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,la región regula el tránsito cantonal hasta que lo asuma el municipio
+131,sin_regla,,permite gestionar cooperación internacional para competencias propias y manda llevar un registro
+132,sin_regla,,"gestión regional de cuencas hidrográficas; el retorno económico para los GAD se fija ""técnicamente"" en un convenio, sin fórmula"
+133,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,responsable del riego según alcance; solo lo prestan personas estatales o comunitarias
+134,sin_regla,,enumera las acciones regionales de fomento de la seguridad alimentaria y con qué niveles se coordinan
+135,sin_regla,,"reparte el fomento productivo entre regiones, provincias y parroquias; permite delegarlo a municipios de vocación agropecuaria"
+136,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,autoridad que licencia y entidad que controla las obras municipales
 137,sin_regla,,asigna a los municipios el agua potable y el saneamiento; las tarifas diferenciadas no tienen fórmula en el Código
-138,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+138,sin_regla,,"los municipios construyen infraestructura de salud y educación con autorización previa por convenio, cuyas condiciones pone el ente rector"
 139,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-140,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-140.1,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-141,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-142,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-143,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-144,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-145,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-146,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-147,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-148,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-149,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-150,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-151,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-152,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-153,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+140,sin_regla,,gestión de riesgos según la ley de la materia; obliga a dictar ordenanzas sobre riesgo sísmico sin decir cuándo
+140.1,sin_regla,,adscribe los cuerpos de bomberos a los municipios con autonomía administrativa y financiera
+141,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,materiales pétreos sin costo para la obra pública
+142,sin_regla,,reparte el registro de la propiedad entre municipio y gobierno central; las tarifas las fija cada municipio
+143,sin_regla,,"la región otorga personalidad jurídica a organizaciones sociales; la negativa se apela ante el consejo regional, sin plazo"
+144,sin_regla,,reparte la competencia de patrimonio cultural y permite expropiar inmuebles en riesgo con informe del INPC; el riesgo lo aprecia ese informe
+145,sin_regla,,"asigna a las parroquias la infraestructura y los espacios públicos de alcance parroquial, en coordinación con provincia y municipio"
+146,sin_regla,,"encarga a la parroquia promover organizaciones y vigilar obras; ante un informe negativo la institución resuelve ""inmediatamente"", sin días"
+147,sin_regla,,"principios del derecho al hábitat y la vivienda, y catastro nacional georeferenciado a cargo del ministerio"
+148,sin_regla,,remite las competencias de niñez y adolescencia a la ley de ese sistema y al Consejo Nacional de Competencias
+149,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,competencias adicionales: de sectores comunes y sin asignar
+150,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,competencias residuales; toda residual es adicional
+151,sin_regla,,describe el fortalecimiento institucional como proceso paralelo y permanente de capacitación y asistencia
+152,sin_regla,,encarga al Consejo diseñar el fortalecimiento institucional y nombra la red de instituciones que lo ejecuta
+153,sin_regla,,"los recursos del fortalecimiento salen del Consejo y de cada GAD, que destina los ""suficientes"", sin porcentaje"
 154,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
-155,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-156,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+155,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,destitución por incumplir los plazos y juicio político si la autoridad es fiscalizable
+156,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,informe anual del Consejo a la Asamblea
 157,formalizado,LeyesEcuador/COOTAD/CootadCompetenciasFinanzas.lean,
 158,sin_regla,,procedimiento de intervención sin plazos propios; el cronograma lo fija la resolución del Consejo
 159,sin_regla,,"describe la intervención como temporal y excepcional, sin regla computable"
-160,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-161,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-162,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+160,sin_regla,,"el gobierno interventor rinde cuentas al terminar ante el Consejo, el intervenido y la ciudadanía; no hay plazo para hacerlo"
+161,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,la gestión intervenida vuelve por resolución o al vencer el cronograma
+162,formalizado,LeyesEcuador/COOTAD/CootadSistemaCompetencias.lean,destitución del funcionario central que no atiende la exigencia en el plazo fijado
 163,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
 164,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
 165,sin_regla,,"sin cifra, plazo ni mayoría que calcular"

@@ -3258,6 +3258,51 @@ CootadGestionTesoreria.lean,104,cootad,12,sí,no,1.0,347,347,sí,serán sanciona
 CootadGestionTesoreria.lean,112,cootad,14,sí,no,1.0,348 349,348,sí,los fondos de los gobiernos autónomos descentralizados serán depositados diariamente en la subcuenta propia
 CootadGestionTesoreria.lean,113,cootad,9,sí,no,1.0,348 349,349,sí,el tesorero depositará diariamente los fondos correspondientes a terceros
 CootadGestionTesoreria.lean,114,cootad,22,sí,no,1.0,348 349,349,sí,en los lugares en que no existieren sucursales o agencias de los prenombrados bancos se transferirán vía electrónica los
+CootadOrganizacion.lean,42,cootad,15,sí,no,1.0,7 8,7,sí,la capacidad para dictar normas de carácter general a través de ordenanzas acuerdos y resoluciones
+CootadOrganizacion.lean,44,cootad,7,sí,no,1.0,7 8,8,sí,tienen capacidad para dictar acuerdos y resoluciones
+CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,18,sí,la creación de provincias se realizará mediante ley
+CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,21,sí,la creación de cantones se realizará mediante ley
+CootadOrganizacion.lean,72,cootad,9,sí,no,1.0,18 21 25,25,sí,la creación o modificación de parroquias rurales mediante ordenanza
+CootadOrganizacion.lean,78,cootad,28,sí,no,1.0,18 21 25,18,sí,contendrá la descripción del territorio que comprende la provincia sus límites la designación de la capital provincial y
+CootadOrganizacion.lean,91,cootad,14,sí,no,1.0,18 21,18,sí,presentado por iniciativa del presidente de la república en ejercicio de su atribución privativa
+CootadOrganizacion.lean,93,cootad,11,sí,no,1.0,18 21,21,sí,el proyecto será presentado por iniciativa del presidente de la república
+CootadOrganizacion.lean,101,cootad,10,sí,no,1.0,13,13,sí,su inobservancia acarreará la nulidad absoluta del acto normativo correspondiente
+CootadOrganizacion.lean,121,cootad,18,sí,no,1.0,37 43 56 66 86,37 50 70 90,sí,el ejecutivo tendrá voto dirimente en caso de empate en las votaciones del órgano legislativo y de fiscalización
+CootadOrganizacion.lean,123,cootad,11,sí,no,1.0,37 43 56 66 86,56,sí,por el alcalde o alcaldesa que lo presidirá con voto dirimente
+CootadOrganizacion.lean,124,cootad,10,sí,no,1.0,37 43 56 66 86,86,sí,el alcalde o alcaldesa metropolitana lo presidirá con voto dirimente
+CootadOrganizacion.lean,134,cootad,40,sí,no,1.0,43 44 45,43,sí,por el prefecto o prefecta quien lo presidirá con voto dirimente el viceprefecto o viceprefecta por alcaldes o alcaldesa
+CootadOrganizacion.lean,138,cootad,9,sí,no,1.0,43 44 45,44,sí,cada cantón tendrá un representante en el consejo provincial
+CootadOrganizacion.lean,156,cootad,12,sí,no,1.0,66,66,sí,de entre los cuales el más votado lo presidirá con voto dirimente
+CootadOrganizacion.lean,168,cootad,11,sí,no,1.0,99,99,sí,estos niveles de gobierno dejarán de existir en la circunscripción correspondiente
+CootadOrganizacion.lean,176,cootad,23,sí,no,1.0,57 103,103,sí,la propiedad imprescriptible de sus tierras comunitarias que serán inalienables inembargables e indivisibles y que estar
+CootadOrganizacion.lean,187,cootad,7,sí,no,1.0,103,103,sí,exentas del pago de tasas e impuestos
+CootadSistemaCompetencias.lean,19,cootad,31,sí,no,1.0,107,107,sí,los talentos humanos y recursos financieros materiales y tecnológicos correspondientes los cuales en ningún caso podrán
+CootadSistemaCompetencias.lean,33,cootad,8,sí,no,1.0,109,109,sí,se clasifican en sectores privativos estratégicos y comunes
+CootadSistemaCompetencias.lean,41,cootad,30,sí,no,1.0,110 111,110,sí,son sectores privativos la defensa nacional protección interna y orden público las relaciones internacionales las políti
+CootadSistemaCompetencias.lean,44,cootad,43,sí,no,1.0,110 111,111,sí,son sectores estratégicos la generación de energía en todas sus formas las telecomunicaciones los recursos naturales no
+CootadSistemaCompetencias.lean,67,cootad,9,sí,no,1.0,112,112,sí,son todos los demás sectores de responsabilidad del estado
+CootadSistemaCompetencias.lean,78,cootad,14,sí,no,1.0,110 111,110,sí,todas las competencias y facultades corresponden exclusivamente al gobierno central y no son descentralizables
+CootadSistemaCompetencias.lean,80,cootad,17,sí,no,1.0,110 111,111,sí,el ejercicio de las restantes facultades y competencias podrá ser concurrente en los distintos niveles de gobierno
+CootadSistemaCompetencias.lean,85,cootad,22,sí,no,1.0,110 111,111,sí,la facultad de rectoría y la definición del modelo de gestión de cada sector estratégico corresponden de manera exclusiv
+CootadSistemaCompetencias.lean,101,cootad,36,sí,no,1.0,149,149,sí,son competencias adicionales aquellas que son parte de los sectores o materias comunes y que al no estar asignadas expre
+CootadSistemaCompetencias.lean,108,cootad,38,sí,no,1.0,150,150,sí,son competencias residuales aquellas que no están asignadas en la constitución o en la ley a favor de los gobiernos autó
+CootadSistemaCompetencias.lean,130,cootad,7,sí,no,1.0,122,122,sí,de una terna presentada por su presidente
+CootadSistemaCompetencias.lean,141,cootad,28,sí,no,1.0,130,130,sí,a los gobiernos autónomos descentralizados municipales les corresponde de forma exclusiva planificar regular y controlar
+CootadSistemaCompetencias.lean,144,cootad,10,sí,no,1.0,130,130,sí,y el cantonal en tanto no lo asuman los municipios
+CootadSistemaCompetencias.lean,163,cootad,9,sí,no,1.0,133,133,sí,está asignada constitucionalmente a los gobiernos autónomos descentralizados provinciales
+CootadSistemaCompetencias.lean,165,cootad,8,sí,no,1.0,133,133,sí,la mancomunidad que deberá conformarse para el efecto
+CootadSistemaCompetencias.lean,166,cootad,17,sí,no,1.0,133,133,sí,cuando se trate de sistemas de riego binacionales la responsabilidad de esta competencia será del gobierno central
+CootadSistemaCompetencias.lean,179,cootad,13,sí,no,1.0,133,133,sí,el servicio de riego será prestado únicamente por personas jurídicas estatales o comunitarias
+CootadSistemaCompetencias.lean,191,cootad,22,sí,no,1.0,136,136,sí,en los cantones en los que el gobierno autónomo descentralizado municipal no se haya calificado esta facultad le corresp
+CootadSistemaCompetencias.lean,193,cootad,21,sí,no,1.0,136,136,sí,en el caso de proyectos de carácter estratégico la emisión de la licencia ambiental será responsabilidad de la autoridad
+CootadSistemaCompetencias.lean,200,cootad,37,sí,no,1.0,136,136,sí,cuando un municipio ejecute por administración directa obras que requieran de licencia ambiental no podrá ejercer como e
+CootadSistemaCompetencias.lean,219,cootad,7,sí,no,1.0,141,141,sí,establecerán y recaudarán la regalía que corresponda
+CootadSistemaCompetencias.lean,220,cootad,17,sí,no,1.0,141,141,sí,deberán autorizar el acceso sin costo al aprovechamiento de los materiales pétreos necesarios para la obra pública
+CootadSistemaCompetencias.lean,232,cootad,25,sí,no,1.0,155,155,sí,dentro de los plazos determinados en la constitución este código y por el consejo nacional de competencias serán sancion
+CootadSistemaCompetencias.lean,235,cootad,19,sí,no,1.0,155,155,sí,será motivo de enjuiciamiento político por parte de la función legislativa si se tratase de autoridades sometidas a fisc
+CootadSistemaCompetencias.lean,248,cootad,23,sí,no,1.0,162,162,sí,le fijará un plazo determinado si esta exigencia no es atendida oportunamente solicitará a la autoridad nominadora la de
+CootadSistemaCompetencias.lean,265,cootad,20,sí,no,1.0,156,156,sí,el consejo nacional de competencias presentará anualmente a la asamblea nacional un informe sobre el cumplimiento del pr
+CootadSistemaCompetencias.lean,274,cootad,34,sí,no,1.0,161,161,sí,en cualquier momento aún antes del vencimiento del tiempo mediante resolución motivada o por el solo transcurso del tiem
 CootadSuelo.lean,22,cootad,21,sí,no,1.0,475,475,sí,el concejo podrá acordar la suspensión hasta por un año del otorgamiento de autorizaciones de fraccionamiento de terreno
 CootadSuelo.lean,27,cootad,33,sí,no,1.0,476,476,sí,la municipalidad podrá sancionar con una multa equivalente al avalúo del terreno a los responsables excepto cuando el co
 CootadSuelo.lean,36,cootad,35,sí,no,1.0,479,479,sí,en el término de sesenta días contados desde la entrega de tales documentos lo hará la municipalidad el costo más un rec
