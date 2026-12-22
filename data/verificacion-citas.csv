@@ -21,6 +21,17 @@ Ambiente.lean,200,constitucion-2008,25,sí,no,1.0,405,405,sí,las personas natur
 Ambiente.lean,214,constitucion-2008,50,sí,no,1.0,407,407,sí,se prohíbe la actividad extractiva de recursos no renovables en las áreas protegidas y en zonas declaradas como intangib
 Ambiente.lean,225,constitucion-2008,20,sí,no,1.0,407,407,sí,se prohíbe todo tipo de minería metálica en cualquiera de sus fases en áreas protegidas centros urbanos y zonas intangib
 Ambiente.lean,246,constitucion-2008,26,sí,no,1.0,408,408,sí,el estado participará en los beneficios del aprovechamiento de estos recursos en un monto que no será inferior a los de
+ApoyoFuerzasArmadas.lean,36,constitucion-2008,24,sí,no,1.0,158,158,sí,se ceñirá a los delitos de narcotráfico lavado de activos tráfico de armas tráfico de personas terrorismo minería ilegal
+ApoyoFuerzasArmadas.lean,38,constitucion-2008,11,sí,no,1.0,158,158,sí,podrá brindarse cuando existe grave conmoción interna en el sistema penitenciario
+ApoyoFuerzasArmadas.lean,44,constitucion-2008,20,sí,no,1.0,158,158,sí,la protección interna y el mantenimiento del orden público son funciones privativas del estado y responsabilidad de la p
+ApoyoFuerzasArmadas.lean,63,constitucion-2008,8,sí,no,1.0,158,158,sí,previa solicitud del comandante general de la policía
+ApoyoFuerzasArmadas.lean,64,constitucion-2008,13,sí,no,1.0,158,158,sí,con base en el informe emitido suscribirá de forma inmediata el decreto ejecutivo
+ApoyoFuerzasArmadas.lean,78,constitucion-2008,30,sí,no,1.0,158,158,sí,un término máximo de ciento ochenta días con una renovación por el término máximo de treinta días en caso de que las cau
+ApoyoFuerzasArmadas.lean,105,constitucion-2008,23,sí,no,1.0,158,158,sí,dentro del plazo de veinticuatro horas siguientes a la suscripción del decreto ejecutivo notificará a la corte constituc
+ApoyoFuerzasArmadas.lean,121,constitucion-2008,21,sí,no,1.0,159,159,sí,serán responsables por las órdenes que impartan la obediencia a las órdenes superiores no eximirá de responsabilidad a q
+ApoyoFuerzasArmadas.lean,135,constitucion-2008,6,sí,no,1.0,161,161,sí,el servicio cívico militar es voluntario
+ApoyoFuerzasArmadas.lean,135,constitucion-2008,7,sí,no,1.0,161,161,sí,se prohíbe toda forma de reclutamiento forzoso
+ApoyoFuerzasArmadas.lean,139,constitucion-2008,14,sí,no,1.0,161,161,sí,quienes participen en este servicio no serán destinados a áreas de alto riesgo militar
 Asamblea.lean,46,constitucion-2008,21,sí,no,1.0,118,118,sí,la función legislativa se ejerce por la asamblea nacional que se integrará por asambleístas elegidos para un periodo de
 Asamblea.lean,53,constitucion-2008,6,sí,no,1.0,118,118,sí,quince asambleístas elegidos en circunscripción nacional
 Asamblea.lean,59,constitucion-2008,31,sí,no,1.0,118,118,sí,dos asambleístas elegidos por cada provincia y uno más por cada doscientos mil habitantes o fracción que supere los cien
@@ -54,6 +65,18 @@ AtencionPrioritaria.lean,69,constitucion-2008,13,sí,no,1.0,47,37 47,sí,rebajas
 AtencionPrioritaria.lean,81,constitucion-2008,32,sí,no,1.0,47,47,sí,las personas con discapacidad que no puedan ser atendidas por sus familiares durante el día o que no tengan donde residi
 AtencionPrioritaria.lean,95,constitucion-2008,9,sí,no,1.0,47,47,sí,se garantizará su educación dentro de la educación regular
 AtencionPrioritaria.lean,106,constitucion-2008,16,sí,no,1.0,330,330,sí,se prohíbe disminuir la remuneración del trabajador con discapacidad por cualquier circunstancia relativa a su condición
+BienesComunes.lean,31,constitucion-2008,8,sí,no,1.0,1 12 317,1,sí,pertenecen a su patrimonio inalienable irrenunciable e imprescriptible
+BienesComunes.lean,32,constitucion-2008,8,sí,no,1.0,1 12 317,317,sí,pertenecen al patrimonio inalienable e imprescriptible del estado
+BienesComunes.lean,33,constitucion-2008,17,sí,no,1.0,1 12 317,12,sí,el agua constituye patrimonio nacional estratégico de uso público inalienable imprescriptible inembargable y esencial pa
+BienesComunes.lean,65,constitucion-2008,8,sí,no,1.0,74 322 402,74,sí,los servicios ambientales no serán susceptibles de apropiación
+BienesComunes.lean,65,constitucion-2008,37,sí,no,1.0,74 322 402,322,sí,se prohíbe toda forma de apropiación de conocimientos colectivos en el ámbito de las ciencias tecnologías y saberes ance
+BienesComunes.lean,68,constitucion-2008,27,sí,no,1.0,74 322 402,402,sí,se prohíbe el otorgamiento de derechos incluidos los de propiedad intelectual sobre productos derivados o sintetizados o
+BienesComunes.lean,77,constitucion-2008,14,sí,no,1.0,322,322,sí,se reconoce la propiedad intelectual de acuerdo con las condiciones que señale la ley
+BienesComunes.lean,105,constitucion-2008,27,sí,no,1.0,15,15,sí,se prohíbe el desarrollo producción tenencia comercialización importación transporte almacenamiento y uso de armas quími
+BienesComunes.lean,108,constitucion-2008,31,sí,no,1.0,15,15,sí,organismos genéticamente modificados perjudiciales para la salud humana o que atenten contra la soberanía alimentaria o
+BienesComunes.lean,125,constitucion-2008,20,sí,no,1.0,73,73,sí,que puedan conducir a la extinción de especies la destrucción de ecosistemas o la alteración permanente de los ciclos na
+BienesComunes.lean,132,constitucion-2008,21,sí,no,1.0,73,73,sí,se prohíbe la introducción de organismos y material orgánico e inorgánico que puedan alterar de manera definitiva el pat
+BienesComunes.lean,147,constitucion-2008,31,sí,no,1.0,72,72,sí,esta restauración será independiente de la obligación que tienen el estado y las personas naturales o jurídicas de indem
 Competencias.lean,24,constitucion-2008,8,sí,no,1.0,261,261,sí,la defensa nacional protección interna y orden público
 Competencias.lean,35,constitucion-2008,8,sí,no,1.0,261,261,sí,políticas económica tributaria aduanera arancelaria fiscal y monetaria
 Competencias.lean,41,constitucion-2008,10,sí,no,1.0,262 263 264 267,262 263 264 267,sí,gestionar la cooperación internacional para el cumplimiento de sus competencias
@@ -86,6 +109,18 @@ DerechosPoliticos.lean,78,constitucion-2008,12,sí,no,1.0,63,63,sí,siempre que 
 DerechosPoliticos.lean,88,constitucion-2008,36,sí,no,1.0,64,64,sí,por las razones siguientes 1 interdicción judicial mientras ésta subsista salvo en caso de insolvencia o quiebra que no
 DerechosPoliticos.lean,119,constitucion-2008,13,sí,no,1.0,61 63,61,sí,las personas extranjeras gozarán de estos derechos en lo que les sea aplicable
 DerechosPoliticos.lean,153,constitucion-2008,14,sí,no,1.0,65,65,sí,en las candidaturas a las elecciones pluripersonales se respetará su participación alternada y secuencial
+DerechosYAcciones.lean,28,constitucion-2008,21,sí,no,1.0,2,2,sí,el castellano es el idioma oficial del ecuador el castellano el kichwa y el shuar son idiomas oficiales de relación inte
+DerechosYAcciones.lean,34,constitucion-2008,25,sí,no,1.0,2,2,sí,los demás idiomas ancestrales son de uso oficial para los pueblos indígenas en las zonas donde habitan y en los términos
+DerechosYAcciones.lean,63,constitucion-2008,19,sí,no,1.0,18,18,sí,la información generada en entidades públicas o en las privadas que manejen fondos del estado o realicen funciones públi
+DerechosYAcciones.lean,68,constitucion-2008,28,sí,no,1.0,18,18,sí,no existirá reserva de información excepto en los casos expresamente establecidos en la ley en caso de violación a los d
+DerechosYAcciones.lean,90,constitucion-2008,27,sí,no,1.0,41,41,sí,no se aplicará a las personas solicitantes de asilo o refugio sanciones penales por el hecho de su ingreso o de su perma
+DerechosYAcciones.lean,102,constitucion-2008,27,sí,no,1.0,50,50,sí,el estado garantizará a toda persona que sufra de enfermedades catastróficas o de alta complejidad el derecho a la atenc
+DerechosYAcciones.lean,120,constitucion-2008,35,sí,no,1.0,54,54,sí,serán responsables civil y penalmente por la deficiente prestación del servicio por la calidad defectuosa del producto o
+DerechosYAcciones.lean,144,constitucion-2008,24,sí,no,1.0,85,85,sí,vulneren o amenacen con vulnerar derechos constitucionales la política o prestación deberá reformularse o se adoptarán m
+DerechosYAcciones.lean,158,constitucion-2008,33,sí,no,1.0,87,87,sí,se podrán ordenar medidas cautelares conjunta o independientemente de las acciones constitucionales de protección de der
+DerechosYAcciones.lean,168,constitucion-2008,25,sí,no,1.0,98,98,sí,frente a acciones u omisiones del poder público o de las personas naturales o jurídicas no estatales que vulneren o pued
+DerechosYAcciones.lean,174,constitucion-2008,25,sí,no,1.0,99,99,sí,se ejercerá en forma individual o en representación de la colectividad cuando se produzca la violación de un derecho o l
+DerechosYAcciones.lean,176,constitucion-2008,11,sí,no,1.0,99,99,sí,impedirá las demás acciones garantizadas en la constitución y la ley
 Educacion.lean,22,constitucion-2008,10,sí,no,1.0,356,356,sí,la educación superior pública será gratuita hasta el tercer nivel
 Educacion.lean,42,constitucion-2008,12,sí,no,1.0,28,28,sí,la obligatoriedad en el nivel inicial básico y bachillerato o su equivalente
 Educacion.lean,48,constitucion-2008,21,sí,no,1.0,28,28,sí,la educación pública será universal y laica en todos sus niveles y gratuita hasta el tercer nivel de educación superior
@@ -439,6 +474,14 @@ ServicioPublico.lean,104,constitucion-2008,16,sí,no,1.0,226,226,sí,ejercerán 
 ServicioPublico.lean,120,constitucion-2008,22,sí,no,1.0,228,228,sí,el ingreso al servicio público el ascenso y la promoción en la carrera administrativa se realizarán mediante concurso de
 ServicioPublico.lean,121,constitucion-2008,17,sí,no,1.0,228,228,sí,con excepción de las servidoras y servidores públicos de elección popular o de libre nombramiento y remoción
 ServicioPublico.lean,127,constitucion-2008,9,sí,no,1.0,228,228,sí,su inobservancia provocará la destitución de la autoridad nominadora
+SistemasPublicos.lean,24,constitucion-2008,26,sí,no,1.0,168,168,sí,ninguna autoridad de las demás funciones del estado podrá desempeñar funciones de administración de justicia ordinaria s
+SistemasPublicos.lean,43,constitucion-2008,19,sí,no,1.0,168,168,sí,en todas sus etapas los juicios y sus decisiones serán públicos salvo los casos expresamente señalados en la ley
+SistemasPublicos.lean,58,constitucion-2008,30,sí,no,1.0,211,211,sí,la utilización de los recursos estatales y la consecución de los objetivos de las instituciones del estado y de las pers
+SistemasPublicos.lean,80,constitucion-2008,21,sí,no,1.0,229,229,sí,en cualquier forma o a cualquier título trabajen presten servicios o ejerzan un cargo función o dignidad dentro del sect
+SistemasPublicos.lean,86,constitucion-2008,13,sí,no,1.0,229,229,sí,las obreras y obreros del sector público estarán sujetos al código de trabajo
+SistemasPublicos.lean,109,constitucion-2008,21,sí,no,1.0,360,360,sí,estará conformada por el conjunto articulado de establecimientos estatales de la seguridad social y con otros proveedore
+SistemasPublicos.lean,122,constitucion-2008,26,sí,no,1.0,384,384,sí,por las instituciones y actores de carácter público las políticas y la normativa y los actores privados ciudadanos y com
+SistemasPublicos.lean,132,constitucion-2008,16,sí,no,1.0,386,386,sí,en tanto realizan actividades de investigación desarrollo tecnológico innovación y aquellas ligadas a los saberes ancest
 Territorio.lean,15,constitucion-2008,14,sí,no,1.0,243,243,sí,dos o más regiones provincias cantones o parroquias contiguas podrán agruparse y formar mancomunidades
 Territorio.lean,22,constitucion-2008,41,sí,no,1.0,244,244,sí,dos o más provincias con continuidad territorial superficie regional mayor a veinte mil kilómetros cuadrados y un número
 Territorio.lean,40,constitucion-2008,6,sí,no,1.0,251,251,sí,por un período de cuatro años

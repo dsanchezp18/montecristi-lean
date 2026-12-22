@@ -31,6 +31,10 @@ import LeyesEcuador.Constitucion.Salud
 import LeyesEcuador.Constitucion.Cultura
 import LeyesEcuador.Constitucion.Reformas
 import LeyesEcuador.Constitucion.Escanos2025
+import LeyesEcuador.Constitucion.ApoyoFuerzasArmadas
+import LeyesEcuador.Constitucion.BienesComunes
+import LeyesEcuador.Constitucion.DerechosYAcciones
+import LeyesEcuador.Constitucion.SistemasPublicos
 import LeyesEcuador.Acuerdos.SalarioBasico
 import LeyesEcuador.CodigoTrabajo.Principios
 import LeyesEcuador.CodigoTrabajo.Contratos
