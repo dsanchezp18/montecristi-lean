@@ -256,6 +256,8 @@ import LeyesEcuador.COOTAD.CootadOrganizacion
 import LeyesEcuador.COOTAD.CootadSistemaCompetencias
 import LeyesEcuador.COOTAD.CootadIngresosPresupuesto
 import LeyesEcuador.COOTAD.CootadGestionYFunciones
+import LeyesEcuador.COOTAD.CootadPatrimonio
+import LeyesEcuador.COOTAD.CootadTributosReglas
 import LeyesEcuador.DefensaConsumidor.ConsumidorSanciones
 import LeyesEcuador.Discapacidades.LopdVehiculos
 import LeyesEcuador.Discapacidades.LopdSeguridadSocial

@@ -421,41 +421,41 @@ articulo,estado,archivo,nota
 411,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
 412,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
 413,derogado,,"derogado por la Disposición Derogatoria Séptima del COA (R.O.-S. 31, 7-VII-2017)"
-414,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-415,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-416,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-417,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-418,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-419,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+414,sin_regla,,"dice qué compone el patrimonio de los GAD y manda pasar a las parroquias los inmuebles que necesiten, previo acuerdo"
+415,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,"bienes de uso público, afectados al servicio público y de dominio privado"
+416,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,"los bienes de dominio público no se venden, embargan ni prescriben; excepción del aporte a empresas"
+417,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,"bienes de uso público, fuera del balance"
+418,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,"bienes afectados al servicio público, en el balance si se pueden avaluar"
+419,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,bienes de dominio privado
 420,sin_regla,,las obras comunes son bienes mancomunados; su disolución la rige el convenio
-421,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-422,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+421,sin_regla,,"trata como municipales, solo para reglamentarlos, los bienes nacionales de uso público destinados a tránsito y pesca; excluye los recursos hídricos"
+422,sin_regla,,"prefiere la posesión del GAD en conflictos por bienes mostrencos; si hay controversia, el juez contencioso valora la posesión"
 423,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
 424,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
-425,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-426,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+425,sin_regla,,"deber de conservar los bienes y darles su ""más provechosa aplicación"", sin medida de ese provecho"
+426,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,inventario de bienes valorizables y catastro actualizado cada año
 427,sin_regla,,remite las sanciones por daño a los bienes a la normativa de cada GAD
-428,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-429,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-430,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-431,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-432,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-433,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+428,sin_regla,,prohíbe cerrar calles o plazas al ejecutar una sentencia de linderos y pide espacios para el comercio popular
+429,sin_regla,,libertad de usar los bienes de uso público dentro de lo que restrinjan la ley y las ordenanzas
+430,sin_regla,,"remite a ordenanza el uso de playas, riberas y quebradas; las franjas de protección no se miden aquí"
+431,sin_regla,,normas locales de gestión ambiental y recolección separada de residuos; las sanciones las pone cada GAD
+432,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,condiciones para obras en riberas y destrucción a costa del infractor
+433,sin_regla,,"las autorizaciones sobre bienes públicos indican sus condiciones técnicas y la tasa periódica, que se paga por adelantado; el monto lo pone cada contrato"
 434,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
-434.1,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-435,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+434.1,sin_regla,,"prohíbe consumir drogas en espacios públicos según la ordenanza, que fija lugares y multas, y excluye criminalizar el consumo"
+435,sin_regla,,"manda administrar los bienes de dominio privado con criterio de rentabilidad, sin rendimiento mínimo"
 436,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
 437,sin_regla,,"los casos de venta dependen de una valoración del provecho del bien, sin cifra"
-438,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-439,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-440,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-441,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+438,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,"la permuta sigue los requisitos de la venta, menos la subasta"
+439,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,casos en que se permite la permuta
+440,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,hipoteca solo de bienes de dominio privado y por obligaciones propias
+441,sin_regla,,remite el comodato al Código Civil y quita al comodatario la indemnización por mala calidad del bien; los plazos están en el Art. 460
 442,sin_regla,,"la venta de muebles exige un certificado de la unidad responsable, sin cifra ni plazo"
 443,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
 444,sin_regla,,excluye de la subasta los artículos hechos para la venta; el precio se fija con criterios técnicos
 445,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-446,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-447,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+446,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,precio de venta de terrenos expropiados para vivienda social
+447,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,contenido y anexos de la declaratoria de utilidad pública; la parroquia la pide al alcalde
 448,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
 449,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
 450,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
@@ -464,25 +464,25 @@ articulo,estado,archivo,nota
 453,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
 454,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
 455,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
-456,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-457,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-458,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+456,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,sin tributos sobre el bien desde la notificación de la declaratoria
+457,sin_regla,,"aplica las reglas de la expropiación y la ley de patrimonio a los bienes de valor histórico, artístico o arqueológico"
+458,sin_regla,,"manda tomar medidas contra las invasiones con auxilio de la fuerza pública; cuáles, no lo dice"
 459,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
 460,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
 461,formalizado,LeyesEcuador/COOTAD/CootadBienes.lean,
 462,sin_regla,,"prohíbe a autoridades y servidores contratar sobre bienes del GAD, con nulidad absoluta"
-463,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-464,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-465,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+463,sin_regla,,"niega a terceros la rescisión por lesión enorme contra un GAD, sin condiciones ni excepciones que evaluar"
+464,sin_regla,,derecho de los GAD a espacios en los medios para educar e informar; minutos y horarios los da la ley de la materia
+465,sin_regla,,"prioridad de los GAD en la concesión de frecuencias, sin decir cómo pesa frente a otros solicitantes"
 466,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
-466.1,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+466.1,sin_regla,,"redes de telecomunicaciones y eléctricas bajo tierra según la norma técnica; si no es posible, autoriza la autoridad reguladora"
 467,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 468,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 469,derogado,,"derogado por la Disposición Derogatoria Primera de la LOOTUGS (R.O.-S. 790, 5-VII-2016)"
 470,sin_regla,,exige infraestructura y vías en los fraccionamientos; las sanciones las fija cada ordenanza
-471,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+471,sin_regla,,define el fraccionamiento agrícola y prohíbe fraccionar bosques y humedales; qué área es ecológicamente sensible lo dice la ley
 472,sin_regla,,la superficie mínima de los predios la fija el plan de ordenamiento territorial
-473,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+473,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,partición judicial nula sin informe favorable del concejo; la extrajudicial pide autorización
 474,sin_regla,,la compensación de lotes en una reestructuración no tiene fórmula; la cesión es por valor comercial
 475,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
 476,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
@@ -493,89 +493,89 @@ articulo,estado,archivo,nota
 481,sin_regla,,"define lotes, fajas y excedentes municipales; el error técnico aceptable lo fija la ordenanza"
 481.1,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
 482,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
-482.1,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+482.1,sin_regla,,"remite lo no previsto sobre lotes, fajas y excedentes al Código de Procedimiento Civil, hoy reemplazado por el COGEP"
 483,sin_regla,,define la integración de lotes por resolución del órgano legislativo
 484,sin_regla,,hace obligatoria la integración de oficio para todos los titulares
 485,sin_regla,,somete el lote integrado de varios titulares a propiedad horizontal según ordenanza
 486,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
 487,derogado,,"derogado por el artículo 16 de la ley del R.O.-S. 966, 20-III-2017"
 488,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
-489,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+489,sin_regla,,"enumera las fuentes de la obligación tributaria municipal: leyes que crean tributos, leyes que facultan crearlos y ordenanzas"
 490,sin_regla,,clasifica los impuestos municipales en exclusivos o de coparticipación y generales o particulares
 491,sin_regla,,enumera los impuestos municipales; sus tarifas están en otros artículos
-492,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-493,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-494,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+492,sin_regla,,los municipios reglamentan el cobro de sus tributos por ordenanza y los crean solo según el Código y la ley
+493,sin_regla,,responsabilidad personal y pecuniaria del funcionario que omite cobrar; el artículo no dice por cuánto responde
+494,sin_regla,,"obliga a tener el catastro actualizado ""en forma permanente""; la actualización general cada bienio está en el Art. 496"
 495,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,valor = suelo por superficie más edificaciones
 496,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,actualización cada bienio
-497,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+497,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,el monto revisado del predial rige dos años
 498,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-499,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
-500,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
-501,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
-502,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+499,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,la garantía hipotecaria no se acepta por menos del valor catastral
+500,sin_regla,,"remite los reclamos sobre tributos municipales a la ley, que fija sus plazos"
+501,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,predio cortado por el límite urbano: tributa donde está más de la mitad del valor
+502,sin_regla,,"elementos para valorar predios urbanos (suelo, edificación y reposición); los factores los pone la ordenanza con el plano del valor de la tierra"
 503,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,"rebaja del 20 al 40 %, tope del 50 %; solicitud hasta el 30 de noviembre"
 504,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,"banda urbana de 0,25 a 5 por mil"
 505,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,tarifa sobre el valor acumulado
-506,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+506,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,impuesto y deducciones a prorrata entre condóminos
 507,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,recargo de dos por mil y excepciones (I-720)
 508,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,uno y dos por mil en zonas de promoción inmediata (I-720)
 509,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,exención urbano-marginal hasta 25 SBU
 510,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,exenciones temporales de cinco y dos años; 48 000 dólares
-511,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+511,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,el catastro al 31 de diciembre sirve para el cobro desde el 1 de enero
 512,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,descuentos por quincena y recargo del 10 % (I-721)
-513,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
-514,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
-515,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
-516,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+513,sin_regla,,"reserva el predial urbano a los municipios y prohíbe otros impuestos sobre esos predios, salvo los de vivienda rural social"
+514,sin_regla,,el sujeto activo del predial rural es el municipio donde está el predio
+515,sin_regla,,el sujeto pasivo del predial rural es el propietario o poseedor del predio fuera de la zona urbana; el límite lo traza la ordenanza
+516,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,gastos e inversiones que se deducen del valor rural
 517,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,"banda rural de 0,25 a 3 por mil"
 518,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,tarifa sobre el valor acumulado
-519,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+519,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,prorrateo entre copropietarios; la enmienda rige el año siguiente
 520,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,exención rural hasta 15 SBU
 521,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,deducción hasta el 50 %; pérdida de más del 20 %
 522,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,actualización cada bienio
 523,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,dos dividendos y descuento del 10 % (I-722)
-524,sin_regla,,"sujetos, valoración o procedimiento sin cifra que calcular"
+524,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,el adjudicatario paga los impuestos no prescritos; registrador solidario
 525,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,"multas del 25 al 125 % y del 12,5 al 250 % del SBU"
 526,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,información en los diez primeros días del mes
 526.1,formalizado,LeyesEcuador/COOTAD/PredialMunicipal.lean,avalúo entre el 70 y el 100 %; certificado en cinco días hábiles
 527,sin_regla,,lista de hechos gravados sin cifra
-528,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-529,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+528,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,alcabala sobre el exceso de la cuota en una partición
+529,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,cuándo se devuelve la alcabala; la reforma paga por la diferencia
 530,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
-531,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+531,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,con una parte exonerada se cobra solo la proporción de las demás
 532,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 533,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 534,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 535,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 536,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 537,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
-538,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+538,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,el nuevo dueño debe el impuesto vehicular que no pagó el anterior
 539,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
-540,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-541,sin_regla,,lista de exenciones sin cifra
-542,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+540,sin_regla,,deja a la ordenanza el procedimiento de cobro del impuesto a los vehículos
+541,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,vehículos exentos
+542,sin_regla,,el impuesto se paga en el cantón donde está registrado el vehículo
 543,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
 544,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
-545,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-545.1,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-545.2,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-546,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-547,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+545,sin_regla,,"permite que la ordenanza excluya del ingreso gravado las entradas de ínfimo valor, cuyo monto fija ella misma"
+545.1,sin_regla,,faculta a los municipios a hacer aforos y verificar la seguridad de los espectáculos según su ordenanza
+545.2,sin_regla,,encarga al Instituto de Cine los criterios para clasificar audiencias y contenidos de los espectáculos
+546,sin_regla,,crea el impuesto de patentes; quién lo debe y cuánto está en los Arts. 547 a 551
+547,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,quién debe la patente; excluye a los productores agropecuarios y forestales por ley interpretativa
 548,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
 549,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
-550,sin_regla,,lista de exenciones sin cifra
+550,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,artesanos calificados exentos de la patente
 551,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
-552,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+552,sin_regla,,el sujeto activo de la patente es el municipio donde el negocio tiene domicilio o sucursal
 553,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
 554,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
 555,formalizado,LeyesEcuador/COOTAD/ImpuestosMunicipales.lean,
 556,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 557,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
-558,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+558,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,reintegro al comprador que pagó el impuesto del vendedor
 559,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
 560,formalizado,LeyesEcuador/COOTAD/AlcabalaYUtilidades.lean,
-561,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+561,sin_regla,,la plusvalía por obras públicas entra en la revalorización catastral bianual y la pagan los dueños según ordenanza; no hay tarifa
 561.1,derogado,,"Ley de Plusvalía derogada (R.O.-S. 206, 22-III-2018)"
 561.2,derogado,,"Ley de Plusvalía derogada (R.O.-S. 206, 22-III-2018)"
 561.3,derogado,,"Ley de Plusvalía derogada (R.O.-S. 206, 22-III-2018)"
@@ -595,19 +595,19 @@ articulo,estado,archivo,nota
 561.17,derogado,,"Ley de Plusvalía derogada (R.O.-S. 206, 22-III-2018)"
 561.18,derogado,,"Ley de Plusvalía derogada (R.O.-S. 206, 22-III-2018)"
 562,sin_regla,,remite a leyes especiales
-563,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-564,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-565,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+563,sin_regla,,sujetos pasivos del impuesto al juego: establecimientos que funcionen legalmente
+564,sin_regla,,"entrega a la ordenanza toda la regulación del impuesto al juego, incluida su tarifa"
+565,sin_regla,,"mantiene vigentes las demás normas tributarias que financian a los municipios, sin nombrarlas"
 566,sin_regla,,"la tasa debe guardar relación con el costo de producción, sin un tope numérico; el monto lo fija la ordenanza"
-567,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+567,sin_regla,,el Estado y las empresas privadas que ocupan la vía pública pagan tasas; no hay exención ni monto en el artículo
 568,sin_regla,,"lista de servicios con tasa, sin cifra"
 569,pendiente,,"reformado por la ley del R.O.-3S. 425 (9-XII-2026), que no está en la copia de Lexis"
-570,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-571,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-572,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-573,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-574,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-575,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+570,formalizado,LeyesEcuador/COOTAD/CootadIngresosPresupuesto.lean,"servicios básicos con aporte comunitario, sin contribución de mejoras"
+571,sin_regla,,versión municipal de los subsidios cruzados del Art. 170: qué ingreso es mayor o menor lo define cada municipio
+572,sin_regla,,"las vías conectoras y avenidas principales generan contribución para la zona o la ciudad ""según sea el caso""; el reparto está en el Art. 579"
+573,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,beneficio presunto por colindancia o por estar en la zona de influencia
+574,sin_regla,,el sujeto activo de la contribución de mejoras es el municipio donde se ejecuta la obra
+575,sin_regla,,la contribución la pagan los dueños de inmuebles beneficiados; el municipio puede absorber exenciones por iniciativa del alcalde
 576,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
 577,sin_regla,,lista de obras sin cifra
 578,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
@@ -617,17 +617,17 @@ articulo,estado,archivo,nota
 582,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
 583,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
 584,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
-585,sin_regla,,remite a la ordenanza
-586,sin_regla,,remite a la ordenanza
-587,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+585,sin_regla,,deja a la ordenanza la contribución por desecar pantanos y rellenar quebradas
+586,sin_regla,,"para obras sin regla propia, el costo total se prorratea como diga la ordenanza, que elige el criterio"
+587,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,obra que beneficia a predios de otro cantón: convenio o resolución del Consejo Nacional de Competencias
 588,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
-589,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+589,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,"gastos generales, mantenimiento y depreciación fuera del costo"
 590,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
-591,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
-592,sin_regla,,remite a la ordenanza
+591,formalizado,LeyesEcuador/COOTAD/CootadTributosReglas.lean,"las exenciones las asume el municipio, no los demás propietarios"
+592,sin_regla,,permite cobrar la contribución por tramos terminados de la obra; forma y plazo de pago los fija la ordenanza
 593,formalizado,LeyesEcuador/COOTAD/ContribucionMejoras.lean,
 594,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
-595,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+595,formalizado,LeyesEcuador/COOTAD/CootadPatrimonio.lean,requisitos de la expropiación urgente para vivienda de interés social
 596,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,
-597,sin_regla,,"sin cifra, plazo ni mayoría que calcular"
+597,sin_regla,,"crea unidades de policía municipal para hacer cumplir las ordenanzas, sin decir cuántos agentes ni con qué sanciones"
 598,formalizado,LeyesEcuador/COOTAD/CootadSuelo.lean,

@@ -3341,6 +3341,39 @@ CootadOrganizacion.lean,156,cootad,12,sí,no,1.0,66,66,sí,de entre los cuales e
 CootadOrganizacion.lean,168,cootad,11,sí,no,1.0,99,99,sí,estos niveles de gobierno dejarán de existir en la circunscripción correspondiente
 CootadOrganizacion.lean,176,cootad,23,sí,no,1.0,57 103,103,sí,la propiedad imprescriptible de sus tierras comunitarias que serán inalienables inembargables e indivisibles y que estar
 CootadOrganizacion.lean,187,cootad,7,sí,no,1.0,103,103,sí,exentas del pago de tasas e impuestos
+CootadPatrimonio.lean,19,cootad,32,sí,no,1.0,415,415,sí,los bienes se dividen en bienes del dominio privado y bienes del dominio público estos últimos se subdividen a su vez en
+CootadPatrimonio.lean,41,cootad,12,sí,no,1.0,417 418 419,417,sí,las calles avenidas puentes pasajes y demás vías de comunicación y circulación
+CootadPatrimonio.lean,42,cootad,7,sí,no,1.0,417 418 419,417,sí,siempre que no sean de propiedad privada
+CootadPatrimonio.lean,44,cootad,14,sí,no,1.0,417 418 419,417,sí,siempre y cuando hayan sido parte del porcentaje que obligatoriamente deben dejar los urbanizadores
+CootadPatrimonio.lean,45,cootad,11,sí,no,1.0,417 418 419,418,sí,los edificios destinados a la administración de los gobiernos autónomos descentralizados
+CootadPatrimonio.lean,47,cootad,6,sí,no,1.0,417 418 419,418,sí,tales como cementerios y casas comunales
+CootadPatrimonio.lean,48,cootad,20,sí,no,1.0,417 418 419,419,sí,los bienes del activo de las empresas de los gobiernos autónomos descentralizados que no prestan los servicios de su com
+CootadPatrimonio.lean,49,cootad,10,sí,no,1.0,417 418 419,419,sí,los bienes mostrencos situados dentro de las respectivas circunscripciones territoriales
+CootadPatrimonio.lean,74,cootad,30,sí,no,1.0,416,416,sí,los bienes de dominio público son inalienables inembargables e imprescriptibles en consecuencia no tendrán valor alguno
+CootadPatrimonio.lean,77,cootad,19,sí,no,1.0,416,416,sí,podrán ser entregados como aporte de capital del gobierno autónomo descentralizado para la constitución de empresas públ
+CootadPatrimonio.lean,78,cootad,10,sí,no,1.0,416,416,sí,siempre que el objetivo sea la prestación de servicios públicos
+CootadPatrimonio.lean,92,cootad,12,sí,no,1.0,417 418,417,sí,no figurarán contablemente en el activo del balance del gobierno autónomo descentralizado
+CootadPatrimonio.lean,94,cootad,15,sí,no,1.0,417 418,418,sí,en cuanto tengan precio o sean susceptibles de avalúo figurarán en el activo del balance
+CootadPatrimonio.lean,103,cootad,19,sí,no,1.0,426,426,sí,todos los bienes valorizados del dominio privado y de los afectados al servicio público que sean susceptibles de valoriz
+CootadPatrimonio.lean,114,cootad,8,sí,no,1.0,426,426,sí,los catastros de estos bienes se actualizarán anualmente
+CootadPatrimonio.lean,122,cootad,39,sí,no,1.0,432,432,sí,excepcionalmente y siempre que sea para uso público se podrá ejecutar previo informe favorable de la autoridad ambiental
+CootadPatrimonio.lean,125,cootad,18,sí,no,1.0,432,432,sí,sin estrechar su cauce o dificultar el curso de las aguas o causar daño a las propiedades vecinas
+CootadPatrimonio.lean,138,cootad,6,sí,no,1.0,432,432,sí,serán destruidas a costa del infractor
+CootadPatrimonio.lean,157,cootad,23,sí,no,1.0,438,438,sí,se observarán las mismas solemnidades que para la venta de bienes inmuebles en lo que fueren aplicables a excepción del
+CootadPatrimonio.lean,165,cootad,33,sí,no,1.0,439,439,sí,será permitida la permuta de bienes del dominio privado a cuando con una operación de esta clase el patrimonio del gobie
+CootadPatrimonio.lean,167,cootad,20,sí,no,1.0,439,439,sí,b cuando deba tomarse todo o parte del inmueble ajeno para aumentar las áreas de predios destinados a servicios públicos
+CootadPatrimonio.lean,169,cootad,19,sí,no,1.0,439,439,sí,para proyectos de interés social y que deberán estar contemplados en el plan de uso y gestión de suelo
+CootadPatrimonio.lean,181,cootad,29,sí,no,1.0,440,440,sí,solo se procederá a la hipoteca de los bienes del dominio privado cuando sea necesario garantizar obligaciones propias d
+CootadPatrimonio.lean,189,cootad,22,sí,no,1.0,446,446,sí,el precio de venta de los terrenos comprenderá únicamente el valor de las expropiaciones y de las obras básicas de mejor
+CootadPatrimonio.lean,197,cootad,26,sí,no,1.0,447,447,sí,mediante acto debidamente motivado en el que constará en forma obligatoria la individualización del bien o bienes requer
+CootadPatrimonio.lean,200,cootad,17,sí,no,1.0,447,447,sí,el certificado del registrador de la propiedad el informe de valoración del bien y la certificación presupuestaria
+CootadPatrimonio.lean,217,cootad,24,sí,no,1.0,447,447,sí,si el gobierno parroquial requiriera la expropiación de bienes inmuebles solicitará documentadamente la declaratoria de
+CootadPatrimonio.lean,224,cootad,22,sí,no,1.0,456,456,sí,a partir de la notificación de la declaratoria no se generarán sobre el bien impuestos tasas derechos o cualquier otra p
+CootadPatrimonio.lean,233,cootad,12,sí,no,1.0,594 595,595,sí,podrá expropiar inmuebles comprendidos en los casos previstos en el artículo precedente
+CootadPatrimonio.lean,234,cootad,23,sí,no,1.0,594 595,595,sí,siempre que el solicitante justifique la necesidad y el interés social del programa así como su capacidad económica o de
+CootadPatrimonio.lean,236,cootad,7,sí,no,1.0,594 595,595,sí,consigne el valor del inmueble a expropiarse
+CootadPatrimonio.lean,258,cootad,23,sí,no,1.0,473,473,sí,y no se podrá realizar la partición sino con informe favorable del respectivo concejo si de hecho se realiza la partició
+CootadPatrimonio.lean,260,cootad,11,sí,no,1.0,473,473,sí,la autorización respectiva sin la cual no podrá realizarse la partición
 CootadSistemaCompetencias.lean,19,cootad,31,sí,no,1.0,107,107,sí,los talentos humanos y recursos financieros materiales y tecnológicos correspondientes los cuales en ningún caso podrán
 CootadSistemaCompetencias.lean,33,cootad,8,sí,no,1.0,109,109,sí,se clasifican en sectores privativos estratégicos y comunes
 CootadSistemaCompetencias.lean,41,cootad,30,sí,no,1.0,110 111,110,sí,son sectores privativos la defensa nacional protección interna y orden público las relaciones internacionales las políti
@@ -3389,6 +3422,41 @@ CootadSuelo.lean,136,cootad,27,sí,no,1.0,596,596,sí,previo al pago del justo p
 CootadSuelo.lean,139,cootad,26,sí,no,1.0,596,596,sí,si quien alega ser el propietario del inmueble que pretende regularizarse lo hubiere lotizado contraviniendo disposicion
 CootadSuelo.lean,148,cootad,43,sí,no,1.0,596,596,sí,los lotes adjudicados quedarán constituidos en patrimonio familiar y no podrán ser enajenados durante un plazo de diez a
 CootadSuelo.lean,157,cootad,20,sí,no,1.0,598,598,sí,los consejos cantonales para la protección de derechos se constituirán con la participación paritaria de representantes
+CootadTributosReglas.lean,23,cootad,16,sí,no,1.0,497,497,sí,será revisado el monto de los impuestos prediales urbano y rural que regirán para el bienio
+CootadTributosReglas.lean,34,cootad,18,sí,no,1.0,499,499,sí,con su valor real el cual no será inferior al valor de la propiedad registrado en el catastro
+CootadTributosReglas.lean,49,cootad,36,sí,no,1.0,501,501,sí,cuando un predio resulte cortado por la línea divisoria de los sectores urbano y rural se considerará incluido a los efe
+CootadTributosReglas.lean,71,cootad,24,sí,no,1.0,506 519,506 519,sí,se podrán dividir los títulos prorrateando el valor del impuesto causado entre todos los copropietarios en relación dire
+CootadTributosReglas.lean,73,cootad,10,sí,no,1.0,506 519,506 519,sí,prorrateando el valor del impuesto causado entre todos los copropietarios
+CootadTributosReglas.lean,85,cootad,15,sí,no,1.0,506 519,506,sí,se dividirá y se aplicará a prorrata del valor de los derechos de cada uno
+CootadTributosReglas.lean,86,cootad,13,sí,no,1.0,506 519,519,sí,el valor de las hipotecas se deducirá a prorrata del valor del predio
+CootadTributosReglas.lean,87,cootad,18,sí,no,1.0,506 519,506,sí,cada dueño tendrá derecho a que se aplique la tarifa del impuesto según el valor de su parte
+CootadTributosReglas.lean,97,cootad,11,sí,no,1.0,519,519,sí,presentada la solicitud la enmienda tendrá efecto el año inmediato siguiente
+CootadTributosReglas.lean,103,cootad,34,sí,no,1.0,511,511,sí,con base en todas las modificaciones operadas en los catastros hasta el 31 de diciembre de cada año determinarán el impu
+CootadTributosReglas.lean,112,cootad,42,sí,no,1.0,516,516,sí,para efectos de cálculo del impuesto del valor de los inmuebles rurales se deducirán los gastos e inversiones realizadas
+CootadTributosReglas.lean,129,cootad,22,sí,no,1.0,524,524,sí,el adjudicatario de un predio rematado responderá por todos los impuestos no satisfechos por los anteriores propietarios
+CootadTributosReglas.lean,138,cootad,8,sí,no,1.0,524,524,sí,que efectuaren las inscripciones sin cumplir este requisito
+CootadTributosReglas.lean,139,cootad,8,sí,no,1.0,524,524,sí,serán responsables solidarios con el deudor del tributo
+CootadTributosReglas.lean,146,cootad,20,sí,no,1.0,528,528,sí,en la parte en que las adjudicaciones excedan de la cuota a la que cada condómino o socio tiene derecho
+CootadTributosReglas.lean,166,cootad,26,sí,no,1.0,529,529,sí,no habrá lugar a la devolución del impuesto que se haya pagado en los casos de reforma nulidad resolución o rescisión de
+CootadTributosReglas.lean,168,cootad,28,sí,no,1.0,529,529,sí,los casos en que la nulidad fuere declarada por causas que no pudieron ser previstas por las partes y en el caso de nuli
+CootadTributosReglas.lean,170,cootad,5,sí,no,1.0,529,529,sí,se tomará como pago indebido
+CootadTributosReglas.lean,178,cootad,29,sí,no,1.0,529,529,sí,la reforma de los actos o contratos causará derechos de alcabala solamente cuando hubiere aumento de la cuantía más alta
+CootadTributosReglas.lean,189,cootad,23,sí,no,1.0,531,531,sí,la obligación tributaria se causará únicamente en proporción al beneficio que corresponda a la parte o partes que no goz
+CootadTributosReglas.lean,195,cootad,16,sí,no,1.0,531,531,sí,salvo estipulación específica se presumirá que el beneficio es mutuo y proporcional a la respectiva cuantía
+CootadTributosReglas.lean,202,cootad,21,sí,no,1.0,538,538,sí,aún cuando la propiedad del vehículo hubiere pasado a otro dueño quién será responsable si el anterior no lo hubiere pag
+CootadTributosReglas.lean,219,cootad,8,sí,no,1.0,541,541,sí,de los miembros del cuerpo diplomático y consular
+CootadTributosReglas.lean,220,cootad,8,sí,no,1.0,541,541,sí,de organismos internacionales aplicando el principio de reciprocidad
+CootadTributosReglas.lean,221,cootad,5,sí,no,1.0,541,541,sí,de la cruz roja ecuatoriana
+CootadTributosReglas.lean,221,cootad,5,sí,no,1.0,541,541,sí,de los cuerpos de bomberos
+CootadTributosReglas.lean,221,cootad,8,sí,no,1.0,541,541,sí,los vehículos en tránsito no deberán el impuesto
+CootadTributosReglas.lean,223,cootad,8,sí,no,1.0,541,541,sí,según lo establecido por la ley sobre discapacidades
+CootadTributosReglas.lean,246,cootad,21,sí,no,1.0,5 547,547,sí,domiciliadas o con establecimiento en la respectiva jurisdicción municipal o metropolitana que ejerzan permanentemente a
+CootadTributosReglas.lean,259,cootad,18,sí,no,1.0,550,550,sí,estarán exentos del impuesto únicamente los artesanos calificados como tales por la junta nacional de defensa del artesa
+CootadTributosReglas.lean,273,cootad,24,sí,no,1.0,558,558,sí,le sea reintegrado el valor correspondiente no habrá lugar al ejercicio de este derecho si quien pagó el impuesto hubier
+CootadTributosReglas.lean,281,cootad,37,sí,no,1.0,573,573,sí,existe el beneficio a que se refiere el artículo anterior cuando una propiedad resulta colindante con una obra pública o
+CootadTributosReglas.lean,294,cootad,55,sí,no,1.0,587,587,sí,beneficie en forma directa e indudable a propiedades ubicadas fuera de su jurisdicción y si mediare un convenio con el g
+CootadTributosReglas.lean,316,cootad,25,sí,no,1.0,589,589,sí,en ningún caso se incluirán en el costo los gastos generales de administración mantenimiento y depreciación de las obras
+CootadTributosReglas.lean,325,cootad,24,sí,no,1.0,591,591,sí,se incluirán todas las propiedades beneficiadas las exenciones establecidas por el órgano normativo competente serán de
 CreacionCircunscripciones.lean,25,cootad,45,sí,no,1.0,15,15,sí,dos o más provincias con continuidad territorial superficie regional mayor a veinte mil kilómetros cuadrados y un número
 CreacionCircunscripciones.lean,28,cootad,19,sí,no,1.0,15,15,sí,que el territorio de la región a conformarse no supere el veinte por ciento del total del territorio nacional
 CreacionCircunscripciones.lean,51,cootad,26,sí,no,1.0,16,16,sí,se iniciará con las resoluciones adoptadas por los consejos provinciales respectivos con el voto favorable de las dos te
