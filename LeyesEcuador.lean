@@ -31,6 +31,10 @@ import LeyesEcuador.Constitucion.Salud
 import LeyesEcuador.Constitucion.Cultura
 import LeyesEcuador.Constitucion.Reformas
 import LeyesEcuador.Constitucion.Escanos2025
+import LeyesEcuador.Constitucion.ApoyoFuerzasArmadas
+import LeyesEcuador.Constitucion.BienesComunes
+import LeyesEcuador.Constitucion.DerechosYAcciones
+import LeyesEcuador.Constitucion.SistemasPublicos
 import LeyesEcuador.Acuerdos.SalarioBasico
 import LeyesEcuador.CodigoTrabajo.Principios
 import LeyesEcuador.CodigoTrabajo.Contratos
@@ -84,6 +88,9 @@ import LeyesEcuador.CodigoTrabajo.ContratoColectivoVigencia
 import LeyesEcuador.CodigoTrabajo.TrabajoDelHogar
 import LeyesEcuador.CodigoTrabajo.TrabajoADomicilio
 import LeyesEcuador.CodigoTrabajo.Artesanos
+import LeyesEcuador.CodigoTrabajo.CuadroValorativo
+import LeyesEcuador.CodigoTrabajo.ComisionesYPrevencion
+import LeyesEcuador.CodigoTrabajo.AsociacionesYEmbargos
 import LeyesEcuador.LOGJCC.NormasComunes
 import LeyesEcuador.LOGJCC.MedidasCautelares
 import LeyesEcuador.LOGJCC.AccionProteccion

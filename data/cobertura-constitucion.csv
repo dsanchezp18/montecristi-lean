@@ -1,64 +1,64 @@
 articulo,estado,archivo,nota
-1,sin_regla,,declaración o principio
-2,sin_regla,,declaración o principio
-3,sin_regla,,declaración o principio
-4,sin_regla,,declaración o principio
+1,formalizado,BienesComunes.lean,"recursos no renovables inalienables, irrenunciables e imprescriptibles; la forma de Estado y la soberanía son declaraciones"
+2,formalizado,DerechosYAcciones.lean,idiomas oficiales y uso de los ancestrales en su zona (I-1803)
+3,sin_regla,,"ocho deberes primordiales del Estado, enunciados como fines (garantizar, promover, proteger) sin medida de cumplimiento"
+4,sin_regla,,"describe el territorio y fija la capital en Quito; los límites los dan los tratados, no este artículo"
 5,sin_regla,,prohibición sin condición
 6,formalizado,Nacionalidad.lean,
 7,formalizado,Nacionalidad.lean,
 8,formalizado,Nacionalidad.lean,
-9,sin_regla,,declaración o principio
-10,sin_regla,,declaración o principio
+9,sin_regla,,"iguala los derechos de extranjeros y ecuatorianos ""de acuerdo con la Constitución""; las diferencias concretas están en los Arts. 61, 63 y 405"
+10,sin_regla,,"nombra a los titulares de derechos, incluida la naturaleza; los derechos de esta salen de los Arts. 71 a 74"
 11,formalizado,Garantias.lean,numerales 3 y 8
-12,sin_regla,,declaración o principio
-13,sin_regla,,declaración o principio
-14,sin_regla,,declaración o principio
-15,sin_regla,,declaración o principio
-16,sin_regla,,declaración o principio
+12,formalizado,BienesComunes.lean,"el agua es inalienable, imprescriptible e inembargable"
+13,sin_regla,,"derecho a alimentos sanos y suficientes, con preferencia por lo local; el texto no mide la suficiencia ni la preferencia"
+14,sin_regla,,"derecho al ambiente sano y declaratoria de interés público de su preservación, sin efecto condicionado"
+15,formalizado,BienesComunes.lean,"armas, sustancias y residuos prohibidos (I-1805)"
+16,sin_regla,,cinco derechos de comunicación; el reparto de frecuencias lo regula la ley
 17,sin_regla,,pluralidad en la comunicación sin cifra ni condición computable
-18,sin_regla,,declaración o principio
-19,sin_regla,,declaración o principio
-20,sin_regla,,declaración o principio
-21,sin_regla,,declaración o principio
-22,sin_regla,,declaración o principio
-23,sin_regla,,declaración o principio
-24,sin_regla,,declaración o principio
-25,sin_regla,,declaración o principio
-26,sin_regla,,declaración o principio
-27,sin_regla,,declaración o principio
+18,formalizado,DerechosYAcciones.lean,numeral 2: entidades obligadas a informar y límite de la reserva
+19,sin_regla,,encarga a la ley la prevalencia de contenidos y prohíbe publicidad discriminatoria o violenta; calificar el mensaje es un juicio
+20,sin_regla,,"garantiza la cláusula de conciencia, el secreto profesional y la reserva de la fuente, sin excepción que decidir"
+21,sin_regla,,"derecho a la identidad cultural; la cultura no se invoca contra otros derechos, lo que pide ponderar cada caso"
+22,sin_regla,,"derecho a crear y a la protección de los derechos de autor, cuyo alcance fija la ley"
+23,sin_regla,,derecho al espacio público para deliberar y difundir cultura; los límites los pone la ley
+24,sin_regla,,"una sola frase: derecho a la recreación, al deporte y al tiempo libre"
+25,sin_regla,,derecho a gozar de los beneficios del progreso científico y de los saberes ancestrales
+26,sin_regla,,"la educación como derecho y prioridad de la inversión estatal, sin porcentaje; las cifras están en la transitoria décima octava y los niveles en el Art. 28"
+27,sin_regla,,"cualidades de la educación (holística, intercultural, democrática, incluyente); orienta sus contenidos"
 28,formalizado,Educacion.lean,obligatoriedad y gratuidad por nivel
-29,sin_regla,,declaración o principio
-30,sin_regla,,declaración o principio
-31,sin_regla,,declaración o principio
-32,sin_regla,,declaración o principio
+29,sin_regla,,"libertad de enseñanza y de cátedra, y elección de los padres según sus convicciones"
+30,sin_regla,,"derecho al hábitat seguro y a la vivienda digna, sin estándar que comprobar"
+31,sin_regla,,"derecho a la ciudad, basado en gestión democrática y función social de la propiedad"
+32,sin_regla,,"la salud como derecho ligado a otros derechos, y los principios del servicio; la gratuidad está en el Art. 362"
 33,sin_regla,,principio del trabajo; ver Trabajo.lean
-34,sin_regla,,declaración o principio
+34,sin_regla,,la seguridad social como derecho irrenunciable y sus principios; las prestaciones están en los Arts. 369 a 373
 35,formalizado,AtencionPrioritaria.lean,grupos prioritarios y doble vulnerabilidad
 36,formalizado,AdultosMayores.lean,edad de adulto mayor: 65 años
 37,formalizado,AdultosMayores.lean,salud gratuita y rebajas
 38,formalizado,AdultosMayores.lean,arresto domiciliario y centros adecuados
 39,sin_regla,,derechos de jóvenes sin edad definida en el texto ni condición computable
 40,sin_regla,,acciones del Estado sin cifra ni condición
-41,sin_regla,,declaración o principio
+41,formalizado,DerechosYAcciones.lean,sin sanción penal por el ingreso irregular de quien pide asilo o refugio
 42,formalizado,Garantias.lean,"asistencia humanitaria preferente, privados de libertad y acceso a la información"
 43,sin_regla,,derechos de embarazadas y lactancia sin cifra ni condición computable
-44,sin_regla,,declaración o principio
-45,sin_regla,,declaración o principio
+44,sin_regla,,"interés superior de niñas, niños y adolescentes; la prevalencia de sus derechos se pondera en cada caso"
+45,sin_regla,,"catálogo de derechos de niñas, niños y adolescentes, con protección desde la concepción; si informar sobre los progenitores perjudica lo decide la autoridad"
 46,formalizado,Trabajo.lean,derechos de menores de quince años (Trabajo.lean)
 47,formalizado,AtencionPrioritaria.lean,"medicamentos, rebajas, acogida y educación regular"
-48,sin_regla,,declaración o principio
+48,sin_regla,,siete clases de medidas a favor de las personas con discapacidad; las rebajas y becas no tienen porcentaje aquí
 49,formalizado,SeguridadSocial.lean,
-50,sin_regla,,declaración o principio
+50,formalizado,DerechosYAcciones.lean,atención especializada gratuita por enfermedad catastrófica
 51,formalizado,Garantias.lean,"asistencia humanitaria preferente, privados de libertad y acceso a la información"
 52,sin_regla,,derechos de consumidores sin cifra ni condición computable
 53,sin_regla,,deberes de servicios públicos sin cifra; la regla de responsabilidad remite a la ley
-54,sin_regla,,declaración o principio
-55,sin_regla,,declaración o principio
-56,sin_regla,,declaración o principio
+54,formalizado,DerechosYAcciones.lean,tres causas de responsabilidad del proveedor (I-1806); la mala práctica profesional la califica el juez
+55,sin_regla,,permite asociaciones de consumidores y prohíbe la afiliación forzosa; no pide número de miembros
+56,sin_regla,,nombra a los pueblos y nacionalidades que forman parte del Estado único e indivisible
 57,formalizado,Propiedad.lean,numeral 4
-58,sin_regla,,declaración o principio
-59,sin_regla,,declaración o principio
-60,sin_regla,,declaración o principio
+58,sin_regla,,extiende al pueblo afroecuatoriano los derechos colectivos; la lista está en el Art. 57
+59,sin_regla,,"reconoce derechos colectivos de los pueblos montubios ""de acuerdo con la ley"""
+60,sin_regla,,"permite circunscripciones territoriales ancestrales; su conformación la regula la ley (COOTAD, Arts. 93 a 97)"
 61,formalizado,DerechosPoliticos.lean,derechos de participación de ecuatorianos y extranjeros
 62,formalizado,DerechosPoliticos.lean,
 63,formalizado,DerechosPoliticos.lean,voto de extranjeros y suspensión de derechos políticos
@@ -68,24 +68,24 @@ articulo,estado,archivo,nota
 67,formalizado,Familia.lean,matrimonio según el criterio de la Corte; se compara con la mención expresa (I-254)
 68,formalizado,Familia.lean,adopción solo por parejas de distinto sexo
 69,sin_regla,,remite a la ley la cuantía del patrimonio familiar
-70,sin_regla,,declaración o principio
-71,sin_regla,,declaración o principio
-72,sin_regla,,declaración o principio
-73,sin_regla,,declaración o principio
-74,sin_regla,,declaración o principio
-75,sin_regla,,declaración o principio
+70,sin_regla,,políticas de igualdad entre mujeres y hombres mediante un mecanismo especializado que organiza la ley
+71,sin_regla,,"derecho de la naturaleza a que se respete su existencia; cualquiera puede exigirlo, sin requisito que comprobar"
+72,formalizado,BienesComunes.lean,la restauración no depende de la indemnización
+73,formalizado,BienesComunes.lean,medidas de precaución y organismos que no pueden introducirse
+74,formalizado,BienesComunes.lean,los servicios ambientales no se apropian
+75,sin_regla,,"acceso gratuito a la justicia y tutela efectiva; las costas las regula la ley (Art. 168, numeral 4)"
 76,formalizado,Garantias.lean,"debido proceso: presunción de inocencia, prueba, sanción, non bis in idem y motivación"
 77,formalizado,FuncionJudicial.lean,
-78,sin_regla,,declaración o principio
+78,sin_regla,,protección y reparación integral de las víctimas; qué medidas y en qué monto lo fija el juez en cada caso
 79,formalizado,Garantias.lean,extradición (texto de 2024)
 80,formalizado,Garantias.lean,"imprescriptibilidad, amnistía y obediencia debida"
 81,sin_regla,,procedimientos especiales y fiscalías especializadas; sin regla computable
-82,sin_regla,,declaración o principio
+82,sin_regla,,"seguridad jurídica: normas previas, claras y públicas; la claridad de una norma es un juicio"
 83,sin_regla,,lista de deberes sin condición que dé sí o no
 84,formalizado,Garantias.lean,garantía normativa
-85,sin_regla,,declaración o principio
+85,formalizado,DerechosYAcciones.lean,numeral 2: la política que vulnera o amenaza derechos se reformula o se compensa
 86,formalizado,Garantias.lean,hábeas corpus: plazos y presunción de ciertos hechos
-87,sin_regla,,declaración o principio
+87,formalizado,DerechosYAcciones.lean,"medidas cautelares ante violación o amenaza, con o sin otra acción"
 88,formalizado,Garantias.lean,procedencia de la acción de protección
 89,formalizado,Garantias.lean,hábeas corpus: plazos y presunción de ciertos hechos
 90,formalizado,Garantias.lean,convocatoria por lugar desconocido
@@ -93,11 +93,11 @@ articulo,estado,archivo,nota
 92,formalizado,Garantias.lean,solicitud previa en el hábeas data (I-257)
 93,formalizado,Garantias.lean,acción por incumplimiento
 94,formalizado,Garantias.lean,acción extraordinaria de protección
-95,sin_regla,,declaración o principio
-96,sin_regla,,declaración o principio
+95,sin_regla,,derecho a participar en los asuntos públicos y principios de la participación; los mecanismos están en los Arts. 100 a 107
+96,sin_regla,,"reconoce las organizaciones sociales y les pide democracia interna, alternabilidad y rendición de cuentas, sin períodos ni mínimos"
 97,sin_regla,,"facultades de las organizaciones, sin cifra ni condición"
-98,sin_regla,,declaración o principio
-99,sin_regla,,declaración o principio
+98,formalizado,DerechosYAcciones.lean,"resistencia ante violación o amenaza, venga del Estado o de particulares"
+99,formalizado,DerechosYAcciones.lean,"acción ciudadana ante violación o amenaza, individual o colectiva"
 100,formalizado,Participacion.lean,
 101,formalizado,Participacion.lean,silla vacía
 102,sin_regla,,derecho de presentar propuestas sin cifra ni condición
@@ -114,7 +114,7 @@ articulo,estado,archivo,nota
 113,formalizado,Elecciones.lean,"partidos, movimientos, inhabilidades de candidatos y reforma electoral"
 114,formalizado,Elecciones.lean,
 115,formalizado,Elecciones.lean,"publicidad, recursos estatales y promoción igualitaria"
-116,sin_regla,,remite a la ley sin cifra ni condición
+116,sin_regla,,encarga a la ley el sistema electoral y las circunscripciones; el método de reparto está en el Art. 164 del Código de la Democracia
 117,formalizado,Elecciones.lean,"partidos, movimientos, inhabilidades de candidatos y reforma electoral"
 118,formalizado,Asamblea.lean Escanos2025.lean,
 119,formalizado,Asamblea.lean,
@@ -139,7 +139,7 @@ articulo,estado,archivo,nota
 138,formalizado,Legislacion.lean,
 139,formalizado,Legislacion.lean,"iniciativa, requisitos de los proyectos y dictamen de la Corte"
 140,formalizado,FinanzasPublicas.lean,
-141,sin_regla,,declarativo tras validación
+141,sin_regla,,"el Presidente ejerce la Función Ejecutiva; la lista de sus órganos queda abierta (""los demás organismos"")"
 142,formalizado,FuncionEjecutiva.lean,
 143,formalizado,Elecciones.lean,
 144,formalizado,FuncionEjecutiva.lean,
@@ -154,29 +154,29 @@ articulo,estado,archivo,nota
 153,formalizado,FuncionEjecutiva.lean,"ministros: requisitos, parentesco y cese"
 154,formalizado,FuncionEjecutiva.lean,atribuciones del Presidente y de los ministros
 155,sin_regla,,facultad del Presidente sin cifra ni condición
-156,sin_regla,,declaración o principio
+156,sin_regla,,misión de los consejos nacionales para la igualdad; su integración paritaria está en el Art. 157
 157,formalizado,FuncionEjecutiva.lean,consejos de igualdad: integración paritaria
-158,sin_regla,,declaración o principio
-159,sin_regla,,declaración o principio
+158,formalizado,ApoyoFuerzasArmadas.lean,"apoyo militar a la Policía según la reforma de 2024: motivos, 180 días más 30 y aviso en 24 horas (I-1801, I-1802)"
+159,formalizado,ApoyoFuerzasArmadas.lean,la obediencia no exime a quien ejecuta la orden
 160,formalizado,FuerzasArmadas.lean,jurisdicción y actividades económicas de las Fuerzas Armadas
-161,sin_regla,,declaración o principio
+161,formalizado,ApoyoFuerzasArmadas.lean,servicio voluntario y sin destinos de alto riesgo
 162,formalizado,FuerzasArmadas.lean,jurisdicción y actividades económicas de las Fuerzas Armadas
-163,sin_regla,,declaración o principio
+163,sin_regla,,define a la Policía Nacional y la formación de sus miembros; la coordinación con los GAD no tiene procedimiento
 164,formalizado,EstadoExcepcion.lean,
 165,formalizado,EstadoExcepcion.lean,derechos suspendibles y uso de fondos en el estado de excepción
 166,formalizado,EstadoExcepcion.lean,
-167,sin_regla,,declaración o principio
-168,sin_regla,,declaración o principio
-169,sin_regla,,declaración o principio
+167,sin_regla,,"la potestad de administrar justicia emana del pueblo; quién la ejerce lo dicen los Arts. 168, 171 y 178"
+168,formalizado,SistemasPublicos.lean,numerales 3 y 5: unidad jurisdiccional y juicios públicos
+169,sin_regla,,el proceso es un medio para la justicia; cuándo una formalidad omitida es trivial lo valora el juez
 170,sin_regla,,lista de criterios sin cifra; remite a la formación y evaluación periódicas
 171,formalizado,FuncionJudicial.lean,validez de las decisiones indígenas y control de constitucionalidad
 172,formalizado,FuncionJudicial.lean,responsabilidad de los jueces
-173,sin_regla,,declaración o principio
+173,sin_regla,,todo acto administrativo se impugna en vía administrativa y judicial; los plazos los dan el COA y el COGEP
 174,formalizado,FuncionJudicial.lean,"servidores judiciales, Defensoría Pública y lugares de privación de libertad"
-175,sin_regla,,declarativo tras validación
+175,sin_regla,,"justicia especializada para adolescentes con dos competencias, protección e infracciones; la edad está en la ley"
 176,formalizado,FuncionJudicial.lean,concurso y curso de formación
-177,sin_regla,,remite a la ley sin cifra ni condición
-178,sin_regla,,declarativo tras validación
+177,sin_regla,,cuatro clases de órganos de la Función Judicial; la estructura la determina la ley
+178,sin_regla,,"enumera los órganos jurisdiccionales, autónomos y auxiliares, y deja que la ley agregue otros"
 179,formalizado,FuncionJudicial.lean,
 180,formalizado,FuncionJudicial.lean,"Consejo de la Judicatura (requisitos, mayoría simple) y triple reiteración de la Corte Nacional"
 181,formalizado,FuncionJudicial.lean,"Consejo de la Judicatura (requisitos, mayoría simple) y triple reiteración de la Corte Nacional"
@@ -192,14 +192,14 @@ articulo,estado,archivo,nota
 191,sin_regla,,equivalencia de recursos sin cifra
 192,formalizado,FuncionJudicial.lean,"servidores judiciales, Defensoría Pública y lugares de privación de libertad"
 193,formalizado,FuncionJudicial.lean,defensa gratuita acreditada
-194,sin_regla,,declarativo tras validación
+194,sin_regla,,"naturaleza y autonomía de la Fiscalía, y su representación por el Fiscal General; los requisitos y el período están en el Art. 196"
 195,formalizado,FuncionJudicial.lean,acusación fiscal
 196,formalizado,FuncionJudicial.lean,
-197,sin_regla,,remite a la ley sin cifra ni condición
-198,sin_regla,,declaración o principio
+197,sin_regla,,carrera fiscal regulada por ley; la evaluación periódica no tiene intervalo
+198,sin_regla,,"la Fiscalía dirige el sistema de protección de víctimas y testigos; describe coordinación, no condiciones de ingreso"
 199,sin_regla,,notarías: número y tasas los fija el Consejo de la Judicatura
 200,formalizado,FuncionJudicial.lean,
-201,sin_regla,,declaración o principio
+201,sin_regla,,finalidad del sistema de rehabilitación social: reinserción y protección de derechos; las reglas de los centros están en el Art. 203
 202,formalizado,FuncionJudicial.lean,organismo de rehabilitación presidido por ministro
 203,formalizado,FuncionJudicial.lean,"servidores judiciales, Defensoría Pública y lugares de privación de libertad"
 204,sin_regla,,composición ya fijada en otro artículo; el resto es declaración de funciones
@@ -209,46 +209,46 @@ articulo,estado,archivo,nota
 208,formalizado,ControlSocial.lean,designaciones del Consejo: terna presidencial
 209,formalizado,ControlSocial.lean,"Consejo de Participación: integración, comisiones y concursos"
 210,formalizado,ControlSocial.lean,"Consejo de Participación: integración, comisiones y concursos"
-211,sin_regla,,declaración o principio
+211,formalizado,SistemasPublicos.lean,la Contraloría alcanza a la persona privada que dispone de recursos públicos
 212,formalizado,ControlSocial.lean,funciones de la Contraloría
 213,formalizado,ControlSocial.lean,designación de superintendentes por terna
-214,sin_regla,,declarativo tras validación
+214,sin_regla,,"naturaleza de la Defensoría del Pueblo, con delegados en cada provincia; no fija cuántos"
 215,formalizado,FuncionJudicial.lean,competencia y patrocinio de la Defensoría del Pueblo
 216,formalizado,FuncionJudicial.lean,Defensoría del Pueblo: requisitos de juez nacional y trayectoria
-217,sin_regla,,declarativo tras validación
+217,sin_regla,,"la Función Electoral son el CNE y el TCE, con sede en Quito; sus integrantes están en los Arts. 218 y 220"
 218,formalizado,Elecciones.lean,"CNE y TCE: integración, renovación y designación"
 219,formalizado,Elecciones.lean,funciones del CNE
 220,formalizado,Elecciones.lean,"CNE y TCE: integración, renovación y designación"
 221,formalizado,Elecciones.lean,última instancia del Tribunal Contencioso Electoral
 222,formalizado,Elecciones.lean,"CNE y TCE: integración, renovación y designación"
-223,sin_regla,,declaración o principio
+223,sin_regla,,"los órganos electorales están sujetos a control social y sus sesiones son públicas, sin excepción prevista"
 224,formalizado,Elecciones.lean,"CNE y TCE: integración, renovación y designación"
 225,formalizado,ServicioPublico.lean,sector público: cuatro categorías
 226,formalizado,ServicioPublico.lean,principio de legalidad
-227,sin_regla,,declaración o principio
+227,sin_regla,,"once principios de la administración pública (eficacia, jerarquía, desconcentración y otros)"
 228,formalizado,ServicioPublico.lean,concurso y destitución de la nominadora
-229,sin_regla,,declaración o principio
+229,formalizado,SistemasPublicos.lean,quién es servidor público y régimen de los obreros
 230,formalizado,ServicioPublico.lean,"servicio público: cargos múltiples, declaración patrimonial y control"
 231,formalizado,ServicioPublico.lean,"servicio público: cargos múltiples, declaración patrimonial y control"
 232,formalizado,ServicioPublico.lean,"servicio público: cargos múltiples, declaración patrimonial y control"
 233,formalizado,ServicioPublico.lean,responsabilidad de servidores e inhabilidad por corrupción
-234,sin_regla,,declaración o principio
+234,sin_regla,,"el Estado garantiza la capacitación de los servidores, sin horas ni frecuencia"
 235,formalizado,Organismos.lean,"Procuraduría (plazo) y Corte Constitucional (plazo de consulta, destitución, presidencia, acción extraordinaria)"
 236,formalizado,Organismos.lean,terna de la Procuraduría y asesoría vinculante
 237,formalizado,Organismos.lean,terna de la Procuraduría y asesoría vinculante
 238,formalizado,Territorio.lean,"gobiernos autónomos, Galápagos y transferencia de competencias"
-239,sin_regla,,declaración o principio
+239,sin_regla,,remite a la ley el régimen de los GAD y el sistema nacional de competencias
 240,formalizado,Territorio.lean,"facultades legislativas, reglamentarias y ejecutivas"
-241,sin_regla,,declaración o principio
-242,sin_regla,,declarativo tras validación
+241,sin_regla,,"la planificación es obligatoria en todos los GAD, sin excepción ni plazo"
+242,sin_regla,,niveles de organización territorial y regímenes especiales; las condiciones para crearlos están en los Arts. 244 a 247
 243,formalizado,Territorio.lean,"mancomunidades, regiones autónomas y voto dirimente de quien preside"
 244,formalizado,Territorio.lean,"mancomunidades, regiones autónomas y voto dirimente de quien preside"
 245,formalizado,Territorio.lean,iniciativa de regiones: plazos y consulta; organismo de competencias
 246,formalizado,Territorio.lean,reforma del estatuto regional
 247,formalizado,Territorio.lean,"distritos metropolitanos, frontera, consejos y gabinete territorial"
-248,sin_regla,,declaración o principio
+248,sin_regla,,"reconoce comunidades, comunas, recintos y barrios como unidades de participación que regula la ley"
 249,formalizado,Territorio.lean,"distritos metropolitanos, frontera, consejos y gabinete territorial"
-250,sin_regla,,declaración o principio
+250,sin_regla,,la Amazonía como circunscripción especial; su planificación la recoge una ley propia
 251,formalizado,Territorio.lean,"mancomunidades, regiones autónomas y voto dirimente de quien preside"
 252,formalizado,Territorio.lean,"mancomunidades, regiones autónomas y voto dirimente de quien preside"
 253,formalizado,Territorio.lean,"mancomunidades, regiones autónomas y voto dirimente de quien preside"
@@ -257,33 +257,33 @@ articulo,estado,archivo,nota
 256,formalizado,Territorio.lean,"distritos metropolitanos, frontera, consejos y gabinete territorial"
 257,formalizado,Territorio.lean,consulta de circunscripciones con dos tercios
 258,formalizado,Territorio.lean,"gobiernos autónomos, Galápagos y transferencia de competencias"
-259,sin_regla,,declaración o principio
+259,sin_regla,,"políticas para compensar las inequidades de la Amazonía, sin fórmula de compensación"
 260,sin_regla,,principio de concurrencia sin cifra ni condición
 261,formalizado,Competencias.lean,"competencias exclusivas por nivel: defensa, cooperación, tránsito y vialidad"
 262,formalizado,Competencias.lean,"competencias exclusivas por nivel: defensa, cooperación, tránsito y vialidad"
 263,formalizado,Competencias.lean,"competencias exclusivas por nivel: defensa, cooperación, tránsito y vialidad"
 264,formalizado,Competencias.lean,"competencias exclusivas por nivel: defensa, cooperación, tránsito y vialidad"
-265,sin_regla,,declaración o principio
+265,sin_regla,,"el registro de la propiedad se administra entre el Ejecutivo y las municipalidades; el reparto lo hace el COOTAD, Art. 142"
 266,formalizado,Competencias.lean,
 267,formalizado,Competencias.lean,"competencias exclusivas por nivel: defensa, cooperación, tránsito y vialidad"
 268,sin_regla,,remite a la ley los casos y el procedimiento
 269,formalizado,Territorio.lean,iniciativa de regiones: plazos y consulta; organismo de competencias
-270,sin_regla,,declaración o principio
+270,sin_regla,,los GAD generan recursos y participan de las rentas del Estado; los porcentajes están en el Art. 271
 271,formalizado,Organismos.lean,
 272,sin_regla,,criterios de reparto sin cifra; remite a la ley
 273,formalizado,Territorio.lean,"gobiernos autónomos, Galápagos y transferencia de competencias"
 274,formalizado,Competencias.lean,
-275,sin_regla,,declaración o principio
-276,sin_regla,,declaración o principio
-277,sin_regla,,declaración o principio
+275,sin_regla,,"define el régimen de desarrollo y el buen vivir, y las cualidades de la planificación"
+276,sin_regla,,"siete objetivos del régimen de desarrollo, sin metas numéricas"
+277,sin_regla,,"seis deberes generales del Estado para el buen vivir, desde garantizar derechos hasta impulsar la ciencia"
 278,sin_regla,,responsabilidades sin cifra ni condición
 279,formalizado,Planificacion.lean,
 280,formalizado,FinanzasPublicas.lean,observancia del Plan Nacional de Desarrollo
-281,sin_regla,,responsabilidades del Estado sin cifra ni condición
-282,sin_regla,,declaración o principio
-283,sin_regla,,declaración o principio
-284,sin_regla,,declaración o principio
-285,sin_regla,,declaración o principio
+281,sin_regla,,catorce responsabilidades del Estado en soberanía alimentaria; las preferencias por pequeños productores no tienen porcentaje
+282,sin_regla,,prohíbe el latifundio y el acaparamiento de agua sin fijar superficie ni volumen; los límites los da la ley de tierras
+283,sin_regla,,el sistema económico es social y solidario; nombra las formas de organización que lo integran y deja la lista abierta
+284,sin_regla,,"nueve objetivos de la política económica, como pleno empleo y estabilidad, sin indicadores"
+285,sin_regla,,tres objetivos de la política fiscal; las reglas con cifras están en los Arts. 286 a 292
 286,formalizado,FinanzasPublicas.lean,
 287,formalizado,FinanzasPublicas.lean,"fuente de financiamiento, tasas, endeudamiento, presupuesto y planes"
 288,formalizado,FinanzasPublicas.lean,"fuente de financiamiento, tasas, endeudamiento, presupuesto y planes"
@@ -300,135 +300,135 @@ articulo,estado,archivo,nota
 299,formalizado,FinanzasPublicas.lean,"cuenta única, tributación, política monetaria, aranceles y renuncia diplomática"
 300,formalizado,FinanzasPublicas.lean,"cuenta única, tributación, política monetaria, aranceles y renuncia diplomática"
 301,formalizado,FinanzasPublicas.lean,
-302,sin_regla,,declaración o principio
+302,sin_regla,,"cuatro objetivos de las políticas monetaria, crediticia, cambiaria y financiera; no fija nivel de liquidez ni de tasas"
 303,formalizado,FinanzasPublicas.lean,"cuenta única, tributación, política monetaria, aranceles y renuncia diplomática"
-304,sin_regla,,declaración o principio
+304,sin_regla,,"seis objetivos de la política comercial, entre ellos evitar prácticas monopólicas"
 305,formalizado,FinanzasPublicas.lean,"cuenta única, tributación, política monetaria, aranceles y renuncia diplomática"
-306,sin_regla,,declaración o principio
+306,sin_regla,,promueve exportaciones responsables y desincentiva importaciones dañinas; no fija aranceles ni cupos
 307,formalizado,FinanzasPublicas.lean,"cuenta única, tributación, política monetaria, aranceles y renuncia diplomática"
 308,formalizado,FinanzasPublicas.lean,"sistema financiero: anatocismo, solvencia, responsables, preferencia y medios"
 309,formalizado,FinanzasPublicas.lean,"sistema financiero: anatocismo, solvencia, responsables, preferencia y medios"
-310,sin_regla,,declaración o principio
+310,sin_regla,,"finalidad del sector financiero público y orientación preferente de su crédito, sin cupo por sector"
 311,formalizado,FinanzasPublicas.lean,"sistema financiero: anatocismo, solvencia, responsables, preferencia y medios"
 312,formalizado,FinanzasPublicas.lean,"sistema financiero: anatocismo, solvencia, responsables, preferencia y medios"
 313,formalizado,EmpresasPublicas.lean,sectores estratégicos
-314,sin_regla,,declaración o principio
+314,sin_regla,,"enumera los servicios públicos a cargo del Estado y sus principios; las tarifas deben ser equitativas, sin fórmula"
 315,formalizado,EmpresasPublicas.lean,mayoría accionaria del Estado en empresas mixtas
 316,formalizado,EmpresasPublicas.lean,empresas mixtas con mayoría accionaria y delegación privada
-317,sin_regla,,declaración o principio
+317,formalizado,BienesComunes.lean,recursos no renovables inalienables e imprescriptibles; las regalías no tienen porcentaje aquí
 318,formalizado,Ambiente.lean,"prelación del agua, prestadores y autorización"
-319,sin_regla,,declaración o principio
-320,sin_regla,,declaración o principio
-321,sin_regla,,declaración o principio
-322,sin_regla,,declaración o principio
+319,sin_regla,,"reconoce formas de organizar la producción, con una lista abierta (""entre otras"")"
+320,sin_regla,,gestión participativa y principios de calidad y productividad en toda forma de producción
+321,sin_regla,,reconoce siete formas de propiedad con función social y ambiental; la expropiación está en el Art. 323
+322,formalizado,BienesComunes.lean,conocimientos colectivos y recursos genéticos que no se apropian
 323,formalizado,Propiedad.lean,
-324,sin_regla,,declaración o principio
-325,sin_regla,,declaración o principio
+324,sin_regla,,igualdad entre mujeres y hombres en la propiedad y en la sociedad conyugal; la administración la regula el Código Civil
+325,sin_regla,,"garantiza el derecho al trabajo y reconoce sus modalidades, incluido el cuidado; los principios laborales están en el Art. 326"
 326,formalizado,Trabajo.lean,
 327,formalizado,Trabajo.lean,"prohibición de intermediación, tercerización en actividades propias y contrato por horas"
 328,formalizado,Trabajo.lean,
 329,sin_regla,,derechos y medidas sin cifra ni condición
 330,formalizado,AtencionPrioritaria.lean,remuneración no disminuible por discapacidad
-331,sin_regla,,declaración o principio
+331,sin_regla,,igualdad de las mujeres en el empleo y prohibición de discriminación y acoso; si un acto lo es lo califica la autoridad
 332,formalizado,Trabajo.lean,despido asociado a gestación o maternidad (inciso 2)
 333,sin_regla,,declaración de labor productiva y medidas progresivas
-334,sin_regla,,declaración o principio
-335,sin_regla,,declaración o principio
-336,sin_regla,,declaración o principio
-337,sin_regla,,declaración o principio
-338,sin_regla,,declaración o principio
+334,sin_regla,,"cinco tareas del Estado para el acceso equitativo a los factores de producción, como evitar su concentración"
+335,sin_regla,,el Estado interviene en los intercambios y sanciona la usura y el abuso; las sanciones las define la ley
+336,sin_regla,,"impulsa el comercio justo y la competencia en igualdad de condiciones, ""lo que se definirá mediante ley"""
+337,sin_regla,,"promueve infraestructura de acopio, transporte y comercialización para las necesidades internas"
+338,sin_regla,,"protege el ahorro interno e incentiva el retorno del ahorro de los migrantes, sin fijar el incentivo"
 339,formalizado,FinanzasPublicas.lean,prioridad de la inversión nacional
-340,sin_regla,,declaración o principio
+340,sin_regla,,"define el sistema de inclusión y equidad social, sus principios y sus trece ámbitos"
 341,sin_regla,,protección integral sin cifra ni condición; remite a la ley
-342,sin_regla,,declaración o principio
-343,sin_regla,,declaración o principio
-344,sin_regla,,composición del sistema sin cifra ni condición
+342,sin_regla,,"recursos suficientes y permanentes para el sistema de inclusión, sin monto mínimo"
+343,sin_regla,,finalidad del sistema de educación y su centro en quien aprende
+344,sin_regla,,componentes del sistema de educación y rectoría de la autoridad educativa; los niveles obligatorios están en el Art. 28
 345,formalizado,Educacion.lean,apoyo psicológico sin costo
-346,sin_regla,,declaración o principio
-347,sin_regla,,responsabilidades del Estado sin cifra ni condición
+346,sin_regla,,"crea una institución autónoma de evaluación educativa, sin integración ni período"
+347,sin_regla,,"doce responsabilidades del Estado en educación; la lengua ancestral entra al currículo ""de manera progresiva"", sin plazo"
 348,formalizado,Educacion.lean,apoyo a la educación no estatal y sin fines de lucro
-349,sin_regla,,declaración o principio
-350,sin_regla,,declaración o principio
-351,sin_regla,,declaración o principio
+349,sin_regla,,estabilidad y remuneración justa del docente; el escalafón y los salarios los fija la ley
+350,sin_regla,,"finalidad de la educación superior: formación, investigación e innovación"
+351,sin_regla,,"articulación de la educación superior con el Plan de Desarrollo y principios como el cogobierno, cuya proporción fija la ley"
 352,formalizado,Educacion.lean,educación superior sin fines de lucro
 353,formalizado,Educacion.lean,integración del organismo de acreditación
 354,formalizado,Educacion.lean,creación de universidades e institutos
 355,formalizado,Educacion.lean,inviolabilidad de recintos y rentas
 356,formalizado,Educacion.lean,gratuidad hasta el tercer nivel
 357,sin_regla,,financiamiento sin cifra; criterios los define la ley
-358,sin_regla,,declaración o principio
-359,sin_regla,,declaración o principio
-360,sin_regla,,declaración o principio
+358,sin_regla,,finalidad y principios del sistema nacional de salud
+359,sin_regla,,componentes del sistema de salud y niveles de atención que abarca
+360,formalizado,SistemasPublicos.lean,establecimientos que integran la red pública de salud
 361,sin_regla,,rectoría de la autoridad sanitaria sin cifra ni condición
 362,formalizado,Salud.lean,gratuidad de los servicios estatales
-363,sin_regla,,responsabilidades del Estado sin cifra ni condición
-364,sin_regla,,declaración o principio
+363,sin_regla,,"ocho responsabilidades del Estado en salud; la salud pública prevalece sobre lo comercial en medicamentos, sin procedimiento"
+364,sin_regla,,"las adicciones como problema de salud pública que no se criminaliza; dónde empieza el tráfico lo fija el COIP, Art. 220"
 365,formalizado,Salud.lean,prohibición de negar atención de emergencia (I-258)
 366,formalizado,Salud.lean,apoyo a instituciones autónomas y privadas
-367,sin_regla,,declaración o principio
-368,sin_regla,,declaración o principio
+367,sin_regla,,el sistema de seguridad social es público y no se privatiza; el seguro universal se desarrolla en los Arts. 369 a 373
+368,sin_regla,,componentes del sistema de seguridad social y criterios de sostenibilidad y eficiencia
 369,formalizado,SeguridadSocial.lean,"contingencias, afiliación obligatoria y nuevas prestaciones"
 370,formalizado,SeguridadSocial.lean,régimen especial de Policía y Fuerzas Armadas
 371,formalizado,SeguridadSocial.lean,"aportantes, presupuesto, inembargabilidad y exención de impuestos"
 372,formalizado,SeguridadSocial.lean,fondos propios y canal de inversión del IESS
 373,formalizado,SeguridadSocial.lean,seguro social campesino
 374,formalizado,SeguridadSocial.lean,afiliación voluntaria desde el exterior
-375,sin_regla,,declaración o principio
+375,sin_regla,,"ocho tareas del Estado en hábitat y vivienda; el ""precio justo"" del arriendo lo define la ley de inquilinato"
 376,formalizado,Propiedad.lean,
-377,sin_regla,,declaración o principio
+377,sin_regla,,finalidad del sistema nacional de cultura; quién lo integra está en el Art. 378
 378,formalizado,Cultura.lean,sistema de cultura y rendición de cuentas
 379,formalizado,Cultura.lean,"patrimonio inalienable, inembargable, imprescriptible y prelación"
-380,sin_regla,,responsabilidades del Estado sin cifra ni condición
-381,sin_regla,,declaración o principio
-382,sin_regla,,declaración o principio
-383,sin_regla,,declaración o principio
-384,sin_regla,,declaración o principio
-385,sin_regla,,declaración o principio
-386,sin_regla,,composición del sistema sin cifra ni condición
-387,sin_regla,,responsabilidades del Estado sin cifra ni condición
+380,sin_regla,,"ocho responsabilidades del Estado en cultura, como restituir bienes expoliados; los fondos deben ser suficientes, sin monto"
+381,sin_regla,,"fomento del deporte y la educación física, con recursos distribuidos ""de forma equitativa"", sin fórmula"
+382,sin_regla,,"autonomía de las organizaciones deportivas y de sus escenarios, de acuerdo con la ley"
+383,sin_regla,,"derecho al tiempo libre y a las condiciones para disfrutarlo, dentro del régimen del buen vivir"
+384,formalizado,SistemasPublicos.lean,quién integra el sistema de comunicación social
+385,sin_regla,,"tres finalidades del sistema de ciencia, tecnología y saberes ancestrales"
+386,formalizado,SistemasPublicos.lean,el sistema de ciencia incorpora a quien realiza esas actividades
+387,sin_regla,,cinco responsabilidades del Estado en ciencia; la condición de investigador se reconoce según la ley
 388,sin_regla,,"dice ""un porcentaje"" sin cifra"
 389,formalizado,Territorio.lean,gestión de riesgo obligatoria
 390,formalizado,Territorio.lean,descentralización subsidiaria
-391,sin_regla,,declaración o principio
-392,sin_regla,,declaración o principio
-393,sin_regla,,declaración o principio
-394,sin_regla,,declaración o principio
+391,sin_regla,,políticas demográficas respetuosas de la autodeterminación de las personas
+392,sin_regla,,rectoría estatal de la política migratoria y coordinación con otros Estados
+393,sin_regla,,"seguridad humana mediante políticas integradas contra la violencia, a cargo de órganos especializados"
+394,sin_regla,,"libertad de transporte y prioridad de las tarifas diferenciadas, cuyo descuento no fija"
 395,sin_regla,,principios ambientales; el criterio más favorable a la naturaleza no da sí o no
 396,formalizado,Ambiente.lean,"precaución, responsabilidad objetiva, reparación e imprescriptibilidad"
 397,formalizado,Ambiente.lean,legitimación y carga de la prueba
 398,formalizado,Ambiente.lean,consulta ambiental y oposición mayoritaria
-399,sin_regla,,declaración o principio
-400,sin_regla,,declaración o principio
+399,sin_regla,,la tutela ambiental se ejerce por un sistema descentralizado que incluye la defensoría del ambiente
+400,sin_regla,,soberanía sobre la biodiversidad e interés público de su conservación
 401,formalizado,Ambiente.lean,transgénicos y biotecnologías riesgosas
-402,sin_regla,,declaración o principio
+402,formalizado,BienesComunes.lean,sin derechos sobre productos obtenidos del conocimiento colectivo
 403,sin_regla,,"prohibición de cláusulas que ""menoscaben"" sin estándar medible"
-404,sin_regla,,declaración o principio
+404,sin_regla,,define el patrimonio natural por su valor ambiental o paisajístico; las áreas protegidas están en el Art. 405
 405,formalizado,Ambiente.lean,extranjeros en áreas protegidas
-406,sin_regla,,declaración o principio
+406,sin_regla,,"manda regular los ecosistemas frágiles y da ejemplos (páramos, humedales, manglares), sin lista cerrada ni límites"
 407,formalizado,Ambiente.lean,actividad extractiva y minería metálica
 408,formalizado,Ambiente.lean,participación del Estado en los beneficios
-409,sin_regla,,declaración o principio
-410,sin_regla,,declaración o principio
+409,sin_regla,,"conservación del suelo y de su capa fértil; la reforestación prefiere especies nativas, sin proporción"
+410,sin_regla,,apoyo del Estado a agricultores para conservar y restaurar suelos
 411,formalizado,Ambiente.lean,prioridad del consumo humano
 412,sin_regla,,organización: autoridad del agua
-413,sin_regla,,declaración o principio
-414,sin_regla,,declaración o principio
-415,sin_regla,,declaración o principio
-416,sin_regla,,declaración o principio
+413,sin_regla,,promueve la eficiencia energética y las energías renovables que no arriesguen la soberanía alimentaria
+414,sin_regla,,medidas frente al cambio climático; manda limitar emisiones sin fijar el límite
+415,sin_regla,,"ordenamiento urbano, reciclaje y ciclovías a cargo del Estado y los GAD, sin metas"
+416,sin_regla,,trece principios de las relaciones internacionales; el arbitraje con empresas extranjeras tiene su regla en el Art. 422
 417,formalizado,Jerarquia.lean,principios pro ser humano
 418,formalizado,Jerarquia.lean,ratificación de tratados tras diez días
 419,formalizado,Jerarquia.lean,tratados que requieren aprobación de la Asamblea y dictamen de la Corte
 420,formalizado,Jerarquia.lean,ratificación y denuncia de tratados
 421,sin_regla,,cláusula de no menoscabo sin estándar medible
 422,formalizado,Jerarquia.lean,arbitraje internacional
-423,sin_regla,,declaración o principio
+423,sin_regla,,siete compromisos del Ecuador en los procesos de integración latinoamericana
 424,formalizado,Jerarquia.lean,
 425,formalizado,Jerarquia.lean,
 426,formalizado,Jerarquia.lean,aplicación directa y norma más favorable
 427,sin_regla,,criterios de interpretación sin cifra ni condición
 428,formalizado,Organismos.lean,"Procuraduría (plazo) y Corte Constitucional (plazo de consulta, destitución, presidencia, acción extraordinaria)"
 429,formalizado,Organismos.lean,decisiones del pleno
-430,sin_regla,,declaración o principio
+430,sin_regla,,autonomía de la Corte Constitucional; su organización y procedimientos los fija la ley (LOGJCC)
 431,formalizado,Organismos.lean,"Procuraduría (plazo) y Corte Constitucional (plazo de consulta, destitución, presidencia, acción extraordinaria)"
 432,formalizado,Organismos.lean,
 433,formalizado,Organismos.lean,
@@ -437,7 +437,7 @@ articulo,estado,archivo,nota
 436,formalizado,Organismos.lean,comisión calificadora y atribuciones de la Corte
 437,formalizado,Organismos.lean,"Procuraduría (plazo) y Corte Constitucional (plazo de consulta, destitución, presidencia, acción extraordinaria)"
 438,formalizado,Jerarquia.lean,tratados que requieren aprobación de la Asamblea y dictamen de la Corte
-439,sin_regla,,declaración o principio
+439,sin_regla,,"cualquier ciudadano puede presentar acciones constitucionales, solo o en grupo; el Art. 86, numeral 1, ya las abre a toda persona"
 440,formalizado,Organismos.lean,decisiones definitivas e inapelables
 441,formalizado,Participacion.lean Reformas.lean,
 442,formalizado,Participacion.lean Reformas.lean,

@@ -108,6 +108,18 @@ Notas sobre artículos formalizados:
 - **Art. 136.** Remite al Art. 119 para la remuneración de adolescentes, pero
   el Art. 119 trata desde 2015 del Consejo Nacional del Trabajo y Salarios. La
   remisión quedó desactualizada.
+- **Art. 438** (cuadro de disminución de capacidad). Lexis no lo copia. Las cifras
+  de `CuadroValorativo.lean` son las del R.O.-S. 167, 16-XII-2005, páginas 48 a
+  54, y se compararon con la copia de Ediciones Legales. En 26 filas el
+  texto extraído del Registro Oficial separa la cifra del enunciado; allí se tomó la de
+  Ediciones Legales. Esa copia tiene erratas: en el número 86 dice "rodilla" por
+  "rótula", en el 111 "5a1" por "5 a 15" y en el 190 "7" por "0.7".
+- **Módulos `CuadroValorativo.lean`, `ComisionesYPrevencion.lean` y
+  `AsociacionesYEmbargos.lean`** (Arts. 3, 404 a 406, 408, 414, 425, 435 a 438, 442, 445,
+  446, 448, 449, 462, 493 y 494). Sus citas se comprobaron el 22-XII-2026 solo
+  contra la edición de Ediciones Legales de la ESPOL, porque la de Lexis no se
+  pudo bajar. Todas están también en el texto de 2005, salvo las de los Arts. 435 y
+  462, numeral 5, que son de reformas. Falta repetir la comparación con Lexis.
 
 ## Salario básico unificado
 
