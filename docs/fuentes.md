@@ -622,6 +622,16 @@ Notas sobre artículos formalizados:
   de gasto, aportes prohibidos, cuentas no presentadas) están en el OCR de esa edición. Del Art. 282
   la ley de 2025 solo cambió el primer inciso; la réplica, la segunda vuelta y la veda de encuestas
   vienen de la reforma de 2020.
+- **Arts. 203 y 207.** La Corte Constitucional (Resolución 28, R.O.-S. 811, 17-X-2012) condicionó la
+  interpretación de las excepciones del Art. 203 y declaró inconstitucional la frase "ya sea a través
+  de reportajes especiales o cualquier otra forma de mensaje", que Lexis conserva en el texto. No se
+  cita. El Art. 207 vigente es el de la ley de 2025.
+- **Art. 245.2.** Remite a "los requisitos previstos en el artículo anterior, a excepción de los
+  numerales 1 y 6". El Art. 245.1 no tiene numerales: los requisitos son los nueve del propio artículo,
+  y así se formaliza.
+- **Art. 248.1, numeral 7.** "En un periodo no menor a cinco años" parece una errata (I-1027).
+- **Arts. 52, 93, 100 y demás formalizados el 22-XII-2026.** Se citan solo por la copia de Lexis; no se
+  compararon con el OCR de la edición de 2025.
 
 ## Ley de Régimen Tributario Interno
 

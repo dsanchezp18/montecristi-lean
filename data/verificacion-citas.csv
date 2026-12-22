@@ -6050,6 +6050,37 @@ Candidaturas.lean,247,codigo-democracia,13,sí,no,1.0,105,105,sí,se subsanen en
 Candidaturas.lean,266,codigo-democracia,9,sí,no,1.0,107,107,sí,dentro de las veinticuatro horas posteriores a la calificación
 Candidaturas.lean,272,codigo-democracia,32,sí,no,1.0,108,108,sí,ninguna persona podrá ser candidato o candidata para más de una dignidad de elección popular y si de hecho esto se produ
 Candidaturas.lean,286,codigo-democracia,18,sí,no,1.0,112,112,sí,serán utilizadas las papeletas ya impresas computándose para el nuevo candidato los votos emitidos para el inscrito ante
+CdCampanaYCuentas.lean,32,codigo-democracia,24,sí,no,1.0,203,203,sí,durante la campaña electoral se prohíbe la publicidad o propaganda de las instituciones del estado en todos los niveles
+CdCampanaYCuentas.lean,34,codigo-democracia,9,sí,no,1.0,203,203,sí,sobre cierres o habilitación de vías u obras alternas
+CdCampanaYCuentas.lean,44,codigo-democracia,25,sí,no,1.0,203,203,sí,se prohíbe durante la campaña electoral la contratación y difusión de propaganda y publicidad por parte de sujetos de de
+CdCampanaYCuentas.lean,57,codigo-democracia,19,sí,no,1.0,204,204,sí,no podrán entregar donaciones dádivas o regalos a las ciudadanas y ciudadanos a excepción de los artículos promocionales
+CdCampanaYCuentas.lean,69,codigo-democracia,26,sí,no,1.0,205,205,sí,a partir de la convocatoria a elecciones se prohíbe cualquier tipo de publicidad con fines electorales con excepción de
+CdCampanaYCuentas.lean,75,codigo-democracia,12,sí,no,1.0,208,208,sí,desde la convocatoria a elecciones hasta el inicio de la campaña electoral
+CdCampanaYCuentas.lean,77,codigo-democracia,19,sí,no,1.0,208,208,sí,siempre que no implique para este efecto la contratación en prensa escrita radio televisión medios digitales y vallas pu
+CdCampanaYCuentas.lean,89,codigo-democracia,18,sí,no,1.0,123 207,207,sí,cuarenta y ocho horas antes del día de los comicios y hasta las 17h00 del día del sufragio
+CdCampanaYCuentas.lean,104,codigo-democracia,15,sí,no,1.0,207,207,sí,no podrá exceder al promedio mensual del último año anterior a la convocatoria a elecciones
+CdCampanaYCuentas.lean,116,codigo-democracia,13,sí,no,1.0,211.1,211.1,sí,deberá reportarse en lapsos continuos de máximo quince días al consejo nacional electoral
+CdCampanaYCuentas.lean,137,codigo-democracia,10,sí,no,1.0,213,213,sí,en el plazo de ocho días de notificado el pedido
+CdCampanaYCuentas.lean,138,codigo-democracia,5,sí,no,1.0,213,213,sí,argumentando sigilo o reserva bancaria
+CdCampanaYCuentas.lean,152,codigo-democracia,21,sí,no,1.0,214,214,sí,al responsable del manejo económico al contador al representante o procurador común en caso de alianzas y al jefe de cam
+CdCampanaYCuentas.lean,153,codigo-democracia,19,sí,no,1.0,214,214,sí,no será obligatoria la inscripción de jefe de campaña en elecciones a concejales municipales y miembros de juntas parroq
+CdCampanaYCuentas.lean,169,codigo-democracia,15,sí,no,1.0,216 219,216,sí,personas naturales de nacionalidad ecuatoriana sea que residan en el país o en el extranjero
+CdCampanaYCuentas.lean,170,codigo-democracia,8,sí,no,1.0,216 219,216,sí,las personas naturales extranjeras residentes en el ecuador
+CdCampanaYCuentas.lean,192,codigo-democracia,15,sí,no,1.0,217,217,sí,serán nulos los aportes en especie contribuciones o donaciones si no tuvieren el correspondiente comprobante
+CdCampanaYCuentas.lean,196,codigo-democracia,27,sí,no,1.0,220,220,sí,cuando los aportes no sean mediante transferencia bancaria los aportantes deberán suscribir los formularios de aportació
+CdCampanaYCuentas.lean,206,codigo-democracia,32,sí,no,1.0,353,353,sí,únicamente a través del sistema financiero nacional la que se realizará en la cuenta bancaria única registrada en el con
+CdCampanaYCuentas.lean,216,codigo-democracia,21,sí,no,1.0,356,356,sí,solo si previamente han presentado la documentación contable correspondiente al último ejercicio económico y no tuvieren
+CdCampanaYCuentas.lean,229,codigo-democracia,5,sí,no,1.0,359,359,sí,no podrán existir contribuciones anónimas
+CdCampanaYCuentas.lean,230,codigo-democracia,11,sí,no,1.0,359,359,sí,con un monto superior al valor de 200 canastas básicas familiares
+CdCampanaYCuentas.lean,230,codigo-democracia,16,sí,no,1.0,359,359,sí,o que suponga más del diez por ciento del presupuesto anual de la organización política respectiva
+CdCampanaYCuentas.lean,259,codigo-democracia,20,sí,no,1.0,362 363.1,362,sí,los libros y documentos de respaldo de todas las transacciones serán conservados durante siete años después de realizada
+CdCampanaYCuentas.lean,261,codigo-democracia,6,sí,no,1.0,362 363.1,363.1,sí,durante siete años desde su expedición
+CdCampanaYCuentas.lean,278,codigo-democracia,5,sí,no,1.0,363.1,363.1,sí,a auditorías cada tres años
+CdCampanaYCuentas.lean,279,codigo-democracia,14,sí,no,1.0,363.1,363.1,sí,debiéndose alternar la designación de auditores sin poder ejercer la función de manera consecutiva
+CdCampanaYCuentas.lean,289,codigo-democracia,33,sí,no,1.0,363.1,363.1,sí,en caso de no justificar la totalidad de los fondos públicos asignados el consejo nacional electoral retendrá el valor n
+CdCampanaYCuentas.lean,300,codigo-democracia,11,sí,no,1.0,364,364,sí,únicamente cuando estos estén dedicados para fines políticos de la organización
+CdCampanaYCuentas.lean,305,codigo-democracia,25,sí,no,1.0,364,364,sí,con una duración no menor a dos procesos electorales continuos tendrán una rebaja del 50 por ciento en el pago del impue
+CdCampanaYCuentas.lean,315,codigo-democracia,20,sí,no,1.0,378.1,378.1,sí,el cien por ciento de los valores que le fueron entregados como fondo partidario más los correspondientes intereses de l
 CdFinanciamientoYContencioso.lean,19,codigo-democracia,32,sí,no,1.0,72 269,72,sí,excepto en los casos previstos en los numerales 12 13 y 15 del artículo 269 de la presente ley y el recurso excepcional
 CdFinanciamientoYContencioso.lean,37,codigo-democracia,17,sí,no,1.0,202.2,202.2,sí,en las elecciones presidenciales el consejo nacional electoral realizará un debate obligatorio en primera y segunda vuel
 CdFinanciamientoYContencioso.lean,39,codigo-democracia,14,sí,no,1.0,202.2,202.2,sí,organizará debates obligatorios en aquellas jurisdicciones que cuenten con más de cien mil electores
@@ -6128,6 +6159,123 @@ CdJuntasYEscrutinio.lean,357,codigo-democracia,10,sí,no,1.0,167,167,sí,asumir�
 CdJuntasYEscrutinio.lean,367,codigo-democracia,15,sí,no,1.0,167.1,167.1,sí,aquellos candidatos principales y suplentes que sigan en la lista en el orden de votación
 CdJuntasYEscrutinio.lean,369,codigo-democracia,10,sí,no,1.0,167.1,167.1,sí,al candidato siguiente según la votación de la lista nacional
 CdJuntasYEscrutinio.lean,370,codigo-democracia,11,sí,no,1.0,167.1,167.1,sí,el candidato o candidata correspondiente de la siguiente lista más votada
+CdJusticiaElectoral.lean,45,codigo-democracia,8,sí,no,1.0,244,244,sí,exclusivamente cuando sus derechos subjetivos hayan sido vulnerados
+CdJusticiaElectoral.lean,46,codigo-democracia,9,sí,no,1.0,244,244,sí,quienes hayan solicitado el ejercicio de la democracia directa
+CdJusticiaElectoral.lean,47,codigo-democracia,12,sí,no,1.0,244,244,sí,servidor público de elección popular a quien se solicite revocar el mandato
+CdJusticiaElectoral.lean,48,codigo-democracia,15,sí,no,1.0,244,244,sí,que se hubieran registrado en el consejo nacional electoral para participar activamente en estos procesos
+CdJusticiaElectoral.lean,50,codigo-democracia,7,sí,no,1.0,244,244,sí,las veedurías ciudadanas no constituyen parte procesal
+CdJusticiaElectoral.lean,67,codigo-democracia,5,sí,no,1.0,244.1,244.1,sí,hasta antes de dictar sentencia
+CdJusticiaElectoral.lean,68,codigo-democracia,7,sí,no,1.0,244.1,244.1,sí,interés directo y legítimo en una causa
+CdJusticiaElectoral.lean,69,codigo-democracia,18,sí,no,1.0,244.1,244.1,sí,un escrito de amicus curiae que será admitido al expediente para mejor resolver hasta antes de la sentencia
+CdJusticiaElectoral.lean,82,codigo-democracia,37,sí,no,1.0,269.1,269.1,sí,únicamente podrá presentar el recurso la persona afectada por sí misma o mediante procuración judicial salvo cuando la n
+CdJusticiaElectoral.lean,95,codigo-democracia,13,sí,no,1.0,245.1 269,245.1,sí,íntegro y sin calificarlo dentro del plazo o término máximo de dos días
+CdJusticiaElectoral.lean,96,codigo-democracia,18,sí,no,1.0,245.1 269,269,sí,deberán remitir al tribunal contencioso electoral el expediente íntegro y original dentro del plazo máximo de dos días
+CdJusticiaElectoral.lean,106,codigo-democracia,8,sí,no,1.0,245.2,245.2,sí,a excepción de los numerales 1 y 6
+CdJusticiaElectoral.lean,107,codigo-democracia,9,sí,no,1.0,245.2,245.2,sí,mandará a aclarar y o completar en dos días
+CdJusticiaElectoral.lean,107,codigo-democracia,6,sí,no,1.0,245.2,245.2 251,sí,dispondrá el archivo de la causa
+CdJusticiaElectoral.lean,125,codigo-democracia,11,sí,no,1.0,245.2 248.2,245.2,sí,en el plazo de dos días admitir a trámite la causa
+CdJusticiaElectoral.lean,140,codigo-democracia,9,sí,no,1.0,245.4,245.4,sí,agotado las instancias internas dentro de las organizaciones políticas
+CdJusticiaElectoral.lean,142,codigo-democracia,6,sí,no,1.0,245.4,245.4,sí,presentados fuera del tiempo legal establecido
+CdJusticiaElectoral.lean,165,codigo-democracia,5,sí,no,1.0,245.5 248.3,245.5 248.3,sí,incidentes de recusación o excusa
+CdJusticiaElectoral.lean,165,codigo-democracia,11,sí,no,1.0,245.5 248.3,245.5 248.3,sí,diligencias de apertura de urnas y verificación de los paquetes electorales
+CdJusticiaElectoral.lean,167,codigo-democracia,11,sí,no,1.0,245.5 248.3,245.5,sí,en el recurso excepcional de revisión los plazos podrán ser suspendidos
+CdJusticiaElectoral.lean,168,codigo-democracia,7,sí,no,1.0,245.5 248.3,248.3,sí,los plazos o términos podrán ser suspendidos
+CdJusticiaElectoral.lean,196,codigo-democracia,7,sí,no,1.0,248,248,sí,cuando exista identidad de sujeto y acción
+CdJusticiaElectoral.lean,197,codigo-democracia,7,sí,no,1.0,248,248,sí,a aquella que primero haya sido admitida
+CdJusticiaElectoral.lean,228,codigo-democracia,18,sí,no,1.0,248.1,248.1,sí,ser pariente hasta el cuarto grado de consanguinidad o segundo de afinidad de alguna de las partes procesales
+CdJusticiaElectoral.lean,229,codigo-democracia,31,sí,no,1.0,248.1,248.1,sí,haber sido afiliado o adherente permanente de la organización política que interviene en la causa como parte procesal de
+CdJusticiaElectoral.lean,232,codigo-democracia,12,sí,no,1.0,248.1,248.1,sí,dentro de los últimos cinco años previos al conocimiento de la causa
+CdJusticiaElectoral.lean,233,codigo-democracia,14,sí,no,1.0,248.1,248.1,sí,en un periodo no menor a cinco años antes del ejercicio de la causa
+CdJusticiaElectoral.lean,249,codigo-democracia,18,sí,no,1.0,248.1,248.1,sí,la misma parte procesal no podrá proponer más de un incidente de recusación dentro de la misma causa
+CdJusticiaElectoral.lean,255,codigo-democracia,18,sí,no,1.0,263,263,sí,transcurrido el plazo de tres días posterior a la notificación la sentencia causará ejecutoria y deberá cumplirse inmedi
+CdJusticiaElectoral.lean,269,codigo-democracia,17,sí,no,1.0,269,269,sí,dentro de tres días posteriores al día siguiente de la notificación de la resolución que se recurra
+CdJusticiaElectoral.lean,284,codigo-democracia,11,sí,no,1.0,269,269,sí,tendrá efecto suspensivo respecto a la ejecución de la resolución recurrida
+CdJusticiaElectoral.lean,285,codigo-democracia,33,sí,no,1.0,269,269,sí,en los recursos relativos a la declaración de validez o nulidad de votaciones escrutinios y elecciones así como en los c
+CdJusticiaElectoral.lean,302,codigo-democracia,34,sí,no,1.0,269.4,269.4,sí,siempre que se hayan agotado las instancias internas de la organización política salvo que los órganos competentes no es
+CdJusticiaElectoral.lean,309,codigo-democracia,21,sí,no,1.0,371,371,sí,únicamente cuando se agoten los recursos internos de la organización los interesados tendrán derecho de acudir ante el t
+CdJusticiaElectoral.lean,321,codigo-democracia,33,sí,no,1.0,269.4,269.4,sí,dentro del plazo de tres días contados a partir de la fecha de la notificación de la resolución de la organización polít
+CdJusticiaElectoral.lean,324,codigo-democracia,7,sí,no,1.0,269.4,104 106 248.2 269.4,sí,en el plazo máximo de dos días
+CdJusticiaElectoral.lean,332,codigo-democracia,23,sí,no,1.0,284,284,sí,las infracciones electorales serán resueltas dentro de los treinta días posteriores a la fecha en la que se admitió a tr
+CdJusticiaElectoral.lean,346,codigo-democracia,20,sí,no,1.0,248.2 284,248.2,sí,excepto cuando se trate de casos propios del proceso electoral que se resolverán en el plazo máximo de treinta días
+CdVidaInterna.lean,24,codigo-democracia,14,sí,no,1.0,309,309,sí,no podrán formar ni participar en organizaciones políticas mientras se encuentren en servicio activo
+CdVidaInterna.lean,35,codigo-democracia,10,sí,no,1.0,334,334,sí,los ciudadanos y ciudadanas con derecho al sufragio pueden afiliarse
+CdVidaInterna.lean,36,codigo-democracia,7,sí,no,1.0,334,334,sí,con los requisitos que establezca el estatuto
+CdVidaInterna.lean,42,codigo-democracia,24,sí,no,1.0,334,334,sí,deberán presentar una declaración de no pertenecer a otro movimiento o partido político además de cumplir con los requis
+CdVidaInterna.lean,56,codigo-democracia,13,sí,no,1.0,335 342,335,sí,se adquiere con la inscripción en el registro correspondiente de la organización política
+CdVidaInterna.lean,57,codigo-democracia,14,sí,no,1.0,335 342,342,sí,por desafiliación o renuncia por expulsión o por la extinción de la organización política
+CdVidaInterna.lean,78,codigo-democracia,8,sí,no,1.0,310,310,sí,de cualquier dignidad en cualquier nivel de gobierno
+CdVidaInterna.lean,79,codigo-democracia,10,sí,no,1.0,310,310,sí,únicamente para elecciones de la jurisdicción a la que correspondan
+CdVidaInterna.lean,86,codigo-democracia,11,sí,no,1.0,325,325,sí,dos o más organizaciones políticas de cualquier tipo pueden formar alianzas
+CdVidaInterna.lean,87,codigo-democracia,12,sí,no,1.0,325,325,sí,hasta quince días antes del inicio del período de inscripción de candidaturas
+CdVidaInterna.lean,92,codigo-democracia,17,sí,no,1.0,325,325,sí,prórroga del acuerdo de alianza a otros procesos electorales que no consten expresamente señalados en dicho acuerdo
+CdVidaInterna.lean,107,codigo-democracia,9,sí,no,1.0,326,326,sí,cancelará el registro de las organizaciones firmantes del acuerdo
+CdVidaInterna.lean,109,codigo-democracia,10,sí,no,1.0,326,326,sí,en cuyo caso se cancelará la inscripción de estos últimos
+CdVidaInterna.lean,126,codigo-democracia,22,sí,no,1.0,330,330,sí,si cuentan con un número de asambleístas que represente al menos el diez por ciento de los miembros de la asamblea nacio
+CdVidaInterna.lean,134,codigo-democracia,15,sí,no,1.0,331,331,sí,al menos el cincuenta por ciento de los recursos recibidos para la formación y capacitación
+CdVidaInterna.lean,136,codigo-democracia,7,sí,no,1.0,331,331 355,sí,a publicaciones investigaciones o el funcionamiento institucional
+CdVidaInterna.lean,137,codigo-democracia,14,sí,no,1.0,331,331,sí,no destinarán más de treinta por ciento de los recursos recibidos para funcionamiento institucional
+CdVidaInterna.lean,158,codigo-democracia,8,sí,no,1.0,331,331,sí,al menos un veinticinco por ciento de jóvenes
+CdVidaInterna.lean,165,codigo-democracia,25,sí,no,1.0,332,332,sí,que comprenderá al menos al cincuenta por ciento de las provincias del país dos de las cuales deberán corresponder a las
+CdVidaInterna.lean,180,codigo-democracia,11,sí,no,1.0,321 323,321 323,sí,los directivos podrán ser reelegidos una sola vez inmediatamente o no
+CdVidaInterna.lean,199,codigo-democracia,9,sí,no,1.0,108 343,343,sí,conformación paritaria entre mujeres y hombres en sus directivas
+CdVidaInterna.lean,208,codigo-democracia,7,sí,no,1.0,344,344,sí,conformado por un mínimo de tres miembros
+CdVidaInterna.lean,213,codigo-democracia,12,sí,no,1.0,338 345,345,sí,o un mínimo de diez por ciento de afiliados o adherentes permanentes
+CdVidaInterna.lean,218,codigo-democracia,23,sí,no,1.0,345,345,sí,en un periodo de quince días que inicia sesenta días previos a la fecha de cierre de la fase de inscripción de candidatu
+CdVidaInterna.lean,237,codigo-democracia,22,sí,no,1.0,348,348,sí,a través de órganos internos que representen al menos el 0 5 de los afiliados o adherentes permanentes de la organizació
+CdVidaInterna.lean,243,codigo-democracia,13,sí,no,1.0,78 348,348,sí,toda persona en goce de derechos políticos que sea mayor de 16 años
+CdVidaInterna.lean,244,codigo-democracia,12,sí,no,1.0,78 348,348,sí,siempre que hayan residido legalmente en el país al menos cinco años
+CdVidaInterna.lean,256,codigo-democracia,23,sí,no,1.0,348,348,sí,serán publicados cuarenta y cinco días antes de la elección para permitir su verificación y se cierra treinta días antes
+CdVidaInterna.lean,262,codigo-democracia,16,sí,no,1.0,350,350,sí,sólo si existe un acuerdo unánime entre ellos de tal forma que ninguna precandidatura se perjudique
+CdVidaInterna.lean,270,codigo-democracia,32,sí,no,1.0,352,352,sí,no podrán gastar más de un 15 del monto máximo asignado para cada dignidad si supera este monto se imputará el excedente
+CdVidaInterna.lean,285,codigo-democracia,11,sí,no,1.0,384.1,384.1,sí,obligatoriamente al menos una vez al inicio de cada proceso electoral
+CdVidaInterna.lean,295,codigo-democracia,13,sí,no,1.0,388,388,sí,gozarán de fuero de corte provincial de justicia si no tuvieren otro especial
+CdVidaInterna.lean,303,codigo-democracia,9,sí,no,1.0,391,391,sí,que no podrá ser de rango inferior a ministro
+CdVotoYOrganos.lean,32,codigo-democracia,20,sí,no,1.0,8,8,sí,que no sean resueltas con el acuerdo de las partes se someterán a conocimiento y resolución de la corte constitucional
+CdVotoYOrganos.lean,48,codigo-democracia,12,sí,no,1.0,12,12,sí,se probará por la constancia de su nombre en el registro electoral
+CdVotoYOrganos.lean,49,codigo-democracia,30,sí,no,1.0,12,12,sí,con la presentación de la cédula de identidad el pasaporte o el documento de identidad consular la no vigencia de estos
+CdVotoYOrganos.lean,60,codigo-democracia,26,sí,no,1.0,50,50,sí,rechazar el voto de las personas que porten su cédula de identidad pasaporte o el documento de identidad consular y que
+CdVotoYOrganos.lean,62,codigo-democracia,12,sí,no,1.0,50,50,sí,recibir el voto de personas que no consten en el registro electoral
+CdVotoYOrganos.lean,70,codigo-democracia,11,sí,no,1.0,50,50,sí,dentro del recinto electoral y en un perímetro de cien metros
+CdVotoYOrganos.lean,74,codigo-democracia,25,sí,no,1.0,50,50,sí,recibir el voto de los electores antes o después del horario señalado para la correspondiente elección con las excepcion
+CdVotoYOrganos.lean,97,codigo-democracia,24,sí,no,1.0,13,13,sí,parlamentarias y parlamentarios andinos consejeras y consejeros del consejo de participación ciudadana y control social
+CdVotoYOrganos.lean,124,codigo-democracia,10,sí,no,1.0,56,56,sí,de la circunscripción en la que se encuentren sus unidades
+CdVotoYOrganos.lean,125,codigo-democracia,6,sí,no,1.0,56,56,sí,en las mismas juntas que resguardan
+CdVotoYOrganos.lean,126,codigo-democracia,11,sí,no,1.0,56,56,sí,en las juntas receptoras especiales de su jurisdicción en el exterior
+CdVotoYOrganos.lean,127,codigo-democracia,11,sí,no,1.0,56,56,sí,podrán votar en las juntas receptoras de su lugar de domicilio
+CdVotoYOrganos.lean,135,codigo-democracia,21,sí,no,1.0,57,57,sí,las personas empadronadas que se encuentren privadas de la libertad en centros de rehabilitación social sin haber obteni
+CdVotoYOrganos.lean,151,codigo-democracia,36,sí,no,1.0,19,19,sí,no podrán ser privados de su libertad ni procesados penalmente salvo los casos de delito flagrante delitos sexuales y de
+CdVotoYOrganos.lean,163,codigo-democracia,25,sí,no,1.0,19,19,sí,estará impedida de iniciarlo una vez que se hubiere efectuado la convocatoria al proceso electoral y hasta que éste conc
+CdVotoYOrganos.lean,178,codigo-democracia,26,sí,no,1.0,26,26,sí,las dirigirá la presidenta o presidente en su ausencia la vicepresidenta o vicepresidente y ocasionalmente la consejera
+CdVotoYOrganos.lean,187,codigo-democracia,11,sí,no,1.0,34,34,sí,la secretaría general convocará al siguiente para que asuma su condición
+CdVotoYOrganos.lean,210,codigo-democracia,26,sí,no,1.0,67,67,sí,se requerirán los mismos requisitos exigidos para ser juez o jueza de la corte nacional de justicia y aquellos estableci
+CdVotoYOrganos.lean,221,codigo-democracia,21,sí,no,1.0,70,70,sí,en los casos de fallos contradictorios por mayoría de votos de sus miembros la disposición que debe regir para el futuro
+CdVotoYOrganos.lean,236,codigo-democracia,12,sí,no,1.0,37,37,sí,dentro del plazo de dos días contados a partir de la presentación
+CdVotoYOrganos.lean,241,codigo-democracia,13,sí,no,1.0,49,49,sí,una multa del valor equivalente al diez por ciento del salario básico unificado
+CdVotoYOrganos.lean,249,codigo-democracia,14,sí,no,1.0,52,52,sí,en el plazo máximo de quince días desde la fecha de convocatoria a elecciones
+CdVotoYOrganos.lean,254,codigo-democracia,16,sí,no,1.0,82,82,sí,que se hubieren realizado hasta noventa 90 días plazo antes de la convocatoria al proceso electoral
+CdVotoYOrganos.lean,267,codigo-democracia,13,sí,no,1.0,93,93,sí,podrán reelegirse por una sola vez consecutiva o no para el mismo cargo
+CdVotoYOrganos.lean,275,codigo-democracia,23,sí,no,1.0,93,93,sí,siempre que tal subrogación se haya producido con dos años de anticipación por lo menos a la fecha de presentación de su
+CdVotoYOrganos.lean,296,codigo-democracia,14,sí,no,1.0,93,93,sí,renunciar al que desempeñan antes de presentar la solicitud de inscripción de su candidatura
+CdVotoYOrganos.lean,298,codigo-democracia,10,sí,no,1.0,93,93,sí,licencia sin remuneración desde el inicio de la campaña electoral
+CdVotoYOrganos.lean,299,codigo-democracia,10,sí,no,1.0,93,93,sí,no estén en el ejercicio de las funciones de principales
+CdVotoYOrganos.lean,308,codigo-democracia,27,sí,no,1.0,94,94,sí,al menos el cincuenta por ciento de todas las listas de candidaturas pluripersonales y unipersonales para elecciones pri
+CdVotoYOrganos.lean,328,codigo-democracia,5,sí,no,1.0,100 207,99 100 102 214 231 236 237 240 242 243 292 318 345 362 363.1 368 380 393,sí,ante el consejo nacional electoral
+CdVotoYOrganos.lean,328,codigo-democracia,11,sí,no,1.0,100 207,100,sí,ante el consejo nacional electoral o ante los consulados del ecuador
+CdVotoYOrganos.lean,329,codigo-democracia,6,sí,no,1.0,100 207,100,sí,ante la junta provincial electoral correspondiente
+CdVotoYOrganos.lean,348,codigo-democracia,9,sí,no,1.0,136,136,sí,ser firmada al menos por el presidente y secretario
+CdVotoYOrganos.lean,359,codigo-democracia,15,sí,no,1.0,136,136,sí,si los escrutinios duran más de un día se levantará un acta por cada jornada
+CdVotoYOrganos.lean,360,codigo-democracia,7,sí,no,1.0,136,136,sí,se levantará por duplicado el acta general
+CdVotoYOrganos.lean,364,codigo-democracia,20,sí,no,1.0,141,141,sí,no antes de tres 3 días ni después de siete 7 contados desde aquel en que se realizaron las elecciones
+CdVotoYOrganos.lean,382,codigo-democracia,10,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,incapacidad o inhabilidad de uno o más de sus vocales
+CdVotoYOrganos.lean,386,codigo-democracia,7,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,la falta de posesión de un vocal
+CdVotoYOrganos.lean,392,codigo-democracia,8,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,el error en el nombre de un vocal
+CdVotoYOrganos.lean,394,codigo-democracia,5,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,un homónimo del vocal nombrado
+CdVotoYOrganos.lean,396,codigo-democracia,10,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,la ausencia del presidente de un vocal o del secretario
+CdVotoYOrganos.lean,398,codigo-democracia,12,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,el error de cálculo o cualquier otro error evidente en las actas
+CdVotoYOrganos.lean,402,codigo-democracia,11,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,solo faltare la firma del presidente o solo la del secretario
+CdVotoYOrganos.lean,404,codigo-democracia,9,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,que no reúnan los requisitos señalados en estas normas
+CdVotoYOrganos.lean,406,codigo-democracia,6,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,sin contar con la correspondiente designación
+CdVotoYOrganos.lean,416,codigo-democracia,14,sí,no,1.0,143 146,146,sí,en general en caso de duda se estará por la validez de las votaciones
 ConsultasYRevocatoria.lean,24,codigo-democracia,17,sí,no,1.0,187,187,sí,el respaldo de al menos el ocho por ciento de las personas inscritas en el registro electoral
 ConsultasYRevocatoria.lean,31,codigo-democracia,19,sí,no,1.0,188,188,sí,el respaldo de al menos el uno por ciento de ciudadanas y ciudadanos inscritos en el registro electoral nacional
 ConsultasYRevocatoria.lean,39,codigo-democracia,24,sí,no,1.0,193,193,sí,un número no inferior al cero punto veinte y cinco por ciento de las personas inscritas en el registro electoral de la j
