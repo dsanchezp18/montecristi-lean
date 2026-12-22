@@ -3333,6 +3333,149 @@ CootadGestionTesoreria.lean,104,cootad,12,sí,no,1.0,347,347,sí,serán sanciona
 CootadGestionTesoreria.lean,112,cootad,14,sí,no,1.0,348 349,348,sí,los fondos de los gobiernos autónomos descentralizados serán depositados diariamente en la subcuenta propia
 CootadGestionTesoreria.lean,113,cootad,9,sí,no,1.0,348 349,349,sí,el tesorero depositará diariamente los fondos correspondientes a terceros
 CootadGestionTesoreria.lean,114,cootad,22,sí,no,1.0,348 349,349,sí,en los lugares en que no existieren sucursales o agencias de los prenombrados bancos se transferirán vía electrónica los
+CootadGestionYFunciones.lean,28,cootad,24,sí,no,1.0,275,275,sí,en forma directa por contrato gestión compartida por delegación a otro nivel de gobierno o cogestión con la comunidad y
+CootadGestionYFunciones.lean,31,cootad,24,sí,no,1.0,275,275,sí,en forma directa por contrato o gestión compartida mediante la suscripción de convenios con los gobiernos provinciales m
+CootadGestionYFunciones.lean,39,cootad,11,sí,no,1.0,277,277,sí,los gobiernos regional provincial metropolitano o municipal podrán crear empresas públicas
+CootadGestionYFunciones.lean,40,cootad,14,sí,no,1.0,277,277,sí,la creación de estas empresas se realizará por acto normativo del órgano de legislación
+CootadGestionYFunciones.lean,50,cootad,9,sí,no,1.0,279,279,sí,esta delegación requerirá acto normativo del órgano legislativo correspondiente
+CootadGestionYFunciones.lean,51,cootad,5,sí,no,1.0,279,279,sí,las partes suscribirán un convenio
+CootadGestionYFunciones.lean,51,cootad,19,sí,no,1.0,279,279,sí,ningún nivel de gobierno podrá delegar la prestación de servicios públicos que le hubiere delegado otro nivel de gobiern
+CootadGestionYFunciones.lean,65,cootad,29,sí,no,1.0,283,283,sí,cuando el gobierno autónomo descentralizado respectivo no se encuentre en capacidad técnica y económica de gestionar dir
+CootadGestionYFunciones.lean,68,cootad,7,sí,no,1.0,283,283,sí,será debidamente justificada por la autoridad ejecutiva
+CootadGestionYFunciones.lean,78,cootad,25,sí,no,1.0,283,283,sí,la selección correspondiente deberá realizarse mediante concurso público con excepción de la delegación de las competenc
+CootadGestionYFunciones.lean,95,cootad,15,sí,no,1.0,285 290,290,sí,los gobiernos autónomos descentralizados de distintos niveles o que no fueren contiguos podrán formar consorcios
+CootadGestionYFunciones.lean,96,cootad,5,sí,no,1.0,285 290,285,sí,podrán formar mancomunidades entre sí
+CootadGestionYFunciones.lean,97,cootad,20,sí,no,1.0,285 290,285,sí,del mismo nivel de gobierno que no fueran contiguos o entre gobiernos autónomos descentralizados de distintos niveles se
+CootadGestionYFunciones.lean,106,cootad,23,sí,no,1.0,287 291,291,sí,las normas para la conformación y el funcionamiento de los consorcios serán similares a las establecidas en el presente
+CootadGestionYFunciones.lean,114,cootad,21,sí,no,1.0,292,292,sí,deberá previamente asumir los compromisos económicos que le correspondan derivados de la gestión compartida y en ningún
+CootadGestionYFunciones.lean,125,cootad,20,sí,no,1.0,300,300,sí,emitirán resolución favorable sobre las prioridades estratégicas de desarrollo como requisito indispensable para su apro
+CootadGestionYFunciones.lean,134,cootad,25,sí,no,1.0,302,302,sí,no se podrá cobrar valor alguno por peticiones o reuniones ni por ejercer ningún derecho de participación ciudadana salv
+CootadGestionYFunciones.lean,156,cootad,14,sí,no,1.0,51 329 331 356,329,sí,desempeñar cualquier otro cargo público aún cuando no fuere remunerado excepto la cátedra universitaria
+CootadGestionYFunciones.lean,158,cootad,12,sí,no,1.0,51 329 331 356,329,sí,podrán ejercer cualquier otra función como servidor o servidora pública o docente
+CootadGestionYFunciones.lean,160,cootad,27,sí,no,1.0,51 329 331 356,331,sí,ejercer su profesión o desempeñar otro cargo público aún cuando no fuere remunerado excepto la cátedra universitaria con
+CootadGestionYFunciones.lean,162,cootad,13,sí,no,1.0,51 329 331 356,356,sí,no podrán desempeñar otros cargos ni ejercer la profesión excepto la cátedra universitaria
+CootadGestionYFunciones.lean,164,cootad,11,sí,no,1.0,51 329 331 356,51,sí,no podrá desempeñar otra función con excepción de la cátedra universitaria
+CootadGestionYFunciones.lean,190,cootad,21,sí,no,1.0,329 331,329,sí,gestionar en su propio interés de terceros o de personas incluidas hasta el cuarto grado de consanguinidad y segundo de
+CootadGestionYFunciones.lean,193,cootad,25,sí,no,1.0,329 331,331,sí,asignar cargos y contratos a parientes que se encuentren dentro del cuarto grado de consanguinidad y segundo de afinidad
+CootadGestionYFunciones.lean,206,cootad,44,sí,no,1.0,330,330,sí,dentro del cuarto grado de consanguinidad o segundo de afinidad cuyos bienes fueren expropiados por el respectivo gobier
+CootadGestionYFunciones.lean,231,cootad,7,sí,no,1.0,335,335,sí,ésta se la presentará ante su subrogante
+CootadGestionYFunciones.lean,232,cootad,18,sí,no,1.0,335,335,sí,si la denuncia es en contra del viceprefecto o viceprefecta ésta será sustanciada por el prefecto o prefecta
+CootadGestionYFunciones.lean,238,cootad,19,sí,no,1.0,335,335,sí,será designado por el consejo de fuera de su seno de una terna presentada por el prefecto o prefecta
+CootadGestionYFunciones.lean,245,cootad,29,sí,no,1.0,336 337,337,sí,dentro del término previsto solicita la consulta sobre el cumplimiento de formalidades y procedimiento seguirá en el eje
+CootadGestionYFunciones.lean,261,cootad,27,sí,no,1.0,357,357,sí,designarán de fuera de su seno de una terna presentada por el respectivo ejecutivo a la secretaria o el secretario que s
+CootadGestionYFunciones.lean,264,cootad,11,sí,no,1.0,357,357,sí,un profesional en el área relacionada con el cargo a desempeñar
+CootadGestionYFunciones.lean,283,cootad,25,sí,no,1.0,359,359,sí,el procurador síndico el tesorero los asesores y los directores de los gobiernos regional provincial metropolitano y mun
+CootadGestionYFunciones.lean,289,cootad,28,sí,no,1.0,359,359,sí,volverá a ocupar el puesto o cargo que estuvo ocupando con anterioridad a la designación del cargo de libre remoción ind
+CootadIngresosPresupuesto.lean,20,cootad,12,sí,no,1.0,172,172,sí,sólo los gobiernos autónomos regionales podrán organizar loterías para generarse ingresos propios
+CootadIngresosPresupuesto.lean,24,cootad,24,sí,no,1.0,172,172,sí,las tasas que por un concepto determinado creen los gobiernos autónomos descentralizados en ejercicio de sus competencia
+CootadIngresosPresupuesto.lean,44,cootad,34,sí,no,1.0,177,177 178,sí,el impuesto a los consumos especiales sobre vehículos motorizados y aviones avionetas y helicópteros excepto aquellas de
+CootadIngresosPresupuesto.lean,57,cootad,14,sí,no,1.0,178,178,sí,será distribuida entre los gobiernos regionales en razón del domicilio de los sujetos incididos
+CootadIngresosPresupuesto.lean,76,cootad,14,sí,no,1.0,177,177,sí,previa resolución del servicio de rentas internas o sentencia judicial que así lo determine
+CootadIngresosPresupuesto.lean,83,cootad,22,sí,no,1.0,183 570,183,sí,con la participación pecuniaria o aportación de trabajo de las comunidades organizadas en cuyo caso éstas no pagarán con
+CootadIngresosPresupuesto.lean,86,cootad,6,sí,no,1.0,183 570,570,sí,éstas no pagarán contribución de mejoras
+CootadIngresosPresupuesto.lean,91,cootad,23,sí,no,1.0,281,281,sí,estará exenta del pago de la contribución especial por mejoras y del incremento del impuesto predial por un tiempo acord
+CootadIngresosPresupuesto.lean,104,cootad,26,sí,no,1.0,189,189,sí,los ingresos de capital que administra el tesoro nacional exceptuando los de financiamiento entre los cuales consta la c
+CootadIngresosPresupuesto.lean,122,cootad,32,sí,no,1.0,211,211,sí,únicamente financiarán egresos no permanentes es decir programas y proyectos de mediano y largo plazo debidamente priori
+CootadIngresosPresupuesto.lean,136,cootad,21,sí,no,1.0,214,214,sí,únicamente en situaciones excepcionales calificadas por el presidente de la república y previo dictamen favorable del co
+CootadIngresosPresupuesto.lean,139,cootad,22,sí,no,1.0,214,214,sí,para la restitución de los valores al gobierno central y de contra garantías necesarias así como un plan de reducción de
+CootadIngresosPresupuesto.lean,176,cootad,13,sí,no,1.0,223 225 226 227,223,sí,título i ingresos tributarios título ii ingresos no tributarios y título iii empréstitos
+CootadIngresosPresupuesto.lean,178,cootad,6,sí,no,1.0,223 225 226 227,225,sí,únicamente las que recaude la tesorería
+CootadIngresosPresupuesto.lean,179,cootad,15,sí,no,1.0,223 225 226 227,225,sí,no incluyéndose por consiguiente las tasas que recauden las empresas de los gobiernos autónomos descentralizados
+CootadIngresosPresupuesto.lean,181,cootad,5,sí,no,1.0,223 225 226 227,226,sí,capítulo ii transferencias y aportes
+CootadIngresosPresupuesto.lean,181,cootad,5,sí,no,1.0,223 225 226 227,226,sí,capítulo iii venta de activos
+CootadIngresosPresupuesto.lean,182,cootad,6,sí,no,1.0,223 225 226 227,227,sí,capítulo i internos capítulo ii externos
+CootadIngresosPresupuesto.lean,211,cootad,21,sí,no,1.0,237 238,238,sí,el cálculo definitivo de ingresos será presentado en el mismo plazo del artículo anterior por el ejecutivo en la asamble
+CootadIngresosPresupuesto.lean,219,cootad,19,sí,no,1.0,241 242,241,sí,antes de su presentación al órgano legislativo correspondiente y emitirá mediante resolución su conformidad con las prio
+CootadIngresosPresupuesto.lean,221,cootad,10,sí,no,1.0,241 242,241,sí,la resolución de dicho organismo se adjuntará a la documentación
+CootadIngresosPresupuesto.lean,232,cootad,26,sí,no,1.0,253,253,sí,los fondos de terceros no podrán servir para cubrir egresos que no sean los que correspondan a las entregas que deben ha
+CootadIngresosPresupuesto.lean,241,cootad,10,sí,no,1.0,253,253,sí,y el tesorero que lo hiciere con o sin orden
+CootadIngresosPresupuesto.lean,253,cootad,30,sí,no,1.0,264,264,sí,legalmente recibidos antes del cierre del ejercicio financiero conservarán su validez en el próximo año presupuestario d
+CootadIngresosPresupuesto.lean,260,cootad,14,sí,no,1.0,254,254,sí,no se podrá efectuar ningún egreso sino con cargo al presupuesto del ejercicio vigente
+CootadIngresosPresupuesto.lean,281,cootad,16,sí,no,1.0,255,255,sí,sólo podrá ser reformado por alguno de los siguientes medios traspasos suplementos y reducciones de créditos
+CootadIngresosPresupuesto.lean,285,cootad,17,sí,no,1.0,258,258,sí,deberá informar al legislativo correspondiente en la sesión más próxima acerca de los traspasos que hubiere autorizado
+CootadIngresosPresupuesto.lean,290,cootad,14,sí,no,1.0,261,261,sí,los ingresos efectivos tienden a ser inferiores a las cantidades asignadas en el presupuesto
+CootadIngresosPresupuesto.lean,291,cootad,23,sí,no,1.0,261,261,sí,a petición del ejecutivo y previo informe de la persona responsable de la unidad financiera resolverá la reducción de la
+CootadIngresosPresupuesto.lean,312,cootad,21,sí,no,1.0,271,271,sí,facultad del gerente de la empresa autorizar los traspasos suplementos y reducciones de créditos de las partidas de un m
+CootadIngresosPresupuesto.lean,314,cootad,10,sí,no,1.0,271,271,sí,requerirán además del informe favorable del directorio de la empresa
+CootadIngresosPresupuesto.lean,323,cootad,29,sí,no,1.0,272,272,sí,los excedentes correspondientes a los gobiernos autónomos descentralizados que no fueren invertidos ni reinvertidos se c
+CootadOrganizacion.lean,42,cootad,15,sí,no,1.0,7 8,7,sí,la capacidad para dictar normas de carácter general a través de ordenanzas acuerdos y resoluciones
+CootadOrganizacion.lean,44,cootad,7,sí,no,1.0,7 8,8,sí,tienen capacidad para dictar acuerdos y resoluciones
+CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,18,sí,la creación de provincias se realizará mediante ley
+CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,21,sí,la creación de cantones se realizará mediante ley
+CootadOrganizacion.lean,72,cootad,9,sí,no,1.0,18 21 25,25,sí,la creación o modificación de parroquias rurales mediante ordenanza
+CootadOrganizacion.lean,78,cootad,28,sí,no,1.0,18 21 25,18,sí,contendrá la descripción del territorio que comprende la provincia sus límites la designación de la capital provincial y
+CootadOrganizacion.lean,91,cootad,14,sí,no,1.0,18 21,18,sí,presentado por iniciativa del presidente de la república en ejercicio de su atribución privativa
+CootadOrganizacion.lean,93,cootad,11,sí,no,1.0,18 21,21,sí,el proyecto será presentado por iniciativa del presidente de la república
+CootadOrganizacion.lean,101,cootad,10,sí,no,1.0,13,13,sí,su inobservancia acarreará la nulidad absoluta del acto normativo correspondiente
+CootadOrganizacion.lean,121,cootad,18,sí,no,1.0,37 43 56 66 86,37 50 70 90,sí,el ejecutivo tendrá voto dirimente en caso de empate en las votaciones del órgano legislativo y de fiscalización
+CootadOrganizacion.lean,123,cootad,11,sí,no,1.0,37 43 56 66 86,56,sí,por el alcalde o alcaldesa que lo presidirá con voto dirimente
+CootadOrganizacion.lean,124,cootad,10,sí,no,1.0,37 43 56 66 86,86,sí,el alcalde o alcaldesa metropolitana lo presidirá con voto dirimente
+CootadOrganizacion.lean,134,cootad,40,sí,no,1.0,43 44 45,43,sí,por el prefecto o prefecta quien lo presidirá con voto dirimente el viceprefecto o viceprefecta por alcaldes o alcaldesa
+CootadOrganizacion.lean,138,cootad,9,sí,no,1.0,43 44 45,44,sí,cada cantón tendrá un representante en el consejo provincial
+CootadOrganizacion.lean,156,cootad,12,sí,no,1.0,66,66,sí,de entre los cuales el más votado lo presidirá con voto dirimente
+CootadOrganizacion.lean,168,cootad,11,sí,no,1.0,99,99,sí,estos niveles de gobierno dejarán de existir en la circunscripción correspondiente
+CootadOrganizacion.lean,176,cootad,23,sí,no,1.0,57 103,103,sí,la propiedad imprescriptible de sus tierras comunitarias que serán inalienables inembargables e indivisibles y que estar
+CootadOrganizacion.lean,187,cootad,7,sí,no,1.0,103,103,sí,exentas del pago de tasas e impuestos
+CootadPatrimonio.lean,19,cootad,32,sí,no,1.0,415,415,sí,los bienes se dividen en bienes del dominio privado y bienes del dominio público estos últimos se subdividen a su vez en
+CootadPatrimonio.lean,41,cootad,12,sí,no,1.0,417 418 419,417,sí,las calles avenidas puentes pasajes y demás vías de comunicación y circulación
+CootadPatrimonio.lean,42,cootad,7,sí,no,1.0,417 418 419,417,sí,siempre que no sean de propiedad privada
+CootadPatrimonio.lean,44,cootad,14,sí,no,1.0,417 418 419,417,sí,siempre y cuando hayan sido parte del porcentaje que obligatoriamente deben dejar los urbanizadores
+CootadPatrimonio.lean,45,cootad,11,sí,no,1.0,417 418 419,418,sí,los edificios destinados a la administración de los gobiernos autónomos descentralizados
+CootadPatrimonio.lean,47,cootad,6,sí,no,1.0,417 418 419,418,sí,tales como cementerios y casas comunales
+CootadPatrimonio.lean,48,cootad,20,sí,no,1.0,417 418 419,419,sí,los bienes del activo de las empresas de los gobiernos autónomos descentralizados que no prestan los servicios de su com
+CootadPatrimonio.lean,49,cootad,10,sí,no,1.0,417 418 419,419,sí,los bienes mostrencos situados dentro de las respectivas circunscripciones territoriales
+CootadPatrimonio.lean,74,cootad,30,sí,no,1.0,416,416,sí,los bienes de dominio público son inalienables inembargables e imprescriptibles en consecuencia no tendrán valor alguno
+CootadPatrimonio.lean,77,cootad,19,sí,no,1.0,416,416,sí,podrán ser entregados como aporte de capital del gobierno autónomo descentralizado para la constitución de empresas públ
+CootadPatrimonio.lean,78,cootad,10,sí,no,1.0,416,416,sí,siempre que el objetivo sea la prestación de servicios públicos
+CootadPatrimonio.lean,92,cootad,12,sí,no,1.0,417 418,417,sí,no figurarán contablemente en el activo del balance del gobierno autónomo descentralizado
+CootadPatrimonio.lean,94,cootad,15,sí,no,1.0,417 418,418,sí,en cuanto tengan precio o sean susceptibles de avalúo figurarán en el activo del balance
+CootadPatrimonio.lean,103,cootad,19,sí,no,1.0,426,426,sí,todos los bienes valorizados del dominio privado y de los afectados al servicio público que sean susceptibles de valoriz
+CootadPatrimonio.lean,114,cootad,8,sí,no,1.0,426,426,sí,los catastros de estos bienes se actualizarán anualmente
+CootadPatrimonio.lean,122,cootad,39,sí,no,1.0,432,432,sí,excepcionalmente y siempre que sea para uso público se podrá ejecutar previo informe favorable de la autoridad ambiental
+CootadPatrimonio.lean,125,cootad,18,sí,no,1.0,432,432,sí,sin estrechar su cauce o dificultar el curso de las aguas o causar daño a las propiedades vecinas
+CootadPatrimonio.lean,138,cootad,6,sí,no,1.0,432,432,sí,serán destruidas a costa del infractor
+CootadPatrimonio.lean,157,cootad,23,sí,no,1.0,438,438,sí,se observarán las mismas solemnidades que para la venta de bienes inmuebles en lo que fueren aplicables a excepción del
+CootadPatrimonio.lean,165,cootad,33,sí,no,1.0,439,439,sí,será permitida la permuta de bienes del dominio privado a cuando con una operación de esta clase el patrimonio del gobie
+CootadPatrimonio.lean,167,cootad,20,sí,no,1.0,439,439,sí,b cuando deba tomarse todo o parte del inmueble ajeno para aumentar las áreas de predios destinados a servicios públicos
+CootadPatrimonio.lean,169,cootad,19,sí,no,1.0,439,439,sí,para proyectos de interés social y que deberán estar contemplados en el plan de uso y gestión de suelo
+CootadPatrimonio.lean,181,cootad,29,sí,no,1.0,440,440,sí,solo se procederá a la hipoteca de los bienes del dominio privado cuando sea necesario garantizar obligaciones propias d
+CootadPatrimonio.lean,189,cootad,22,sí,no,1.0,446,446,sí,el precio de venta de los terrenos comprenderá únicamente el valor de las expropiaciones y de las obras básicas de mejor
+CootadPatrimonio.lean,197,cootad,26,sí,no,1.0,447,447,sí,mediante acto debidamente motivado en el que constará en forma obligatoria la individualización del bien o bienes requer
+CootadPatrimonio.lean,200,cootad,17,sí,no,1.0,447,447,sí,el certificado del registrador de la propiedad el informe de valoración del bien y la certificación presupuestaria
+CootadPatrimonio.lean,217,cootad,24,sí,no,1.0,447,447,sí,si el gobierno parroquial requiriera la expropiación de bienes inmuebles solicitará documentadamente la declaratoria de
+CootadPatrimonio.lean,224,cootad,22,sí,no,1.0,456,456,sí,a partir de la notificación de la declaratoria no se generarán sobre el bien impuestos tasas derechos o cualquier otra p
+CootadPatrimonio.lean,233,cootad,12,sí,no,1.0,594 595,595,sí,podrá expropiar inmuebles comprendidos en los casos previstos en el artículo precedente
+CootadPatrimonio.lean,234,cootad,23,sí,no,1.0,594 595,595,sí,siempre que el solicitante justifique la necesidad y el interés social del programa así como su capacidad económica o de
+CootadPatrimonio.lean,236,cootad,7,sí,no,1.0,594 595,595,sí,consigne el valor del inmueble a expropiarse
+CootadPatrimonio.lean,258,cootad,23,sí,no,1.0,473,473,sí,y no se podrá realizar la partición sino con informe favorable del respectivo concejo si de hecho se realiza la partició
+CootadPatrimonio.lean,260,cootad,11,sí,no,1.0,473,473,sí,la autorización respectiva sin la cual no podrá realizarse la partición
+CootadSistemaCompetencias.lean,19,cootad,31,sí,no,1.0,107,107,sí,los talentos humanos y recursos financieros materiales y tecnológicos correspondientes los cuales en ningún caso podrán
+CootadSistemaCompetencias.lean,33,cootad,8,sí,no,1.0,109,109,sí,se clasifican en sectores privativos estratégicos y comunes
+CootadSistemaCompetencias.lean,41,cootad,30,sí,no,1.0,110 111,110,sí,son sectores privativos la defensa nacional protección interna y orden público las relaciones internacionales las políti
+CootadSistemaCompetencias.lean,44,cootad,43,sí,no,1.0,110 111,111,sí,son sectores estratégicos la generación de energía en todas sus formas las telecomunicaciones los recursos naturales no
+CootadSistemaCompetencias.lean,67,cootad,9,sí,no,1.0,112,112,sí,son todos los demás sectores de responsabilidad del estado
+CootadSistemaCompetencias.lean,78,cootad,14,sí,no,1.0,110 111,110,sí,todas las competencias y facultades corresponden exclusivamente al gobierno central y no son descentralizables
+CootadSistemaCompetencias.lean,80,cootad,17,sí,no,1.0,110 111,111,sí,el ejercicio de las restantes facultades y competencias podrá ser concurrente en los distintos niveles de gobierno
+CootadSistemaCompetencias.lean,85,cootad,22,sí,no,1.0,110 111,111,sí,la facultad de rectoría y la definición del modelo de gestión de cada sector estratégico corresponden de manera exclusiv
+CootadSistemaCompetencias.lean,101,cootad,36,sí,no,1.0,149,149,sí,son competencias adicionales aquellas que son parte de los sectores o materias comunes y que al no estar asignadas expre
+CootadSistemaCompetencias.lean,108,cootad,38,sí,no,1.0,150,150,sí,son competencias residuales aquellas que no están asignadas en la constitución o en la ley a favor de los gobiernos autó
+CootadSistemaCompetencias.lean,130,cootad,7,sí,no,1.0,122,122,sí,de una terna presentada por su presidente
+CootadSistemaCompetencias.lean,141,cootad,28,sí,no,1.0,130,130,sí,a los gobiernos autónomos descentralizados municipales les corresponde de forma exclusiva planificar regular y controlar
+CootadSistemaCompetencias.lean,144,cootad,10,sí,no,1.0,130,130,sí,y el cantonal en tanto no lo asuman los municipios
+CootadSistemaCompetencias.lean,163,cootad,9,sí,no,1.0,133,133,sí,está asignada constitucionalmente a los gobiernos autónomos descentralizados provinciales
+CootadSistemaCompetencias.lean,165,cootad,8,sí,no,1.0,133,133,sí,la mancomunidad que deberá conformarse para el efecto
+CootadSistemaCompetencias.lean,166,cootad,17,sí,no,1.0,133,133,sí,cuando se trate de sistemas de riego binacionales la responsabilidad de esta competencia será del gobierno central
+CootadSistemaCompetencias.lean,179,cootad,13,sí,no,1.0,133,133,sí,el servicio de riego será prestado únicamente por personas jurídicas estatales o comunitarias
+CootadSistemaCompetencias.lean,191,cootad,22,sí,no,1.0,136,136,sí,en los cantones en los que el gobierno autónomo descentralizado municipal no se haya calificado esta facultad le corresp
+CootadSistemaCompetencias.lean,193,cootad,21,sí,no,1.0,136,136,sí,en el caso de proyectos de carácter estratégico la emisión de la licencia ambiental será responsabilidad de la autoridad
+CootadSistemaCompetencias.lean,200,cootad,37,sí,no,1.0,136,136,sí,cuando un municipio ejecute por administración directa obras que requieran de licencia ambiental no podrá ejercer como e
+CootadSistemaCompetencias.lean,219,cootad,7,sí,no,1.0,141,141,sí,establecerán y recaudarán la regalía que corresponda
+CootadSistemaCompetencias.lean,220,cootad,17,sí,no,1.0,141,141,sí,deberán autorizar el acceso sin costo al aprovechamiento de los materiales pétreos necesarios para la obra pública
+CootadSistemaCompetencias.lean,232,cootad,25,sí,no,1.0,155,155,sí,dentro de los plazos determinados en la constitución este código y por el consejo nacional de competencias serán sancion
+CootadSistemaCompetencias.lean,235,cootad,19,sí,no,1.0,155,155,sí,será motivo de enjuiciamiento político por parte de la función legislativa si se tratase de autoridades sometidas a fisc
+CootadSistemaCompetencias.lean,248,cootad,23,sí,no,1.0,162,162,sí,le fijará un plazo determinado si esta exigencia no es atendida oportunamente solicitará a la autoridad nominadora la de
+CootadSistemaCompetencias.lean,265,cootad,20,sí,no,1.0,156,156,sí,el consejo nacional de competencias presentará anualmente a la asamblea nacional un informe sobre el cumplimiento del pr
+CootadSistemaCompetencias.lean,274,cootad,34,sí,no,1.0,161,161,sí,en cualquier momento aún antes del vencimiento del tiempo mediante resolución motivada o por el solo transcurso del tiem
 CootadSuelo.lean,22,cootad,21,sí,no,1.0,475,475,sí,el concejo podrá acordar la suspensión hasta por un año del otorgamiento de autorizaciones de fraccionamiento de terreno
 CootadSuelo.lean,27,cootad,33,sí,no,1.0,476,476,sí,la municipalidad podrá sancionar con una multa equivalente al avalúo del terreno a los responsables excepto cuando el co
 CootadSuelo.lean,36,cootad,35,sí,no,1.0,479,479,sí,en el término de sesenta días contados desde la entrega de tales documentos lo hará la municipalidad el costo más un rec
@@ -3354,6 +3497,41 @@ CootadSuelo.lean,136,cootad,27,sí,no,1.0,596,596,sí,previo al pago del justo p
 CootadSuelo.lean,139,cootad,26,sí,no,1.0,596,596,sí,si quien alega ser el propietario del inmueble que pretende regularizarse lo hubiere lotizado contraviniendo disposicion
 CootadSuelo.lean,148,cootad,43,sí,no,1.0,596,596,sí,los lotes adjudicados quedarán constituidos en patrimonio familiar y no podrán ser enajenados durante un plazo de diez a
 CootadSuelo.lean,157,cootad,20,sí,no,1.0,598,598,sí,los consejos cantonales para la protección de derechos se constituirán con la participación paritaria de representantes
+CootadTributosReglas.lean,23,cootad,16,sí,no,1.0,497,497,sí,será revisado el monto de los impuestos prediales urbano y rural que regirán para el bienio
+CootadTributosReglas.lean,34,cootad,18,sí,no,1.0,499,499,sí,con su valor real el cual no será inferior al valor de la propiedad registrado en el catastro
+CootadTributosReglas.lean,49,cootad,36,sí,no,1.0,501,501,sí,cuando un predio resulte cortado por la línea divisoria de los sectores urbano y rural se considerará incluido a los efe
+CootadTributosReglas.lean,71,cootad,24,sí,no,1.0,506 519,506 519,sí,se podrán dividir los títulos prorrateando el valor del impuesto causado entre todos los copropietarios en relación dire
+CootadTributosReglas.lean,73,cootad,10,sí,no,1.0,506 519,506 519,sí,prorrateando el valor del impuesto causado entre todos los copropietarios
+CootadTributosReglas.lean,85,cootad,15,sí,no,1.0,506 519,506,sí,se dividirá y se aplicará a prorrata del valor de los derechos de cada uno
+CootadTributosReglas.lean,86,cootad,13,sí,no,1.0,506 519,519,sí,el valor de las hipotecas se deducirá a prorrata del valor del predio
+CootadTributosReglas.lean,87,cootad,18,sí,no,1.0,506 519,506,sí,cada dueño tendrá derecho a que se aplique la tarifa del impuesto según el valor de su parte
+CootadTributosReglas.lean,97,cootad,11,sí,no,1.0,519,519,sí,presentada la solicitud la enmienda tendrá efecto el año inmediato siguiente
+CootadTributosReglas.lean,103,cootad,34,sí,no,1.0,511,511,sí,con base en todas las modificaciones operadas en los catastros hasta el 31 de diciembre de cada año determinarán el impu
+CootadTributosReglas.lean,112,cootad,42,sí,no,1.0,516,516,sí,para efectos de cálculo del impuesto del valor de los inmuebles rurales se deducirán los gastos e inversiones realizadas
+CootadTributosReglas.lean,129,cootad,22,sí,no,1.0,524,524,sí,el adjudicatario de un predio rematado responderá por todos los impuestos no satisfechos por los anteriores propietarios
+CootadTributosReglas.lean,138,cootad,8,sí,no,1.0,524,524,sí,que efectuaren las inscripciones sin cumplir este requisito
+CootadTributosReglas.lean,139,cootad,8,sí,no,1.0,524,524,sí,serán responsables solidarios con el deudor del tributo
+CootadTributosReglas.lean,146,cootad,20,sí,no,1.0,528,528,sí,en la parte en que las adjudicaciones excedan de la cuota a la que cada condómino o socio tiene derecho
+CootadTributosReglas.lean,166,cootad,26,sí,no,1.0,529,529,sí,no habrá lugar a la devolución del impuesto que se haya pagado en los casos de reforma nulidad resolución o rescisión de
+CootadTributosReglas.lean,168,cootad,28,sí,no,1.0,529,529,sí,los casos en que la nulidad fuere declarada por causas que no pudieron ser previstas por las partes y en el caso de nuli
+CootadTributosReglas.lean,170,cootad,5,sí,no,1.0,529,529,sí,se tomará como pago indebido
+CootadTributosReglas.lean,178,cootad,29,sí,no,1.0,529,529,sí,la reforma de los actos o contratos causará derechos de alcabala solamente cuando hubiere aumento de la cuantía más alta
+CootadTributosReglas.lean,189,cootad,23,sí,no,1.0,531,531,sí,la obligación tributaria se causará únicamente en proporción al beneficio que corresponda a la parte o partes que no goz
+CootadTributosReglas.lean,195,cootad,16,sí,no,1.0,531,531,sí,salvo estipulación específica se presumirá que el beneficio es mutuo y proporcional a la respectiva cuantía
+CootadTributosReglas.lean,202,cootad,21,sí,no,1.0,538,538,sí,aún cuando la propiedad del vehículo hubiere pasado a otro dueño quién será responsable si el anterior no lo hubiere pag
+CootadTributosReglas.lean,219,cootad,8,sí,no,1.0,541,541,sí,de los miembros del cuerpo diplomático y consular
+CootadTributosReglas.lean,220,cootad,8,sí,no,1.0,541,541,sí,de organismos internacionales aplicando el principio de reciprocidad
+CootadTributosReglas.lean,221,cootad,5,sí,no,1.0,541,541,sí,de la cruz roja ecuatoriana
+CootadTributosReglas.lean,221,cootad,5,sí,no,1.0,541,541,sí,de los cuerpos de bomberos
+CootadTributosReglas.lean,221,cootad,8,sí,no,1.0,541,541,sí,los vehículos en tránsito no deberán el impuesto
+CootadTributosReglas.lean,223,cootad,8,sí,no,1.0,541,541,sí,según lo establecido por la ley sobre discapacidades
+CootadTributosReglas.lean,246,cootad,21,sí,no,1.0,5 547,547,sí,domiciliadas o con establecimiento en la respectiva jurisdicción municipal o metropolitana que ejerzan permanentemente a
+CootadTributosReglas.lean,259,cootad,18,sí,no,1.0,550,550,sí,estarán exentos del impuesto únicamente los artesanos calificados como tales por la junta nacional de defensa del artesa
+CootadTributosReglas.lean,273,cootad,24,sí,no,1.0,558,558,sí,le sea reintegrado el valor correspondiente no habrá lugar al ejercicio de este derecho si quien pagó el impuesto hubier
+CootadTributosReglas.lean,281,cootad,37,sí,no,1.0,573,573,sí,existe el beneficio a que se refiere el artículo anterior cuando una propiedad resulta colindante con una obra pública o
+CootadTributosReglas.lean,294,cootad,55,sí,no,1.0,587,587,sí,beneficie en forma directa e indudable a propiedades ubicadas fuera de su jurisdicción y si mediare un convenio con el g
+CootadTributosReglas.lean,316,cootad,25,sí,no,1.0,589,589,sí,en ningún caso se incluirán en el costo los gastos generales de administración mantenimiento y depreciación de las obras
+CootadTributosReglas.lean,325,cootad,24,sí,no,1.0,591,591,sí,se incluirán todas las propiedades beneficiadas las exenciones establecidas por el órgano normativo competente serán de
 CreacionCircunscripciones.lean,25,cootad,45,sí,no,1.0,15,15,sí,dos o más provincias con continuidad territorial superficie regional mayor a veinte mil kilómetros cuadrados y un número
 CreacionCircunscripciones.lean,28,cootad,19,sí,no,1.0,15,15,sí,que el territorio de la región a conformarse no supere el veinte por ciento del total del territorio nacional
 CreacionCircunscripciones.lean,51,cootad,26,sí,no,1.0,16,16,sí,se iniciará con las resoluciones adoptadas por los consejos provinciales respectivos con el voto favorable de las dos te
