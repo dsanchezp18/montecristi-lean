@@ -14,9 +14,9 @@ y los números del comité de empresa: la junta constituyente, quién puede
 dirigirlo y cuándo se disuelve. La mayoría absoluta es la de
 `Constitucion.mayoriaAbsoluta`; los días se cuentan sobre números de día.
 
-Quedan sin regla que se pueda calcular los Arts. 441, 442, 445, 446, 448, 449,
-450, 451, 456 a 458, 460 a 463 y 466: declaran derechos, fines, funciones y
-trámites sin cifra ni condición que se pueda decidir con números. El Art. 464
+Los Arts. 442, 445, 446, 448, 449 y 462 están en `AsociacionesYEmbargos.lean`.
+Quedan sin regla que se pueda calcular los Arts. 441, 450, 451, 456 a 458,
+460, 461, 463 y 466: declaran derechos, fines, funciones y trámites. El Art. 464
 y el 465 se formalizan juntos (disolución del comité).
 
 Las lecturas que el texto no fija son I-201 a I-208 en
