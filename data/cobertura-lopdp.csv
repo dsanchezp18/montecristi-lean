@@ -11,10 +11,10 @@ articulo,estado,archivo,nota
 10,sin_regla,,principios
 11,sin_regla,,normativa especializada
 12,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,informar en 30 días o en la primera comunicación (I-1807)
-13,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,acceso: plazo de quince días (I-1806)
-14,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,rectificación: plazo de quince días (I-1806)
-15,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,eliminación: plazo de quince días (I-1806)
-16,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,oposición: plazo de quince días (I-1806)
+13,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"acceso: plazo de quince días (I-1806, I-1811)"
+14,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"rectificación: plazo de quince días (I-1806, I-1811)"
+15,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"eliminación: plazo de quince días (I-1806, I-1811)"
+16,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"oposición: plazo de quince días (I-1806, I-1811)"
 17,pendiente,,derecho a la portabilidad
 18,pendiente,,excepciones a los derechos
 19,pendiente,,derecho a la suspensión del tratamiento
@@ -41,10 +41,10 @@ articulo,estado,archivo,nota
 40,pendiente,,"análisis de riesgo, amenazas y vulnerabilidades"
 41,pendiente,,determinación de medidas de seguridad aplicables
 42,pendiente,,cuándo es obligatoria la evaluación de impacto
-43,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"términos de cinco y dos días para avisar una vulneración (I-1806, I-1810)"
+43,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"términos de cinco y dos días para avisar una vulneración (I-1806, I-1810, I-1811)"
 44,pendiente,,acceso a datos personales para atención a emergencias e incidentes informáticos
 45,pendiente,,garantía del secreto de las comunicaciones y seguridad de datos personales
-46,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,término de tres días para avisar al titular y sus tres excepciones (I-1806)
+46,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"término de tres días para avisar al titular y sus tres excepciones (I-1806, I-1811)"
 47,pendiente,,obligaciones del responsable y encargado del tratamiento de datos personales
 48,pendiente,,cuándo es obligatorio el delegado
 49,pendiente,,funciones del delegado de protección de datos personales

@@ -15,9 +15,10 @@ La ley distingue el plazo del término. El modelo cuenta el plazo en días de ca
 término en días hábiles con las funciones del COGEP (`COGEP.enPlazo`, `COGEP.enTermino`), que
 hacen esa distinción (I-1806). La Disposición General Primera remite al Código Orgánico
 Administrativo para el procedimiento, que empieza a contar el día hábil siguiente. Aquí los
-días se cuentan desde el día siguiente a la solicitud o a la constancia, sea hábil o no.
+días se cuentan desde el día siguiente a la solicitud o a la constancia, sea hábil o no. Lo que se
+hace el mismo día también llega a tiempo (I-1811).
 
-Las lecturas que el texto no fija son I-1806, I-1807, I-1809 e I-1810 en `docs/interpretaciones.md`.
+Las lecturas que el texto no fija son I-1806, I-1807 e I-1809 a I-1811 en `docs/interpretaciones.md`.
 -/
 
 namespace LeyesEcuador.LOPDP
@@ -45,19 +46,34 @@ def plazoDelDerecho : Derecho → Nat
 /-- Los cuatro derechos tienen el mismo plazo. -/
 theorem mismo_plazo (d : Derecho) : plazoDelDerecho d = 15 := by cases d <;> rfl
 
-/-- La respuesta del día `respuesta` a una solicitud del día `solicitud` llega a tiempo. -/
+/-- La respuesta del día `respuesta` a una solicitud del día `solicitud` llega a tiempo.
+`COGEP.enPlazo` empieza al día siguiente; responder el mismo día también es a tiempo (I-1811). -/
 def atendidoATiempo (d : Derecho) (solicitud respuesta : Nat) : Bool :=
-  enPlazo (plazoDelDerecho d) solicitud respuesta
+  respuesta == solicitud || enPlazo (plazoDelDerecho d) solicitud respuesta
+
+/-- A tiempo es desde el día de la solicitud hasta quince días después. -/
+theorem atendidoATiempo_iff (d : Derecho) (s r : Nat) :
+    atendidoATiempo d s r = true ↔ s ≤ r ∧ r ≤ s + 15 := by
+  simp only [atendidoATiempo, enPlazo, mismo_plazo, Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true,
+    decide_eq_true_eq]
+  omega
+
+example : atendidoATiempo .acceso 3 3 = true := rfl
+example : atendidoATiempo .acceso 3 2 = false := rfl
 
 example : atendidoATiempo .eliminacion 0 15 = true := rfl
 example : atendidoATiempo .eliminacion 0 16 = false := rfl
 
-/-- Lo que se atiende dentro del plazo de quince días también está dentro de un término de
-quince días hábiles: leerlo como término nunca acorta el tiempo que tiene el responsable, y puede
-alargar la espera del titular. El Art. 62 da otro término, de diez días (I-1809). -/
+/-- Lo que se atiende después del día de la solicitud, pero dentro del plazo de quince días, también
+está dentro de un término de quince días hábiles: leerlo como término nunca acorta el tiempo que
+tiene el responsable, y puede alargar la espera del titular. El Art. 62 da otro término, de diez días (I-1809). -/
 theorem a_tiempo_tambien_en_termino (cal : Calendario) (d : Derecho) {s r : Nat}
-    (h : atendidoATiempo d s r = true) : enTermino cal (plazoDelDerecho d) s r = true :=
-  plazo_dentro_de_termino cal h
+    (hsr : s < r) (h : atendidoATiempo d s r = true) :
+    enTermino cal (plazoDelDerecho d) s r = true := by
+  simp only [atendidoATiempo, Bool.or_eq_true, beq_iff_eq] at h
+  rcases h with h | h
+  · omega
+  · exact plazo_dentro_de_termino cal h
 
 /-! ## Art. 12: cuándo informar al titular -/
 
@@ -115,9 +131,16 @@ def terminoDelAviso : Aviso → Nat
   | .encargadoAResponsable => 2
   | .responsableATitular => 3
 
-/-- El aviso del día `aviso` por una vulneración conocida el día `conocimiento` llega a tiempo. -/
+/-- El aviso del día `aviso` por una vulneración conocida el día `conocimiento` llega a tiempo.
+Avisar el mismo día también es a tiempo, aunque ese día no sea hábil (I-1811). -/
 def avisoATiempo (cal : Calendario) (a : Aviso) (conocimiento aviso : Nat) : Bool :=
-  enTermino cal (terminoDelAviso a) conocimiento aviso
+  aviso == conocimiento || enTermino cal (terminoDelAviso a) conocimiento aviso
+
+/-- Avisar el mismo día en que se conoce la vulneración siempre es a tiempo. -/
+theorem aviso_el_mismo_dia (cal : Calendario) (a : Aviso) (d : Nat) :
+    avisoATiempo cal a d d = true := by simp [avisoATiempo]
+
+example : avisoATiempo (fun _ => true) .responsableATitular 3 2 = false := by decide
 
 /-- Los días hábiles de dos tramos seguidos se suman. -/
 theorem habiles_en_dos_tramos (cal : Calendario) (d m n : Nat) :
@@ -137,12 +160,19 @@ def cadenaATiempo (cal : Calendario) (conoceEncargado avisaEncargado avisaRespon
   avisoATiempo cal .encargadoAResponsable conoceEncargado avisaEncargado &&
     avisoATiempo cal .responsableAAutoridad avisaEncargado avisaResponsable
 
-/-- Si los dos avisos llegan a tiempo, la Autoridad se entera a más tardar a los siete días hábiles
-de que lo supo el encargado: dos más cinco. -/
+/-- Si los dos avisos llegan a tiempo, la Autoridad se entera el mismo día o a más tardar a los siete
+días hábiles de que lo supo el encargado: dos más cinco. -/
 theorem cadena_en_siete_dias (cal : Calendario) {c e r : Nat} (h : cadenaATiempo cal c e r = true) :
-    enTermino cal 7 c r = true := by
-  simp only [cadenaATiempo, avisoATiempo, enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
-  obtain ⟨⟨hce, h₁⟩, her, h₂⟩ := h
+    r = c ∨ enTermino cal 7 c r = true := by
+  simp only [cadenaATiempo, avisoATiempo, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at h
+  obtain ⟨rfl | h₁, rfl | h₂⟩ := h
+  · exact .inl rfl
+  · exact .inr (enTermino_mono_dias cal (by decide) h₂)
+  · exact .inr (enTermino_mono_dias cal (by decide) h₁)
+  right
+  simp only [enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
+  obtain ⟨hce, h₁⟩ := h₁
+  obtain ⟨her, h₂⟩ := h₂
   replace h₁ : habilesTranscurridos cal c (e - 1 - c) < 2 := h₁
   replace h₂ : habilesTranscurridos cal e (r - 1 - e) < 5 := h₂
   refine ⟨by omega, ?_⟩
@@ -163,8 +193,9 @@ example : cadenaATiempo (fun _ => true) 0 2 7 = true ∧
 también cabe en el término para avisar a la Autoridad. -/
 theorem titular_antes_que_autoridad (cal : Calendario) {c a : Nat}
     (h : avisoATiempo cal .responsableATitular c a = true) :
-    avisoATiempo cal .responsableAAutoridad c a = true :=
-  enTermino_mono_dias cal (by decide) h
+    avisoATiempo cal .responsableAAutoridad c a = true := by
+  simp only [avisoATiempo, Bool.or_eq_true, beq_iff_eq] at *
+  exact h.imp_right (enTermino_mono_dias cal (by decide))
 
 /-- Si conoce el riesgo después, no: el Art. 43 cuenta desde la constancia de la vulneración (día 0) y
 el Art. 46 desde el conocimiento del riesgo (día 6). -/
@@ -175,6 +206,9 @@ example : avisoATiempo (fun _ => true) .responsableATitular 6 9 = true ∧
 cinco (5) días, deberá ir acompañada de indicación de los motivos de la dilación." -/
 def debeIndicarMotivos (cal : Calendario) (constancia aviso : Nat) : Bool :=
   !avisoATiempo cal .responsableAAutoridad constancia aviso
+
+/-- Quien avisa a la Autoridad el mismo día no tiene ninguna dilación que explicar. -/
+example : debeIndicarMotivos (fun _ => true) 3 3 = false := by decide
 
 /-- Lo que se sabe de una vulneración. Los juicios entran como datos. -/
 structure Vulneracion where

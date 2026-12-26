@@ -8376,23 +8376,23 @@ LopdpAmbito.lean,159,lopdp,9,sí,no,1.0,1 2 3 4 25,2,sí,comerciantes representa
 LopdpAmbito.lean,166,lopdp,16,sí,no,1.0,2,2,sí,nombres y apellidos funciones o puestos desempeñados dirección postal o electrónica y número de teléfono profesional
 LopdpAmbito.lean,173,lopdp,51,sí,no,1.0,2,2,sí,son accesibles al público y susceptibles de tratamiento los datos personales referentes al contacto de profesionales y l
 LopdpAmbito.lean,177,lopdp,30,sí,no,1.0,2,2,sí,en el caso de los servidores públicos además serán de acceso público y susceptibles de tratamiento de datos el histórico
-LopdpPlazos.lean,37,lopdp,10,sí,no,1.0,13 14 15 16,13,sí,deberá ser atendido dentro del plazo de quince 15 días
-LopdpPlazos.lean,38,lopdp,15,sí,no,1.0,13 14 15 16,14,sí,el responsable de tratamiento deberá atender el requerimiento en un plazo de quince 15 días
-LopdpPlazos.lean,39,lopdp,20,sí,no,1.0,13 14 15 16,15,sí,esta obligación la deberá cumplir en el plazo de quince 15 días de recibida la solicitud por parte del titular
-LopdpPlazos.lean,40,lopdp,12,sí,no,1.0,13 14 15 16,16,sí,esta solicitud deberá ser atendida dentro del plazo de quince 15 días
-LopdpPlazos.lean,64,lopdp,51,sí,no,1.0,12,12,sí,cuando los datos personales no se obtuvieren de forma directa del titular o fueren obtenidos de una fuente accesible al
-LopdpPlazos.lean,109,lopdp,18,sí,no,1.0,43 46,43,sí,a más tardar en el término de cinco 5 días después de que haya tenido constancia de ella
-LopdpPlazos.lean,110,lopdp,20,sí,no,1.0,43 46,43,sí,dentro del término de dos 2 días contados a partir de la fecha en la que tenga conocimiento de ella
-LopdpPlazos.lean,111,lopdp,19,sí,no,1.0,43 46,46,sí,dentro del término de tres días contados a partir de la fecha en la que tuvo conocimiento del riesgo
-LopdpPlazos.lean,174,lopdp,31,sí,no,1.0,43,43,sí,si la notificación a la autoridad de protección de datos no tiene lugar en el término de cinco 5 días deberá ir acompaña
-LopdpPlazos.lean,181,lopdp,21,sí,no,1.0,43,43,sí,sea improbable que dicha violación de la seguridad constituya un riesgo para los derechos y las libertades de las person
-LopdpPlazos.lean,184,lopdp,10,sí,no,1.0,46,46,sí,conlleve un riesgo a sus derechos fundamentales y libertades individuales
-LopdpPlazos.lean,186,lopdp,7,sí,no,1.0,46,46,sí,que se pueda demostrar que son efectivas
-LopdpPlazos.lean,189,lopdp,17,sí,no,1.0,46,46,sí,que garanticen que el riesgo para los derechos fundamentales y las libertades individuales del titular no ocurrirá
-LopdpPlazos.lean,192,lopdp,10,sí,no,1.0,46,46,sí,deberá ser calificada por la autoridad de protección de datos
-LopdpPlazos.lean,195,lopdp,8,sí,no,1.0,46,46,sí,cuando se requiera un esfuerzo desproporcionado para hacerlo
-LopdpPlazos.lean,205,lopdp,17,sí,no,1.0,43 46,46,sí,no se deberá notificar la vulneración de seguridad de datos personales al titular en los siguientes casos
-LopdpPlazos.lean,215,lopdp,10,sí,no,1.0,46,46,sí,deberá realizar una comunicación pública a través de cualquier medio
+LopdpPlazos.lean,38,lopdp,10,sí,no,1.0,13 14 15 16,13,sí,deberá ser atendido dentro del plazo de quince 15 días
+LopdpPlazos.lean,39,lopdp,15,sí,no,1.0,13 14 15 16,14,sí,el responsable de tratamiento deberá atender el requerimiento en un plazo de quince 15 días
+LopdpPlazos.lean,40,lopdp,20,sí,no,1.0,13 14 15 16,15,sí,esta obligación la deberá cumplir en el plazo de quince 15 días de recibida la solicitud por parte del titular
+LopdpPlazos.lean,41,lopdp,12,sí,no,1.0,13 14 15 16,16,sí,esta solicitud deberá ser atendida dentro del plazo de quince 15 días
+LopdpPlazos.lean,80,lopdp,51,sí,no,1.0,12,12,sí,cuando los datos personales no se obtuvieren de forma directa del titular o fueren obtenidos de una fuente accesible al
+LopdpPlazos.lean,125,lopdp,18,sí,no,1.0,43 46,43,sí,a más tardar en el término de cinco 5 días después de que haya tenido constancia de ella
+LopdpPlazos.lean,126,lopdp,20,sí,no,1.0,43 46,43,sí,dentro del término de dos 2 días contados a partir de la fecha en la que tenga conocimiento de ella
+LopdpPlazos.lean,127,lopdp,19,sí,no,1.0,43 46,46,sí,dentro del término de tres días contados a partir de la fecha en la que tuvo conocimiento del riesgo
+LopdpPlazos.lean,205,lopdp,31,sí,no,1.0,43,43,sí,si la notificación a la autoridad de protección de datos no tiene lugar en el término de cinco 5 días deberá ir acompaña
+LopdpPlazos.lean,215,lopdp,21,sí,no,1.0,43,43,sí,sea improbable que dicha violación de la seguridad constituya un riesgo para los derechos y las libertades de las person
+LopdpPlazos.lean,218,lopdp,10,sí,no,1.0,46,46,sí,conlleve un riesgo a sus derechos fundamentales y libertades individuales
+LopdpPlazos.lean,220,lopdp,7,sí,no,1.0,46,46,sí,que se pueda demostrar que son efectivas
+LopdpPlazos.lean,223,lopdp,17,sí,no,1.0,46,46,sí,que garanticen que el riesgo para los derechos fundamentales y las libertades individuales del titular no ocurrirá
+LopdpPlazos.lean,226,lopdp,10,sí,no,1.0,46,46,sí,deberá ser calificada por la autoridad de protección de datos
+LopdpPlazos.lean,229,lopdp,8,sí,no,1.0,46,46,sí,cuando se requiera un esfuerzo desproporcionado para hacerlo
+LopdpPlazos.lean,239,lopdp,17,sí,no,1.0,43 46,46,sí,no se deberá notificar la vulneración de seguridad de datos personales al titular en los siguientes casos
+LopdpPlazos.lean,249,lopdp,10,sí,no,1.0,46,46,sí,deberá realizar una comunicación pública a través de cualquier medio
 LopdpSanciones.lean,30,lopdp,6,sí,no,1.0,71 72 73,71 72,sí,servidores o funcionarios del sector público
 LopdpSanciones.lean,32,lopdp,5,sí,no,1.0,71 72 73,71 72,sí,una entidad de derecho privado
 LopdpSanciones.lean,52,lopdp,18,sí,no,1.0,71 72,71,sí,serán sancionados con una multa de uno 1 a diez 10 salarios básicos unificados del trabajador en general
