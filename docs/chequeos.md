@@ -106,7 +106,8 @@ Los cambios que alcanzan a más de una ley:
   Ejecutivo de la LOEI se cuenta sobre los integrantes y no sobre los votos emitidos (I-2203, I-2303).
 
 La fila I-2710 pedía el 10 % de firmas también sin desacato; ahora aplica la escala del Art. 26 de la LOPC.
-Las correcciones que dependen de una lectura del texto abrieron 23 filas, que siguen abiertas:
+Las correcciones que dependen de una lectura del texto abrieron 23 filas, decididas el
+mismo día a pedido del titular con la lectura que ya usaba el modelo:
 I-1811, I-1927 a I-1929, I-2030, I-2031, I-2230, I-2231, I-2321, I-2322, I-2434, I-2435, I-2541 a I-2543,
 I-2634, I-2824, I-3031, I-3127, I-3128 e I-3228 a I-3230.
 

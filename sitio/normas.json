@@ -324,7 +324,7 @@
     "carpeta": "Contraloria",
     "norma_citas": "locge",
     "prefijos": [
-      "Contraloria"
+      "LOCGE"
     ],
     "total_articulos": null,
     "ledger": "data/cobertura-locge.csv",
