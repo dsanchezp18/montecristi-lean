@@ -68,6 +68,10 @@ example : apelaSegunElTexto true false (usd 900) 0 = false ∧
     apelacionSigue (semanaHabil []) true false (usd 900) 15 0 (some ⟨22, usd 900⟩) = false ∧
     apelacionSigue (semanaHabil []) true false (usd 900) 15 0 none = false := by decide
 
+/-- Consignar el mismo día de la orden mantiene el recurso. -/
+example : apelacionSigue (semanaHabil []) true false (usd 900) 15 0 (some ⟨0, usd 900⟩) = true := by
+  decide
+
 /-- Fuera de la falta de pago, nadie consigna para apelar. -/
 theorem otras_causales_sin_consignar (cal : Calendario) (e : Bool) (a d o : Nat)
     (c : Option Consignacion) :

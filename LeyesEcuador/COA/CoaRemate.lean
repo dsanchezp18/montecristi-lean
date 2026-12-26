@@ -22,7 +22,7 @@ namespace LeyesEcuador.COA
 
 open CodigoTributario (Fecha)
 
-/-! ## Art. 295: cuándo hay venta directa -/
+/-! ## Arts. 295 y 309: cuándo hay venta directa -/
 
 /-- Bien embargado, para escoger el procedimiento. -/
 inductive BienEnVenta where
@@ -41,6 +41,16 @@ def procedeVentaDirecta (remateFracasado : Bool) : BienEnVenta → Bool
   | .semovientes oneroso => oneroso || remateFracasado
   | .fungibleOPerecible => true
   | .otro => remateFracasado
+
+/-- Art. 309: "Si el valor ofrecido al contado no alcanza a cubrir el crédito de la o del
+ejecutante, se procederá a la venta directa." -/
+def ventaDirectaPorOfertaInsuficiente (ofrecidoAlContado credito : Nat) : Bool :=
+  decide (ofrecidoAlContado < credito)
+
+/-- Con un crédito de US$ 50.000, una oferta al contado de US$ 49.999 lleva a la venta directa; una
+de US$ 50.000, no. -/
+example : ventaDirectaPorOfertaInsuficiente (usd 49999) (usd 50000) = true ∧
+    ventaDirectaPorOfertaInsuficiente (usd 50000) (usd 50000) = false := by decide
 
 /-! ## Arts. 301 y 308: aviso y depósito -/
 
@@ -264,10 +274,22 @@ def apelableEnLaCoactiva : ActoDeLaCoactiva → Bool
   | _ => false
 
 /-- Art. 317: del precio se paga a la acreedora lo que se le deba "en concepto del principal de su
-crédito, intereses, indemnizaciones y costas. El sobrante se entregará a la o al deudor". Da lo que
-recibe la administración y lo que vuelve a la persona, como en el COGEP, Art. 412. -/
+crédito, intereses, indemnizaciones y costas". Da lo que recibe la administración y el sobrante,
+como en el COGEP, Art. 412. -/
 def repartoDelRemate (precio principal intereses indemnizaciones costas : Nat) : Nat × Nat :=
   COGEP.repartoDelPrecio precio principal intereses indemnizaciones costas
+
+/-- Art. 317: "El sobrante se entregará a la o al deudor, salvo que el órgano ejecutor haya ordenado
+su retención, a solicitud de otro órgano ejecutor o juzgador." Lo que vuelve a la persona. -/
+def sobranteParaElDeudor (sobrante : Nat) (retencionOrdenada : Bool) : Nat :=
+  if retencionOrdenada then 0 else sobrante
+
+/-- Un bien se remata en US$ 70.000 por una deuda de US$ 50.000. Los US$ 20.000 que sobran vuelven a
+la persona, o se quedan retenidos si otro juzgado los pidió. -/
+example : repartoDelRemate (usd 70000) (usd 45000) (usd 4000) 0 (usd 1000) =
+      (usd 50000, usd 20000) ∧
+    sobranteParaElDeudor (usd 20000) false = usd 20000 ∧
+    sobranteParaElDeudor (usd 20000) true = 0 := by decide
 
 /-! ## Arts. 319 a 321: venta directa y dación en pago -/
 

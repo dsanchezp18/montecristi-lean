@@ -168,7 +168,7 @@ articulo,estado,archivo,nota
 165,sin_regla,,remite a los requisitos del Art. 5 de la LOSEP
 166,formalizado,LeyesEcuador/Educacion/LoeiConcursos.lean,I-2305 e I-2306
 167,formalizado,LeyesEcuador/Educacion/LoeiConcursos.lean,
-168,formalizado,LeyesEcuador/Educacion/LoeiConcursos.lean,título en otra área
+168,formalizado,LeyesEcuador/Educacion/LoeiConcursos.lean LeyesEcuador/Educacion/LoeiEscalafon.lean,título en otra área
 169,formalizado,LeyesEcuador/Educacion/LoeiTraslados.lean,
 170,formalizado,LeyesEcuador/Educacion/LoeiTraslados.lean,I-2308
 171,formalizado,LeyesEcuador/Educacion/LoeiTraslados.lean,I-2309
@@ -216,7 +216,7 @@ articulo,estado,archivo,nota
 213,formalizado,LeyesEcuador/Educacion/LoeiSanciones.lean,I-2318
 214,formalizado,LeyesEcuador/Educacion/LoeiSanciones.lean,violencia sexual en cualquier tiempo
 215,sin_regla,,competencia municipal para sancionar
-216,formalizado,LeyesEcuador/Educacion/LoeiSanciones.lean,visto bueno en cualquier tiempo
+216,formalizado,LeyesEcuador/Educacion/LoeiProteccion.lean LeyesEcuador/Educacion/LoeiSanciones.lean,denuncia inmediata y visto bueno en cualquier tiempo
 217,sin_regla,,deber de informar la corrupción
 218,sin_regla,,remite al COIP
 219,sin_regla,,competencia de las juntas
@@ -227,7 +227,7 @@ articulo,estado,archivo,nota
 224,formalizado,LeyesEcuador/Educacion/LoeiSanciones.lean,remite a la LOSEP
 225,formalizado,LeyesEcuador/Educacion/LoeiSanciones.lean,
 226,sin_regla,,remite al COA
-227,formalizado,LeyesEcuador/Educacion/LoeiGobierno.lean LeyesEcuador/Educacion/LoeiTraslados.lean LeyesEcuador/Educacion/LoeiEscalafon.lean LeyesEcuador/Educacion/LoeiJornadaYJubilacion.lean,el artículo remite al reglamento; se formalizan disposiciones generales que la copia trae a continuación (I-2314 e I-2315)
+227,formalizado,LeyesEcuador/Educacion/LoeiGobierno.lean LeyesEcuador/Educacion/LoeiTraslados.lean LeyesEcuador/Educacion/LoeiEscalafon.lean LeyesEcuador/Educacion/LoeiConcursos.lean LeyesEcuador/Educacion/LoeiJornadaYJubilacion.lean,el artículo remite al reglamento; se formalizan disposiciones generales que la copia trae a continuación (I-2314 e I-2315)
 228,formalizado,LeyesEcuador/Educacion/LoeiNiveles.lean,
 229,sin_regla,,mandato de política pública
 230,sin_regla,,mandato de capacitación

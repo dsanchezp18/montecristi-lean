@@ -148,6 +148,10 @@ def continuaComoArrendatario (cal : Calendario) (fin : FinDelPrincipal) (a : Aut
   decide (fin ≠ .otraCausa) && a.vale && alDia &&
     manifestacion.any (fun dia => enTermino cal 10 notificacion dia)
 
+/-- Quien lo dice el mismo día de la notificación conserva el derecho. -/
+example : continuaComoArrendatario (semanaHabil []) .abandonoVoluntario ⟨true, true, true⟩ true 0
+    (some 0) = true := by decide
+
 /-- Notificado un lunes, puede decirlo hasta el lunes de la tercera semana. -/
 example : continuaComoArrendatario (semanaHabil []) .abandonoVoluntario ⟨true, true, true⟩ true 0
       (some 14) = true ∧

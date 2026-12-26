@@ -52,12 +52,17 @@ theorem notificar_al_tercer_dia_llega_tarde (m : Nat) :
   simp only [Defuncion.inicioDelPlazo, Option.getD]
   omega
 
-/-- Si se notifica dentro de los dos primeros días, sí queda dentro de las 48 horas. -/
-theorem notificar_en_dos_dias_alcanza (m d : Nat) (h : d ≤ 2) :
-    defuncionATiempo ⟨m, none⟩ (m + 24 * d) = true := by
+/-- Hasta las 48 horas exactas, la inscripción está a tiempo. -/
+theorem dentro_de_48_horas_alcanza (m h : Nat) (hh : h ≤ 48) :
+    defuncionATiempo ⟨m, none⟩ (m + h) = true := by
   simp only [defuncionATiempo, decide_eq_true_eq]
   simp only [Defuncion.inicioDelPlazo, Option.getD]
   omega
+
+/-- El segundo día de calendario puede pasar ya de las 48 horas: una muerte a la 1:00 del día 0,
+notificada a las 23:00 del día 2, cumple el Art. 19 y llega tarde para el Art. 68. -/
+example : notificacionATiempo .defuncion 2 = true ∧ defuncionATiempo ⟨1, none⟩ (24 * 2 + 23) = false := by
+  decide
 
 /-! ## Art. 66: documento base -/
 
@@ -90,6 +95,7 @@ inductive Declarante where
   | pareja
   | hijo (edad : Nat)
   | progenitor
+  /-- Pariente que no es hijo ni progenitor. -/
   | pariente (vinculo : Vinculo) (edad : Nat)
   /-- Director de un establecimiento de salud, de asistencia social o penitenciario, jefe militar o
   policial, capitán de nave o conductor de transporte. -/
@@ -101,10 +107,11 @@ inductive Declarante where
 /-- Art. 67: declaran, en su orden, "El o la cónyuge o conviviente sobreviviente", "Los hijos o hijas
 mayores de 18 años", el padre o la madre, "Los parientes hasta el cuarto grado de consanguinidad y
 segundo de afinidad" y "Los demás parientes mayores de 18 años". El numeral 4 no pide edad y el 5
-sí (I-3215). -/
+sí. Un hijo menor de dieciocho no entra en el numeral 2, pero es pariente en primer grado y entra en el
+4 (I-3215, I-3230). -/
 def ordenDelDeclarante : Declarante → Option Nat
   | .pareja => some 1
-  | .hijo e => if esMayorDeEdad e then some 2 else none
+  | .hijo e => if esMayorDeEdad e then some 2 else some 4
   | .progenitor => some 3
   | .pariente v e =>
     if parienteHasta 4 2 v then some 4
@@ -122,11 +129,11 @@ def puedeDeclarar (d : Declarante) (hayObligados cumpleElReglamento : Bool) : Bo
   | .tercero => cumpleElReglamento
   | _ => (ordenDelDeclarante d).isSome
 
-/-- Leído a la letra, una sobrina de diecisiete años puede declarar la muerte de su tío y una hija de
-diecisiete no puede declarar la de su madre. -/
-theorem sobrina_si_hija_no :
+/-- Una sobrina de diecisiete años puede declarar la muerte de su tío, y una hija de diecisiete la de
+su madre: las dos por el numeral 4. A los dieciocho, la hija pasa al numeral 2. -/
+theorem hija_y_sobrina_declaran :
     ordenDelDeclarante (.pariente (.consanguinidad 3) 17) = some 4 ∧
-      ordenDelDeclarante (.hijo 17) = none := by decide
+      ordenDelDeclarante (.hijo 17) = some 4 ∧ ordenDelDeclarante (.hijo 18) = some 2 := by decide
 
 /-- Para inscribir un nacimiento, en cambio, el Art. 32 pide dieciocho años a esos mismos parientes. -/
 theorem nacimiento_pide_edad_a_todos (v : Vinculo) (e : Nat) (h : Bool)

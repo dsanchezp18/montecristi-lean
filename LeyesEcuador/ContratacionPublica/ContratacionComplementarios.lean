@@ -108,7 +108,7 @@ def informeDeContraloriaFavorable (cal : Calendario) (solicitud hoy : Nat)
     (informe : Option (Nat × Bool)) : Bool :=
   let vencio := decide (solicitud < hoy) && !enTermino cal 30 solicitud hoy
   match informe with
-  | some (d, favorable) => if enTermino cal 30 solicitud d || d == solicitud then favorable else vencio
+  | some (d, favorable) => if enTermino cal 30 solicitud d then favorable else vencio
   | none => vencio
 
 set_option maxRecDepth 4000 in

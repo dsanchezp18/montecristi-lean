@@ -33,11 +33,12 @@ inductive SituacionParaCarta where
 en el Ecuador de forma regular al menos por tres años, a la fecha de ingreso de la solicitud", y "Las personas
 reconocidas por el Estado ecuatoriano como refugiadas y apátridas que hayan permanecido en el país al menos por
 dos años". Los tres años son de domicilio regular: cuenta también el tiempo de residencia temporal
-(I-3110). -/
-def tiempoParaCarta (s : SituacionParaCarta) (diasDeDomicilioRegular : Nat) : Bool :=
+(I-3110). Los dos años son de permanencia en el país, aunque empiecen antes del reconocimiento. `dias` cuenta una cosa o la
+otra según la situación. -/
+def tiempoParaCarta (s : SituacionParaCarta) (dias : Nat) : Bool :=
   match s with
-  | .residentePermanente => decide (diasDeAnios 3 ≤ diasDeDomicilioRegular)
-  | .refugiadaOApatrida => decide (diasDeAnios 2 ≤ diasDeDomicilioRegular)
+  | .residentePermanente => decide (diasDeAnios 3 ≤ dias)
+  | .refugiadaOApatrida => decide (diasDeAnios 2 ≤ dias)
   | .otra => false
 
 /-- La persona refugiada o apátrida puede pedirla un año antes. -/
@@ -123,8 +124,8 @@ def cumpleRequisitosDeCarta (s : SolicitudDeCarta) : Bool :=
     s.alDiaConElEstado && (s.entrevista || exenta s .entrevista)
 
 /-- Art. 71 y Art. 72 juntos: tiempo y requisitos. -/
-def puedePedirCarta (s : SolicitudDeCarta) (diasDeDomicilioRegular : Nat) : Bool :=
-  tiempoParaCarta s.situacion diasDeDomicilioRegular && cumpleRequisitosDeCarta s
+def puedePedirCarta (s : SolicitudDeCarta) (dias : Nat) : Bool :=
+  tiempoParaCarta s.situacion dias && cumpleRequisitosDeCarta s
 
 /-- El castellano solo lo exime el estudio superior dictado en castellano: ni la edad ni la discapacidad. -/
 theorem castellano_solo_por_estudios (s : SolicitudDeCarta) (h : s.estudiosSuperioresEnCastellano = false)

@@ -95,7 +95,10 @@ structure RelacionConElAsunto where
   interesPersonal : Bool
   /-- Número 2: negocios con contribuyentes o contratistas del Estado a quienes debe atender. -/
   negociosConQuienAtiende : Bool
+  /-- Número 3: grado más cercano con cualquiera de los interesados o con su representante legal,
+  mandatario o administrador. -/
   consanguinidad : Option Nat
+  /-- Número 3: afinidad con esas mismas personas. -/
   afinidad : Option Nat
   amistadEnemistadOConflicto : Bool
   /-- Número 5: representante, perito o testigo en el mismo procedimiento. -/
@@ -109,9 +112,10 @@ structure RelacionConElAsunto where
 /-- Art. 86: son causas "Tener interés personal o profesional en el asunto"; "Mantener relaciones
 comerciales, societarias o financieras" con contribuyentes o contratistas que deba atender; "Ser
 pariente hasta el cuarto grado de consanguinidad o segundo de afinidad de cualquiera de los
-interesados"; "Tener amistad íntima, enemistad manifiesta, conflicto de intereses o controversia
-pendiente"; "Haber intervenido como representante, perito o testigo en el procedimiento"; y la
-relación laboral o los servicios prestados "en el año inmediato anterior". -/
+interesados, de su representante legal, mandatario o administrador"; "Tener amistad íntima,
+enemistad manifiesta, conflicto de intereses o controversia pendiente"; "Haber intervenido como
+representante, perito o testigo en el procedimiento"; y la relación laboral o los servicios
+prestados "en el año inmediato anterior". -/
 def debeExcusarse (r : RelacionConElAsunto) : Bool :=
   r.interesPersonal || r.negociosConQuienAtiende ||
     COGEP.parienteImpedido r.consanguinidad r.afinidad || r.amistadEnemistadOConflicto ||
@@ -125,6 +129,9 @@ del COGEP, Art. 22. -/
 theorem parentesco_que_impide_juzgar (r : RelacionConElAsunto)
     (h : COGEP.parienteImpedido r.consanguinidad r.afinidad = true) : debeExcusarse r = true := by
   simp [debeExcusarse, h]
+
+/-- El hermano (segundo grado) de quien administra la compañía solicitante tiene que excusarse. -/
+example : debeExcusarse ⟨false, false, some 2, none, false, false, false, none⟩ = true := by decide
 
 example : debeExcusarse ⟨false, false, some 5, none, false, false, false, some 13⟩ = false ∧
     debeExcusarse ⟨false, false, none, none, false, false, false, some 12⟩ = true := by decide

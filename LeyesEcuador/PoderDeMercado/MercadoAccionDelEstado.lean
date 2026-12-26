@@ -138,7 +138,11 @@ def ayudaExceptuada (a : Ayuda) : Bool :=
 públicos, bajo cualquier forma, que falseen o amenacen falsear la competencia, favoreciendo a
 determinados operadores económicos o actividades económicas." Art. 34: las condiciones y el
 procedimiento "no se aplicarán a las ayudas públicas inferiores al monto que establezca la Junta de
-Regulación." El monto es un dato. -/
+Regulación." El monto es un dato.
+
+El segundo inciso del Art. 29 trae una lista de siete casos, a) a g), que también "Serán sujetas a
+evaluación": ayudas a regiones, a proyectos estratégicos, a la producción de alimentos, a la cultura y
+otras. Se lee que la lista ilustra la cláusula general y no la limita (I-3031). -/
 def ayudaSeEvalua (montoDeLaJunta : Nat) (a : Ayuda) : Bool :=
   a.conRecursosPublicos && a.falseaLaCompetencia && a.favoreceADeterminados && !ayudaExceptuada a &&
     decide (montoDeLaJunta ≤ a.monto)
@@ -171,6 +175,10 @@ example :
     ayudaNotificadaEnRegla (semanaHabil []) 100 a 0 (some 21) = true ∧
       ayudaNotificadaEnRegla (semanaHabil []) 100 a 0 (some 22) = false ∧
       ayudaNotificadaEnRegla (semanaHabil []) 100 a 0 none = false := by decide
+
+/-- La ayuda notificada el mismo día en que se otorga está en regla. -/
+example : ayudaNotificadaEnRegla (semanaHabil [])
+    100 ⟨500, true, true, true, false, false, false, false⟩ 0 (some 0) = true := by decide
 
 /-- Art. 31: si la ayuda "no cumple con el fin para el cual se otorgó, o se aplica de manera abusiva
 o es contraria al objeto de esta Ley, mediante informe motivado, instará y promoverá su supresión o

@@ -142,9 +142,16 @@ theorem nulidad_del_auto_no_esta (e : ExcepcionALaCoactiva) :
 
 /-- Art. 328, número 6: "Hallarse en trámite la petición de facilidades para el pago o no estar
 vencido ninguno de los plazos concedidos, ni en mora de alguno de los dividendos
-correspondientes." Es el texto del Art. 212, numeral 7, del Código Tributario. -/
-def excepcionPorFacilidades (enTramite plazoVencido dividendoEnMora : Bool) : Bool :=
-  CodigoTributario.procedeExcepcionDeFacilidades enTramite plazoVencido dividendoEnMora
+correspondientes." La segunda parte supone que las facilidades se concedieron. Es el texto del Art.
+212, numeral 7, del Código Tributario. -/
+def excepcionPorFacilidades (enTramite facilidadesConcedidas plazoVencido dividendoEnMora : Bool) :
+    Bool :=
+  enTramite || (facilidadesConcedidas && !plazoVencido && !dividendoEnMora)
+
+/-- Quien está al día en sus cuotas tiene la excepción; quien nunca pidió facilidades, no. -/
+example : excepcionPorFacilidades false true false false = true ∧
+    excepcionPorFacilidades false true false true = false ∧
+    excepcionPorFacilidades false false false false = false := by decide
 
 /-- Demanda de excepciones que se presenta al ejecutor. -/
 structure DemandaDeExcepciones where
@@ -173,7 +180,7 @@ theorem sin_garantia_sigue_el_cobro (d : DemandaDeExcepciones) (h : d.garantiasR
 artículo no dice desde cuándo ni si son hábiles; aquí son hábiles desde la notificación de la orden
 de pago inmediato (I-2025). -/
 def excepcionesOportunas (cal : COGEP.Calendario) (notificacionDeLaOrden demanda : Nat) : Bool :=
-  decide (demanda = notificacionDeLaOrden) || COGEP.enTermino cal 20 notificacionDeLaOrden demanda
+  COGEP.enTermino cal 20 notificacionDeLaOrden demanda
 
 /-- La orden se notifica un lunes: hay hasta el lunes de cuatro semanas después. -/
 example : excepcionesOportunas (COGEP.semanaHabil []) 0 28 = true ∧

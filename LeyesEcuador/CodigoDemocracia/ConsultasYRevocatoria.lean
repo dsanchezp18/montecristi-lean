@@ -141,7 +141,8 @@ theorem omision_mas_rapida (c v : Nat) (h : consultaPorOmisionATiempo c v = true
 /-- Art. 194: desde la notificación "empezará a correr el plazo de ciento
 ochenta días para tratar la propuesta de iniciativa popular normativa; si no
 lo hiciere, entrará en vigencia la propuesta". Entra en vigencia el día
-siguiente al último del plazo (I-1014). -/
+siguiente al último del plazo (I-1014). `tratada` es si se la trató dentro de los ciento
+ochenta días; tratarla después no cuenta. -/
 def entraEnVigenciaPorOmision (tratada : Bool) (diasDesdeNotificacion : Nat) : Bool :=
   !tratada && 180 < diasDesdeNotificacion
 

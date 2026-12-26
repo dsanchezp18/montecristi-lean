@@ -52,6 +52,10 @@ example : apelacionATiempo (semanaHabil []) 0 28 = true ∧
     apelacionATiempo (semanaHabil []) 0 29 = false ∧
     firmePorNoApelar (semanaHabil []) 0 29 none = true := by decide
 
+/-- Quien apela el mismo día de la notificación impide que el acto quede firme. -/
+example : apelacionATiempo (semanaHabil []) 0 0 = true ∧
+    firmePorNoApelar (semanaHabil []) 0 29 (some 0) = false := by decide
+
 /-- Art. 67: "El plazo máximo para dictar y notificar la resolución será de 60 días calendario." -/
 def apelacionResueltaATiempo (interposicion resolucion : Nat) : Bool :=
   enPlazo 60 interposicion resolucion
@@ -94,6 +98,9 @@ def demandaATiempo (cal : Calendario) (notificacion dia : Nat) : Bool :=
 /-- El término es el mismo que da el COGEP para la acción subjetiva (Art. 306, numeral 1). -/
 theorem igual_que_el_cogep (cal : Calendario) (n d : Nat) :
     demandaATiempo cal n d = COGEP.demandaSubjetivaOportuna cal n d := rfl
+
+/-- Se puede demandar el mismo día de la notificación. -/
+example : demandaATiempo (semanaHabil []) 0 0 = true := by decide
 
 /-- Art. 69: se impugnan los actos "siempre que no se encuentren firmes". Lectura literal: la
 firmeza del Art. 67 cierra también la demanda. -/

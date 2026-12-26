@@ -82,10 +82,18 @@ example : puedePedirRevocatoria ⟨3, 4, false, true, true, true, false, false�
 /-- Artículo innumerado-tras-25-1: "Comprobación de la identidad del proponente y que este en
 ejercicio de los derechos de participación". Artículo innumerado-tras-25-1: "Demostración de no
 encontrarse incurso en alguna de las causales que lo inhabiliten". Artículo innumerado-tras-25-1:
-"La Determinación clara y precisa de los motivos por los cuales se solicita la revocatoria". -/
+"La Determinación clara y precisa de los motivos por los cuales se solicita la revocatoria".
+El Art. 27 agrega que la motivación no puede atacar el ejercicio de las funciones legales. -/
 def solicitudAdmisible (identidadComprobada enEjercicioDeDerechos incursoEnInhabilidad
-    motivosClarosYPrecisos : Bool) : Bool :=
+    motivosClarosYPrecisos cuestionaElCumplimientoDeFunciones : Bool) : Bool :=
   identidadComprobada && enEjercicioDeDerechos && !incursoEnInhabilidad && motivosClarosYPrecisos
+    && !cuestionaElCumplimientoDeFunciones
+
+/-- Art. 27: "La motivación no podrá cuestionar el cumplimiento pleno de las funciones y atribuciones que
+por ley les corresponde a las autoridades". Una motivación clara que reprocha a la autoridad haber
+ejercido sus atribuciones no se admite. -/
+example : solicitudAdmisible true true false true false = true ∧
+    solicitudAdmisible true true false true true = false := by decide
 
 /-- Artículo innumerado-tras-25-1: a la autoridad "se le otorgará siete días de término para
 impugnar en forma documentada la solicitud". -/

@@ -64,6 +64,8 @@ structure AspiranteAAutoridad where
   obrasUltimosCincoAnios : Nat
   /-- Rector o vicerrector en funciones que se postula a la reelección. -/
   enFuncionesYVaAReeleccion : Bool
+  /-- Fue designado docente cuando ya regía la ley de 2010 (R.O.-S. 298, 12-X-2010). -/
+  designadoDocenteDesdeLaLoes2010 : Bool
   accedioPorConcursoOMeritos : Bool
   aniosDocencia : Nat
   /-- Años de docencia o de investigación, sin contar dos veces el mismo año. -/
@@ -93,12 +95,19 @@ educativa universitaria o experiencia equivalente en gestión". Literal e:
 oposición, u otro proceso de selección basado en méritos". Literal f: "Tener
 experiencia en docencia o en investigación por al menos cinco años, tres de
 los cuales deberán haber sido ejercidos en calidad de profesor universitario o
-politécnico titular a tiempo completo". -/
+politécnico titular a tiempo completo".
+
+Art. 211 (Disposición Transitoria Décima Tercera, en la copia después de ese
+artículo): el literal e "continuará siendo aplicable a los docentes que hayan sido
+designados a partir de la vigencia de la Ley Orgánica de Educación Superior de
+2010". A los anteriores no se les pide
+(I-2434). -/
 def requisitosRector (artes : Bool) (a : AspiranteAAutoridad) : Bool :=
   a.goceDeDerechosDeParticipacion &&
     (a.grado == .doctorado || (artes && a.trayectoriaReconocida)) &&
     decide (5 ≤ a.aniosGestion) && produccionParaRector artes a &&
-    a.accedioPorConcursoOMeritos && decide (5 ≤ a.aniosDocenciaOInvestigacion) &&
+    (!a.designadoDocenteDesdeLaLoes2010 || a.accedioPorConcursoOMeritos) &&
+    decide (5 ≤ a.aniosDocenciaOInvestigacion) &&
     decide (3 ≤ a.aniosTitularATiempoCompleto) && a.ejercicioConProbidad
 
 /-- Art. 51: requisitos del vicerrector administrativo. "Tener título
@@ -152,6 +161,7 @@ def rectorJusto : AspiranteAAutoridad where
   obras := 6
   obrasUltimosCincoAnios := 2
   enFuncionesYVaAReeleccion := false
+  designadoDocenteDesdeLaLoes2010 := true
   accedioPorConcursoOMeritos := true
   aniosDocencia := 3
   aniosDocenciaOInvestigacion := 5
@@ -167,6 +177,14 @@ example : requisitosRector false rectorJusto = true ∧
       obrasUltimosCincoAnios := 0, enFuncionesYVaAReeleccion := true } = true ∧
     requisitosRector false { rectorJusto with
       obras := 5, enFuncionesYVaAReeleccion := true } = false := by decide
+
+/-- El docente que no accedió por concurso no puede ser rector si lo designaron
+con la ley de 2010 vigente, y sí puede si es anterior. -/
+example : requisitosRector false { rectorJusto with
+      accedioPorConcursoOMeritos := false } = false ∧
+    requisitosRector false { rectorJusto with
+      accedioPorConcursoOMeritos := false,
+      designadoDocenteDesdeLaLoes2010 := false } = true := by decide
 
 /-- Cumplir para rector no alcanza para decano ni para vicerrector
 administrativo: el rector puede tener tres años de docente y dos de

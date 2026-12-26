@@ -49,7 +49,7 @@ articulo,estado,archivo,nota
 46,sin_regla,,Los órganos colegiados los define cada estatuto
 47,formalizado,LeyesEcuador/EducacionSuperior/LoesCogobierno.lean,
 47.1,formalizado,LeyesEcuador/EducacionSuperior/LoesCogobierno.lean,
-47.2,sin_regla,,Atribuciones del Consejo de Regentes; la terna y la remoción están en los Arts. 53.1 y 64.1
+47.2,sin_regla,,Atribuciones del Consejo de Regentes; la terna y la remoción están en los Arts. 55 y 64.1
 48,formalizado,LeyesEcuador/EducacionSuperior/LoesAutoridades.lean,
 49,formalizado,LeyesEcuador/EducacionSuperior/LoesAutoridades.lean,
 50,sin_regla,,Informe anual del rector; sin fecha ni consecuencia
@@ -91,7 +91,7 @@ articulo,estado,archivo,nota
 84,formalizado,LeyesEcuador/EducacionSuperior/LoesGratuidadYBecas.lean,
 85,sin_regla,,Políticas de evaluación estudiantil que dicta el CES
 86,sin_regla,,Unidad de Bienestar y sus atribuciones; el literal l lo agregó el R.O.-7S. 382 (2-X-2026)
-87,formalizado,LeyesEcuador/EducacionSuperior/LoesGratuidadYBecas.lean,Carrera de Derecho: remite al Código Orgánico de la Función Judicial
+87,formalizado,LeyesEcuador/EducacionSuperior/LoesGratuidadYBecas.lean,Carrera de Derecho: usa la regla del Código Orgánico de la Función Judicial
 88,sin_regla,,A quién se orientan los servicios a la comunidad
 89,formalizado,LeyesEcuador/EducacionSuperior/LoesGratuidadYBecas.lean,
 90,sin_regla,,Aranceles diferenciados: la ley pide procurarlos y no fija escala

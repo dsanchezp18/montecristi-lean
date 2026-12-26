@@ -195,7 +195,7 @@ example : exentaDeMulta true true true false = true ∧ exentaDeMulta false true
 /-- Art. 171: el pago se hace "dentro del plazo de treinta días contados a partir del día siguiente a su notificación". Días de
 calendario; también vale pagar el mismo día de la notificación. -/
 def pagoATiempo (diaDeNotificacion diaDePago : Nat) : Bool :=
-  decide (diaDePago = diaDeNotificacion) || COGEP.enPlazo 30 diaDeNotificacion diaDePago
+  COGEP.enPlazo 30 diaDeNotificacion diaDePago
 
 example : pagoATiempo 0 0 = true ∧ pagoATiempo 0 30 = true ∧ pagoATiempo 0 31 = false := by decide
 

@@ -48,23 +48,27 @@ def severidad : Sancion → Nat
 
 /-- Art. 107: "Son infracciones leves sancionadas con amonestación escrita o pecuniaria". Art. 108: a la
 grave le toca "la sanción de suspensión del cargo, sin goce de remuneración, por el plazo de hasta
-treinta días". Art. 109: a la gravísima "se le impondrá sanción de destitución". -/
-def sancionAdmisible : Falta → Sancion → Bool
+treinta días". Art. 109: a la gravísima "se le impondrá sanción de destitución". Art. 110: en las faltas
+del numeral 7 del Art. 109 el Consejo "podrá imponer, si es del caso, hasta la sanción de destitución", y
+cabe una menor. -/
+def sancionAdmisible (esElNumeral7 : Bool) : Falta → Sancion → Bool
   | .leve, .amonestacionEscrita => true
   | .leve, .pecuniaria => true
   | .grave, .suspension => true
   | .gravisima, .destitucion => true
+  | .gravisima, _ => esElNumeral7
   | _, _ => false
 
-/-- Cada sanción corresponde a una sola clase de falta: por la sanción se sabe la clase. -/
-theorem la_sancion_dice_la_falta (f g : Falta) (s : Sancion) (hf : sancionAdmisible f s = true)
-    (hg : sancionAdmisible g s = true) : f = g := by
+/-- Fuera del numeral 7 del Art. 109, cada sanción corresponde a una sola clase de falta: por la sanción
+se sabe la clase. -/
+theorem la_sancion_dice_la_falta (f g : Falta) (s : Sancion) (hf : sancionAdmisible false f s = true)
+    (hg : sancionAdmisible false g s = true) : f = g := by
   cases f <;> cases g <;> cases s <;> simp_all [sancionAdmisible]
 
 /-- A diferencia de la LOSEP, donde una falta grave puede costar el puesto, aquí la falta grave solo
 suspende. -/
 theorem grave_no_destituye :
-    sancionAdmisible .grave .destitucion = false ∧
+    sancionAdmisible false .grave .destitucion = false ∧
       LOSEP.sancionAdmisible .grave .destitucion true = true := by decide
 
 /-- Art. 105: la multa no puede exceder "del diez por ciento de su remuneración mensual", y la
@@ -112,7 +116,7 @@ def claseTrasReiteracion (f : Falta) (reiterada : Bool) : Falta :=
 
 /-- La reiteración sube un peldaño, no dos: tres faltas leves nunca destituyen por esta vía. -/
 theorem tres_leves_no_destituyen (r : Bool) :
-    sancionAdmisible (claseTrasReiteracion .leve r) .destitucion = false := by cases r <;> rfl
+    sancionAdmisible false (claseTrasReiteracion .leve r) .destitucion = false := by cases r <;> rfl
 
 /-- Art. 109, numeral 3: es gravísima "Haber sido sancionado disciplinariamente con sanción pecuniaria
 por más de tres veces en el lapso de un año". -/
@@ -154,8 +158,8 @@ def ausenciaEsGravisima (casoFortuitoOFuerzaMayor : Bool) : Option Falta :=
 /-- Los dos numerales describen el mismo hecho y le dan dos sanciones: hasta treinta días de suspensión
 o la destitución. -/
 theorem misma_ausencia_dos_sanciones :
-    (ausenciaEsGrave false).map (sancionAdmisible · .suspension) = some true ∧
-      (ausenciaEsGravisima false).map (sancionAdmisible · .destitucion) = some true ∧
+    (ausenciaEsGrave false).map (sancionAdmisible false · .suspension) = some true ∧
+      (ausenciaEsGravisima false).map (sancionAdmisible false · .destitucion) = some true ∧
       ausenciaEsGrave false ≠ ausenciaEsGravisima false := by decide
 
 /-- La sanción que queda: el Art. 76, numeral 5, de la Constitución manda aplicar la menos rigurosa
@@ -216,6 +220,10 @@ el daño, pero "Se exceptúan los casos en que la ley ya realiza la calificació
 Art. 109 el Consejo "podrá imponer, si es del caso, hasta la sanción de destitución." La destitución
 ahí es un techo, no una sanción fija. -/
 def destitucionObligatoria (esElNumeral7 : Bool) : Bool := !esElNumeral7
+
+/-- La destitución es obligatoria justo cuando a la falta gravísima no le cabe una suspensión. -/
+theorem obligatoria_si_no_cabe_otra (n : Bool) :
+    destitucionObligatoria n = !sancionAdmisible n .gravisima .suspension := by cases n <;> rfl
 
 /-- Art. 112.1: "Las sanciones disciplinarias regirán a partir de la notificación de la resolución". Una
 destitución en firme "dará por concluido el plazo de suspensión que esté vigente, incluso si tiene el

@@ -258,6 +258,11 @@ theorem la_objecion_llega_a_tiempo (cal : Calendario) {entrega comunicacion obje
 example : restitucionOportuna (semanaHabil []) 0 21 = true ∧
     restitucionOportuna (semanaHabil []) 0 22 = false := by decide
 
+/-- Devolver la garantía al recibir el inmueble, u objetar la liquidación el día en que llega, es
+hacerlo a tiempo. -/
+example : restitucionOportuna (semanaHabil []) 0 0 = true ∧
+    objecionOportuna (semanaHabil []) 0 0 = true := by decide
+
 /-! ## Art. 28: duración mínima -/
 
 /-- Contratos sin duración mínima, por los numerales del Art. 28. -/

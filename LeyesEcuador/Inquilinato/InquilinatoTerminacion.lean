@@ -38,8 +38,8 @@ inductive Causal where
   | algazaras
   /-- d) Destino ilícito o distinto del convenido. -/
   | destinoIlicitoODistinto
-  /-- e) Daños del inquilino en el edificio. -/
-  | danos
+  /-- e) Daños del inquilino en el edificio, conforme al Art. 7. -/
+  | danos (usoIndebidoONegligente : Bool)
   /-- f) Subarriendo o traspaso. -/
   | subarriendo (autorizadoPorEscrito : Bool)
   /-- g) Obras del inquilino. -/
@@ -57,13 +57,15 @@ subarriendo o traspaso "sin tener autorización escrita para ello"; g) "obras no
 el arrendador"; h) demolición, citada "con tres meses de anticipación por lo menos, a la fecha
 fijada" y "cuando se acompañen los planos aprobados y el permiso de la Municipalidad respectiva
 para iniciar la obra"; i) ocupación por el propietario, "porque es arrendatario y no tiene otro
-inmueble que ocupar". -/
+inmueble que ocupar". Art. 30, letra e): los daños valen "conforme a lo previsto en el Art. 7". Art. 7:
+el arrendatario responde de los "derivados del uso indebido o negligente", suyo o de quienes usan el
+inmueble con su consentimiento. -/
 def causalProcede : Causal → Bool
   | .faltaDePago impagas => decide (2 ≤ impagas)
   | .ruina exigeReparacion => exigeReparacion
   | .algazaras => true
   | .destinoIlicitoODistinto => true
-  | .danos => true
+  | .danos usoIndebidoONegligente => usoIndebidoONegligente
   | .subarriendo autorizado => !autorizado
   | .obras autorizadas => !autorizadas
   | .demolicion citacion fechaFijada planos permiso =>
@@ -73,6 +75,9 @@ def causalProcede : Causal → Bool
 example : causalProcede (.demolicion ⟨2027, 1, 15⟩ ⟨2027, 4, 14⟩ true true) = false ∧
     causalProcede (.demolicion ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ true true) = true ∧
     causalProcede (.ocupacion true true) = false := by decide
+
+/-- El daño que no viene de un uso indebido o negligente no termina el contrato. -/
+example : causalProcede (.danos false) = false ∧ causalProcede (.danos true) = true := by decide
 
 /-- Pensiones que siguen impagas al citarse la demanda. Las que el inquilino depositó ante el
 juez (Art. 53) cuentan como pagadas. -/
@@ -112,11 +117,13 @@ arrendamiento", salvo dos casos. Si el arrendatario no es desahuciado "en el pla
 contado desde la fecha de transferencia de dominio, subsistirá el contrato"; el plazo va "desde
 la fecha de inscripción en el Registro de la Propiedad, hasta el día que se cite la solicitud de
 desahucio al inquilino". Y "Se respetarán los contratos celebrados por escritura pública,
-inscrita en el Registro de la Propiedad del respectivo cantón." -/
+inscrita en el Registro de la Propiedad del respectivo cantón." La citación anterior a la inscripción
+no cuenta: todavía no hay traspaso. -/
 def terminaPorTraspaso (escrituraInscrita : Bool) (inscripcion : Fecha)
     (citacion : Option Fecha) : Bool :=
   !escrituraInscrita &&
-    citacion.any (fun c => c.noDespuesDe (ultimoDiaDelPlazo inscripcion 1))
+    citacion.any (fun c =>
+      inscripcion.noDespuesDe c && c.noDespuesDe (ultimoDiaDelPlazo inscripcion 1))
 
 /-- Art. 31: "el dueño dará al arrendatario un plazo de tres meses para la desocupación". Se
 cuenta desde la citación del desahucio (I-3316). -/
@@ -127,6 +134,10 @@ julio; citado el 11 de abril, el contrato sigue con el nuevo dueño. -/
 example : terminaPorTraspaso false ⟨2027, 3, 10⟩ (some ⟨2027, 4, 10⟩) = true ∧
     desocupacionPorTraspaso ⟨2027, 4, 10⟩ = ⟨2027, 7, 10⟩ ∧
     terminaPorTraspaso false ⟨2027, 3, 10⟩ (some ⟨2027, 4, 11⟩) = false := by decide
+
+/-- Citar dos meses antes de inscribir la venta no termina el contrato; citar el mismo día, sí. -/
+example : terminaPorTraspaso false ⟨2027, 3, 10⟩ (some ⟨2027, 1, 1⟩) = false ∧
+    terminaPorTraspaso false ⟨2027, 3, 10⟩ (some ⟨2027, 3, 10⟩) = true := by decide
 
 /-- El contrato resiste la venta por el solo título que tiene, sin contar con la demora del
 comprador. -/

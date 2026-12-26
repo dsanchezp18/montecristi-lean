@@ -83,7 +83,8 @@ institucional". Sin la constancia del certificado de homologación vigente, la b
 nula."
 
 Art. 179: "En ningún caso se impondrá la sanción pecuniaria ni se iniciará procedimiento coactivo" sin
-verificar que la persona fue notificada "y haya tenido la posibilidad de presentar su impugnación". -/
+verificar que la persona fue notificada "y haya tenido la posibilidad de presentar su impugnación". Aquí
+se comprueban solo la notificación y la homologación; el término para impugnar, en `hayTituloDeCredito`. -/
 def puedeCobrarse (c : Citacion) : Bool := c.notificacionEfectiva && c.constanciaDeHomologacion
 
 /-- Art. 179B: "No se aplicará rebaja de puntos en la licencia en los casos de infracciones de tránsito
@@ -110,18 +111,28 @@ que se realizó efectivamente la notificación". Son días hábiles. -/
 def impugnacionATiempo (cal : Calendario) (notificacion impugnacion : Nat) : Bool :=
   enTermino cal 3 notificacion impugnacion
 
+/-- Vale impugnar el mismo día de la notificación (I-601). -/
+example : impugnacionATiempo (fun _ => true) 10 10 = true ∧ impugnacionATiempo (fun _ => true) 10 13 = true ∧
+    impugnacionATiempo (fun _ => true) 10 14 = false := by decide
+
 /-- Impugnar dentro de tres días de calendario siempre está a tiempo. -/
 theorem impugnar_en_tres_dias (cal : Calendario) (n i : Nat) (h : enPlazo 3 n i = true) :
     impugnacionATiempo cal n i = true := COGEP.plazo_dentro_de_termino cal h
 
 /-- Art. 179A: "La boleta de citación no impugnada o el acta de juzgamiento" es título de crédito contra el
-conductor o el propietario. Con el inciso nuevo del Art. 179 hace falta además la notificación. -/
-def hayTituloDeCredito (c : Citacion) (impugnada actaDeJuzgamiento : Bool) : Bool :=
-  puedeCobrarse c && (!impugnada || actaDeJuzgamiento)
+conductor o el propietario. Con el inciso nuevo del Art. 179 hace falta además la notificación, "y haya tenido
+la posibilidad de presentar su impugnación": sin acta, la boleta se cobra cuando ya vencieron los tres días
+del Art. 179B. -/
+def hayTituloDeCredito (c : Citacion) (impugnada terminoParaImpugnarVencido actaDeJuzgamiento : Bool) : Bool :=
+  puedeCobrarse c && ((!impugnada && terminoParaImpugnarVencido) || actaDeJuzgamiento)
 
 /-- Mientras se resuelve la impugnación no hay nada que cobrar. -/
-theorem impugnada_sin_acta_no_se_cobra (c : Citacion) : hayTituloDeCredito c true false = false := by
+theorem impugnada_sin_acta_no_se_cobra (c : Citacion) (v : Bool) : hayTituloDeCredito c true v false = false := by
   simp [hayTituloDeCredito]
+
+/-- Notificada el día 0, la boleta no impugnada todavía no se cobra el día 3 y sí el día 4. -/
+example : hayTituloDeCredito ⟨true, true, true⟩ false (!impugnacionATiempo (fun _ => true) 0 3) false = false ∧
+    hayTituloDeCredito ⟨true, true, true⟩ false (!impugnacionATiempo (fun _ => true) 0 4) false = true := by decide
 
 /-- Art. 148: donde no haya juzgado de tránsito ni de contravenciones de tránsito, las causas corresponden
 "a los jueces de lo penal de la respectiva jurisdicción." -/
@@ -161,8 +172,10 @@ theorem primero_vence_la_impugnacion (cal : Calendario) (n i : Nat)
 /-- Multa en centavos de una sanción del COIP, que la da en porcentaje del salario básico. -/
 def multaEnCentavos (s : SancionTransito) (sbu : Nat) : Nat := sbu * s.multa / 100
 
-/-- Con el salario básico de US$ 482, el exceso de velocidad cuesta US$ 482, o US$ 241 con pronto pago. -/
+/-- Con el salario básico de US$ 482, el exceso de velocidad cuesta US$ 482, o US$ 241 con pronto pago, que
+puede hacerse el mismo día de la notificación. -/
 example : multaEnCentavos (primeraClase .excesoVelocidad) (usd 482) = usd 482 ∧
+    multaAPagar (fun _ => true) (usd 482) 0 0 false = usd 241 ∧
     multaAPagar (fun _ => true) (usd 482) 0 20 false = usd 241 ∧
     multaAPagar (fun _ => true) (usd 482) 0 21 false = usd 482 := by decide
 

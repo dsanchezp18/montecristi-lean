@@ -122,13 +122,25 @@ def reemplazoSiFalta : JuezDeMateria → Option (List JuezDeMateria)
 example : (reemplazoSiFalta .garantiasPenitenciarias).map (·.contains .trabajo) = some true := by decide
 
 /-- Art. 244: el Consejo "podrá crear juzgados únicos o multicompetentes, preferentemente en cantones o parroquias rurales apartados." Art. 161: si no hay
-juez en la sección, las personas "deben someterse a las juezas o los jueces de la sección más inmediata". -/
-def quienConoce (a : AsuntoJudicial) (hayEspecializado hayMulticompetente : Bool) : Option JuezDeMateria :=
-  if hayEspecializado || hayMulticompetente then some (primeraInstancia a) else none
+juez en la sección, las personas "deben someterse a las juezas o los jueces de la sección más inmediata". Antes de eso se
+busca, entre los `otrosJueces` del lugar, a quien el Código pone como reemplazo (Arts. 230 y 234). -/
+def quienConoce (a : AsuntoJudicial) (hayEspecializado hayMulticompetente : Bool) (otrosJueces : List JuezDeMateria) :
+    Option JuezDeMateria :=
+  if hayEspecializado || hayMulticompetente then some (primeraInstancia a)
+  else (reemplazoSiFalta (primeraInstancia a)).bind (·.find? (otrosJueces.contains ·))
 
-/-- Con un multicompetente en el cantón, la causa se queda ahí. Sin ninguno de los dos, pasa a la sección más cercana. -/
-theorem multicompetente_basta (a : AsuntoJudicial) :
-    quienConoce a false true = quienConoce a true false ∧ quienConoce a false false = none := ⟨rfl, rfl⟩
+/-- Con un multicompetente en el cantón, la causa se queda ahí. Sin especializado, multicompetente ni reemplazo previsto en el
+Código, pasa a la sección más cercana. -/
+theorem multicompetente_basta (a : AsuntoJudicial) (o : List JuezDeMateria) :
+    quienConoce a false true o = quienConoce a true false o ∧
+      (reemplazoSiFalta (primeraInstancia a) = none → quienConoce a false false o = none) :=
+  ⟨rfl, fun h => by simp [quienConoce, h]⟩
+
+/-- Sin juez de adolescentes infractores conoce el de familia, y sin juez penitenciario, cualquiera del lugar. Un juicio
+laboral no se queda con el juez civil. -/
+example : quienConoce .delitoDeAdolescente false false [.civil, .familia] = some .familia ∧
+    quienConoce .regimenSemiabierto false false [.civil] = some .civil ∧
+    quienConoce .conflictoIndividualDeTrabajo false false [.civil] = none := by decide
 
 /-- Art. 159: entre jueces "de igual clase de una misma sección territorial, una jueza o un juez excluye a los demás por la prevención." Art. 160: hay sorteo
 "en aquellos lugares donde haya pluralidad de juzgados". -/

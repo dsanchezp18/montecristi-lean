@@ -130,6 +130,11 @@ theorem autoridades_duran_lo_de_la_constitucion : aniosAutoridades = aniosDirect
 
 /-! ## Art. 10: vocales con pocas bancadas -/
 
+/-- Un puesto sobra si todas las bancadas ya tienen un vocal entre los otros. La lista trae
+las bancadas de los otros vocales. -/
+def esPuestoSobrante (bancadas : Nat) (deLosOtrosVocales : List Nat) : Bool :=
+  decide (bancadas ≤ deLosOtrosVocales.eraseDups.length)
+
 /-- Quién puede ser vocal. `bancada` es la del candidato, si tiene.
 
 Art. 10: "Las y los cuatro vocales serán elegidos de entre asambleístas
@@ -137,8 +142,10 @@ pertenecientes a diferentes bancadas legislativas." Y "En caso de no existir las
 bancadas legislativas suficientes para la designación de los cuatro Vocales antes
 referidos, éstas podrán nominar a cualquier integrante de la Asamblea Nacional, que
 no forme parte de una bancada legislativa ya representada en el Consejo de
-Administración Legislativa". Son suficientes cuando son cuatro o más
-(`puedeLlenarVocales`). -/
+Administración Legislativa, para completar dicho Consejo." Son suficientes cuando son
+cuatro o más (`puedeLlenarVocales`). Con menos, esa exclusión rige solo para los puestos
+que sobran después de que cada bancada tiene su vocal; antes basta que la bancada no
+tenga otro (I-2634). -/
 def puedeSerVocal (bancadas : Nat) (bancada : Option Nat)
     (deLosOtrosVocales delConsejo : List Nat) : Bool :=
   if puedeLlenarVocales bancadas then
@@ -147,7 +154,9 @@ def puedeSerVocal (bancadas : Nat) (bancada : Option Nat)
     | none => false
   else
     match bancada with
-    | some b => !delConsejo.contains b
+    | some b =>
+      if esPuestoSobrante bancadas deLosOtrosVocales then !delConsejo.contains b
+      else !deLosOtrosVocales.contains b
     | none => true
 
 /-- La ley resuelve lo que el Art. 122 de la Constitución deja abierto (I-25): con
@@ -162,10 +171,15 @@ theorem independiente_no_con_cuatro (bancadas : Nat) (h : 4 ≤ bancadas) (o c :
     puedeSerVocal bancadas none o c = false := by
   simp [puedeSerVocal, puedeLlenarVocales, h]
 
-/-- La regla supletoria es más estricta con las bancadas: la de la Presidencia (la
-1 en el ejemplo) puede tener un vocal si hay cuatro bancadas, y no si hay tres. -/
+/-- La bancada de la Presidencia (la 1 en el ejemplo) puede tener un vocal, haya cuatro
+bancadas o tres. -/
 example : puedeSerVocal 4 (some 1) [2] [1, 2] = true ∧
-    puedeSerVocal 3 (some 1) [2] [1, 2] = false := by decide
+    puedeSerVocal 3 (some 1) [2] [1, 2] = true := by decide
+
+/-- Con tres bancadas y un vocal de cada una, el cuarto puesto no puede ir a ninguna de
+ellas. Va a alguien sin bancada. -/
+example : puedeSerVocal 3 (some 1) [1, 2, 3] [1, 2, 3] = false ∧
+    puedeSerVocal 3 none [1, 2, 3] [1, 2, 3] = true := by decide
 
 /-! ## Art. 16: reemplazo -/
 

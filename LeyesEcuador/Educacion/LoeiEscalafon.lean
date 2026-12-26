@@ -1,5 +1,7 @@
+import LeyesEcuador.Educacion.LoeiConcursos
+
 /-!
-# Escalafón docente (LOEI, Arts. 185, 187, 189, 190 y 194 a 199)
+# Escalafón docente (LOEI, Arts. 168, 185, 187, 189, 190 y 194 a 199)
 
 Autor: Daniel Sánchez
 
@@ -128,6 +130,10 @@ structure DocenteEnCarrera where
   tituloDeCuartoNivel : Bool
   maestriaEnElAmbitoEducativo : Bool
   enComisionDeServicios : Bool
+  /-- Su título profesional es en ciencias de la educación. -/
+  tituloEnEducacion : Bool
+  /-- Capacitación en pedagogía, didáctica y profesionalización docente (Art. 168). -/
+  aproboCapacitacionPedagogica : Bool
   deriving Repr, DecidableEq
 
 /-- Los años alcanzan para una ruta. -/
@@ -168,16 +174,27 @@ def tituloParaAscender (c : Categoria) (d : DocenteEnCarrera) : Bool :=
 
 /-- Art. 187: requisitos para ascender a una categoría de F a A. "Los docentes que se encuentren en
 comisión de servicios no podrán participar del proceso de promoción hasta que finalicen dicha
-comisión." -/
+comisión." Art. 168: quien tiene un título ajeno a la educación necesita además la capacitación en
+pedagogía, "caso contrario no podrán ascender de categoría." -/
 def cumpleParaAscender (c : Categoria) (d : DocenteEnCarrera) : Bool :=
-  !d.enComisionDeServicios && tituloParaAscender c d && (rutaDesdeG c d || segundaRuta c d)
+  !d.enComisionDeServicios && tituloParaAscender c d &&
+    puedeAscenderPorSuTitulo (d.tituloEnEducacion || d.licenciadoEnEducacion)
+      d.aproboCapacitacionPedagogica &&
+    (rutaDesdeG c d || segundaRuta c d)
 
 /-- Un docente que ingresó en G con doce años, cursos, evaluación y cuarto nivel cumple para D. -/
-example : cumpleParaAscender .D ⟨true, false, true, 12, true, false, true, true, true, false⟩ = true := by
-  decide
+example : cumpleParaAscender .D
+    ⟨true, false, true, 12, true, false, true, true, true, false, true, false⟩ = true := by decide
 /-- El mismo docente sin título de cuarto nivel no cumple para D. -/
-example : cumpleParaAscender .D ⟨true, false, true, 12, true, false, true, false, false, false⟩ = false :=
-  by decide
+example : cumpleParaAscender .D
+    ⟨true, false, true, 12, true, false, true, false, false, false, true, false⟩ = false := by decide
+
+/-- Un docente con título técnico ajeno a la educación asciende a F solo con la capacitación en
+pedagogía. -/
+example : cumpleParaAscender .F
+      ⟨false, true, false, 12, true, false, true, false, false, false, false, false⟩ = false ∧
+    cumpleParaAscender .F
+      ⟨false, true, false, 12, true, false, true, false, false, false, false, true⟩ = true := by decide
 
 /-- Sin evaluación no hay ascenso por ninguna ruta, aunque se haya aprobado la mentoría. -/
 theorem sin_evaluacion_no_asciende (c : Categoria) (d : DocenteEnCarrera)
@@ -198,11 +215,15 @@ theorem en_comision_no_asciende (c : Categoria) (d : DocenteEnCarrera)
 
 /-- Art. 187: G es "también categoría de ascenso para los docentes de categoría H con ocho años de
 experiencia en el magisterio, que aprueben los cursos de formación requeridos y el proceso de
-evaluación correspondiente." -/
-def asciendeDeHaG (anios : Nat) (aproboCursos aproboEvaluacion : Bool) : Bool :=
-  decide (8 ≤ anios) && aproboCursos && aproboEvaluacion
+evaluación correspondiente." También es un ascenso de categoría, así que rige la condición del Art. 168
+para el profesional de otra disciplina con posgrado en docencia. -/
+def asciendeDeHaG (anios : Nat)
+    (aproboCursos aproboEvaluacion tituloEnEducacion aproboCapacitacionPedagogica : Bool) : Bool :=
+  decide (8 ≤ anios) && aproboCursos && aproboEvaluacion &&
+    puedeAscenderPorSuTitulo tituloEnEducacion aproboCapacitacionPedagogica
 
-example : asciendeDeHaG 7 true true = false ∧ asciendeDeHaG 8 true true = true := by decide
+example : asciendeDeHaG 7 true true true false = false ∧ asciendeDeHaG 8 true true true false = true ∧
+    asciendeDeHaG 8 true true false false = false := by decide
 
 /-- Categoría inmediata superior. -/
 def inmediataSuperior : Categoria → Option Categoria
@@ -220,12 +241,17 @@ def inmediataSuperior : Categoria → Option Categoria
 /-- Art. 227 (Disposición General Trigésima Cuarta, que en la copia sigue a ese artículo): hay ascenso
 cuando el docente "pasa de la escala en que se encuentra ubicado a la inmediata superior", y
 recategorización en "el proceso de cambio de categoría de forma acelerada que se tramita por una sola
-vez en la carrera." -/
+vez en la carrera." Acelerar la carrera es subir: la recategorización lleva a una categoría más alta. -/
 def cambioDeCategoriaValido (desde hasta : Categoria) (recategorizacion yaSeRecategorizo : Bool) : Bool :=
-  if recategorizacion then !yaSeRecategorizo else inmediataSuperior desde == some hasta
+  if recategorizacion then
+    !yaSeRecategorizo && decide (categorias.idxOf desde < categorias.idxOf hasta)
+  else inmediataSuperior desde == some hasta
 
 example : cambioDeCategoriaValido .G .E false false = false := by decide
 example : cambioDeCategoriaValido .G .E true false = true := by decide
+/-- Bajar o quedarse en la misma categoría no es recategorizarse. -/
+example : cambioDeCategoriaValido .A .J true false = false ∧
+    cambioDeCategoriaValido .G .G true false = false := by decide
 
 /-- Un docente con título técnico que está en D no puede pasar a B por ascenso, porque C queda en medio y
 no tiene ruta para él. Le queda la recategorización. -/
@@ -262,6 +288,8 @@ def mesesDeExperienciaDirectivaOMentor : Funcion → Nat
 structure CandidatoAPromocion where
   superaEvaluaciones : Bool
   nivelDelTitulo : Nat
+  /-- El título es de una de las áreas que pide el artículo de esa función. -/
+  tituloEnElAreaExigida : Bool
   apruebaExamenes : Bool
   /-- Programa de formación de mentoría o de directivos, si la función lo pide. -/
   apruebaFormacion : Bool
@@ -280,14 +308,23 @@ def pideFormacion : Funcion → Bool
 195 a 197: antes hay que "Superar las evaluaciones tomadas por el Instituto Nacional de Evaluación
 Educativa", tener el título, aprobar los exámenes de selección y el programa de formación en su caso.
 Arts. 196 a 199: y "Acreditar su pertenencia en la categoría mínima del escalafón", que el Art. 195 no
-pide al mentor. En la educación bilingüe se suma la "solvencia en el manejo de la lengua ancestral". -/
+pide al mentor. En la educación bilingüe se suma la "solvencia en el manejo de la lengua ancestral". Los
+Arts. 195 a 199 fijan también el área del título: gestión o administración educativa para el inspector, y
+educación o afines para los demás, con las ciencias sociales para el asesor. -/
 def puedePromoverse (f : Funcion) (bilingue : Bool) (c : CandidatoAPromocion) : Bool :=
-  c.superaEvaluaciones && decide (nivelMinimoDelTitulo f ≤ c.nivelDelTitulo) && c.apruebaExamenes &&
+  c.superaEvaluaciones && decide (nivelMinimoDelTitulo f ≤ c.nivelDelTitulo) &&
+    c.tituloEnElAreaExigida && c.apruebaExamenes &&
     (!pideFormacion f || c.apruebaFormacion) &&
     decide (mesesDeExperienciaDirectivaOMentor f ≤ c.mesesDirectivoOMentor) &&
     (f == .mentor || c.categoriaMinima) && (!bilingue || c.dominaLenguaAncestral) && c.ganaConcurso
 
-example : puedePromoverse .asesor false ⟨true, 4, true, false, 11, true, false, true⟩ = false := by decide
-example : puedePromoverse .asesor false ⟨true, 4, true, false, 12, true, false, true⟩ = true := by decide
+example : puedePromoverse .asesor false ⟨true, 4, true, true, false, 11, true, false, true⟩ = false := by
+  decide
+example : puedePromoverse .asesor false ⟨true, 4, true, true, false, 12, true, false, true⟩ = true := by
+  decide
+
+/-- Un cuarto nivel en un área ajena no sirve para ser mentor. -/
+example : puedePromoverse .mentor false ⟨true, 4, false, true, true, 0, false, false, true⟩ = false := by
+  decide
 
 end LeyesEcuador.Educacion

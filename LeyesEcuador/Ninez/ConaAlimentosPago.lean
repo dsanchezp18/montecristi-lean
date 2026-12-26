@@ -145,17 +145,22 @@ example : sancionDelPagador .privado false 20000 = (40000, false) ∧
 /-- innumerado-tras-125-20: "En caso de incumplimiento en el pago de dos o más pensiones
 alimenticias sean o no sucesivas, el Juez/a dispondrá la prohibición de salida del país del deudor/a
 y su incorporación en el registro de deudores". innumerado-tras-125-21: quien adeude dos o más
-"mientras no cancele las obligaciones vencidas quedará inhabilitado". -/
-def deudorRegistrado (pensionesImpagas : Nat) : Bool := decide (2 ≤ pensionesImpagas)
+"mientras no cancele las obligaciones vencidas quedará inhabilitado". Se entra con dos pensiones
+impagas y se sale al no deber ninguna: `yaInscrito` dice si el deudor llegó antes a deber dos y no ha
+cancelado todo desde entonces. -/
+def deudorRegistrado (yaInscrito : Bool) (pensionesImpagas : Nat) : Bool :=
+  decide (2 ≤ pensionesImpagas) || (yaInscrito && decide (0 < pensionesImpagas))
 
-/-- El mismo número de pensiones permite pedir la audiencia de apremio del Art. 137 del COGEP. -/
+/-- Para quien no estaba inscrito, el mismo número de pensiones permite pedir la audiencia de apremio
+del Art. 137 del COGEP. -/
 theorem registro_y_apremio_con_dos_pensiones (n : Nat) :
-    deudorRegistrado n = COGEP.procedeAudienciaDeApremio n true := by
+    deudorRegistrado false n = COGEP.procedeAudienciaDeApremio n true := by
   simp [deudorRegistrado, COGEP.procedeAudienciaDeApremio]
 
 /-- innumerado-tras-125-20: "Una vez cancelada la obligación el juez dispondrá tanto al Consejo de
 la Judicatura como a la Superintendencia de Bancos la eliminación del registro." -/
-theorem al_pagar_sale_del_registro : deudorRegistrado 0 = false := rfl
+theorem al_pagar_sale_del_registro (yaInscrito : Bool) : deudorRegistrado yaInscrito 0 = false := by
+  cases yaInscrito <;> rfl
 
 /-- Lo que el deudor inscrito no puede hacer. -/
 inductive ActoDelDeudor where
@@ -171,15 +176,20 @@ cualquier dignidad de elección popular" ni "Enajenar bienes muebles o inmuebles
 beneficios sean directamente para el pago de alimentos adeudados, en cuyo caso se requerirá
 autorización judicial". Tampoco ocupar un cargo público ni dar garantías prendarias o hipotecarias.
 -/
-def puedeElDeudor (pensionesImpagas : Nat) : ActoDelDeudor → Bool
+def puedeElDeudor (yaInscrito : Bool) (pensionesImpagas : Nat) : ActoDelDeudor → Bool
   | .otro => true
   | .enajenarBienes paraPagar autorizado =>
-    !deudorRegistrado pensionesImpagas || (paraPagar && autorizado)
-  | _ => !deudorRegistrado pensionesImpagas
+    !deudorRegistrado yaInscrito pensionesImpagas || (paraPagar && autorizado)
+  | _ => !deudorRegistrado yaInscrito pensionesImpagas
 
-/-- Con una sola pensión impaga nada de esto se aplica. -/
-theorem una_pension_no_inhabilita (a : ActoDelDeudor) : puedeElDeudor 1 a = true := by
+/-- A quien nunca llegó a deber dos pensiones, una sola impaga no lo inhabilita. -/
+theorem una_pension_no_inhabilita (a : ActoDelDeudor) : puedeElDeudor false 1 a = true := by
   cases a <;> simp [puedeElDeudor, deudorRegistrado]
+
+/-- Quien debía dos y pagó una sigue inhabilitado hasta pagar la otra. -/
+example : puedeElDeudor true 1 .garantiaPrendariaOHipotecaria = false ∧
+    puedeElDeudor true 1 .serCandidato = false ∧
+    puedeElDeudor true 0 .garantiaPrendariaOHipotecaria = true := by decide
 
 /-- innumerado-tras-125-28: "El progenitor que se encuentre en mora en el pago de la prestación de
 alimentos no podrá solicitar que se le entregue la patria potestad del hijo o hija beneficiario,

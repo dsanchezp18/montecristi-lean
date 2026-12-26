@@ -2,13 +2,13 @@ articulo,estado,archivo,nota
 1,sin_regla,,objeto y finalidad
 2,formalizado,LeyesEcuador/LOPDP/LopdpAmbito.lean,"exclusiones, principios que se conservan y datos accesibles al público (I-1802, I-1808)"
 3,pendiente,,ámbito de aplicación territorial
-4,formalizado,LeyesEcuador/LOPDP/LopdpAmbito.lean,"datos sensibles y biométricos (I-1801, I-1803)"
+4,formalizado,LeyesEcuador/LOPDP/LopdpAmbito.lean,"datos sensibles y biométricos (I-1801, I-1803, I-1811)"
 5,sin_regla,,integrantes del sistema de protección de datos personales
 6,pendiente,,normas aplicables al ejercicio de derechos
 7,pendiente,,bases de legitimidad
 8,pendiente,,requisitos del consentimiento
 9,pendiente,,interés legítimo
-10,sin_regla,,principios
+10,formalizado,LeyesEcuador/LOPDP/LopdpSanciones.lean,cuándo la inexactitud de un dato no se imputa al responsable (letra h)
 11,sin_regla,,normativa especializada
 12,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,informar en 30 días o en la primera comunicación (I-1807)
 13,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,acceso: plazo de quince días (I-1806)

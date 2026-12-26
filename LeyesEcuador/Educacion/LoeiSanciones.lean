@@ -9,7 +9,8 @@ import LeyesEcuador.LOSEP.RegimenDisciplinario
 Autor: Daniel Sánchez
 
 Qué sanción toca a un docente, a un estudiante y a una institución particular, quién la impone y hasta
-cuándo. La violencia sexual no tiene límite de tiempo.
+cuándo. La violencia sexual del personal y de los promotores no tiene límite de tiempo; el Art. 214 no
+nombra a los estudiantes.
 -/
 
 namespace LeyesEcuador.Educacion
@@ -37,6 +38,7 @@ inductive InfraccionDocente where
   | revictimizar
   | cobrarSinAutorizacion
   | violenciaEscolar
+  /-- Callar una infracción cometida por servidores o trabajadores del Sistema Educativo. -/
   | noDenunciarALaJusticia
   | fraudeAcademico
   | mantenerASancionadosPorViolencia
@@ -50,9 +52,10 @@ estudiantes" por las razones que enumera, y las acciones "que re-victimicen a la
 209, muy graves: "Retener, destruir o desaparecer deliberadamente documentos oficiales de la institución
 educativa o documentos académicos de los estudiantes", "Cobrar valores por servicios educativos sin
 contar con la autorización de la Autoridad Educativa Nacional", "Ejercer violencia escolar", "Incumplir
-con la obligación de denunciar a las autoridades jurisdiccionales", "Cometer fraude o deshonestidad
-académica" y mantener "a personas que hubieren sido sancionadas" por violencia. Retener documentos está en
-dos artículos: es muy grave si es deliberado (I-2316). -/
+con la obligación de denunciar a las autoridades jurisdiccionales correspondientes las infracciones o
+vulneración de derechos cometidos por los servidores y trabajadores del Sistema Educativo", "Cometer
+fraude o deshonestidad académica" y mantener "a personas que hubieren sido sancionadas" por violencia.
+Retener documentos está en dos artículos: es muy grave si es deliberado (I-2316). -/
 def gravedadDocente : InfraccionDocente → Gravedad
   | .negligencia | .incumplirElCronograma | .retenerDocumentosAcademicos false
   | .usarElPlantelConFinesPartidistas => .leve
@@ -84,8 +87,8 @@ def sancionDocente (g : Gravedad) (reincide : Bool) : SancionDocente :=
   | .grave, true => .destitucion
   | .muyGrave, _ => .destitucion
 
-/-- El docente que no denuncia a la justicia una vulneración de derechos es destituido desde la primera
-vez. -/
+/-- El docente que no denuncia a la justicia una vulneración de derechos cometida por servidores o
+trabajadores del Sistema Educativo es destituido desde la primera vez. -/
 theorem no_denunciar_es_destitucion :
     sancionDocente (gravedadDocente .noDenunciarALaJusticia) false = .destitucion := rfl
 
@@ -220,26 +223,44 @@ theorem rangos_no_se_cruzan :
 
 /-- Art. 213: "En caso de reincidencia de faltas muy graves se procederá con la revocatoria de la
 autorización de funcionamiento", y "se considerará el cometimiento de faltas dentro del mismo año
-lectivo." Recibe cuántas faltas muy graves hubo en cada año lectivo. -/
-def procedeRevocatoria (muyGravesPorAnioLectivo : List Nat) : Bool :=
-  muyGravesPorAnioLectivo.any (2 ≤ ·)
+lectivo." La segunda causa es la negligencia del promotor: "En caso de reincidencia o desacato a la
+resolución sancionatoria de multa prevista en el inciso precedente, la Autoridad Educativa Nacional aplicará
+la revocatoria definitiva". Recibe cuántas faltas muy graves y cuántas negligencias hubo en cada año
+lectivo; la reincidencia en negligencia se mide también dentro del año
+(I-2322). -/
+def procedeRevocatoria (muyGravesPorAnioLectivo negligenciasPorAnioLectivo : List Nat)
+    (desacataLaMultaPorNegligencia : Bool) : Bool :=
+  muyGravesPorAnioLectivo.any (2 ≤ ·) || negligenciasPorAnioLectivo.any (2 ≤ ·) ||
+    desacataLaMultaPorNegligencia
 
 /-- Una falta muy grave cada año, todos los años, no lleva a la revocatoria. -/
-example : procedeRevocatoria [1, 1, 1, 1] = false ∧ procedeRevocatoria [0, 2] = true := by decide
+example : procedeRevocatoria [1, 1, 1, 1] [] false = false ∧
+    procedeRevocatoria [0, 2] [] false = true := by decide
+
+/-- Sin ninguna falta muy grave, dos negligencias en un año o no acatar la multa llevan a la
+revocatoria. -/
+example : procedeRevocatoria [0] [1] false = false ∧ procedeRevocatoria [0] [2] false = true ∧
+    procedeRevocatoria [0] [1] true = true := by decide
 
 /-! ## Arts. 214, 216 y 224: hasta cuándo se puede sancionar -/
 
 /-- Art. 214: la Autoridad "podrá ejercer, en cualquier tiempo la potestad disciplinaria y sancionadora"
-"en todos los casos de violencia o abuso sexual." Art. 224: para las demás acciones "se tendrán en cuenta
-los términos señalados en la Ley que regula el servicio público", que son los noventa días de la LOSEP.
-Días de término desde que la autoridad conoció la infracción. -/
-def puedeSancionarse (esViolenciaSexual : Bool) (dias : Nat) : Bool :=
-  esViolenciaSexual || !LOSEP.accionDisciplinariaPrescrita dias
+"respecto de autoridades, directivos, docentes, personal administrativo y trabajadores vinculados al Sistema
+Educativo Nacional, en todos los casos de violencia o abuso sexual." La facultad "se extiende a los
+establecimientos particulares y sus promotores, así como a cualquier autoridad o servidor público del
+Sistema". `loNombraElArt214` dice si el responsable es uno de ellos: el estudiante no lo es. Art. 224: para
+las demás acciones "se tendrán en cuenta los términos señalados en la Ley que regula el servicio público",
+que son los noventa días de la LOSEP. Días de término desde que la autoridad conoció la infracción. -/
+def puedeSancionarse (esViolenciaSexual loNombraElArt214 : Bool) (dias : Nat) : Bool :=
+  (esViolenciaSexual && loNombraElArt214) || !LOSEP.accionDisciplinariaPrescrita dias
 
-/-- La violencia sexual se puede sancionar siempre. -/
-theorem violencia_sexual_no_caduca (d : Nat) : puedeSancionarse true d = true := rfl
+/-- La violencia sexual de quienes nombra el Art. 214 se puede sancionar siempre. -/
+theorem violencia_sexual_no_caduca (d : Nat) : puedeSancionarse true true d = true := rfl
 
-example : puedeSancionarse false 90 = true ∧ puedeSancionarse false 91 = false := by decide
+example : puedeSancionarse false true 90 = true ∧ puedeSancionarse false true 91 = false := by decide
+
+/-- El Art. 214 no levanta el límite para un estudiante. -/
+example : puedeSancionarse true false 91 = false := by decide
 
 /-- Art. 216: en los casos de acoso, abuso o violencia sexual, la autoridad laboral "no se someterá a los
 plazos previstos para la prescripción liberatoria del visto bueno, por lo que podrá tramitarlo en

@@ -222,7 +222,7 @@ innumerado-tras-125-45,derogado,,"derogado por la Disposición Derogatoria Sexta
 165,sin_regla,,objeto de la fase administrativa
 166,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,prohibiciones relativas a la preasignación (I-1901)
 167,sin_regla,,organismos de la fase administrativa
-168,sin_regla,,funciones de las Unidades Técnicas de Adopciones
+168,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,reserva de los informes y quién accede a ellos (I-1927)
 168.1,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,plazos de los informes
 168.2,formalizado,LeyesEcuador/Ninez/ConaJusticiaYAcogimiento.lean,notificación de la adoptabilidad en 10 días
 168.3,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,declaratoria de idoneidad
@@ -235,7 +235,7 @@ innumerado-tras-125-45,derogado,,"derogado por la Disposición Derogatoria Sexta
 174,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,emparentamiento
 175,sin_regla,,remisión al juicio de adopción
 176,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,inscripción de la sentencia
-177,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,expediente y reserva
+177,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,causas de nulidad de la adopción
 178,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,nulidad de la adopción
 179,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,seguimiento posterior
 180,formalizado,LeyesEcuador/Ninez/ConaAdopcionTramite.lean,concepto de adopción internacional

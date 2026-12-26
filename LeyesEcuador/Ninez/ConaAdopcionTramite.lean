@@ -29,6 +29,30 @@ familia deben haber recibido "una preparación adecuada". -/
 def emparentamientoPermitido (adoptable informeAprobado adoptanteIdoneo preparados : Bool) : Bool :=
   adoptable && informeAprobado && adoptanteIdoneo && preparados
 
+/-! ## Art. 168: reserva de los informes -/
+
+/-- Quién pide ver los informes y estudios de una adopción. -/
+inductive SolicitanteDeInformes where
+  | adoptado (edad : Nat)
+  | padreAdoptivo
+  /-- Otra persona legitimada para la acción de nulidad (Art. 178). -/
+  | legitimadoParaLaNulidad
+  | otro
+  deriving Repr, DecidableEq
+
+/-- Art. 168: "Estos informes y estudios son reservados". Y: "Podrán acceder a ellos el adoptado que
+haya cumplido dieciocho años, sus padres adoptivos y las personas legitimadas para la acción de
+nulidad de la adopción." El adoptado también puede demandar la nulidad (Art. 178), pero aquí sigue
+la regla de edad que el artículo pone para él (I-1927). -/
+def puedeVerInformesDeAdopcion : SolicitanteDeInformes → Bool
+  | .adoptado edad => decide (18 ≤ edad)
+  | .padreAdoptivo | .legitimadoParaLaNulidad => true
+  | .otro => false
+
+example : puedeVerInformesDeAdopcion (.adoptado 18) = true ∧
+    puedeVerInformesDeAdopcion (.adoptado 17) = false ∧
+    puedeVerInformesDeAdopcion .otro = false := by decide
+
 /-! ## Arts. 168.1 a 168.4: informe e idoneidad -/
 
 /-- Art. 168.1: el informe "no podrá superar el término máximo de cuarenta y cinco días contados
@@ -64,7 +88,7 @@ structure SuspensionTemporal where
 de la resolución de suspensión temporal." La nueva evaluación se pide "dentro del plazo máximo de
 diez días contados desde el vencimiento del plazo otorgado para subsanar las observaciones." -/
 def nuevaEvaluacionATiempo (s : SuspensionTemporal) : Bool :=
-  decide (s.diasParaSubsanar ≤ 10) && decide (s.notificacion < s.nuevaSolicitud) &&
+  decide (s.diasParaSubsanar ≤ 10) && decide (s.notificacion ≤ s.nuevaSolicitud) &&
     decide (s.nuevaSolicitud ≤ s.notificacion + s.diasParaSubsanar + 10)
 
 /-- Desde la suspensión nunca pasan más de veinte días de calendario. -/
@@ -142,9 +166,12 @@ theorem sin_requisitos_se_anula (s : SolicitudDeAdopcion) (m : Nat) (hm : m < 24
   simp [nulidadProcede, masDeMeses, h, h1]
 
 /-- Pasados dos años y un día, ni la falsedad de los documentos permite anularla. -/
-theorem nulidad_prescribe (d : DefectosDeLaAdopcion) {m : Nat} (h : 24 < m) (ds : Nat) :
-    nulidadProcede d m ds = false := by
-  simp [nulidadProcede, masDeMeses, h]
+theorem nulidad_prescribe (d : DefectosDeLaAdopcion) {m ds : Nat}
+    (h : masDeMeses 24 m ds = true) : nulidadProcede d m ds = false := by
+  simp [nulidadProcede, h]
+
+example : nulidadProcede ⟨true, false, false, false, false⟩ 24 0 = true ∧
+    nulidadProcede ⟨true, false, false, false, false⟩ 24 1 = false := by decide
 
 /-- Art. 179: "En el primer año se emitirán tres informes de seguimiento; en el segundo año se
 expedirán dos informes de seguimiento; y, en el tercero, cuarto y quinto año, se elaborará un
@@ -159,16 +186,26 @@ theorem ocho_informes : ((List.range 6).map informesDeSeguimiento).sum = 8 := by
 
 /-- Dónde vive quien quiere adoptar. -/
 inductive DomicilioDelAdoptante where
-  | enElExterior (haySuscritoConvenio : Bool)
+  /-- Vive en otro Estado. `convenioConElEstado`: ese Estado y el Ecuador suscribieron un convenio de
+  adopción. `convenioConEntidad`: a falta de él, hay convenio con una entidad intermediaria acreditada
+  (Art. 182, numeral 2). `mesesDeResidencia` cuenta si no es su país de origen. -/
+  | enElExterior (convenioConElEstado convenioConEntidad enPaisDeOrigen : Bool) (mesesDeResidencia : Nat)
   | enEcuador (extranjero : Bool) (mesesDeDomicilio : Nat)
   deriving Repr, DecidableEq
 
 /-- Art. 180: es internacional la adopción en que los candidatos "tienen su domicilio habitual en
 otro Estado con el que el Ecuador haya suscrito un convenio de adopción; así como aquella en la que
 el o los candidatos a adoptantes son extranjeros, domiciliados en el Ecuador por un tiempo inferior
-a tres años." -/
+a tres años." Y: "En caso de no estar domiciliado en su país de origen, el solicitante deberá
+acreditar una residencia mínima de tres años en otro país con el que el Ecuador haya suscrito un
+convenio de adopción."
+
+Art. 182, numeral 2: "A falta de lo dispuesto en el numeral anterior, la existencia de un convenio
+sobre adopción entre el Ecuador y una entidad que intermedie la adopción internacional". Ese convenio
+suple al que falta con el Estado (I-1928). -/
 def esAdopcionInternacional : DomicilioDelAdoptante → Bool
-  | .enElExterior convenio => convenio
+  | .enElExterior conElEstado conEntidad enPaisDeOrigen meses =>
+    (conElEstado || conEntidad) && (enPaisDeOrigen || decide (36 ≤ meses))
   | .enEcuador extranjero meses => extranjero && decide (meses < 36)
 
 /-- Un ecuatoriano que vive en Ecuador adopta siempre por la vía nacional; un extranjero, desde los
@@ -177,15 +214,27 @@ example : esAdopcionInternacional (.enEcuador false 1) = false ∧
     esAdopcionInternacional (.enEcuador true 35) = true ∧
     esAdopcionInternacional (.enEcuador true 36) = false := by decide
 
-/-- Art. 159, numeral 1, y Art. 180: sin convenio, quien vive en el exterior no puede adoptar por
-ninguna de las dos vías. -/
-def domicilioAceptable : DomicilioDelAdoptante → Bool
-  | .enElExterior convenio => convenio
-  | .enEcuador _ _ => true
+/-- Quien vive en su país de origen no necesita acreditar tiempo; en un tercer país, tres años. -/
+example : esAdopcionInternacional (.enElExterior true false true 0) = true ∧
+    esAdopcionInternacional (.enElExterior true false false 12) = false ∧
+    esAdopcionInternacional (.enElExterior true false false 36) = true := by decide
 
-theorem sin_convenio_no_adopta :
-    domicilioAceptable (.enElExterior false) = false ∧ esAdopcionInternacional (.enElExterior false) = false :=
+/-- Art. 159, numeral 1: "Estar domiciliados en el Ecuador o en uno de los estados con los cuales el
+Ecuador haya suscrito convenios de adopción". Quien vive en el exterior solo adopta por la vía
+internacional, con sus condiciones de convenio y residencia. -/
+def domicilioAceptable : DomicilioDelAdoptante → Bool
+  | .enEcuador _ _ => true
+  | d => esAdopcionInternacional d
+
+/-- Sin convenio con el Estado de residencia ni con una entidad intermediaria, quien vive en el
+exterior no puede adoptar por ninguna de las dos vías. -/
+theorem sin_convenio_no_adopta (enPaisDeOrigen : Bool) (meses : Nat) :
+    domicilioAceptable (.enElExterior false false enPaisDeOrigen meses) = false ∧
+      esAdopcionInternacional (.enElExterior false false enPaisDeOrigen meses) = false :=
   ⟨rfl, rfl⟩
+
+/-- El convenio con una entidad abre la vía aunque falte el convenio con el Estado. -/
+example : domicilioAceptable (.enElExterior false true true 0) = true := by decide
 
 /-- Art. 184: la Unidad Técnica informa "en un plazo no mayor de treinta días". Si hay errores, los
 peticionarios completan o rectifican "en un plazo no mayor de sesenta días". Tope en días de

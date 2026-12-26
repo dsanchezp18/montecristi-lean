@@ -219,8 +219,9 @@ días desde la fecha de finalización de la sesión." Son días hábiles. -/
 def votoParticularOportuno (cal : COGEP.Calendario) (finDeLaSesion entrega : Nat) : Bool :=
   COGEP.enTermino cal 3 finDeLaSesion entrega
 
-/-- La sesión termina un viernes: el voto particular cabe hasta el miércoles. -/
-example : votoParticularOportuno (COGEP.semanaHabil []) 4 9 = true ∧
+/-- La sesión termina un viernes: el voto particular cabe desde ese mismo día hasta el miércoles. -/
+example : votoParticularOportuno (COGEP.semanaHabil []) 4 4 = true ∧
+    votoParticularOportuno (COGEP.semanaHabil []) 4 9 = true ∧
     votoParticularOportuno (COGEP.semanaHabil []) 4 10 = false := by decide
 
 end LeyesEcuador.COA

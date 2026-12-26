@@ -229,26 +229,26 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | LRTI | 229 | 92 | 99 | 38 | 0 | 268 |
 | Botellas Plásticas | 13 | 5 | 8 | 0 | 0 | 7 |
 | Ley de Seguridad Social | 352 | 132 | 187 | 33 | 0 | 248 |
-| Protección de Datos | 77 | 13 | 10 | 0 | 54 | 53 |
-| Contratación Pública | 122 | 88 | 34 | 0 | 0 | 228 |
-| Contraloría General del Estado | 108 | 76 | 31 | 1 | 0 | 183 |
-| Educación Superior | 235 | 118 | 105 | 12 | 0 | 284 |
-| Ley de Identidad y Datos Civiles | 114 | 68 | 45 | 1 | 0 | 154 |
-| Poder de Mercado | 96 | 74 | 16 | 6 | 0 | 236 |
-| Inquilinato | 71 | 49 | 12 | 10 | 0 | 150 |
-| Propiedad Horizontal | 25 | 20 | 5 | 0 | 0 | 47 |
-| Niñez y Adolescencia | 504 | 231 | 195 | 78 | 0 | 432 |
-| Código Administrativo | 344 | 206 | 138 | 0 | 0 | 461 |
-| Función Legislativa | 212 | 172 | 40 | 0 | 0 | 516 |
-| Función Judicial | 370 | 244 | 105 | 21 | 0 | 526 |
-| Participación Ciudadana | 109 | 64 | 45 | 0 | 0 | 169 |
-| Ley de Aguas | 163 | 76 | 87 | 0 | 0 | 163 |
-| Ley de Tránsito | 286 | 95 | 156 | 35 | 0 | 205 |
-| Movilidad Humana | 211 | 94 | 101 | 16 | 0 | 258 |
-| Educación Intercultural | 233 | 120 | 113 | 0 | 0 | 277 |
+| Protección de Datos | 77 | 14 | 9 | 0 | 54 | 58 |
+| Contratación Pública | 122 | 88 | 34 | 0 | 0 | 233 |
+| Contraloría General del Estado | 108 | 76 | 31 | 1 | 0 | 184 |
+| Educación Superior | 235 | 118 | 105 | 12 | 0 | 293 |
+| Ley de Identidad y Datos Civiles | 114 | 69 | 44 | 1 | 0 | 157 |
+| Poder de Mercado | 96 | 74 | 16 | 6 | 0 | 244 |
+| Inquilinato | 71 | 49 | 12 | 10 | 0 | 152 |
+| Propiedad Horizontal | 25 | 20 | 5 | 0 | 0 | 48 |
+| Niñez y Adolescencia | 504 | 232 | 194 | 78 | 0 | 440 |
+| Código Administrativo | 344 | 208 | 136 | 0 | 0 | 467 |
+| Función Legislativa | 212 | 172 | 40 | 0 | 0 | 517 |
+| Función Judicial | 370 | 245 | 104 | 21 | 0 | 534 |
+| Participación Ciudadana | 109 | 64 | 45 | 0 | 0 | 170 |
+| Ley de Aguas | 163 | 77 | 86 | 0 | 0 | 165 |
+| Ley de Tránsito | 286 | 96 | 155 | 35 | 0 | 213 |
+| Movilidad Humana | 211 | 96 | 99 | 16 | 0 | 274 |
+| Educación Intercultural | 233 | 120 | 113 | 0 | 0 | 284 |
 
-Suman 11.231 artículos: 5.212 formalizados, 5.358 sin regla, 607 derogados y 54
-pendientes, con 10.978 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
+Suman 11.231 artículos: 5.222 formalizados, 5.348 sin regla, 607 derogados y 54
+pendientes, con 11.069 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
 
 ## Cómo agregar un artículo
 

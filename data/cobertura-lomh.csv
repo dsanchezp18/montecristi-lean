@@ -47,7 +47,7 @@ articulo,estado,archivo,nota
 37,sin_regla,,"derecho enunciado, sin cifra ni condición computable"
 37A,sin_regla,,deber de registrar el retorno
 38,formalizado,LeyesEcuador/MovilidadHumana/MovilidadRetornados.lean,
-39,sin_regla,,"casos de repatriación, a cargo de la autoridad"
+39,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDerechos.lean,
 39A,sin_regla,,declaratoria de emergencia sin plazo ni umbral
 40,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDerechos.lean,
 40.1,derogado,,"derogado por la ley del R.O.-7S. 151, 24-X-2025"
@@ -188,7 +188,7 @@ articulo,estado,archivo,nota
 149,sin_regla,,definición y derecho a pasaporte
 150,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDocumentos.lean,
 151,sin_regla,,quién emite el pasaporte ordinario
-152,sin_regla,,lista de quienes reciben pasaporte diplomático
+152,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDocumentos.lean,
 153,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDocumentos.lean,
 154,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDocumentos.lean,
 155,formalizado,LeyesEcuador/MovilidadHumana/MovilidadDocumentos.lean,

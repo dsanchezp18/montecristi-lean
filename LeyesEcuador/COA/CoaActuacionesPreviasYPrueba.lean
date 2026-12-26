@@ -117,15 +117,17 @@ def procedeMedidaProvisional (m : MedidaProvisional) : Bool :=
 /-- Art. 181: se confirman, modifican o levantan en la decisión de inicio, "término que no podrá ser
 mayor a diez días desde su adopción". "Las medidas provisionales ordenadas quedan sin efecto si no
 se inicia el procedimiento en el término previsto en el párrafo anterior o si la resolución de
-iniciación no contiene un pronunciamiento expreso acerca de las mismas." -/
+iniciación no contiene un pronunciamiento expreso acerca de las mismas."
+`elInicioLaConfirmaOModifica` es falso si la decisión de inicio calla y también si la levanta. -/
 def medidaProvisionalSigue (cal : COGEP.Calendario) (adopcion hoy : Nat) (inicio : Option Nat)
-    (elInicioSePronuncia : Bool) : Bool :=
+    (elInicioLaConfirmaOModifica : Bool) : Bool :=
   match inicio with
-  | some i => (decide (i ≤ adopcion) || COGEP.enTermino cal 10 adopcion i) && elInicioSePronuncia
+  | some i =>
+    (decide (i ≤ adopcion) || COGEP.enTermino cal 10 adopcion i) && elInicioLaConfirmaOModifica
   | none => decide (hoy ≤ adopcion) || COGEP.enTermino cal 10 adopcion hoy
 
 /-- Una clausura provisional ordenada un lunes cae el martes de dos semanas después si no se inició
-el procedimiento, y cae también si el inicio no la menciona. -/
+el procedimiento, y cae también si el inicio no la menciona o la levanta. -/
 example : medidaProvisionalSigue (COGEP.semanaHabil []) 0 14 none false = true ∧
     medidaProvisionalSigue (COGEP.semanaHabil []) 0 15 none false = false ∧
     medidaProvisionalSigue (COGEP.semanaHabil []) 0 60 (some 14) true = true ∧

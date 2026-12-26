@@ -1,6 +1,7 @@
 import LeyesEcuador.CodigoDemocracia.ConsultasYRevocatoria
 import LeyesEcuador.Constitucion.Reformas
 import LeyesEcuador.Constitucion.Ambiente
+import LeyesEcuador.ParticipacionCiudadana.LopcRevocatoria
 
 /-!
 # Reforma constitucional por iniciativa popular y consulta popular (Ley Orgánica de Participación Ciudadana, Arts. 13 a 15, 17, 18 y 20 a 24)
@@ -60,15 +61,17 @@ def puedeRecolectarFirmas (enviadoALaCorte corteIndicoElProcedimiento : Bool) : 
 el plazo máximo de un año contado desde la fecha en que fuera notificada por el Consejo Nacional
 Electoral." Un año son 365 días (I-02). Art. 17: si no se tramita, los proponentes piden la
 consulta "sin necesidad de volver a presentar el respaldo del uno por ciento (1%) de las personas
-inscritas en el registro electoral nacional". Las firmas nuevas que se piden, en centésimas de
-punto; `none` si todavía no se puede pedir la consulta. -/
-def respaldoNuevoParaConsulta (tratada : Bool) (diasDesdeNotificacion : Nat) : Option Nat :=
-  if !tratada && 365 < diasDesdeNotificacion then some 0 else none
+inscritas en el registro electoral nacional". `tramitada` es el día en que la Asamblea la tramitó, si
+lo hizo; los días se cuentan desde la notificación. Tramitarla después del año no quita el derecho a la
+consulta. Las firmas nuevas que se piden, en centésimas de punto; `none` si no se puede pedir la
+consulta. -/
+def respaldoNuevoParaConsulta (tramitada : Option Nat) (hoy : Nat) : Option Nat :=
+  if !tramitada.any (fun d => decide (d ≤ 365)) && decide (365 < hoy) then some 0 else none
 
 /-- La Constitución (Art. 103) y el Código de la Democracia (Art. 192) eximen del 8 %; la ley, del
 1 % ya presentado. El resultado es el mismo: cero firmas nuevas (I-2709). -/
 theorem exencion_distinta_mismo_efecto (d : Nat) (h : 365 < d) :
-    respaldoNuevoParaConsulta false d
+    respaldoNuevoParaConsulta none d
       = some (CodigoDemocracia.respaldoConsultaPorOmision false) := by
   simp [respaldoNuevoParaConsulta, CodigoDemocracia.respaldoConsultaPorOmision, h]
 
@@ -76,9 +79,12 @@ theorem exencion_distinta_mismo_efecto (d : Nat) (h : 365 < d) :
 theorem porcentaje_eximido_distinto :
     respaldoReformaLopc false * 8 = Constitucion.omitidoArt103 := rfl
 
-example : respaldoNuevoParaConsulta false 365 = none := by decide
-example : respaldoNuevoParaConsulta false 366 = some 0 := by decide
-example : respaldoNuevoParaConsulta true 400 = none := by decide
+example : respaldoNuevoParaConsulta none 365 = none := by decide
+example : respaldoNuevoParaConsulta none 366 = some 0 := by decide
+
+/-- Tramitada el día 365, no hay consulta; el día 380 ya es tarde. -/
+example : respaldoNuevoParaConsulta (some 365) 400 = none ∧
+    respaldoNuevoParaConsulta (some 380) 400 = some 0 := by decide
 
 /-- Art. 17: "El Consejo Nacional Electoral convocará a consulta popular en el plazo de siete días y
 la consulta se realizará máximo en los sesenta días posteriores." -/
@@ -107,26 +113,47 @@ inductive ResponsableDelDesacato where
 mandato de las integrantes y los integrantes de la Asamblea Nacional o la destitución de la
 autoridad pública responsable." Art. 18: "En el primer caso, no se requerirá cumplir el requisito
 de recolección de firmas." Las firmas para revocar a asambleístas según la letra de esta ley, en
-centésimas de punto; `none` cuando la vía no es la revocatoria, sino la destitución. -/
-def respaldoPorDesacatoSegunLaLey (hayDesacato : Bool) : ResponsableDelDesacato → Option Nat
-  | .asambleista => some (if hayDesacato then 0 else Constitucion.respaldoRevocatoria false)
+centésimas de punto: sin desacato, las de la escala del Art. 26, según los electores de la
+circunscripción. `none` cuando la vía no es la revocatoria, sino la destitución. -/
+def respaldoPorDesacatoSegunLaLey (hayDesacato : Bool) (electores : Nat) :
+    ResponsableDelDesacato → Option Nat
+  | .asambleista => some (if hayDesacato then 0 else escalaRevocatoria electores)
   | .otraAutoridad => none
 
 /-- El choque: el Art. 105 de la Constitución pide al menos el 10 % para toda autoridad que no sea
 la Presidencia y no exceptúa el desacato; la ley lo deja en cero. -/
-theorem desacato_por_debajo_del_piso :
-    respaldoPorDesacatoSegunLaLey true .asambleista = some 0 ∧
-      0 < Constitucion.respaldoRevocatoria false := by decide
+theorem desacato_por_debajo_del_piso (e : Nat) :
+    respaldoPorDesacatoSegunLaLey true e .asambleista = some 0 ∧
+      0 < Constitucion.respaldoRevocatoria false := ⟨rfl, by decide⟩
 
 /-- Las firmas que se exigen: las de la ley, y nunca menos que el piso del Art. 105 de la
 Constitución, que prevalece (I-2710). -/
-def respaldoPorDesacato (hayDesacato : Bool) (r : ResponsableDelDesacato) : Option Nat :=
-  (respaldoPorDesacatoSegunLaLey hayDesacato r).map (max (Constitucion.respaldoRevocatoria false))
+def respaldoPorDesacato (hayDesacato : Bool) (electores : Nat) (r : ResponsableDelDesacato) :
+    Option Nat :=
+  (respaldoPorDesacatoSegunLaLey hayDesacato electores r).map
+    (max (Constitucion.respaldoRevocatoria false))
 
-/-- El desacato no rebaja las firmas: revocar a un asambleísta pide el 10 % en los dos casos. -/
-theorem desacato_no_rebaja_las_firmas (h : Bool) :
-    respaldoPorDesacato h .asambleista = some (Constitucion.respaldoRevocatoria false) := by
-  cases h <;> decide
+/-- Con desacato, revocar a un asambleísta pide el 10 %, sea cual sea su circunscripción. -/
+theorem con_desacato_el_piso (e : Nat) :
+    respaldoPorDesacato true e .asambleista = some (Constitucion.respaldoRevocatoria false) := rfl
+
+/-- Sin desacato, pide la escala del Art. 26, que nunca baja del piso. -/
+theorem sin_desacato_la_escala (e : Nat) :
+    respaldoPorDesacato false e .asambleista = some (escalaRevocatoria e) := by
+  show some (max (Constitucion.respaldoRevocatoria false) (escalaRevocatoria e)) = _
+  rw [Nat.max_eq_right (escala_respeta_el_piso e)]
+
+/-- El desacato rebaja las firmas hasta el piso, salvo en las circunscripciones de más de 300.000
+electores, que ya están en él. -/
+theorem desacato_no_rebaja_solo_en_las_grandes (e : Nat) :
+    respaldoPorDesacato true e .asambleista = respaldoPorDesacato false e .asambleista ↔
+      300000 < e := by
+  rw [con_desacato_el_piso, sin_desacato_la_escala, Option.some.injEq, eq_comm]
+  exact minimo_constitucional_solo_en_las_grandes e
+
+/-- En una provincia de 90.000 electores se pide el 15 %, y el 10 % si hay desacato. -/
+example : respaldoPorDesacato false 90000 .asambleista = some 1500 ∧
+    respaldoPorDesacato true 90000 .asambleista = some 1000 := by decide
 
 /-! ## Arts. 20 y 21: consulta de los gobiernos autónomos y de la ciudadanía -/
 

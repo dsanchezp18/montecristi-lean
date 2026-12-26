@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Títulos habilitantes del transporte (LOTTTSV, Arts. 57 a 60, 65 a 69, 72 a 76, 82.1 y 85B)
+# Títulos habilitantes del transporte (LOTTTSV, Arts. 57 a 60, 64C, 64F, 65 a 69, 72 a 76, 82.1 y 85B)
 
 Autor: Daniel Sánchez
 
@@ -122,7 +122,19 @@ que otros artículos permiten dar a personas naturales (I-2228). -/
 def contratacionPermitida (m : ModalidadComercial) (esPersonaNatural tieneTitulo : Bool) : Bool :=
   tieneTitulo && (!esPersonaNatural || personaNaturalPuede (.comercial m))
 
-/-- La única persona natural que se puede contratar es la del transporte comunitario rural con permiso. -/
+/-- Art. 64C: la entrega a domicilio en motocicleta "constituye un subtipo del transporte comercial de carga
+ligera". Art. 64F: la inscripción en el registro nacional "será obligatoria para todas las personas naturales
+que presten el servicio de transporte de bienes y/o servicios a domicilio mediante motocicleta,
+independientemente de la modalidad de contratación". Es otra excepción a la prohibición: se contrata a la
+persona natural inscrita (I-2231). Los demás requisitos del Art. 64D están en `repartidorEnRegla`. -/
+def contratacionDeRepartidorPermitida (inscritoEnElRegistro : Bool) : Bool := inscritoEnElRegistro
+
+/-- La carga liviana en general no se contrata con una persona natural; el reparto en motocicleta, sí. -/
+example : contratacionPermitida .cargaLiviana true true = false ∧
+    contratacionDeRepartidorPermitida true = true ∧ contratacionDeRepartidorPermitida false = false := by decide
+
+/-- Fuera del reparto a domicilio en motocicleta (Arts. 64C y 64F), la única persona natural que se puede
+contratar es la del transporte comunitario rural con permiso. -/
 theorem persona_natural_solo_comunitario_rural (m : ModalidadComercial) (t : Bool) :
     contratacionPermitida m true t = true ↔ t = true ∧ m = .alternativoComunitarioRural := by
   cases m <;> cases t <;> decide
@@ -209,7 +221,12 @@ theorem dos_cantones_van_a_la_agencia (m : ModalidadComercial) (n : Nat) (p : Bo
 
 /-- Art. 73: los títulos responden "a estudios técnicos aprobados por las autoridades competentes, que
 justifiquen la necesidad de su otorgamiento". En la carga pesada esos estudios "no condicionarán el
-otorgamiento del título habilitante."
+otorgamiento del título habilitante." La autorización para llevar personas por cuenta propia también es un
+título habilitante (Art. 72) y necesita el estudio.
+
+Art. 58, número 2: a los establecimientos de alojamiento de la lista se les da la autorización "con la sola
+presentación de su Registro Nacional de Turismo vigente", y al sector agropecuario, "con la sola presentación
+de su Registro Nacional Agropecuario". `autorizacionPorRegistro` es uno de esos dos casos.
 
 Art. 57: la carga pesada "no estará sujeto al establecimiento, autorización o asignación de rutas ni
 frecuencias."
@@ -217,19 +234,26 @@ frecuencias."
 Art. 57.1: la póliza de responsabilidad civil y de accidentes personales es "requisito indispensable para
 la obtención, renovación y validez de los documentos habilitantes". La necesitan las operadoras de
 servicio público y comercial. -/
-def tituloProcede (t : Transporte) (estudioDeNecesidadFavorable polizaVigente cumpleLoDemas : Bool) :
-    Bool :=
+def tituloProcede (t : Transporte)
+    (estudioDeNecesidadFavorable autorizacionPorRegistro polizaVigente cumpleLoDemas : Bool) : Bool :=
   cumpleLoDemas &&
     match t with
     | .publico _ => estudioDeNecesidadFavorable && polizaVigente
     | .comercial m => (estudioDeNecesidadFavorable || decide (m = .cargaPesada)) && polizaVigente
-    | _ => true
+    | .cuentaPropiaDePersonas => estudioDeNecesidadFavorable || autorizacionPorRegistro
+    | .cuentaPropiaDeBienes | .particular => true
+
+/-- Una empresa que lleva a su personal necesita el estudio; un hotel registrado, no. -/
+example : tituloProcede .cuentaPropiaDePersonas false false false true = false ∧
+    tituloProcede .cuentaPropiaDePersonas true false false true = true ∧
+    tituloProcede .cuentaPropiaDePersonas false true false true = true ∧
+    tituloProcede .cuentaPropiaDeBienes false false false true = true := by decide
 
 /-- La carga pesada es la única operadora que entra al mercado sin que un estudio justifique la necesidad,
 pero ninguna opera sin póliza. -/
-theorem solo_carga_pesada_sin_estudio (m : ModalidadComercial) (p : Bool) :
-    tituloProcede (.comercial m) false p true = true ↔ m = .cargaPesada ∧ p = true := by
-  cases m <;> cases p <;> decide
+theorem solo_carga_pesada_sin_estudio (m : ModalidadComercial) (r p : Bool) :
+    tituloProcede (.comercial m) false r p true = true ↔ m = .cargaPesada ∧ p = true := by
+  cases m <;> cases r <;> cases p <;> decide
 
 /-- Art. 65: el servicio puerta a puerta es complementario del transporte "interprovincial e
 intraprovincial de pasajeros", y sus unidades "deberán corresponder a vehículos eléctricos, incluidos los

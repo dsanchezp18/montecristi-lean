@@ -93,15 +93,13 @@ theorem consulta_52_habiles_y_47_de_calendario :
     (fases.map (fun f => (duracionDe f).habiles)).sum = 52 ∧
       (fases.map (fun f => (duracionDe f).calendario)).sum = 47 := by decide
 
-/-- La consulta no cabe en los noventa días del informe para primer debate, aunque los días hábiles
-se contaran como si fueran de calendario. Por eso el Art. 58 deja sin plazo el trámite que la
-necesita. -/
-theorem consulta_no_cabe_en_noventa_dias (d : Nat) :
-    informePrimerDebateATiempo (52 + 47) none false = false ∧
-      informePrimerDebateATiempo d none true = true := by
-  constructor
-  · decide
-  · simp [informePrimerDebateATiempo]
+/-- El Pleno ordena la consulta en el primer debate (Art. 109.7) y sus resultados van en el informe para
+segundo debate (Art. 109.15). Aunque los días hábiles se contaran como si fueran de calendario, no cabe
+sin prórroga en los noventa días del Art. 61. El Art. 58 libera de plazos a la consulta, pero solo de
+los de ese artículo, que son los del informe para primer debate. -/
+theorem consulta_no_cabe_en_noventa_dias :
+    informeSegundoDebateATiempo (52 + 47) 0 = false ∧
+      informeSegundoDebateATiempo (52 + 47) 9 = true := by decide
 
 /-- Art. 109.13: a cada audiencia provincial van representantes "que no podrán ser más de tres por
 cada entidad", con "por lo menos, una o un asambleísta perteneciente a la correspondiente comisión".

@@ -163,7 +163,7 @@ articulo,estado,archivo,nota
 162,formalizado,LeyesEcuador/COA/CoaTerminosYPlazos.lean,Suspensión del cómputo de plazos y términos en el procedimiento
 163,formalizado,LeyesEcuador/COA/CoaTerminosYPlazos.lean,Tramitación abreviada
 164,formalizado,LeyesEcuador/COA/CoaNotificacion.lean,Notificación
-165,sin_regla,,Forma y constancia de la notificación personal
+165,formalizado,LeyesEcuador/COA/CoaNotificacion.lean,Constancia de la notificación personal y de la electrónica
 166,formalizado,LeyesEcuador/COA/CoaNotificacion.lean,Notificación por boletas
 167,formalizado,LeyesEcuador/COA/CoaNotificacion.lean,Notificación a través de uno de los medios de comunicación
 168,formalizado,LeyesEcuador/COA/CoaNotificacion.lean,Forma de ejecutar la notificación a través de uno de los medios de comunicación
@@ -307,7 +307,7 @@ articulo,estado,archivo,nota
 306,formalizado,LeyesEcuador/COA/CoaRemate.lean,Calificación de las posturas
 307,sin_regla,,"Desempate de posturas en la audiencia, a criterio del órgano ejecutor"
 308,formalizado,LeyesEcuador/COA/CoaRemate.lean,Postura del acreedor y los trabajadores
-309,sin_regla,,"Retasa o embargo de otros bienes a pedido de la parte acreedora, sin medida"
+309,formalizado,LeyesEcuador/COA/CoaRemate.lean,Venta directa si la oferta al contado no cubre el crédito
 310,formalizado,LeyesEcuador/COA/CoaRemate.lean,Nulidad del remate
 311,formalizado,LeyesEcuador/COA/CoaRemate.lean,Adjudicación
 312,formalizado,LeyesEcuador/COA/CoaRemate.lean,No consignación del valor ofrecido

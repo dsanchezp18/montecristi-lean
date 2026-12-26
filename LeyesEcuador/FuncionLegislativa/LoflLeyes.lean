@@ -176,7 +176,11 @@ def informePrimerDebateATiempo (dias : Nat) (prorroga : Option Nat) (consultaPre
     (decide (20 ≤ dias) &&
       match prorroga with
       | none => decide (dias ≤ 90)
-      | some p => decide (20 ≤ p) && decide (p ≤ 90) && decide (dias ≤ 90 + p))
+      | some p => decide (dias ≤ 90) || (decide (20 ≤ p) && decide (p ≤ 90) && decide (dias ≤ 90 + p)))
+
+/-- Una prórroga que la ley no permite no perjudica al informe que sale dentro de los noventa días. -/
+example : informePrimerDebateATiempo 50 (some 10) false = true ∧
+    informePrimerDebateATiempo 95 (some 10) false = false := by decide
 
 /-- Sin consulta prelegislativa, el informe sale entre el día 20 y el 180. -/
 theorem informe_entre_20_y_180 (d : Nat) (p : Option Nat)

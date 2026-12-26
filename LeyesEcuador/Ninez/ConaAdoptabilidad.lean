@@ -51,13 +51,17 @@ a ambos progenitores o al único progenitor que conste registrado en el certific
 Y: "En los casos de los numerales 1, 3 y 4 el juez declarará la adoptabilidad siempre que, además de
 las circunstancias allí descritas, el niño, niña o adolescente carezca de otros parientes hasta el
 tercer grado de consanguinidad, que puedan asumir de manera permanente y estable su cuidado y
-protección." La resolución "deberá estar motivada". `caso` es `none` si no se probó ninguno. -/
+protección." La resolución "deberá estar motivada". `caso` es `none` si no se probó ninguno.
+
+Art. 158.1: en los numerales 1 y 2 la declaratoria cabe "cuando de la investigación realizada por la
+Policía Especializada para Niños, Niñas y Adolescentes, no se hubiere identificado ni ubicado a
+parientes hasta el tercer grado de consanguinidad que puedan asumir la tutela". Así, la falta de un
+pariente que cuide se exige en los cuatro casos. -/
 def puedeDeclararseAdoptable (caso : Option CasoDeAdoptabilidad) (parientes : List ParienteUbicado)
     (evaluacionIndividualizada motivada : Bool) : Bool :=
   evaluacionIndividualizada && motivada &&
     match caso with
     | none => false
-    | some .familiaIndeterminada => true
     | some _ => !hayParienteQueCuide parientes
 
 /-- La orfandad sola no basta: una abuela que puede cuidar impide la adoptabilidad. -/
@@ -66,6 +70,18 @@ example :
     puedeDeclararseAdoptable (some .orfandad) [⟨CodigoCivil.nietoYAbuelo, false⟩] true true = true ∧
     puedeDeclararseAdoptable (some .orfandad) [⟨CodigoCivil.primosHermanos, true⟩] true true = true := by
   decide
+
+/-- Tampoco hay adoptabilidad si no se sabe quiénes son los progenitores, pero la investigación ubicó
+a una abuela que puede asumir la tutela. -/
+example :
+    puedeDeclararseAdoptable (some .familiaIndeterminada) [⟨CodigoCivil.nietoYAbuelo, true⟩] true true
+      = false ∧
+    puedeDeclararseAdoptable (some .familiaIndeterminada) [] true true = true := by decide
+
+/-- Un pariente hasta el tercer grado que pueda cuidar impide la adoptabilidad en cualquier caso. -/
+theorem pariente_que_cuida_impide (c : Option CasoDeAdoptabilidad) (ps : List ParienteUbicado)
+    (e m : Bool) (h : hayParienteQueCuide ps = true) : puedeDeclararseAdoptable c ps e m = false := by
+  cases c <;> simp [puedeDeclararseAdoptable, h]
 
 /-- Ni la pobreza ni ninguna otra situación fuera de los cuatro casos permite declarar la
 adoptabilidad. -/

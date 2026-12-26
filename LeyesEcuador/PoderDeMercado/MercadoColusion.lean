@@ -83,11 +83,34 @@ theorem vertical_siempre_por_efecto (p : PracticaVertical) :
     prohibidaPorObjeto (.vertical p) = false := by
   cases p <;> rfl
 
+/-- Las letras del Art. 11 que solo prohíben la conducta injustificada. Horizontales: f) condiciones
+desiguales "que coloquen de manera injustificada a unos competidores en situación de desventaja frente a
+otros"; g) "Concertar injustificadamente la subordinación de la celebración de contratos"; h) "La negativa
+concertada e injustificada"; i) "Obstaculizar de manera concertada e injustificada la entrada o
+permanencia de un competidor"; j) "Concertar injustificadamente una distribución o venta exclusiva".
+Verticales: b) "La discriminación injustificada de precios, condiciones o modalidades"; d) "La venta atada
+o condicionada injustificada"; e) "Denegarse de modo concertado e injustificado a satisfacer las
+demandas". -/
+def exigeInjustificacion : Practica → Bool
+  | .horizontal .condicionesDesiguales | .horizontal .prestacionesAtadas
+  | .horizontal .negativaDeTrato | .horizontal .obstaculizarEntrada | .horizontal .exclusividad => true
+  | .vertical .discriminacion | .vertical .ventaAtada | .vertical .negativaDeTrato => true
+  | _ => false
+
+/-- Lo prohibido por su objeto no admite justificación. -/
+theorem por_objeto_no_admite_justificacion (p : Practica) (h : prohibidaPorObjeto p = true) :
+    exigeInjustificacion p = false := by
+  cases p with
+  | horizontal q => cases q <;> simp_all [prohibidaPorObjeto, exigeInjustificacion]
+  | vertical q => simp [vertical_siempre_por_efecto] at h
+
 /-- Un posible acuerdo prohibido. -/
 structure CasoDeColusion where
   practica : Practica
   /-- Cuántos operadores intervienen. -/
   operadores : Nat
+  /-- La práctica tiene una justificación. -/
+  justificada : Bool
   /-- Tiene por efecto impedir, restringir, falsear o eliminar la competencia. -/
   efectoProbado : Bool
   /-- Es un descuento de una práctica comercial generalmente aceptada. -/
@@ -99,20 +122,28 @@ structure CasoDeColusion where
 /-- Art. 11: están prohibidos "todos los acuerdos, decisiones de asociaciones o prácticas
 concertadas entre dos o más operadores económicos que tengan por objeto o efecto impedir,
 restringir, falsear o eliminar la competencia en todo o en parte del mercado nacional, según lo
-establecido en este artículo."
+establecido en este artículo." En las letras que piden que la conducta sea injustificada, la justificación
+la saca de la prohibición.
 
 "No se considera anticompetitivo el otorgamiento de descuentos y bonificaciones que correspondan a
 prácticas comerciales generalmente aceptadas". El inciso cierra el artículo y se lee para las
 prácticas horizontales y las verticales (I-3003). -/
 def practicaProhibida (c : CasoDeColusion) : Bool :=
   decide (2 ≤ c.operadores) && (prohibidaPorObjeto c.practica || c.efectoProbado) &&
+    !(exigeInjustificacion c.practica && c.justificada) &&
     !descuentoLicito c.descuentoAceptado c.condicionesEquivalentes
 
 /-- Repartirse el mercado está prohibido aunque no se pruebe efecto alguno; fijar un precio de
 reventa necesita la prueba del efecto. -/
-example : practicaProhibida ⟨.horizontal .reparto, 2, false, false, false⟩ = true ∧
-    practicaProhibida ⟨.vertical .preciosDeReventa, 2, false, false, false⟩ = false ∧
-    practicaProhibida ⟨.vertical .preciosDeReventa, 2, true, false, false⟩ = true := by decide
+example : practicaProhibida ⟨.horizontal .reparto, 2, false, false, false, false⟩ = true ∧
+    practicaProhibida ⟨.vertical .preciosDeReventa, 2, false, false, false, false⟩ = false ∧
+    practicaProhibida ⟨.vertical .preciosDeReventa, 2, false, true, false, false⟩ = true := by decide
+
+/-- Una distribución exclusiva con efecto probado está prohibida si es injustificada y no lo está si
+tiene justificación. Repartirse el mercado está prohibido con justificación o sin ella. -/
+example : practicaProhibida ⟨.horizontal .exclusividad, 2, false, true, false, false⟩ = true ∧
+    practicaProhibida ⟨.horizontal .exclusividad, 2, true, true, false, false⟩ = false ∧
+    practicaProhibida ⟨.horizontal .reparto, 2, true, false, false, false⟩ = true := by decide
 
 /-- Un operador solo no colude: su conducta se mira por el Art. 9. -/
 theorem uno_solo_no_colude (c : CasoDeColusion) (h : c.operadores ≤ 1) :
@@ -199,7 +230,7 @@ theorem minimis_no_salva_al_cartel (c : CasoDeColusion) (e : Exencion) (q a : Bo
 /-- El mismo acuerdo vertical, con efecto probado, deja de ser sancionable si la cuota es pequeña y
 no puede afectar la competencia. -/
 example :
-    let c : CasoDeColusion := ⟨.vertical .ventaAtada, 2, true, false, false⟩
+    let c : CasoDeColusion := ⟨.vertical .ventaAtada, 2, false, true, false, false⟩
     let sinExencion : Exencion := ⟨false, false, false, false, true, false, false⟩
     colusionSancionable c sinExencion true false = false ∧
       colusionSancionable c sinExencion false true = true := by decide

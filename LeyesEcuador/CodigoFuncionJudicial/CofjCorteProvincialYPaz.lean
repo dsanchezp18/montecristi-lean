@@ -40,11 +40,12 @@ categoría cinco. La carrera judicial tarda cinco años más en abrir la misma p
 theorem la_carrera_tarda_cinco_anios_mas (c : Nat) (h : juezDeCarreraConcursaPorProvincial c = true) :
     7 + 5 ≤ aniosMinimosHasta c := doce_anios_para_concursar c h
 
-/-- Los requisitos de la Corte Nacional son más altos: diez años contra siete. -/
-theorem nacional_incluye_provincial (a : Constitucion.Abogado) (h : cumpleArt175 a = true) :
-    puedeConcursarPorProvincial ⟨a, a.aniosEjercicio, none⟩ = true := by
+/-- Quien cumple los requisitos de la Corte Nacional y no es juez de carrera cumple los provinciales si al menos siete
+de sus años fueron de abogacía o docencia. El Art. 175 cuenta también la judicatura y el Art. 207 no. -/
+theorem nacional_incluye_provincial (a : Constitucion.Abogado) (n : Nat) (h : cumpleArt175 a = true) (hn : 7 ≤ n) :
+    puedeConcursarPorProvincial ⟨a, n, none⟩ = true := by
   simp only [cumpleArt175, puedeConcursarPorProvincial, Bool.and_eq_true, decide_eq_true_eq] at *
-  exact ⟨h.1, by omega⟩
+  exact ⟨h.1, hn⟩
 
 /-- Art. 206: las salas provinciales siguen las materias de la Corte Nacional "excepto en materia contencioso
 administrativa y contencioso tributaria, que mantendrán la actual estructura de los tribunales distritales." -/
@@ -77,7 +78,7 @@ theorem siempre_hay_mas_antiguo (a b : Nat × Nat) (h : a ≠ b) :
 
 /-- Art. 208, numeral 6: la homologación de sentencias extranjeras se conoce "en única instancia". Por eso, si hubiera
 error inexcusable en ella, declara el órgano superior del Art. 109.2. -/
-example : quienDeclara .unicaInstancia .corteProvincial = some .salaCorteNacional := rfl
+example : quienDeclara .unicaInstancia .corteProvincial false = some .salaCorteNacional := rfl
 
 /-! ## Arts. 247 a 253: justicia de paz -/
 
@@ -93,30 +94,34 @@ structure VecinoAspirante where
   /-- Es prefecto, alcalde, concejal, miembro de junta parroquial, gobernador, militar o policía. -/
   cargoIncompatible : Bool
   parentescoConPrefectoOAlcalde : LOSEP.Vinculo
+  /-- Aprobó los cursos de preparación del Consejo de la Judicatura. -/
+  aproboLosCursos : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 250: ser mayor de edad en goce de derechos, "Tener como mínimo instrucción primaria completa", "Hablar los
 idiomas predominantes en la parroquia", tener domicilio en el lugar "con una residencia ininterrumpida no
 menor a tres años" y gozar del respeto de la comunidad. "Para ser jueza o juez de paz no se requiere ser
-profesional en derecho." Art. 251: no lo puede ser quien ejerza los cargos que enumera ni el "cónyuge o pariente
-dentro del cuarto grado de consanguinidad o segundo de afinidad" del prefecto o del alcalde. -/
+profesional en derecho." Art. 134: debe además "haber aprobado los cursos de preparación que, para el efecto,
+impartirá el Consejo de la Judicatura." Art. 251: no lo puede ser quien ejerza los cargos que enumera ni el
+"cónyuge o pariente dentro del cuarto grado de consanguinidad o segundo de afinidad" del prefecto o del alcalde. -/
 def puedeSerDePaz (v : VecinoAspirante) : Bool :=
   v.mayorDeEdad && v.enGoceDerechosPoliticos && v.primariaCompleta && v.hablaIdiomasDeLaParroquia &&
     decide (3 ≤ v.aniosDeResidencia) && v.respetoDeLaComunidad && !v.cargoIncompatible &&
-    !LOSEP.vinculoDeNepotismo v.parentescoConPrefectoOAlcalde
+    !LOSEP.vinculoDeNepotismo v.parentescoConPrefectoOAlcalde && v.aproboLosCursos
 
 /-- La elección por la comunidad que pide el Art. 189 de la Constitución se suma a los requisitos del Art. 250. -/
 theorem de_paz_como_constitucion (v : VecinoAspirante) (h : puedeSerDePaz v = true) :
     Constitucion.puedeSerJuezDePaz (decide (3 ≤ v.aniosDeResidencia)) true = true := by
   simp only [puedeSerDePaz, Bool.and_eq_true] at h
   simp only [Constitucion.puedeSerJuezDePaz, Bool.and_true]
-  exact h.1.1.1.2
+  exact h.1.1.1.1.2
 
-/-- Una concejala no puede ser jueza de paz, ni el primo del alcalde. -/
+/-- Una concejala no puede ser jueza de paz, ni el primo del alcalde, ni quien no aprobó los cursos. -/
 example :
-    puedeSerDePaz ⟨true, true, true, true, 10, true, true, .ninguno⟩ = false ∧
-      puedeSerDePaz ⟨true, true, true, true, 10, true, false, .consanguinidad 4⟩ = false ∧
-      puedeSerDePaz ⟨true, true, true, true, 3, true, false, .ninguno⟩ = true := by decide
+    puedeSerDePaz ⟨true, true, true, true, 10, true, true, .ninguno, true⟩ = false ∧
+      puedeSerDePaz ⟨true, true, true, true, 10, true, false, .consanguinidad 4, true⟩ = false ∧
+      puedeSerDePaz ⟨true, true, true, true, 10, true, false, .ninguno, false⟩ = false ∧
+      puedeSerDePaz ⟨true, true, true, true, 3, true, false, .ninguno, true⟩ = true := by decide
 
 /-- Art. 251, numeral 2: le está prohibido "Ausentarse del ámbito territorial donde ejerce la judicatura por tres meses o
 más, o en forma reiterada". -/

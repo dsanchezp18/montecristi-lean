@@ -303,10 +303,18 @@ theorem insulto_en_sesion_pesa_mas :
 
 /-- Art. 170, numeral 4: es falta grave "exceder los plazos y términos previstos en esta Ley y los
 reglamentos institucionales para la presentación de informes para primer y segundo debate". Aquí, el
-plazo del informe para primer debate (Art. 58). -/
+plazo del informe para primer debate (Art. 58). Una prórroga fuera del rango de veinte a noventa días
+no alarga el plazo. -/
 def faltaPorInformeTardio (dias : Nat) (prorroga : Option Nat) (consultaPrelegislativa : Bool) :
     Option Falta :=
-  if !consultaPrelegislativa && decide (90 + prorroga.getD 0 < dias) then some .grave else none
+  let extra := match prorroga with
+    | some p => if 20 ≤ p ∧ p ≤ 90 then p else 0
+    | none => 0
+  if !consultaPrelegislativa && decide (90 + extra < dias) then some .grave else none
+
+/-- Una prórroga de diez días no existe en la ley y no salva al informe del día 95; una de veinte sí. -/
+example : faltaPorInformeTardio 95 (some 10) false = some .grave ∧
+    faltaPorInformeTardio 95 (some 20) false = none := by decide
 
 /-- El informe del día 91 sin prórroga le cuesta a la comisión una falta grave, con al menos nueve
 días sin remuneración. Todo informe a tiempo está libre de ella. -/
@@ -316,7 +324,9 @@ theorem informe_tardio_es_falta_grave :
 
 theorem informe_a_tiempo_sin_falta (d : Nat) (p : Option Nat) (c : Bool)
     (h : informePrimerDebateATiempo d p c = true) : faltaPorInformeTardio d p c = none := by
-  cases c <;> cases p <;> simp [informePrimerDebateATiempo, faltaPorInformeTardio] at h ⊢ <;> omega
+  cases c <;> cases p <;> simp [informePrimerDebateATiempo, faltaPorInformeTardio] at h ⊢
+  · omega
+  · split <;> omega
 
 /-! ## Art. 173: trámite de la queja -/
 

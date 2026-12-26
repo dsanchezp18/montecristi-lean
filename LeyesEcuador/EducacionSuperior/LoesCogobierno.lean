@@ -30,6 +30,23 @@ namespace LeyesEcuador.EducacionSuperior
 
 /-! ## Arts. 55, 57 y 58: elección de rector y vicerrector -/
 
+/-- Las universidades públicas, según cómo se designa a su rector. -/
+inductive UniversidadPublica where
+  | comun
+  | fuerzasArmadas
+  /-- Instituto de Altos Estudios Nacionales (IAEN). -/
+  | altosEstudiosNacionales
+  deriving DecidableEq, Repr
+
+/-- Art. 55: la votación universal es la regla de las públicas, con dos
+excepciones. En la Universidad de las Fuerzas Armadas la designación "se cumplirá
+de acuerdo con sus normas constitutivas o estatutarias". En el IAEN, "Su rector
+será designado por el Presidente de la República" (Art. 211, Disposición General
+Novena, en la copia después de ese artículo). -/
+def eligePorVotacionUniversal : UniversidadPublica → Bool
+  | .comun => true
+  | .fuerzasArmadas | .altosEstudiosNacionales => false
+
 /-- Quién se presenta a votar en una universidad pública. -/
 inductive Votante where
   | profesorOInvestigador (titular : Bool)
@@ -44,16 +61,21 @@ investigadores o investigadoras titulares, de los y las estudiantes regulares
 legalmente matriculados a partir del segundo año de su carrera, y de las y los
 servidores y trabajadores titulares, de conformidad con esta Ley. No se
 permitirán delegaciones gremiales." La sentencia 14-21-IN/21 desestimó la
-demanda contra la exclusión de los estudiantes de primer año. -/
-def votaParaRector : Votante → Bool
-  | .profesorOInvestigador titular => titular
-  | .estudianteRegular anio => decide (2 ≤ anio)
-  | .servidorOTrabajador titular => titular
-  | .delegadoGremial => false
+demanda contra la exclusión de los estudiantes de primer año. Donde no hay
+votación universal, esta ley no da voto a nadie. -/
+def votaParaRector (u : UniversidadPublica) (v : Votante) : Bool :=
+  eligePorVotacionUniversal u &&
+    match v with
+    | .profesorOInvestigador titular => titular
+    | .estudianteRegular anio => decide (2 ≤ anio)
+    | .servidorOTrabajador titular => titular
+    | .delegadoGremial => false
 
-example : votaParaRector (.estudianteRegular 1) = false ∧
-    votaParaRector (.estudianteRegular 2) = true ∧
-    votaParaRector (.profesorOInvestigador false) = false := by decide
+example : votaParaRector .comun (.estudianteRegular 1) = false ∧
+    votaParaRector .comun (.estudianteRegular 2) = true ∧
+    votaParaRector .comun (.profesorOInvestigador false) = false ∧
+    votaParaRector .fuerzasArmadas (.profesorOInvestigador true) = false ∧
+    votaParaRector .altosEstudiosNacionales (.profesorOInvestigador true) = false := by decide
 
 /-- Porcentajes que fija el estatuto para el voto de cada estamento, contados
 sobre el total del personal académico con derecho a voto. -/
@@ -243,22 +265,39 @@ def representanteEstudiantilReelegible (periodosPrevios : Nat) : Bool :=
 /-- Art. 63: hace falta "un quórum de más de la mitad de sus integrantes". Las
 resoluciones se toman por la mayoría que fije el estatuto, y las decisiones de
 los órganos "que no estén integrados de conformidad con esta Ley serán nulas y
-no tendrán efecto jurídico alguno". -/
-def decisionDelOrganoValida (o : OrganoColegiado) (presentes integrantes : Nat)
-    (mayoriaDelEstatuto : Bool) : Bool :=
-  integracionValida o && Constitucion.mayoriaAbsoluta presentes integrantes && mayoriaDelEstatuto
+no tendrán efecto jurídico alguno". Los servidores integran el órgano solo "Para el
+tratamiento de asuntos administrativos" (Art. 47) y "no participarán en las
+decisiones de carácter académico" (Art. 62): su falta anula una decisión
+administrativa y no una académica (I-2435). El quórum se
+mide sobre quienes integran el órgano para ese asunto. `otrasAutoridades` son el
+rector y los vicerrectores. -/
+def decisionDelOrganoValida (o : OrganoColegiado) (otrasAutoridades presentes : Nat)
+    (asunto : AsuntoDelOrgano) (mayoriaDelEstatuto : Bool) : Bool :=
+  let integrantes := integrantesConVoto o otrasAutoridades asunto
+  puestosEstudiantilesValidos o && autoridadesEnMinoria o &&
+    (asunto == .academico || puestosDeServidoresValidos o) &&
+    decide (presentes ≤ integrantes) && Constitucion.mayoriaAbsoluta presentes integrantes &&
+    mayoriaDelEstatuto
 
 /-- Una votación unánime no salva la decisión de un órgano sin estudiantes. -/
-theorem sin_estudiantes_todo_es_nulo (a s d n : Nat) (h : 0 < a) :
-    decisionDelOrganoValida ⟨a, 0, s, d⟩ n n true = false := by
+theorem sin_estudiantes_todo_es_nulo (a s d otras n : Nat) (asunto : AsuntoDelOrgano)
+    (h : 0 < a) : decisionDelOrganoValida ⟨a, 0, s, d⟩ otras n asunto true = false := by
   have : puestosEstudiantilesValidos ⟨a, 0, s, d⟩ = false := by
     simp [puestosEstudiantilesValidos]
     omega
-  simp [decisionDelOrganoValida, integracionValida, this]
+  simp [decisionDelOrganoValida, this]
 
-example : decisionDelOrganoValida ⟨12, 6, 1, 4⟩ 12 23 true = true ∧
-    decisionDelOrganoValida ⟨12, 6, 1, 4⟩ 11 23 true = false ∧
-    decisionDelOrganoValida ⟨12, 6, 1, 3⟩ 11 22 true = false := by decide
+/-- Con 23 integrantes hacen falta 12 presentes, y con 22 también. No pueden estar
+presentes más de los que integran el órgano. -/
+example : decisionDelOrganoValida ⟨12, 6, 1, 4⟩ 0 12 .administrativo true = true ∧
+    decisionDelOrganoValida ⟨12, 6, 1, 4⟩ 0 11 .administrativo true = false ∧
+    decisionDelOrganoValida ⟨12, 6, 1, 3⟩ 0 11 .administrativo true = false ∧
+    decisionDelOrganoValida ⟨12, 6, 1, 4⟩ 0 50 .administrativo true = false := by decide
+
+/-- Sin representante de los servidores, el órgano decide lo académico y no lo
+administrativo. -/
+example : decisionDelOrganoValida ⟨12, 6, 0, 4⟩ 0 22 .academico true = true ∧
+    decisionDelOrganoValida ⟨12, 6, 0, 4⟩ 0 22 .administrativo true = false := by decide
 
 /-! ## Arts. 64 y 64.1: referendo y remoción -/
 

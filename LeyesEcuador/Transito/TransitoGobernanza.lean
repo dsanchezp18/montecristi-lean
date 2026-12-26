@@ -13,7 +13,7 @@ llevó el Directorio de siete a ocho miembros.
 
 namespace LeyesEcuador.Transito
 
-open Constitucion (mayoriaAbsoluta mayoriaSimple)
+open Constitucion (mayoriaAbsoluta)
 
 /-! ## Arts. 17 y 18: el Directorio -/
 
@@ -99,14 +99,19 @@ example : delegadosConsejoConsultivo.sum = 9 := by decide
 /-- Art. 27: "De entre los miembros del Directorio de la Agencia Nacional de Regulación y Control del
 Transporte Terrestre, Tránsito y Seguridad Vial se designará por mayoría simple de sus integrantes al
 presidente(a) y secretario(a) de este cuerpo colegiado." El candidato tiene que ser miembro del
-Directorio y votan los integrantes del Directorio (I-2203). -/
-def presideElConsejoConsultivo (esMiembroDelDirectorio : Bool) (aFavor enContra : Nat) : Bool :=
-  esMiembroDelDirectorio && mayoriaSimple aFavor enContra
+Directorio y votan los integrantes del Directorio. La mayoría se cuenta sobre los integrantes, no sobre
+los votos emitidos: más de la mitad (I-2203). -/
+def presideElConsejoConsultivo (esMiembroDelDirectorio : Bool) (aFavor integrantes : Nat) : Bool :=
+  esMiembroDelDirectorio && mayoriaAbsoluta aFavor integrantes
+
+/-- Con los ocho integrantes del Directorio hacen falta cinco votos, aunque alguien se abstenga. -/
+example : presideElConsejoConsultivo true 4 8 = false ∧ presideElConsejoConsultivo true 5 8 = true := by
+  decide
 
 /-- Un delegado del Consejo Consultivo que no esté en el Directorio no puede presidirlo, aunque lo
 apoyen todos. -/
-theorem delegado_no_preside (aFavor enContra : Nat) :
-    presideElConsejoConsultivo false aFavor enContra = false := rfl
+theorem delegado_no_preside (aFavor integrantes : Nat) :
+    presideElConsejoConsultivo false aFavor integrantes = false := rfl
 
 /-- Reuniones al año.
 
@@ -172,9 +177,14 @@ def incompatibilidadVigente (enFunciones : Bool) (diasDesdeElCese : Nat) : Bool 
 Consultivo de Transporte Terrestre, Tránsito y Seguridad Vial." -/
 def miembrosDirectorioCTE : Nat := 5
 
-/-- Al salir el presidente del Consejo Consultivo del Directorio de la ANT (Art. 27), la CTE tiene en su
-quinto asiento a un miembro del Directorio de la ANT, aparte del delegado del Director Ejecutivo de la
-ANT. Son dos de cinco: no alcanzan la mayoría absoluta. -/
-theorem dos_asientos_no_son_mayoria : mayoriaAbsoluta 2 miembrosDirectorioCTE = false := by decide
+/-- Tres de los cinco asientos de la CTE están ligados a la ANT, y tres son mayoría absoluta.
+
+Art. 235, número 1: preside "El Ministro del ramo o su delegado permanente". Sea el de transporte o el de
+seguridad ciudadana, al que la CTE está adscrita, es también miembro del Directorio de la ANT (Art. 18).
+
+Art. 235, número 2: el segundo es "Un delegado permanente del Director Ejecutivo de la Agencia Nacional".
+
+El quinto, el presidente del Consejo Consultivo, sale del Directorio de la ANT (Art. 27, I-2203). -/
+theorem tres_asientos_son_mayoria : mayoriaAbsoluta 3 miembrosDirectorioCTE = true := by decide
 
 end LeyesEcuador.Transito

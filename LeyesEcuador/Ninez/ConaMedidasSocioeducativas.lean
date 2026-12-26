@@ -145,20 +145,37 @@ def seguimientoPosteriorValido (t : TramoDePena) (mesesDeSeguimiento : Nat) : Bo
   | .masDeDiezAnios => decide (mesesDeSeguimiento ≤ 24)
   | _ => mesesDeSeguimiento == 0
 
-/-- Art. 384: en contravenciones, amonestación y además "Imposición de reglas de conducta de uno a
+/-- Las medidas que acompañan a la amonestación en una contravención. La amonestación se mira en
+`sentenciaDeContravencionValida`.
+
+Art. 384: "Imposición de reglas de conducta de uno a
 tres meses", "Orientación y apoyo psico socio familiar de uno a tres meses" o "Servicios a la
 comunidad de hasta cien horas". La cantidad va en meses, salvo el servicio a la comunidad, que va en
-horas. -/
+horas; cero horas no es una medida. -/
 def medidaEnContravencionValida (m : MedidaSocioeducativa) (cantidad : Nat) : Bool :=
   match m with
   | .reglasDeConducta | .orientacionYApoyo => decide (1 ≤ cantidad) && decide (cantidad ≤ 3)
-  | .servicioALaComunidad => decide (cantidad ≤ 100)
+  | .servicioALaComunidad => decide (1 ≤ cantidad) && decide (cantidad ≤ 100)
   | _ => false
 
 /-- Una contravención nunca lleva a una medida privativa de libertad. -/
 theorem contravencion_sin_privacion_de_libertad (m : MedidaSocioeducativa) (c : Nat)
     (h : medidaEnContravencionValida m c = true) : m.privativa = false := by
   cases m <;> simp_all [medidaEnContravencionValida, MedidaSocioeducativa.privativa]
+
+/-- Art. 384: "se aplicará la medida de amonestación al adolescente y llamado de atención a los padres
+y una o más de las siguientes medidas". `otras` son las que acompañan a la amonestación, cada una con
+su cantidad. -/
+def sentenciaDeContravencionValida (amonesta llamaLaAtencionALosPadres : Bool)
+    (otras : List (MedidaSocioeducativa × Nat)) : Bool :=
+  amonesta && llamaLaAtencionALosPadres && decide (1 ≤ otras.length) &&
+    otras.all (fun x => medidaEnContravencionValida x.1 x.2)
+
+/-- La amonestación sola no basta, y tampoco se puede omitir. -/
+example : sentenciaDeContravencionValida true true [(.reglasDeConducta, 2)] = true ∧
+    sentenciaDeContravencionValida true true [(.reglasDeConducta, 3), (.servicioALaComunidad, 100)] = true ∧
+    sentenciaDeContravencionValida true true [] = false ∧
+    sentenciaDeContravencionValida false true [(.reglasDeConducta, 2)] = false := by decide
 
 /-! ## Arts. 380 a 386: regímenes -/
 

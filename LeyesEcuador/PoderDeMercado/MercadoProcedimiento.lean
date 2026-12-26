@@ -136,6 +136,10 @@ example :
       calificarDenuncia (semanaHabil []) d 3 (some 9) = .archivo ∧
       calificarDenuncia (semanaHabil []) d 3 none = .archivo := by decide
 
+/-- La denuncia que se completa el mismo día del pedido no se archiva. -/
+example : calificarDenuncia (semanaHabil []) ⟨true, true, true, true, false, true, false⟩ 3 (some 3) =
+    .trasladoParaExplicaciones := by decide
+
 /-- Organismos que la ley manda contar en una investigación. -/
 inductive OrganismoFinanciero where
   | superintendenciaDeBancos
@@ -194,8 +198,10 @@ theorem prueba_hasta_noventa (n : Nat) : terminoDePrueba n ≤ 90 := by
   simp only [terminoDePrueba, terminoDe]
   omega
 
-/-- De la notificación de cargos al fin de los alegatos hay a lo sumo 115 días hábiles. Entre la
-denuncia y los cargos la ley no pone un total: el Art. 56 deja que cada resolución fije la duración
+/-- Los tres términos entre la notificación de cargos y el fin de los alegatos (excepciones, prueba con su
+prórroga y alegatos) suman a lo sumo 115 días hábiles. No cuenta lo que tarde el órgano en abrir la
+prueba, para lo que el Art. 59 no fija término, ni la suspensión de hasta ciento veinte días del Art. 89.
+Entre la denuncia y los cargos la ley no pone un total: el Art. 56 deja que cada resolución fije la duración
 de la investigación, "plazo que podrá ser ampliado si fuere necesario." -/
 theorem de_los_cargos_a_los_alegatos :
     terminoDe .excepciones + terminoDePrueba 30 + terminoDe .alegatos = 115 := by decide
@@ -214,20 +220,31 @@ example : enRebeldia (semanaHabil []) 0 21 none = false ∧
     enRebeldia (semanaHabil []) 0 22 none = true ∧
     enRebeldia (semanaHabil []) 0 22 (some 21) = false := by decide
 
+/-- Quien contesta el mismo día en que le notifican los cargos no cae en rebeldía. -/
+example : enRebeldia (semanaHabil []) 0 22 (some 0) = false := by decide
+
 /-! ## Arts. 60 y 61: audiencia y resolución -/
 
 /-- Art. 61: "Una vez efectuada la audiencia o concluido el término de prueba, el órgano de
 resolución de la Superintendencia de Competencia Económica dictará resolución debidamente motivada
 en un plazo máximo de noventa (90) días." La audiencia es facultativa: por el Art. 60, el órgano la
 convoca "si lo estimare conveniente para la marcha de las investigaciones". Si la hubo, el plazo
-corre desde ella; si no, desde el fin de la prueba (I-3016). -/
+corre desde ella; si no, desde el fin de la prueba (I-3016). `finDeLaPrueba` es el último día del término:
+ese día todavía se actúa prueba, y sin audiencia se resuelve desde el siguiente. -/
 def resueltaATiempo (finDeLaPrueba : Nat) (audiencia : Option Nat) (resolucion : Nat) : Bool :=
-  enPlazo 90 (audiencia.getD finDeLaPrueba) resolucion
+  match audiencia with
+  | some a => enPlazo 90 a resolucion
+  | none => decide (finDeLaPrueba < resolucion) && enPlazo 90 finDeLaPrueba resolucion
 
 /-- La resolución del día 91 llega tarde. La ley no dice qué efecto tiene ese retraso: el silencio
 que autoriza es solo el de las concentraciones (Art. 23). -/
 example : resueltaATiempo 100 none 190 = true ∧ resueltaATiempo 100 none 191 = false ∧
     resueltaATiempo 100 (some 110) 200 = true := by decide
+
+/-- Sin audiencia no se resuelve el último día de la prueba, porque el término no ha concluido. Con
+audiencia se puede resolver al terminarla. -/
+example : resueltaATiempo 100 none 100 = false ∧ resueltaATiempo 100 none 101 = true ∧
+    resueltaATiempo 100 (some 110) 110 = true := by decide
 
 /-! ## Art. 62: medidas preventivas -/
 

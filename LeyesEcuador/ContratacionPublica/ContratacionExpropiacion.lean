@@ -202,19 +202,28 @@ example : puedePedirReversion (.sinDestinar ⟨2026, 3, 1⟩ false) ⟨2028, 3, 
     puedePedirReversion (.sinDestinar ⟨2026, 3, 1⟩ false) ⟨2031, 3, 1⟩ = true ∧
     puedePedirReversion (.sinDestinar ⟨2026, 3, 1⟩ false) ⟨2031, 3, 2⟩ = false := by decide
 
-/-- Art. 69, numeral 3: también revierte "Cuando no se hubiere iniciado la acción" de expropiación
-"dentro del término de treinta (30) días contados desde la finalización del plazo de negociación".
-`demanda` es el día en que se presentó, si se presentó. -/
-def causalPorNoDemandar (cal : Calendario) (finDeLaNegociacion hoy : Nat) (demanda : Option Nat) :
-    Bool :=
-  match demanda with
-  | some d => !enTermino cal 30 finDeLaNegociacion d
-  | none => decide (finDeLaNegociacion < hoy) && !enTermino cal 30 finDeLaNegociacion hoy
+/-- Art. 69, numeral 3: también revierte "Cuando no se hubiere iniciado la acción" de expropiación "en
+caso de inexistencia de acuerdo, dentro del término de treinta (30) días contados desde la finalización
+del plazo de negociación". Con acuerdo no hay nada que demandar y la causal no cabe. `demanda` es el día
+en que se presentó, si se presentó; la que se adelanta al fin de la negociación también cuenta. -/
+def causalPorNoDemandar (cal : Calendario) (huboAcuerdo : Bool) (finDeLaNegociacion hoy : Nat)
+    (demanda : Option Nat) : Bool :=
+  !huboAcuerdo && match demanda with
+    | some d => !(decide (d ≤ finDeLaNegociacion) || enTermino cal 30 finDeLaNegociacion d)
+    | none => decide (finDeLaNegociacion < hoy) && !enTermino cal 30 finDeLaNegociacion hoy
 
 set_option maxRecDepth 4000 in
 /-- Fin de la negociación el lunes 0: se demanda hasta el lunes 42. -/
-example : causalPorNoDemandar (semanaHabil []) 0 42 none = false ∧
-    causalPorNoDemandar (semanaHabil []) 0 43 none = true := by decide
+example : causalPorNoDemandar (semanaHabil []) false 0 42 none = false ∧
+    causalPorNoDemandar (semanaHabil []) false 0 43 none = true := by decide
+
+/-- La demanda presentada el mismo día en que termina la negociación evita la reversión. -/
+example : causalPorNoDemandar (semanaHabil []) false 0 100 (some 0) = false := by decide
+
+/-- La compra directa pactada no se revierte por falta de demanda. -/
+theorem con_acuerdo_no_hace_falta_demandar (cal : Calendario) (f h : Nat) (d : Option Nat) :
+    causalPorNoDemandar cal true f h d = false := by
+  simp [causalPorNoDemandar]
 
 /-! ## Art. 71: transferencias sin subasta -/
 
@@ -258,5 +267,10 @@ def respaldoFinancieroSuficiente (esAPP financiaElSocioPrivado certificacionPres
 /-- Art. 72, numeral 3: consignado el precio, el juez dispone "la ocupación del respectivo bien en un
 plazo no mayor a quince días". -/
 def ocupacionATiempoEnAPP (providencia ocupacion : Nat) : Bool := enPlazo 15 providencia ocupacion
+
+/-- Lo que se hace el mismo día en que empieza la cuenta está a tiempo: notificar la declaratoria,
+llegar a un acuerdo y ocupar el bien. -/
+example : declaratoriaNotificadaATiempo (semanaHabil []) 0 0 = true ∧
+    acuerdoATiempo (semanaHabil []) 0 0 = true ∧ ocupacionATiempoEnAPP 0 0 = true := by decide
 
 end LeyesEcuador.ContratacionPublica

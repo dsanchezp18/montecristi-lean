@@ -62,23 +62,30 @@ inductive ClaseDeResidencia where
   | secundaria
   deriving Repr, DecidableEq
 
-/-- Art. 75.2: residencia es el "lugar habitual de morada o habitación de un individuo,
-independientemente del derecho de dominio, uso, usufructo o habitación". El dueño de varios inmuebles
-registra también los demás como "residencias secundarias", siempre que no hubiera constituido derechos
-sobre ellos "ni los hubiera dado en arrendamiento". -/
-def claseDeResidencia (i : Inmueble) : Option ClaseDeResidencia :=
+/-- `propietarioDeVarios` dice si la persona es dueña de más de un inmueble.
+
+Art. 75.2: residencia es el "lugar habitual de morada o habitación de un individuo,
+independientemente del derecho de dominio, uso, usufructo o habitación". Si la persona "es propietaria
+de varios bienes inmuebles", registra también los demás como "residencias secundarias", siempre que no
+hubiera constituido derechos sobre ellos "ni los hubiera dado en arrendamiento". A quien
+tiene un solo inmueble y vive en otro lugar no le alcanza este deber. -/
+def claseDeResidencia (propietarioDeVarios : Bool) (i : Inmueble) : Option ClaseDeResidencia :=
   if i.moradaHabitual then some .principal
-  else if i.propio && !i.cedido then some .secundaria
+  else if propietarioDeVarios && i.propio && !i.cedido then some .secundaria
   else none
 
 /-- Vivir en un lugar basta para que sea la residencia principal, sea propio o arrendado. -/
-theorem arrendatario_registra_donde_vive (propio cedido : Bool) :
-    claseDeResidencia ⟨true, propio, cedido⟩ = some .principal := rfl
+theorem arrendatario_registra_donde_vive (varios propio cedido : Bool) :
+    claseDeResidencia varios ⟨true, propio, cedido⟩ = some .principal := rfl
 
 /-- La segunda casa se registra si está libre; arrendada, no. -/
-example : claseDeResidencia ⟨false, true, false⟩ = some .secundaria ∧
-    claseDeResidencia ⟨false, true, true⟩ = none ∧
-    claseDeResidencia ⟨false, false, false⟩ = none := by decide
+example : claseDeResidencia true ⟨false, true, false⟩ = some .secundaria ∧
+    claseDeResidencia true ⟨false, true, true⟩ = none ∧
+    claseDeResidencia true ⟨false, false, false⟩ = none := by decide
+
+/-- Quien arrienda donde vive y tiene un solo departamento, vacío, no registra una residencia
+secundaria. -/
+example : claseDeResidencia false ⟨false, true, false⟩ = none := by decide
 
 /-! ## Art. 75.3: quién debe registrarla -/
 
@@ -112,7 +119,8 @@ def denunciaPorFalsedadATiempo (dias : Nat) : Bool := decide (dias ≤ 30)
 /-! ## Art. 75.4: plazo para actualizar -/
 
 /-- Art. 75.4: la residencia se registra o actualiza "hasta un plazo máximo de treinta días hábiles
-posteriores a la fecha en la que se modificó la residencia." Son los días hábiles del COGEP. -/
+posteriores a la fecha en la que se modificó la residencia." Son los días hábiles del COGEP. Solo fija
+hasta cuándo: actualizar el mismo día del cambio también es a tiempo. -/
 def residenciaActualizadaATiempo (cal : COGEP.Calendario) (cambio actualizacion : Nat) : Bool :=
   COGEP.enTermino cal 30 cambio actualizacion
 
@@ -126,6 +134,8 @@ theorem dentro_de_treinta_corridos (cal : COGEP.Calendario) (c a : Nat)
 42 días corridos. -/
 example : residenciaActualizadaATiempo (COGEP.semanaHabil []) 0 42 = true ∧
     residenciaActualizadaATiempo (COGEP.semanaHabil []) 0 43 = false := by decide
+
+example : residenciaActualizadaATiempo (COGEP.semanaHabil []) 0 0 = true := by decide
 
 /-- Cada feriado entre semana lo alarga un día. -/
 example : residenciaActualizadaATiempo (COGEP.semanaHabil [10]) 0 43 = true := by decide

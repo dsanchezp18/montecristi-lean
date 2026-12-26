@@ -56,20 +56,33 @@ def programasGratuitosCumplidos (veces : Nat) : Bool := decide (2 ≤ veces)
 
 /-- Art. 193: ante una posible falta leve se dispone que la escuela "subsane los incumplimientos en un
 término máximo de treinta (30) días." El procedimiento sancionador empieza "De persistir el
-incumplimiento". -/
-def iniciaProcedimientoPorLeve (cal : Calendario) (disposicion : Nat) (subsanacion : Option Nat) : Bool :=
+incumplimiento": si la escuela subsanó, se mira el día en que lo hizo, y si no, se espera a que venza el
+término. `hoy` es el día en que se decide. -/
+def iniciaProcedimientoPorLeve (cal : Calendario) (disposicion hoy : Nat) (subsanacion : Option Nat) : Bool :=
   match subsanacion with
-  | none => true
-  | some dia => !enTermino cal 30 disposicion dia
+  | none => decide (disposicion < hoy) && !enTermino cal 30 disposicion hoy
+  | some dia => decide (disposicion < dia) && !enTermino cal 30 disposicion dia
 
 /-- Subsanar dentro de treinta días de calendario siempre evita el procedimiento. -/
-theorem subsanar_en_treinta_dias_basta (cal : Calendario) (d s : Nat) (h : enPlazo 30 d s = true) :
-    iniciaProcedimientoPorLeve cal d (some s) = false := by
+theorem subsanar_en_treinta_dias_basta (cal : Calendario) (d hoy s : Nat) (h : enPlazo 30 d s = true) :
+    iniciaProcedimientoPorLeve cal d hoy (some s) = false := by
   simp [iniciaProcedimientoPorLeve, COGEP.plazo_dentro_de_termino cal h]
+
+/-- Sin subsanar, el procedimiento no empieza el primer día ni el último del término, sino al siguiente.
+Subsanar el mismo día de la disposición lo evita. -/
+example : iniciaProcedimientoPorLeve (fun _ => true) 10 10 none = false ∧
+    iniciaProcedimientoPorLeve (fun _ => true) 10 40 none = false ∧
+    iniciaProcedimientoPorLeve (fun _ => true) 10 41 none = true ∧
+    iniciaProcedimientoPorLeve (fun _ => true) 10 50 (some 10) = false ∧
+    iniciaProcedimientoPorLeve (fun _ => true) 10 50 (some 41) = true := by decide
 
 /-- Art. 194, literal a, número 1: es leve no atender un requerimiento "dentro de los quince días
 posteriores a su recepción". Días de calendario: el texto no dice término (I-2218). -/
 def requerimientoAtendido (recepcion respuesta : Nat) : Bool := enPlazo 15 recepcion respuesta
+
+/-- Responder el mismo día de la recepción también vale. -/
+example : requerimientoAtendido 10 10 = true ∧ requerimientoAtendido 10 25 = true ∧
+    requerimientoAtendido 10 26 = false := by decide
 
 /-- Art. 193: la medida provisional es "la suspensión de hasta 15 días de la escuela", cuando el interés
 público esté seriamente comprometido o haya "dos o más infracciones" a la vez. -/

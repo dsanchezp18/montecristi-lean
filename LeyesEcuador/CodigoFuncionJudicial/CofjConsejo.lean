@@ -82,11 +82,15 @@ theorem director_con_menos_anios (a : AspiranteAVocal) (h : puedeSerVocal a = tr
 /-! ## Arts. 263 y 264: cómo decide el Pleno -/
 
 /-- Art. 263: "El quórum para la instalación será de tres de sus integrantes. Para todas las decisiones se requiere
-mayoría simple. En los casos de empate, el voto de quien presida la sesión será decisorio." Votos a favor y en
-contra, y cómo votó quien preside. -/
-def plenoAprueba (aFavor enContra : Nat) (presidenteAFavor : Bool) : Bool :=
-  decide (3 ≤ aFavor + enContra) &&
+mayoría simple. En los casos de empate, el voto de quien presida la sesión será decisorio." El quórum se mide
+por los presentes, no por los votos; una abstención no cuenta como voto. Recibe los presentes, los votos a favor
+y en contra, y cómo votó quien preside. -/
+def plenoAprueba (presentes aFavor enContra : Nat) (presidenteAFavor : Bool) : Bool :=
+  decide (3 ≤ presentes) && decide (aFavor + enContra ≤ presentes) &&
     (Constitucion.mayoriaSimple aFavor enContra || (decide (aFavor = enContra) && presidenteAFavor))
+
+/-- Con cinco presentes y tres abstenciones, dos votos a favor aprueban. Con dos presentes no hay sesión. -/
+example : plenoAprueba 5 2 0 true = true ∧ plenoAprueba 2 2 0 true = false := by decide
 
 /-- Quién preside una sesión del Pleno. -/
 inductive PresideElPleno where
@@ -108,7 +112,7 @@ def plenoDestituye (aFavor : Nat) : Bool := Constitucion.mayoriaAbsoluta aFavor 
 
 /-- Con tres presentes, dos votos bastan para decidir cualquier otra cosa, y no para destituir. -/
 theorem dos_votos_no_destituyen (p : Bool) :
-    plenoAprueba 2 1 p = true ∧ plenoDestituye 2 = false ∧ plenoDestituye 3 = true := by
+    plenoAprueba 3 2 1 p = true ∧ plenoDestituye 2 = false ∧ plenoDestituye 3 = true := by
   cases p <;> decide
 
 /-- Toda destitución aprobada con el quórum mínimo es unánime. -/
@@ -128,14 +132,25 @@ inductive QuienSanciona where
 /-- Quién sanciona. Art. 264, numerales 11 y 14: el Pleno impone a los jueces y conjueces de la Corte Nacional las
 "sanciones disciplinarias de suspensión de funciones sin sueldo, amonestación escrita o multa", y a todos "las
 sanciones disciplinarias de destitución". Art. 280, numeral 7: el Director General impone "las sanciones
-disciplinarias de suspensión de funciones sin sueldo" a los demás. Las leves las deja el Art. 119 en manos del
-director provincial, porque de él se apela (I-2530). -/
-def quienSanciona (esDeLaCorteNacional : Bool) (s : Sancion) : QuienSanciona :=
-  if esDeLaCorteNacional then .plenoDelConsejo
-  else match s with
-    | .destitucion => .plenoDelConsejo
-    | .suspension => .directorGeneral
-    | _ => .directorProvincial
+disciplinarias de suspensión de funciones sin sueldo" a los demás, y nombra entre ellos a los directores
+regionales, provinciales y de unidades. Art. 114: contra los jueces y conjueces nacionales, el Director General y
+los demás directores, "será el Pleno del Consejo de la Judicatura quien tramite los sumarios e imponga las
+sanciones correspondientes." La suspensión de un director regional, provincial o de unidad se deja al Director
+General, por el Art. 280 (I-2542). A los demás servidores, las leves las deja el Art. 119 en manos
+del director provincial, porque de él se apela (I-2530). -/
+def quienSanciona (d : Denunciado) (s : Sancion) : QuienSanciona :=
+  match d, s with
+  | .juezOConjuezNacional, _ | .directorGeneral, _ => .plenoDelConsejo
+  | _, .destitucion => .plenoDelConsejo
+  | _, .suspension => .directorGeneral
+  | .otro, _ => .directorProvincial
+  | _, _ => .plenoDelConsejo
+
+/-- Un director provincial no multa a otro: lo hace el Pleno. Tampoco el Director General se suspende a sí mismo. -/
+example : quienSanciona .directorRegionalOProvincial .pecuniaria = .plenoDelConsejo ∧
+    quienSanciona .directorRegionalOProvincial .suspension = .directorGeneral ∧
+    quienSanciona .directorGeneral .suspension = .plenoDelConsejo ∧
+    quienSanciona .otro .pecuniaria = .directorProvincial := by decide
 
 /-- Art. 280, numeral 7: "La resolución de suspensión será susceptible de apelación para ante el Pleno del Consejo de la
 Judicatura". Art. 119: las del Pleno no tienen recurso administrativo. -/
@@ -143,7 +158,7 @@ def tieneApelacion (q : QuienSanciona) : Bool := q != .plenoDelConsejo
 
 /-- La sanción más grave es la única que un juez de primer nivel no puede apelar dentro del Consejo. -/
 theorem solo_la_destitucion_sin_apelacion (s : Sancion) :
-    tieneApelacion (quienSanciona false s) = false ↔ s = .destitucion := by
+    tieneApelacion (quienSanciona .otro s) = false ↔ s = .destitucion := by
   cases s <;> decide
 
 /-! ## Art. 269: la suspensión preventiva -/

@@ -49,11 +49,16 @@ theorem clases_caben (m : Nat) (h : m ≤ 72) : 25 * m ≤ 5 * horasDiariasEnLaI
 
 /-- Art. 192: la jornada "no podrá ser superior a las ocho horas diarias, caso contrario el empleador
 deberá pagar las horas extraordinarias o suplementarias correspondientes." El exceso se mide día por
-día. Horas a pagar de una semana. -/
-def horasDocentesPorPagar (semana : List Nat) : Nat := (semana.map (· - 8)).sum
+día. La jornada ordinaria va "de lunes a viernes", así que las horas del sábado y del domingo se pagan
+todas. Horas a pagar de una semana, dada como lista desde el lunes. -/
+def horasDocentesPorPagar (semana : List Nat) : Nat :=
+  ((semana.take 5).map (· - 8)).sum + (semana.drop 5).sum
 
 /-- Salir una hora antes un día no compensa la hora de más de otro. -/
 example : horasDocentesPorPagar [9, 7, 8, 8, 8] = 1 := by decide
+
+/-- Un sábado de ocho horas está fuera de la jornada ordinaria. -/
+example : horasDocentesPorPagar [8, 8, 8, 8, 8, 8] = 8 := by decide
 
 /-- La jornada de la tabla no genera horas extra. -/
 theorem jornada_ordinaria_sin_extras : horasDocentesPorPagar jornadaDocente = 0 := by decide

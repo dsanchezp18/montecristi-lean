@@ -59,6 +59,9 @@ example : seAplicanLasMedidas (semanaHabil []) 4 (.descargo 9 true) = false ∧
     seAplicanLasMedidas (semanaHabil []) 4 (.descargo 10 true) = true ∧
     seAplicanLasMedidas (semanaHabil []) 4 (.descargo 7 false) = true := by decide
 
+/-- El descargo fundado del mismo día de la notificación también evita la medida. -/
+example : seAplicanLasMedidas (semanaHabil []) 4 (.descargo 4 true) = false := by decide
+
 /-- Cómo se cumplió una medida correctiva. -/
 inductive Cumplimiento where
   | cabal
@@ -146,19 +149,21 @@ denuncia. De no aceptarse el compromiso, se continuará con la investigación o 
 archivo del procedimiento." Art. 92: por el incumplimiento se "iniciará el proceso de ejecución y
 aplicación de las sanciones previstas en esta Ley".
 
-La conclusión del Art. 91 no es el archivo: ese llega a los tres años (I-3018). -/
+La conclusión del Art. 91 no es el archivo: ese llega pasados los tres años (I-3018). Los tres años
+terminan a la medianoche del día del aniversario (Código Civil, Art. 34), así que el archivo cabe desde
+el día siguiente. -/
 def estadoTrasElCompromiso (aceptado incumplido : Bool) (cumplimiento : Option Fecha) (hoy : Fecha) :
     EstadoDelTramite :=
   if !aceptado then .continua
   else if incumplido then .enEjecucion
   else match cumplimiento with
     | none => .concluida
-    | some f => if (sumarAnios f 3).noDespues hoy then .archivada else .concluida
+    | some f => if hoy.noDespues (sumarAnios f 3) then .concluida else .archivada
 
-/-- Cumplido el 10 de mayo de 2024, el trámite se archiva desde el 10 de mayo de 2027. -/
+/-- Cumplido el 10 de mayo de 2024, el trámite se archiva desde el 11 de mayo de 2027. -/
 example :
-    estadoTrasElCompromiso true false (some ⟨2024, 5, 10⟩) ⟨2027, 5, 9⟩ = .concluida ∧
-      estadoTrasElCompromiso true false (some ⟨2024, 5, 10⟩) ⟨2027, 5, 10⟩ = .archivada ∧
+    estadoTrasElCompromiso true false (some ⟨2024, 5, 10⟩) ⟨2027, 5, 10⟩ = .concluida ∧
+      estadoTrasElCompromiso true false (some ⟨2024, 5, 10⟩) ⟨2027, 5, 11⟩ = .archivada ∧
       estadoTrasElCompromiso false false none ⟨2027, 5, 10⟩ = .continua := by decide
 
 /-- Art. 93: el operador puede pedir la revisión del compromiso si "las condiciones en el mercado

@@ -74,12 +74,13 @@ def puedePresentarReformaCiudadana (otraEnTramite : Bool) (firmas registro : Nat
 
 /-! ## Art. 67: región autónoma -/
 
-/-- Lo que pasa con una propuesta de región. `votosParaNegar` son los de la decisión de la Asamblea,
-si la hubo. -/
+/-- Lo que pasa con una propuesta de región. `negacion` es la votación de la Asamblea para negar, si la
+hubo: el día y los votos. `diaDeLaCorte` es el día del dictamen, si lo hubo, o el día en que se
+pregunta. -/
 structure PropuestaDeRegion where
   dia : Nat
   aprobadaPorLaAsamblea : Bool
-  votosParaNegar : Option Nat
+  negacion : Option (Nat × Nat)
   miembros : Nat
   diaDeLaCorte : Nat
   dictamen : Option Bool
@@ -89,24 +90,34 @@ structure PropuestaDeRegion where
 /-- Art. 67: "La Asamblea Nacional aprobará en un plazo máximo de ciento veinte días el proyecto de
 ley, y en caso de no pronunciarse dentro de este plazo se considerará aprobado. Para negar o
 archivar el proyecto de ley, la Asamblea Nacional requerirá el voto favorable de la mayoría
-calificada." -/
+calificada." La negativa cuenta solo si se vota dentro de los 120 días: después el proyecto ya está
+aprobado. -/
 def leyDeRegionAprobada (p : PropuestaDeRegion) : Bool :=
   p.aprobadaPorLaAsamblea ||
-    aprobadoPorSilencio p.dia (p.votosParaNegar.any (fun v => puedeNegarProyectoRegion v p.miembros))
+    aprobadoPorSilencio p.dia
+      (p.negacion.any (fun (d, v) => decide (d ≤ 120) && puedeNegarProyectoRegion v p.miembros))
 
 /-- Una votación para negar que se queda en 100 votos de 151 no niega: pasado el día 120, el
 proyecto queda aprobado. -/
 theorem negar_a_medias_aprueba :
-    leyDeRegionAprobada ⟨121, false, some 100, 151, 0, none, []⟩ = true ∧
-      leyDeRegionAprobada ⟨121, false, some 101, 151, 0, none, []⟩ = false ∧
-      leyDeRegionAprobada ⟨120, false, some 100, 151, 0, none, []⟩ = false := by decide
+    leyDeRegionAprobada ⟨121, false, some (120, 100), 151, 0, none, []⟩ = true ∧
+      leyDeRegionAprobada ⟨121, false, some (120, 101), 151, 0, none, []⟩ = false ∧
+      leyDeRegionAprobada ⟨120, false, some (120, 100), 151, 0, none, []⟩ = false := by decide
+
+/-- Los mismos 101 votos, reunidos el día 121, llegan tarde. -/
+example : leyDeRegionAprobada ⟨200, false, some (121, 101), 151, 0, none, []⟩ = true := by decide
 
 /-- Art. 67: el dictamen de la Corte "se emitirá en un plazo máximo de cuarenta y cinco días, y en
-caso de no emitirse dentro de éste se entenderá que el dictamen es favorable". -/
+caso de no emitirse dentro de éste se entenderá que el dictamen es favorable". Un dictamen contrario
+que llega tarde no quita el favorable que ya dio el silencio. -/
 def dictamenDeRegionFavorable (p : PropuestaDeRegion) : Bool :=
   match p.dictamen with
-  | some d => d
+  | some d => d || decide (45 < p.diaDeLaCorte)
   | none => decide (45 < p.diaDeLaCorte)
+
+/-- El dictamen contrario vale el día 45 y no el día 90. -/
+example : dictamenDeRegionFavorable ⟨121, false, none, 151, 45, some false, []⟩ = false ∧
+    dictamenDeRegionFavorable ⟨121, false, none, 151, 90, some false, []⟩ = true := by decide
 
 /-- Es la regla de la primera revisión del Art. 16 del COOTAD, que además fija diez días para
 revisar un estatuto corregido. -/
@@ -149,12 +160,21 @@ example : puedeProponerInterpretativa (.asambleistas false 8 151) = true ∧
     puedeProponerInterpretativa (.asambleistas false 7 151) = false := by decide
 
 /-- Art. 71: el informe para primer debate se remite "en el plazo máximo de treinta días desde la
-recepción del proyecto de ley" y "La comisión tendrá el mismo plazo" para el de segundo. En lo demás
-rigen "las mismas condiciones detalladas en esta ley, para el trámite de las leyes": el mínimo de
-veinte días del Art. 58 sigue. -/
+recepción del proyecto de ley". En lo demás rigen "las mismas condiciones detalladas en esta ley,
+para el trámite de las leyes": el mínimo de veinte días del Art. 58 sigue. -/
 def informeInterpretativoATiempo (dias : Nat) : Bool := decide (20 ≤ dias) && decide (dias ≤ 30)
 
-/-- Todo informe interpretativo a tiempo lo estaría también en el trámite ordinario. -/
+/-- Art. 71: "La comisión tendrá el mismo plazo" para el informe de segundo debate, "una vez agotado el
+primer debate". El mínimo de veinte días es del informe para primer debate; el Art. 61 no fija uno para
+el segundo. -/
+def informeInterpretativoSegundoDebateATiempo (dias : Nat) : Bool := decide (dias ≤ 30)
+
+/-- El día 10 es pronto para el primer informe y no para el segundo. -/
+example : informeInterpretativoATiempo 10 = false ∧
+    informeInterpretativoSegundoDebateATiempo 10 = true ∧
+    informeInterpretativoSegundoDebateATiempo 31 = false := by decide
+
+/-- Todo informe interpretativo para primer debate a tiempo lo estaría también en el trámite ordinario. -/
 theorem interpretativo_dentro_del_ordinario (d : Nat) (h : informeInterpretativoATiempo d = true) :
     informePrimerDebateATiempo d none false = true := by
   simp only [informeInterpretativoATiempo, Bool.and_eq_true, decide_eq_true_eq] at h

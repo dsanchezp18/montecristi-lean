@@ -98,15 +98,19 @@ def puedePedirLaDivision (e : Estado) : Bool :=
   e.destruccionTotal || alMenos 3 4 e.valorPerdido e.valorAntes || e.demolicionOrdenada
 
 /-- Art. 15: "Si la destrucción no fuere de tal gravedad, los copropietarios están obligados a
-reparar el edificio". -/
-def obligadosAReparar (e : Estado) : Bool := !puedePedirLaDivision e
+reparar el edificio". Sin daño no hay nada que reparar. -/
+def obligadosAReparar (e : Estado) : Bool :=
+  decide (0 < e.valorPerdido) && !puedePedirLaDivision e
 
-/-- O hay división o hay obligación de reparar. No hay un punto medio en el que el edificio dañado
-quede sin salida. -/
-theorem dividir_o_reparar (e : Estado) :
+/-- Si el edificio perdió parte de su valor, o hay división o hay obligación de reparar. No hay un
+punto medio en el que el edificio dañado quede sin salida. -/
+theorem dividir_o_reparar (e : Estado) (h : 0 < e.valorPerdido) :
     puedePedirLaDivision e ≠ obligadosAReparar e := by
-  unfold obligadosAReparar
+  simp only [obligadosAReparar, h, decide_true, Bool.true_and]
   cases puedePedirLaDivision e <;> decide
+
+/-- Un edificio intacto no obliga a reparar. -/
+example : obligadosAReparar ⟨usd 1000000, 0, false, false⟩ = false := by decide
 
 /-- Un edificio de US$ 1 000 000 que pierde US$ 749 999 se repara; con US$ 750 000 un solo dueño
 puede pedir la división. -/

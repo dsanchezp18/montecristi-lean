@@ -165,17 +165,34 @@ example : retencion 10000 [⟨3000, true, false⟩, ⟨4000, true, true⟩] = 30
 
 /-- Art. 57.1: la retención "extinguirá parcialmente o totalmente, según corresponda, la
 deuda" y la Contraloría da de baja las obligaciones "siempre y cuando hayan sido cubiertas en
-su totalidad". -/
+su totalidad". Se dan de baja todas las obligaciones de la lista: están en firme, ninguna está
+impugnada y la retención las cubre completas. -/
 def seDaDeBaja (montoAPagar : Nat) (obligaciones : List ObligacionDelContratista) : Bool :=
-  decide (retencion montoAPagar obligaciones = deudaRetenible obligaciones)
+  obligaciones.all (fun o => o.enFirme && !o.impugnada) &&
+    decide (0 < deudaRetenible obligaciones) &&
+    decide (retencion montoAPagar obligaciones = deudaRetenible obligaciones)
 
-/-- La deuda se da de baja justo cuando el pago alcanza a cubrirla. -/
-theorem baja_si_el_pago_alcanza (p : Nat) (os : List ObligacionDelContratista) :
-    seDaDeBaja p os = true ↔ deudaRetenible os ≤ p := by
-  have e : seDaDeBaja p os = true ↔ min p (deudaRetenible os) = deudaRetenible os :=
-    decide_eq_true_iff
+/-- Las obligaciones en firme y sin impugnar se dan de baja justo cuando el pago alcanza a
+cubrirlas. -/
+theorem baja_si_el_pago_alcanza (p : Nat) (os : List ObligacionDelContratista)
+    (h : ∀ o ∈ os, o.enFirme = true ∧ o.impugnada = false) :
+    seDaDeBaja p os = true ↔ 0 < deudaRetenible os ∧ deudaRetenible os ≤ p := by
+  have ha : os.all (fun o => o.enFirme && !o.impugnada) = true := by
+    simp only [List.all_eq_true]
+    intro o ho
+    simp [h o ho]
+  have e : seDaDeBaja p os = true ↔
+      0 < deudaRetenible os ∧ min p (deudaRetenible os) = deudaRetenible os := by
+    simp only [seDaDeBaja, retencion, ha, Bool.true_and, Bool.and_eq_true, decide_eq_true_eq]
+    exact and_congr Iff.rfl decide_eq_true_iff
   rw [e]
   omega
+
+/-- Una deuda firme de 3.000 se da de baja con un pago de 10.000. Una impugnada de 4.000 no: de ella
+no se retuvo nada. -/
+example : seDaDeBaja 10000 [⟨3000, true, false⟩] = true ∧
+    seDaDeBaja 10000 [⟨4000, true, true⟩] = false ∧
+    seDaDeBaja 10000 [⟨3000, true, false⟩, ⟨4000, true, true⟩] = false := by decide
 
 /-! ## Art. 84: desde cuándo corren los intereses -/
 

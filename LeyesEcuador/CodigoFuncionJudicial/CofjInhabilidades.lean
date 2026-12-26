@@ -213,6 +213,6 @@ def demoraDelSecretario (injustificadaONegligente : Bool) : Option Sancion :=
 falta leve desde agosto de 2026. -/
 theorem demora_de_secretario_y_de_juez :
     demoraDelSecretario true = some .destitucion ∧
-      (retrasoEnAdopcionEsLeve true true).map (sancionAdmisible · .destitucion) = some false := by decide
+      (retrasoEnAdopcionEsLeve true true).map (sancionAdmisible false · .destitucion) = some false := by decide
 
 end LeyesEcuador.CodigoFuncionJudicial

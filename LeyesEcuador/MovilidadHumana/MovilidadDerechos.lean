@@ -3,13 +3,13 @@ import LeyesEcuador.Constitucion.DerechosPoliticos
 import LeyesEcuador.Constitucion.Salud
 
 /-!
-# Derechos de las personas en movilidad humana (Ley Orgánica de Movilidad Humana, Arts. 13, 15, 21, 40, 49, 52 y 52A)
+# Derechos de las personas en movilidad humana (Ley Orgánica de Movilidad Humana, Arts. 13, 15, 21, 39, 40, 49, 52 y 52A)
 
 Autor: Daniel Sánchez
 
 Los derechos que tienen condiciones o cifras: el voto en el exterior y el de las personas extranjeras, los
 paquetes que se envían sin aranceles, las causales de vulnerabilidad fuera y dentro del país, la
-repatriación de restos mortales y la atención de emergencia.
+repatriación de personas y de restos mortales y la atención de emergencia.
 
 Si un hecho está comprobado (una amenaza, una discriminación, la falta de recursos) lo decide la
 autoridad, y aquí es un dato.
@@ -82,7 +82,7 @@ example : (Acuerdos.salarioBasico 2026).map (fun s =>
         paqueteExento ⟨4001, usd 100, true, true⟩ s)) =
     some (true, false, false) := by decide
 
-/-! ## Arts. 21 y 40: vulnerabilidad en el exterior y repatriación de restos -/
+/-! ## Arts. 21, 39 y 40: vulnerabilidad en el exterior y repatriación -/
 
 /-- Parentesco con una persona ecuatoriana fallecida en el exterior. -/
 inductive Parentesco where
@@ -105,6 +105,8 @@ structure SituacionEnElExterior where
   /-- Adulta mayor, embarazada, con discapacidad o con enfermedad catastrófica o de alta complejidad. -/
   grupoPrioritario : Bool := false
   sinTutoresNiFamiliares : Bool := false
+  /-- La falta de apoyo o de recursos la pone en grave situación de riesgo. -/
+  graveSituacionDeRiesgo : Bool := false
   violenciaIntrafamiliarODeGenero : Bool := false
   discriminacionComprobada : Bool := false
   privadaDeLibertad : Bool := false
@@ -122,11 +124,11 @@ que son trece. Tres piden además falta de recursos: la 1 ("Se encuentre en situ
 destino y no cuente con los recursos suficientes para retornar al Ecuador"), la 7 ("Se encuentre privado de
 la libertad y no cuente con los recursos económicos suficientes para ejercer su derecho a la defensa, siempre
 que el Estado receptor no le pueda proveer de un defensor público o de oficio") y la 13, la del familiar.
-La 4 pide pertenecer a un grupo prioritario y "no contar con tutores, curadores, familiares o recursos
-económicos suficientes". -/
+La 4 pide pertenecer a un grupo prioritario y que, "al no contar con tutores, curadores, familiares o recursos
+económicos suficientes se encuentren en grave situación de riesgo". -/
 def vulnerableEnElExterior (s : SituacionEnElExterior) : Bool :=
   (s.irregularEnDestino && s.sinRecursos) || s.amenazaComprobada || s.ninoNoAcompanadoOSeparado ||
-    (s.grupoPrioritario && (s.sinTutoresNiFamiliares || s.sinRecursos)) ||
+    (s.grupoPrioritario && (s.sinTutoresNiFamiliares || s.sinRecursos) && s.graveSituacionDeRiesgo) ||
     s.violenciaIntrafamiliarODeGenero || s.discriminacionComprobada ||
     (s.privadaDeLibertad && s.sinRecursos && !s.elEstadoReceptorDaDefensor) || s.indigencia ||
     s.explotacionLaboralSinGarantias || s.trataOTrafico || s.politicasQueLaDejanIndefensa ||
@@ -139,6 +141,49 @@ example : vulnerableEnElExterior { irregularEnDestino := true } = false ∧
 
 /-- La falta de recursos, por sí sola, no es una de las trece condiciones. -/
 example : vulnerableEnElExterior { sinRecursos := true } = false := by decide
+
+/-- Una persona adulta mayor sin dinero suficiente no es vulnerable por eso solo: falta el riesgo grave. -/
+example : vulnerableEnElExterior { grupoPrioritario := true, sinRecursos := true } = false ∧
+    vulnerableEnElExterior { grupoPrioritario := true, sinRecursos := true, graveSituacionDeRiesgo := true } = true := by
+  decide
+
+/-- Situación de una persona ecuatoriana en el exterior que puede volver bajo la tutela del Estado (Art. 39). -/
+structure CasoDeRepatriacion where
+  privadaDeLibertadConSentenciaEjecutoriada : Bool := false
+  ninoOAdolescente : Bool := false
+  noAcompanado : Bool := false
+  enVulnerabilidad : Bool := false
+  trataOTrafico : Bool := false
+  /-- Lo calificó la máxima autoridad de movilidad humana. -/
+  calificadoComoExcepcional : Bool := false
+  enfermedadCatastroficaOTerminal : Bool := false
+  emergenciaColectiva : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 39: la repatriación es "el regreso al Ecuador bajo la tutela total o parcial del Estado ecuatoriano" y se aplica en seis
+casos.
+
+Art. 39, numeral 1: "Las personas privadas de libertad con sentencia ejecutoriada, de acuerdo con los instrumentos internacionales
+suscritos por el Ecuador".
+
+Art. 39, numeral 2: niñas, niños y adolescentes "no acompañados o en condición de vulnerabilidad".
+
+Art. 39, numeral 3: "Las víctimas de trata de personas o de tráfico ilícito de migrantes".
+
+Art. 39, numeral 4: el caso "calificado como excepcional por la máxima autoridad de movilidad humana".
+
+Art. 39, numeral 5: "Personas que se encuentran con enfermedades catastróficas o enfermedades terminales".
+
+Art. 39, numeral 6: las afectadas por "graves catástrofes naturales, conflictos internacionales o conflicto armado no internacional u
+otros factores que sean causa de emergencia colectiva en el exterior". -/
+def aplicaRepatriacion (c : CasoDeRepatriacion) : Bool :=
+  c.privadaDeLibertadConSentenciaEjecutoriada || (c.ninoOAdolescente && (c.noAcompanado || c.enVulnerabilidad)) ||
+    c.trataOTrafico || c.calificadoComoExcepcional || c.enfermedadCatastroficaOTerminal || c.emergenciaColectiva
+
+/-- A una persona adulta no le basta la vulnerabilidad: su caso tiene que calificarse como excepcional. -/
+example : aplicaRepatriacion { enVulnerabilidad := true } = false ∧
+    aplicaRepatriacion { enVulnerabilidad := true, ninoOAdolescente := true } = true ∧
+    aplicaRepatriacion { enVulnerabilidad := true, calificadoComoExcepcional := true } = true := by decide
 
 /-- Art. 40: "El Estado costeará el servicio de repatriación de cadáveres o restos mortales de las personas
 ecuatorianas fallecidas en el extranjero, cuando exista la declaratoria de vulnerabilidad que permita
@@ -167,7 +212,10 @@ structure SituacionEnEcuador where
   ninoSoloNoAcompanadoOSeparado : Bool := false
   ninoQueEsPadreOMadre : Bool := false
   grupoPrioritario : Bool := false
+  /-- Le faltan tutores, curadores, familiares o recursos económicos suficientes. -/
   sinApoyoNiRecursos : Bool := false
+  /-- Esa falta la pone en situación de riesgo. -/
+  situacionDeRiesgo : Bool := false
   violenciaIntrafamiliarODeGenero : Bool := false
   victimaDeDelitoContraLaIgualdad : Bool := false
   trataOTrafico : Bool := false
@@ -179,12 +227,17 @@ país de origen". La cuarta, que la persona del grupo prioritario "se encuentre 
 contar con apoyo ni recursos. -/
 def vulnerableEnEcuador (s : SituacionEnEcuador) : Bool :=
   (s.irregular && s.riesgoSiRetorna) || s.ninoSoloNoAcompanadoOSeparado || s.ninoQueEsPadreOMadre ||
-    (s.grupoPrioritario && s.sinApoyoNiRecursos) || s.violenciaIntrafamiliarODeGenero ||
+    (s.grupoPrioritario && s.sinApoyoNiRecursos && s.situacionDeRiesgo) || s.violenciaIntrafamiliarODeGenero ||
     s.victimaDeDelitoContraLaIgualdad || s.trataOTrafico
 
 /-- La situación irregular sola no es vulnerabilidad. -/
 example : vulnerableEnEcuador { irregular := true } = false ∧
     vulnerableEnEcuador { irregular := true, riesgoSiRetorna := true } = true := by decide
+
+/-- El grupo prioritario sin apoyo tiene que estar además en situación de riesgo. -/
+example : vulnerableEnEcuador { grupoPrioritario := true, sinApoyoNiRecursos := true } = false ∧
+    vulnerableEnEcuador { grupoPrioritario := true, sinApoyoNiRecursos := true, situacionDeRiesgo := true } = true := by
+  decide
 
 /-- Motivo con el que una casa de salud niega la atención. -/
 inductive MotivoDeNegativa where

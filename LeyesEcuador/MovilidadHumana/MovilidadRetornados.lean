@@ -41,10 +41,15 @@ vulnerabilidad calificada por la autoridad de movilidad humana". También gozan 
 ecuatorianos nacidos en el exterior que ingresen al Ecuador para domiciliarse en él".
 
 Art. 25: "Se exceptúa de este grupo a las personas ecuatorianas que prestan sus servicios en las
-misiones diplomáticas u oficinas consulares del Ecuador y organismos internacionales". -/
+misiones diplomáticas u oficinas consulares del Ecuador y organismos internacionales".
+
+La Disposición General Quinta pone otra condición para los derechos de esta ley: no haber estado en el
+Ecuador más de ciento ochenta días, seguidos o no, en los dos años anteriores al retorno. Se aplica a la vía
+de los dos años en el exterior y no a la vulnerabilidad ni al nacimiento en el exterior (I-3127). -/
 def accedeABeneficios (r : Regreso) : Bool :=
   !r.servidorEnElExterior &&
-    (decide (diasDeAnios 2 < r.diasEnElExterior) || r.vulnerabilidadCalificada || r.nacioEnElExterior)
+    ((decide (diasDeAnios 2 < r.diasEnElExterior) && decide (r.diasEnEcuadorEnLosDosAnios ≤ 180)) ||
+      r.vulnerabilidadCalificada || r.nacioEnElExterior)
 
 /-- Art. 38: el reconocimiento se da a quien permaneció en el exterior "por al menos" dos años "en forma
 ininterrumpida, y lo acrediten mediante el certificado de movimiento migratorio o declaración juramentada".
@@ -69,7 +74,7 @@ theorem certificado_abre_beneficios (r : Regreso) (h : certificadoDeRetorno r = 
   simp only [certificadoDeRetorno, Bool.and_eq_true, decide_eq_true_eq] at h
   simp only [diasDeAnios] at h
   have hx : 365 * 2 < r.diasEnElExterior := by omega
-  simp [accedeABeneficios, diasDeAnios, hx]
+  simp [accedeABeneficios, diasDeAnios, hx, h.2]
 
 /-- La vulnerabilidad calificada abre los beneficios aunque no haya certificado de dos años. -/
 example : accedeABeneficios { diasEnElExterior := 90, vulnerabilidadCalificada := true } = true ∧
@@ -79,6 +84,11 @@ example : accedeABeneficios { diasEnElExterior := 90, vulnerabilidadCalificada :
 /-- Con 180 días de visitas al Ecuador hay certificado; con 181, no. -/
 example : certificadoDeRetorno ⟨1000, 180, false, false, false⟩ = true ∧
     certificadoDeRetorno ⟨1000, 181, false, false, false⟩ = false := by decide
+
+/-- El mismo límite vale para los beneficios, salvo que haya vulnerabilidad calificada. -/
+example : accedeABeneficios ⟨1000, 180, false, false, false⟩ = true ∧
+    accedeABeneficios ⟨1000, 181, false, false, false⟩ = false ∧
+    accedeABeneficios ⟨1000, 181, true, false, false⟩ = true := by decide
 
 /-! ## Art. 41: cuántas veces y hasta cuándo -/
 

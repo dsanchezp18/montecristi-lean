@@ -47,7 +47,7 @@ theorem los_blancos_hacen_mayoria :
   decide
 
 /-- La Constitución pide que la ley orgánica la apruebe la mayoría absoluta de los miembros.
-Contando solo los votos a favor, esos 39 están lejos de 76. -/
+Contando solo los votos a favor, esos 39 están lejos de 77. -/
 theorem los_blancos_y_el_art133 :
     apruebaPorAbsoluta ⟨39, 38, 0, 38⟩ 151 = true ∧ aprobaLeyOrganica 39 151 = false := by decide
 
@@ -95,6 +95,7 @@ def formaDeLaVotacion (dePresidencia : FormaDeVotar) (pideElPleno : Option Forma
 structure VotoTelematico where
   fuerzaMayorOJustificacion : Bool
   representaAlExteriorYEstaAlli : Bool
+  /-- Meses de gestión ya cumplidos. -/
   mesesDeGestion : Nat
   enfermedadGrave : Bool
   deriving Repr
@@ -103,8 +104,12 @@ structure VotoTelematico where
 justifiquen", para quienes representan al exterior y están allí "luego de los primeros seis meses de
 gestión legislativa", y "por enfermedad grave". -/
 def puedeVotarTelematicamente (v : VotoTelematico) : Bool :=
-  v.fuerzaMayorOJustificacion || (v.representaAlExteriorYEstaAlli && decide (6 < v.mesesDeGestion))
+  v.fuerzaMayorOJustificacion || (v.representaAlExteriorYEstaAlli && decide (6 ≤ v.mesesDeGestion))
     || v.enfermedadGrave
+
+/-- Cumplidos seis meses, quien está en el exterior ya puede votar desde allí; con cinco, todavía no. -/
+example : puedeVotarTelematicamente ⟨false, true, 6, false⟩ = true ∧
+    puedeVotarTelematicamente ⟨false, true, 5, false⟩ = false := by decide
 
 /-- Art. 142: quienes "tengan conflicto de intereses en la aprobación de un proyecto de ley o de una
 resolución, se abstendrán en la votación, sin perjuicio de que principalicen a su suplente". El

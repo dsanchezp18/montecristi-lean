@@ -173,6 +173,16 @@ example : requisitosTitularPrincipal ⟨true, false, true, true, 4, true⟩ = tr
     requisitosTitularPrincipal ⟨true, false, true, true, 3, true⟩ = false ∧
     requisitosTitularPrincipal ⟨false, true, true, true, 4, true⟩ = true := by decide
 
+/-- Art. 150: "Los profesores titulares agregados o auxiliares deberán contar como
+mínimo con título de maestría afín al área en que ejercerán la cátedra, los demás
+requisitos se establecerán en el reglamento respectivo." Es un mínimo: sirve también
+un doctorado afín. -/
+def requisitosTitularAgregadoOAuxiliar (maestriaAfinOSuperior requisitosDelReglamento : Bool) :
+    Bool :=
+  maestriaAfinOSuperior && requisitosDelReglamento
+
+example : requisitosTitularAgregadoOAuxiliar false true = false := by decide
+
 /-- Art. 152: en las públicas el concurso se convoca "a través de al menos dos
 medios de comunicación escrito masivo", en la red del Sistema Nacional de
 Información "y en los medios oficiales de la universidad o escuela politécnica

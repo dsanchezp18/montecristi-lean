@@ -183,6 +183,10 @@ día". -/
 def informacionATiempo (cal : Calendario) (pedido entrega : Nat) : Bool :=
   enTermino cal 4 pedido entrega
 
+/-- Entregarla el mismo día del pedido también vale (I-601). -/
+example : informacionATiempo (fun _ => true) 10 10 = true ∧ informacionATiempo (fun _ => true) 10 14 = true ∧
+    informacionATiempo (fun _ => true) 10 15 = false := by decide
+
 /-- Art. 83: la medida cautelar permite "la suspensión de la operación de la ruta o de la unidad hasta por
 sesenta (60) días". Hace falta que se presuman varias infracciones a la vez o que el interés público esté
 seriamente comprometido. -/

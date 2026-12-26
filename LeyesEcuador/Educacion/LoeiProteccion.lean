@@ -1,7 +1,7 @@
 import LeyesEcuador.Constitucion.Asamblea
 
 /-!
-# Denuncia, medidas de protección y Juntas de Resolución de Conflictos (LOEI, Arts. 18, 21, 95, 109, 112, 119, 121, 125, 127, 128 y 131)
+# Denuncia, medidas de protección y Juntas de Resolución de Conflictos (LOEI, Arts. 18, 21, 95, 109, 112, 119, 121, 125, 127, 128, 131 y 216)
 
 Autor: Daniel Sánchez
 
@@ -14,11 +14,12 @@ namespace LeyesEcuador.Educacion
 
 open Constitucion (mayoriaAbsoluta)
 
-/-! ## Arts. 18, 95 y 112: plazo para denunciar -/
+/-! ## Arts. 18, 95, 112 y 216: plazo para denunciar -/
 
 /-- Art. 112: quienes conozcan "un acto de vulneración de derechos contra estudiantes u otra persona de
 la comunidad educativa" deben "denunciarlo a las autoridades competentes, en el plazo máximo de
-cuarenta y ocho horas." Horas desde que lo conocen. -/
+cuarenta y ocho horas." Horas desde que lo conocen. Es la regla general: el establecimiento particular y
+sus promotores deben denunciar algunos hechos de inmediato (`denunciaDelEstablecimientoValida`). -/
 def denunciaEnPlazo (horasDesdeQueLoConoce : Nat) : Bool := decide (horasDesdeQueLoConoce ≤ 48)
 
 /-- Art. 18, literal t: los docentes deben poner en conocimiento de la máxima autoridad los hechos "que
@@ -27,25 +28,59 @@ cuarenta y ocho horas, sin perjuicio de la obligación de denuncia ante los órg
 correspondientes." -/
 def avisoDelDocenteEnPlazo (horasDesdeQueLoConoce : Nat) : Bool := decide (horasDesdeQueLoConoce ≤ 48)
 
-/-- El docente tiene el mismo plazo que el resto de la comunidad educativa. -/
+/-- El docente tiene el mismo plazo que da el Art. 112 al resto de la comunidad educativa. No es el de los
+promotores y autoridades de los establecimientos particulares y fiscomisionales en los hechos que deben
+denunciar de inmediato. -/
 theorem mismo_plazo_docente_y_comunidad (h : Nat) :
     avisoDelDocenteEnPlazo h = denunciaEnPlazo h := rfl
+
+/-- Hecho que conoce el establecimiento. -/
+inductive HechoConocido where
+  | acosoAbusoOViolenciaSexual
+  /-- Otro hecho de naturaleza penal. -/
+  | otroPenal
+  | otraVulneracion
+  deriving Repr, DecidableEq
+
+/-- Art. 95, literal h: el establecimiento particular pone en conocimiento de la Fiscalía, "en forma
+inmediata, cualquier forma de abuso sexual o de cualquier otra naturaleza penal". Art. 216: los promotores y
+las autoridades de los particulares y fiscomisionales responden de "denunciar de manera inmediata todo tipo
+de infracción vinculada a acoso, abuso o violencia sexual". -/
+def debeDenunciarDeInmediato (fiscomisional : Bool) : HechoConocido → Bool
+  | .acosoAbusoOViolenciaSexual => true
+  | .otroPenal => !fiscomisional
+  | .otraVulneracion => false
+
+/-- Arts. 95, literal h, 112 y 216: si el establecimiento, por sus promotores y autoridades, denunció a
+tiempo. La inmediatez no tiene un número de horas en la ley y se recibe como dato; en lo demás rigen las
+cuarenta y ocho horas. -/
+def denunciaDelEstablecimientoValida (fiscomisional : Bool) (h : HechoConocido)
+    (denuncioDeInmediato : Bool) (horas : Nat) : Bool :=
+  denunciaEnPlazo horas && (!debeDenunciarDeInmediato fiscomisional h || denuncioDeInmediato)
+
+/-- Esperar 48 horas cumple con la regla general y no con la de la violencia sexual. -/
+example : denunciaDelEstablecimientoValida false .otraVulneracion false 48 = true ∧
+    denunciaDelEstablecimientoValida false .acosoAbusoOViolenciaSexual false 48 = false ∧
+    denunciaDelEstablecimientoValida true .acosoAbusoOViolenciaSexual true 1 = true := by decide
 
 /-- Lo que un docente ya hizo frente a un hecho de violencia. -/
 structure ActuacionDelDocente where
   horasHastaElAviso : Nat
-  denuncioAnteLosOrganosJurisdiccionales : Bool
+  /-- Horas hasta la denuncia ante las autoridades competentes, o `none` si no denunció. -/
+  horasHastaLaDenuncia : Option Nat
   deriving Repr, DecidableEq
 
-/-- Art. 18, literal t: avisar a la autoridad educativa no reemplaza la denuncia. -/
+/-- Art. 18, literal t: avisar a la autoridad educativa no reemplaza la denuncia. Art. 112: la denuncia
+tiene su propio "plazo máximo de cuarenta y ocho horas", que obliga también al docente. -/
 def docenteCumplio (a : ActuacionDelDocente) : Bool :=
-  avisoDelDocenteEnPlazo a.horasHastaElAviso && a.denuncioAnteLosOrganosJurisdiccionales
+  avisoDelDocenteEnPlazo a.horasHastaElAviso && a.horasHastaLaDenuncia.any denunciaEnPlazo
 
 /-- El aviso interno, por rápido que sea, no basta. -/
-theorem aviso_interno_no_basta (h : Nat) : docenteCumplio ⟨h, false⟩ = false := by
+theorem aviso_interno_no_basta (h : Nat) : docenteCumplio ⟨h, none⟩ = false := by
   simp [docenteCumplio]
 
-example : docenteCumplio ⟨48, true⟩ = true ∧ docenteCumplio ⟨49, true⟩ = false := by decide
+example : docenteCumplio ⟨48, some 48⟩ = true ∧ docenteCumplio ⟨49, some 48⟩ = false ∧
+    docenteCumplio ⟨48, some 49⟩ = false := by decide
 
 /-- Lo que hizo la autoridad del plantel ante indicios de reclutamiento, consumo de drogas u otro
 riesgo. -/
@@ -148,13 +183,20 @@ theorem acoso_no_se_media : admiteSolucionAlternativa .acosoEscolar = false ∧
 /-- Un integrante de la Junta. -/
 structure IntegranteDeLaJunta where
   esAbogado : Bool
+  acreditaExperienciaYProbidad : Bool
   nombradoPorConcurso : Bool
   deriving Repr, DecidableEq
 
-/-- Art. 127: la Junta "Se conformará por tres abogados o abogadas", "nombrados mediante concurso
-público de méritos y oposición, y durarán en el cargo por seis años." -/
+/-- Art. 127: la Junta "Se conformará por tres abogados o abogadas, quienes deberán acreditar experiencia y
+probidad notoria en el ejercicio de su profesión", "nombrados mediante concurso público de méritos y
+oposición, y durarán en el cargo por seis años." -/
 def juntaBienIntegrada (l : List IntegranteDeLaJunta) : Bool :=
-  l.length == 3 && l.all (fun i => i.esAbogado && i.nombradoPorConcurso)
+  l.length == 3 && l.all (fun i =>
+    i.esAbogado && i.acreditaExperienciaYProbidad && i.nombradoPorConcurso)
+
+/-- Un integrante que no acredita experiencia y probidad basta para que la Junta esté mal integrada. -/
+example : juntaBienIntegrada (List.replicate 3 ⟨true, true, true⟩) = true ∧
+    juntaBienIntegrada [⟨true, true, true⟩, ⟨true, true, true⟩, ⟨true, false, true⟩] = false := by decide
 
 /-- Con tres integrantes, dos votos hacen mayoría. -/
 theorem dos_votos_deciden : mayoriaAbsoluta 2 3 = true ∧ mayoriaAbsoluta 1 3 = false := by decide

@@ -36,6 +36,8 @@ structure Actuacion where
   diferenciaLegitima : Bool
   /-- Causó un daño efectivo y grave al justiciable, a terceros o a la administración de justicia. -/
   danoGrave : Bool
+  /-- Causó un daño, de cualquier gravedad, a la administración de justicia. -/
+  danoALaAdministracionDeJusticia : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 109: para el dolo "es suficiente que quien cometa la falta tenga conocimiento o conciencia de
@@ -45,9 +47,9 @@ def hayDolo (a : Actuacion) : Bool := a.infringeDeberJuridico && a.conocimiento
 
 /-- Art. 109: en la negligencia el servidor "infringe su deber, pero sin el conocimiento del mismo por
 falta de diligencia o cuidado". Es la diferencia con el dolo. La manifiesta negligencia supone además
-un daño a la administración de justicia, que "se produce siempre". -/
+un daño a la administración de justicia, que "se produce siempre". No pide que sea grave. -/
 def hayManifiestaNegligencia (a : Actuacion) : Bool :=
-  a.infringeDeberJuridico && !a.conocimiento && a.danoGrave
+  a.infringeDeberJuridico && !a.conocimiento && a.danoALaAdministracionDeJusticia
 
 /-- Un mismo acto no puede ser doloso y negligente a la vez. -/
 theorem dolo_excluye_negligencia (a : Actuacion) (h : hayDolo a = true) :
@@ -70,6 +72,11 @@ theorem interpretacion_polemica_no_es_error (a : Actuacion) (h : a.diferenciaLeg
 /-- Un error sin daño grave tampoco lo es. -/
 theorem sin_dano_no_hay_error (a : Actuacion) (h : a.danoGrave = false) :
     esErrorInexcusable a = false := by simp [esErrorInexcusable, h]
+
+/-- Un daño leve a la administración de justicia basta para la manifiesta negligencia y no para el error
+inexcusable. -/
+example : hayManifiestaNegligencia ⟨true, false, true, false, false, true⟩ = true ∧
+    esErrorInexcusable ⟨true, false, true, false, false, true⟩ = false := by decide
 
 /-! ## Arts. 109.1, 109.2 y 113: la declaración previa -/
 
@@ -128,10 +135,17 @@ nacionales, "la declaratoria deberá realizarla el Pleno de la Corte Nacional." 
 jurisdiccionales la hace quien resuelve la apelación "y, en el caso de las autoridades judiciales de
 última instancia, la Corte Constitucional." A fiscales y defensores se les aplica la regla del juez ante
 quien actuaron. En garantías, la última instancia es la corte provincial (Art. 86.3 de la Constitución)
-o la Corte Nacional si conoció en apelación (I-2516). -/
-def quienDeclara (p : TipoDeProceso) (o : Organo) : Option Organo :=
+o la Corte Nacional si conoció en apelación (I-2516). Una corte provincial que conoció en primera
+instancia, como en el hábeas corpus contra una prisión ordenada en un proceso penal, no es la última: la
+apelación va a la Corte Nacional, y es ella la que declara. `resolvioLaApelacion` solo cuenta para la corte
+provincial en garantías. Art. 109.2: la declaratoria "también podrá ser emitida por los jueces que conozcan
+el respectivo juicio contra el Estado por inadecuada administración de justicia" (Art. 32); esa vía es
+adicional y queda fuera de la función. -/
+def quienDeclara (p : TipoDeProceso) (o : Organo) (resolvioLaApelacion : Bool) : Option Organo :=
   match p, o with
   | .garantiaJurisdiccional, .unidadJudicial => some .corteProvincial
+  | .garantiaJurisdiccional, .corteProvincial =>
+    if resolvioLaApelacion then some .corteConstitucional else some .salaCorteNacional
   | .garantiaJurisdiccional, .corteConstitucional => none
   | .garantiaJurisdiccional, _ => some .corteConstitucional
   | _, .unidadJudicial => some .corteProvincial
@@ -140,14 +154,16 @@ def quienDeclara (p : TipoDeProceso) (o : Organo) : Option Organo :=
   | _, _ => none
 
 /-- Nadie se declara a sí mismo: el órgano que declara siempre es otro. -/
-theorem declara_otro_organo (p : TipoDeProceso) (o d : Organo) (h : quienDeclara p o = some d) :
-    d ≠ o := by
-  cases p <;> cases o <;> simp_all [quienDeclara] <;> (subst h; decide)
+theorem declara_otro_organo (p : TipoDeProceso) (o d : Organo) (a : Bool)
+    (h : quienDeclara p o a = some d) : d ≠ o := by
+  cases p <;> cases o <;> cases a <;> simp_all [quienDeclara] <;> (subst h; decide)
 
 /-- A una corte provincial la juzga la Corte Nacional en un proceso ordinario y la Corte Constitucional en
-una acción de protección. -/
-example : quienDeclara .conRecurso .corteProvincial = some .salaCorteNacional ∧
-    quienDeclara .garantiaJurisdiccional .corteProvincial = some .corteConstitucional := ⟨rfl, rfl⟩
+una acción de protección que resolvió en apelación. Si conoció un hábeas corpus en primera instancia, vuelve
+a ser la Corte Nacional. -/
+example : quienDeclara .conRecurso .corteProvincial true = some .salaCorteNacional ∧
+    quienDeclara .garantiaJurisdiccional .corteProvincial true = some .corteConstitucional ∧
+    quienDeclara .garantiaJurisdiccional .corteProvincial false = some .salaCorteNacional := ⟨rfl, rfl, rfl⟩
 
 /-! ## Arts. 109.2, 109.4 y 114.1: qué decide el Consejo -/
 

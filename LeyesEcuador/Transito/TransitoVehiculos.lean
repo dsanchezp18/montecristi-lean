@@ -124,8 +124,12 @@ example : puedeMatricular true true true true true = true ∧
     puedeMatricular true true true true false = false := by decide
 
 /-- Art. 206: la revisión hecha "en cualquier parte del territorio nacional será suficiente y válida para
-transitar libremente en todo el territorio ecuatoriano." El GAD "no podrán imponer multas ni cobrar
-retroactivamente valores por este concepto" a quien la hizo en otro cantón. -/
+transitar libremente en todo el territorio ecuatoriano."
+
+Art. 206: los GAD "no podrán imponer multas ni cobrar retroactivamente valores por este concepto a los
+propietarios de los vehículos que no hayan realizado la revisión técnica vehicular dentro de su
+circunscripción territorial." La prohibición protege a quien la hizo en otro lugar: el Art. 104 mantiene la
+multa para quien no la hizo a tiempo (I-2230). -/
 def puedeMultarPorRevision (hizoLaRevisionVigenteEnAlgunCanton : Bool) : Bool :=
   !hizoLaRevisionVigenteEnAlgunCanton
 

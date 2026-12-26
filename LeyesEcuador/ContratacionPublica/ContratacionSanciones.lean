@@ -1,4 +1,5 @@
 import LeyesEcuador.ContratacionPublica.ContratacionComplementarios
+import LeyesEcuador.ContratacionPublica.ContratacionTerminacion
 import LeyesEcuador.Constitucion.FuncionJudicial
 
 /-!
@@ -89,6 +90,11 @@ def pagoDentroDelPlazo (condicionCumplida pago : Fecha) : Bool :=
 example : pagoDentroDelPlazo ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = true ∧
     pagoDentroDelPlazo ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false := by decide
 
+/-- Cumplida la condición de pago el 1 de diciembre, el 2 de diciembre la entidad todavía no está en mora
+(Art. 109), aunque el contrato no tenga anticipo. Lo está desde el 2 de febrero. -/
+example : entidadEnMora 0 0 1 (!pagoDentroDelPlazo ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩) = false ∧
+    entidadEnMora 0 0 1 (!pagoDentroDelPlazo ⟨2026, 12, 1⟩ ⟨2027, 2, 2⟩) = true := by decide
+
 /-- Art. 114: el servidor que retiene o retarda indebidamente un pago es destituido y paga "una multa no menor
 de diez (10) salarios básicos unificados, que podrá llegar al diez (10%) por ciento del valor indebidamente
 retenido". Si el 10 % no alcanza los diez salarios, manda el mínimo (I-2124). -/
@@ -156,6 +162,9 @@ def terminoDelPaso : PasoDelReclamo → Nat
 
 def pasoATiempo (cal : Calendario) (p : PasoDelReclamo) (desde hoy : Nat) : Bool :=
   enTermino cal (terminoDelPaso p) desde hoy
+
+/-- Dar el paso el mismo día en que empieza su término es darlo a tiempo. -/
+example : pasoATiempo (semanaHabil []) .descargoDeLaEntidad 0 0 = true := by decide
 
 /-! ## Arts. 117 y 118: controversias -/
 
@@ -253,14 +262,20 @@ producidos". -/
 def descargoATiempo (cal : Calendario) (notificacion descargo : Nat) : Bool :=
   enTermino cal 10 notificacion descargo
 
-/-- Art. 121: vencido ese término, el SERCOP "resolverá lo que corresponda en el término de diez días".
-`finDelDescargo` es el último día del término del proveedor, haya respondido o no. -/
+/-- Art. 121: "Vencido el término previsto", el SERCOP "resolverá lo que corresponda en el término de diez
+días". `finDelDescargo` es el último día del término del proveedor, haya respondido o no: ese día todavía
+puede justificarse, y la resolución solo cabe desde el siguiente. -/
 def resolucionSancionatoriaATiempo (cal : Calendario) (finDelDescargo resolucion : Nat) : Bool :=
-  enTermino cal 10 finDelDescargo resolucion
+  decide (finDelDescargo < resolucion) && enTermino cal 10 finDelDescargo resolucion
 
 /-- Notificación del lunes 0: el descargo llega hasta el lunes 14 y la resolución hasta el lunes 28. -/
 example : descargoATiempo (semanaHabil []) 0 14 = true ∧ descargoATiempo (semanaHabil []) 0 15 = false ∧
     resolucionSancionatoriaATiempo (semanaHabil []) 14 28 = true ∧
     resolucionSancionatoriaATiempo (semanaHabil []) 14 29 = false := by decide
+
+/-- El descargo del mismo día de la notificación vale; la resolución del último día del descargo, no. -/
+example : descargoATiempo (semanaHabil []) 0 0 = true ∧
+    resolucionSancionatoriaATiempo (semanaHabil []) 14 14 = false ∧
+    resolucionSancionatoriaATiempo (semanaHabil []) 14 15 = true := by decide
 
 end LeyesEcuador.ContratacionPublica

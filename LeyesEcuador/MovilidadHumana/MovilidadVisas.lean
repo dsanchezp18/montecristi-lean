@@ -101,12 +101,17 @@ def revocatoria (e : EstadoDeLaVisa) : Bool :=
 
 /-- Forma en que se extingue la condición. Si concurren varias, se toma la revocatoria, que además abre la
 deportación por la causal 5 del Art. 143. Art. 68: "La terminación de la visa se produce cuando se ha cumplido
-el tiempo para el cual fue autorizada la permanencia". -/
+el tiempo para el cual fue autorizada la permanencia". Art. 68: la cancelación voluntaria se da "cuando la persona extranjera
+ostenta una visa vigente" y se pide "previa su terminación": cumplido el tiempo, ya no cabe. -/
 def formaDeExtincion (e : EstadoDeLaVisa) : Option FormaDeExtincion :=
   if revocatoria e then some .revocatoria
-  else if e.pideCancelarla || cancelacionDeOficio e then some .cancelacion
+  else if (e.pideCancelarla && !e.tiempoCumplido) || cancelacionDeOficio e then some .cancelacion
   else if e.tiempoCumplido then some .terminacion
   else none
+
+/-- Quien pide cancelar una visa ya vencida no la cancela: terminó. -/
+example : formaDeExtincion { pideCancelarla := true } = some .cancelacion ∧
+    formaDeExtincion { pideCancelarla := true, tiempoCumplido := true } = some .terminacion := by decide
 
 /-- La excepción de las víctimas cubre solo el fraude: con una condena, la revocatoria procede igual. -/
 theorem victima_exceptuada_solo_por_fraude (e : EstadoDeLaVisa) (hv : e.victimaDeTrataOTrafico = true) :

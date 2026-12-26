@@ -155,12 +155,21 @@ theorem el_codigo_exige_a_las_facultades :
 
 /-! ## Art. 295: protección de víctimas y testigos -/
 
-/-- Art. 295: entrar y salir del programa "será voluntaria"; hace falta "que esté en curso una investigación preprocesal o un
-proceso penal"; y las medidas "subsistirán mientras existan los factores que las motivaron." -/
-def sigueProtegida (acepta investigacionEnCurso riesgoPorParticipar : Bool) : Bool :=
+/-- Art. 295, numerales 1, 3 y 4: la aceptación "será voluntaria"; "Para ingresar al programa será necesario que esté en curso
+una investigación preprocesal o un proceso penal"; y el riesgo viene de participar en él. -/
+def puedeIngresarAlPrograma (acepta investigacionEnCurso riesgoPorParticipar : Bool) : Bool :=
   acepta && investigacionEnCurso && riesgoPorParticipar
 
+/-- Art. 295, numerales 1 y 6: el retiro también es voluntario, y las medidas "subsistirán mientras existan los factores que
+las motivaron." La investigación en curso se pide para entrar, no para seguir. -/
+def sigueProtegida (acepta riesgoPorParticipar : Bool) : Bool := acepta && riesgoPorParticipar
+
 /-- Nadie queda protegido contra su voluntad. -/
-theorem proteccion_voluntaria (i r : Bool) : sigueProtegida false i r = false := rfl
+theorem proteccion_voluntaria (i r : Bool) :
+    puedeIngresarAlPrograma false i r = false ∧ sigueProtegida false r = false := ⟨rfl, rfl⟩
+
+/-- Terminado el proceso ya no se puede entrar, pero quien está dentro sigue protegido mientras dure el riesgo. -/
+example : puedeIngresarAlPrograma true false true = false ∧ sigueProtegida true true = true ∧
+    sigueProtegida true false = false := by decide
 
 end LeyesEcuador.CodigoFuncionJudicial

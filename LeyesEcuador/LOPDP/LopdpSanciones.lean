@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Multas por infracciones leves y graves (LOPDP, Arts. 71 y 72)
+# Inexactitud no imputable y multas por infracciones leves y graves (LOPDP, Arts. 10, 71 y 72)
 
 Autor: Luis Reinoso
 
@@ -15,9 +15,46 @@ Dentro de cada rango, la Autoridad fija la multa con los presupuestos de proporc
 (intencionalidad, reiteración, perjuicio y reincidencia); el modelo da el rango, no la cifra. Qué
 es volumen de negocio lo dice el Art. 73; el modelo lo recibe como dato. Los porcentajes se
 redondean hacia abajo al centavo (I-01).
+
+Del Art. 10 está la única regla que se puede calcular: cuándo no se imputa al responsable que un dato
+sea inexacto (letra h). Las demás letras enuncian principios.
 -/
 
 namespace LeyesEcuador.LOPDP
+
+/-! ## Art. 10, letra h): inexactitud que no se imputa -/
+
+/-- De dónde obtuvo el responsable el dato inexacto. -/
+inductive OrigenDelDato where
+  | titular
+  /-- El dato es si las normas del sector permiten que un intermediario recoja los datos en nombre
+  propio para transmitirlos al responsable. -/
+  | intermediario (permitidoPorLasNormasDelSector : Bool)
+  | registroPublico
+  | otro
+  deriving Repr, DecidableEq
+
+/-- Art. 10, letra h): "Siempre que el responsable del tratamiento haya adoptado todas las medidas
+razonables para que se supriman o rectifiquen sin dilación, no le será imputable la inexactitud de los
+datos personales", si los datos inexactos "Hubiesen sido obtenidos por el responsable directamente del
+titular", de un intermediario "en caso de que las normas aplicables al sector de actividad al que
+pertenezca el responsable del tratamiento establecieran la posibilidad de intervención de un
+intermediario", o si "Fuesen obtenidos de un registro público por el responsable." -/
+def inexactitudNoImputable (medidasRazonables : Bool) (origen : OrigenDelDato) : Bool :=
+  medidasRazonables &&
+    match origen with
+    | .titular | .registroPublico => true
+    | .intermediario permitido => permitido
+    | .otro => false
+
+/-- Sin las medidas razonables, el origen del dato no exime. -/
+theorem sin_medidas_se_imputa (o : OrigenDelDato) : inexactitudNoImputable false o = false := rfl
+
+/-- Con las medidas tomadas, exime el registro público y no el intermediario que el sector no prevé. -/
+example : inexactitudNoImputable true .registroPublico = true ∧
+    inexactitudNoImputable true (.intermediario false) = false := by decide
+
+/-! ## Arts. 71 y 72: multas -/
 
 /-- Gravedad de la infracción: leve (Arts. 67 y 69) o grave (Arts. 68 y 70). -/
 inductive Gravedad where

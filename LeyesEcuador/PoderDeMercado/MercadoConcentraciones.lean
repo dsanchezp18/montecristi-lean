@@ -216,6 +216,9 @@ def notificadaATiempo (conclusionDelAcuerdo dia : Nat) : Bool := enPlazo 8 concl
 /-- Acuerdo concluido un viernes (día 4): el sábado de la semana siguiente (día 12) es el último. -/
 example : notificadaATiempo 4 12 = true ∧ notificadaATiempo 4 13 = false := by decide
 
+/-- La notificación del mismo día en que se concluye el acuerdo está a tiempo. -/
+example : notificadaATiempo 4 4 = true := by decide
+
 /-! ## Arts. 21 y 23: decisión y silencio -/
 
 /-- Art. 21: la Superintendencia "deberá decidir dentro del término de sesenta (60) días calendario
@@ -230,37 +233,48 @@ def aTiempoDeDecidir (cal : Calendario) (presentacion prorroga dia : Nat) : Bool
 
 /-- Art. 23: "Transcurrido el término previsto en el artículo 21 sin que se haya emitido la
 resolución correspondiente, la operación se tendrá por autorizada tácitamente." No alcanza a las
-notificaciones informativas, que el Art. 21 deja fuera. -/
+notificaciones informativas, que el Art. 21 deja fuera. `resolucion` es el día en que se emitió la
+resolución, si se emitió: la que sale vencido el término no borra la autorización tácita. -/
 def autorizadaPorSilencio (cal : Calendario) (t : Tramite) (presentacion prorroga dia : Nat)
-    (resolvio : Bool) : Bool :=
-  t == .autorizacionPrevia && !resolvio && decide (presentacion < dia) &&
-    !aTiempoDeDecidir cal presentacion prorroga dia
+    (resolucion : Option Nat) : Bool :=
+  t == .autorizacionPrevia && !resolucion.any (aTiempoDeDecidir cal presentacion prorroga) &&
+    decide (presentacion < dia) && !aTiempoDeDecidir cal presentacion prorroga dia
 
 /-- Sin prórroga, el silencio autoriza el día 61, haya los feriados que haya. -/
 theorem silencio_al_dia_61 (cal : Calendario) (p : Nat) :
-    autorizadaPorSilencio cal .autorizacionPrevia p 0 (p + 61) false = true ∧
-      autorizadaPorSilencio cal .autorizacionPrevia p 0 (p + 60) false = false := by
+    autorizadaPorSilencio cal .autorizacionPrevia p 0 (p + 61) none = true ∧
+      autorizadaPorSilencio cal .autorizacionPrevia p 0 (p + 60) none = false := by
   constructor
   · simp [autorizadaPorSilencio, aTiempoDeDecidir, enPlazo, enTermino]
   · simp [autorizadaPorSilencio, aTiempoDeDecidir, enPlazo]
 
+/-- Lo que se decide a tiempo sin prórroga también está a tiempo con ella. -/
+theorem prorroga_no_acorta (cal : Calendario) {p n d : Nat}
+    (h : aTiempoDeDecidir cal p 0 d = true) : aTiempoDeDecidir cal p n d = true := by
+  simp only [aTiempoDeDecidir, Bool.or_eq_true] at *
+  exact h.imp id (COGEP.enTermino_mono_dias cal (by omega))
+
 /-- Una prórroga nunca adelanta el silencio. -/
-theorem prorroga_no_adelanta_el_silencio (cal : Calendario) (t : Tramite) (p n d : Nat) (r : Bool)
-    (h : autorizadaPorSilencio cal t p n d r = true) :
+theorem prorroga_no_adelanta_el_silencio (cal : Calendario) (t : Tramite) (p n d : Nat)
+    (r : Option Nat) (h : autorizadaPorSilencio cal t p n d r = true) :
     autorizadaPorSilencio cal t p 0 d r = true := by
-  simp only [autorizadaPorSilencio, aTiempoDeDecidir, Bool.and_eq_true,
-    Bool.not_eq_true', Bool.or_eq_false_iff, decide_eq_true_eq] at *
-  refine ⟨h.1, h.2.1, ?_⟩
-  cases hx : enTermino cal (min 0 60) (p + 60) d
-  · rfl
-  · rw [COGEP.enTermino_mono_dias cal (by omega) hx] at h
-    simp at h
+  have sube : ∀ x, aTiempoDeDecidir cal p n x = false → aTiempoDeDecidir cal p 0 x = false := by
+    intro x hx
+    cases h0 : aTiempoDeDecidir cal p 0 x
+    · rfl
+    · rw [prorroga_no_acorta cal h0] at hx
+      cases hx
+  simp only [autorizadaPorSilencio, Bool.and_eq_true, Bool.not_eq_true'] at *
+  refine ⟨⟨⟨h.1.1.1, ?_⟩, h.1.2⟩, sube d h.2⟩
+  cases r with
+  | none => rfl
+  | some x => exact sube x h.1.1.2
 
 /-- Si los primeros sesenta días se contaran como hábiles, la autorización tácita nunca llegaría
 antes que con la lectura de este módulo. -/
 theorem lectura_en_habiles_llega_despues (cal : Calendario) (p d : Nat) (hpd : p < d)
     (h : enTermino cal 60 p d = false) :
-    autorizadaPorSilencio cal .autorizacionPrevia p 0 d false = true := by
+    autorizadaPorSilencio cal .autorizacionPrevia p 0 d none = true := by
   have hp : enPlazo 60 p d = false := by
     cases hx : enPlazo 60 p d
     · rfl
@@ -275,7 +289,13 @@ set_option maxRecDepth 8000 in
 /-- Solicitud presentada un lunes (día 0) con la prórroga máxima y sin feriados: el último día para
 decidir es el 144, y el silencio autoriza desde el 145. -/
 example : aTiempoDeDecidir (semanaHabil []) 0 60 144 = true ∧
-    autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 60 145 false = true := by decide
+    autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 60 145 none = true := by decide
+
+/-- La resolución del día 100 llega tarde y no quita la autorización tácita; la del día 60, o la del mismo
+día de la solicitud, sí impide el silencio. -/
+example : autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 0 101 (some 100) = true ∧
+    autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 0 101 (some 60) = false ∧
+    autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 0 101 (some 0) = false := by decide
 
 /-- Lo que resolvió la Superintendencia, según los literales del Art. 21. -/
 inductive Decision where
@@ -287,13 +307,15 @@ inductive Decision where
 /-- Art. 16: "Los actos sólo producirán efectos entre las partes o en relación a terceros una vez
 cumplidas las previsiones de los artículos 21 o 23 de la presente Ley, según corresponda." Una
 operación condicionada produce efectos cuando se cumple la condición: el literal b) del Art. 21
-habla de "Subordinar el acto al cumplimiento de las condiciones". -/
+habla de "Subordinar el acto al cumplimiento de las condiciones". Si ya hubo autorización por silencio
+(`porSilencio`, ver `autorizadaPorSilencio`), la negativa o la condición que llega después no se la quita:
+vale lo mismo que la expresa (Art. 23). -/
 def produceEfectos (t : Tramite) (decision : Option Decision) (condicionesCumplidas
     porSilencio : Bool) : Bool :=
   match t, decision with
   | .autorizacionPrevia, some .autorizar => true
-  | .autorizacionPrevia, some .condicionar => condicionesCumplidas
-  | .autorizacionPrevia, some .denegar => false
+  | .autorizacionPrevia, some .condicionar => porSilencio || condicionesCumplidas
+  | .autorizacionPrevia, some .denegar => porSilencio
   | .autorizacionPrevia, none => porSilencio
   | _, _ => true
 
@@ -302,6 +324,14 @@ efectos legales que la autorización expresa". -/
 theorem silencio_igual_que_expresa (c s : Bool) :
     produceEfectos .autorizacionPrevia none c true =
       produceEfectos .autorizacionPrevia (some .autorizar) c s := rfl
+
+/-- La negativa a tiempo impide los efectos; la del día 100, sin prórroga, no. -/
+example :
+    produceEfectos .autorizacionPrevia (some .denegar) false
+        (autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 0 101 (some 50)) = false ∧
+      produceEfectos .autorizacionPrevia (some .denegar) false
+        (autorizadaPorSilencio (semanaHabil []) .autorizacionPrevia 0 0 101 (some 100)) = true := by
+  decide
 
 /-! ## Arts. 15, 18 y 24: control y revisión -/
 

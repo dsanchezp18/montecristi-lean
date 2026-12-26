@@ -43,12 +43,16 @@ def diasSinReingresar (c : CausalDeDeportacion) (graveConmocion : Bool) : Nat :=
   else if [2, 7, 8, 9].contains c.numeral then diasDeAnios 10
   else diasDeAnios 3
 
-/-- Toda deportación aleja más tiempo que la inadmisión (dos años). -/
-theorem deportacion_aleja_mas (c : CausalDeDeportacion) (g : Bool) (i : CausalDeInadmision) :
-    diasSinVolver i < diasSinReingresar c g := by
-  have hi : diasSinVolver i ≤ 730 := by cases i <;> decide
+/-- Toda deportación aleja más tiempo que la inadmisión (dos años), salvo la inadmisión por la causal 4 del Art. 137, que trae los
+diez años de la expulsión penal. -/
+theorem deportacion_aleja_mas (c : CausalDeDeportacion) (g : Bool) (i : CausalDeInadmision)
+    (h : i ≠ .expulsionSinCumplir) : diasSinVolver i < diasSinReingresar c g := by
+  have hi : diasSinVolver i ≤ 730 := by cases i <;> first | contradiction | decide
   have hc : 1095 ≤ diasSinReingresar c g := by cases c <;> cases g <;> decide
   omega
+
+/-- Con la causal 4, la inadmisión aleja más que una deportación de tres años. -/
+example : diasSinReingresar .visaRevocada false < diasSinVolver .expulsionSinCumplir := by decide
 
 /-- La amenaza para la seguridad pesa distinto en la frontera y dentro del país: dos años si se inadmite por la causal 7 del
 Art. 137 y diez si se deporta por la causal 7 del Art. 143. -/
@@ -79,8 +83,9 @@ tenga vínculos familiares "dentro del primer grado de consanguinidad" con perso
 casó o registró una unión de hecho "al menos dos años anteriores al cometimiento de la causal".
 
 Art. 143A: "Lo dispuesto en el presente literal no será aplicable en los casos de delitos contra la seguridad del Estado, el
-orden público, la vida, la integridad personal" y los demás que enumera. Es la misma regla del Art. 61 del Código Orgánico
-Integral Penal para la expulsión, así que se usa su definición. -/
+orden público, la vida, la integridad personal" y los demás que enumera. Tampoco "cuando existan amenazas o riesgos que
+comprometan la estructura, estabilidad o funcionamiento del Estado, debidamente determinadas por la autoridad competente".
+Es la misma regla del Art. 61 del Código Orgánico Integral Penal para la expulsión, así que se usa su definición. -/
 def protegidaPorArt143A (p : PersonaPorDeportar) : Bool :=
   COIP.expulsionExceptuada (p.proteccionInternacional || p.proteccionHumanitaria) p.vinculoDePrimerGrado
     p.diasDeUnionAntesDeLaCausal p.delitoOSituacionExcluida
@@ -90,11 +95,16 @@ Convención: 1, 2, 3, 4, 5, 6 y 8 del Art. 143. -/
 def causalVedadaPorSentencia (p : PersonaPorDeportar) (c : CausalDeDeportacion) : Bool :=
   p.proteccionInternacional && !p.excepcionDeLaConvencion && [1, 2, 3, 4, 5, 6, 8].contains c.numeral
 
+/-- La causal 7 del Art. 143, "Sea considerada una amenaza o riesgo para la seguridad pública y estructura de Estado", ya es una
+de las situaciones que el Art. 143A excluye. -/
+def conSituacionDeLaCausal (p : PersonaPorDeportar) (c : CausalDeDeportacion) : PersonaPorDeportar :=
+  { p with delitoOSituacionExcluida := p.delitoOSituacionExcluida || c == .amenaza }
+
 /-- Si se puede deportar a la persona por esa causal: ni la protege el Art. 143A ni lo impide la sentencia (I-3121). La causal 1
 del Art. 143 trae su propia excepción: ingresar "por un lugar no autorizado, salvo las personas sujetas a protección
 internacional". -/
 def deportable (p : PersonaPorDeportar) (c : CausalDeDeportacion) : Bool :=
-  !protegidaPorArt143A p && !causalVedadaPorSentencia p c &&
+  !protegidaPorArt143A (conSituacionDeLaCausal p c) && !causalVedadaPorSentencia p c &&
     !(c == .ingresoNoAutorizado && p.proteccionInternacional)
 
 /-- La sentencia agrega protección al texto: a una persona refugiada con condena por un delito de la lista del Art. 143A, que
@@ -104,10 +114,17 @@ theorem sentencia_protege_mas :
       deportable { proteccionInternacional := true, delitoOSituacionExcluida := true } .condenaPenal = false := by
   decide
 
-/-- Sin delito excluido, ninguna causal permite deportar a quien necesita protección internacional. -/
-theorem protegida_sin_delito (c : CausalDeDeportacion) (p : PersonaPorDeportar)
+/-- Sin delito ni situación excluida, ninguna causal distinta de la amenaza permite deportar a quien necesita protección
+internacional. -/
+theorem protegida_sin_delito (c : CausalDeDeportacion) (p : PersonaPorDeportar) (hc : c ≠ .amenaza)
     (h : p.proteccionInternacional = true) (hd : p.delitoOSituacionExcluida = false) : deportable p c = false := by
-  simp [deportable, protegidaPorArt143A, COIP.expulsionExceptuada, h, hd]
+  have ha : (c == .amenaza) = false := by simpa using hc
+  simp [deportable, conSituacionDeLaCausal, protegidaPorArt143A, COIP.expulsionExceptuada, h, hd, ha]
+
+/-- La amenaza determinada levanta la protección del Art. 143A, y la sentencia no cubre la causal 7. -/
+example : deportable { proteccionInternacional := true } .amenaza = true ∧
+    deportable { vinculoDePrimerGrado := true } .amenaza = true ∧
+    deportable { vinculoDePrimerGrado := true } .condenaPenal = false := by decide
 
 /-- Una unión de dos años exactos protege; un día menos, no. -/
 example : deportable { diasDeUnionAntesDeLaCausal := some 730 } .visaRevocada = false ∧
@@ -123,6 +140,7 @@ structure Inicio where
   /-- Pidió antes el cambio de su condición migratoria y no se ha resuelto. -/
   cambioDeCondicionEnTramite : Bool := false
   graveConmocion : Bool := false
+  /-- Hay una amenaza o riesgo para la seguridad aunque se deporte por otra causal. -/
   amenazaODeSeguridad : Bool := false
   deriving DecidableEq, Repr
 
@@ -131,14 +149,14 @@ inmediatamente después del cumplimiento de la pena que se haya impuesto."
 
 Art. 144: no puede iniciarse contra "los extranjeros que han iniciado, con anterioridad, el procedimiento para el cambio de su
 condición migratoria, hasta que se resuelva tal solicitud". Eso no vale en grave conmoción interna ni ante una amenaza para la
-seguridad interna. -/
+seguridad interna, que es también la causal 7. -/
 def puedeIniciar (i : Inicio) : Bool :=
   (![8, 9].contains i.causal.numeral || i.penaCumplida || i.graveConmocion) &&
-    (!i.cambioDeCondicionEnTramite || i.graveConmocion || i.amenazaODeSeguridad)
+    (!i.cambioDeCondicionEnTramite || i.graveConmocion || i.amenazaODeSeguridad || i.causal == .amenaza)
 
 /-- Pedir a tiempo el cambio de condición detiene la deportación por no regularizarse. -/
 example : puedeIniciar { causal := .noIniciaRegularizacion, cambioDeCondicionEnTramite := true } = false ∧
-    puedeIniciar { causal := .amenaza, cambioDeCondicionEnTramite := true, amenazaODeSeguridad := true } = true ∧
+    puedeIniciar { causal := .amenaza, cambioDeCondicionEnTramite := true } = true ∧
     puedeIniciar { causal := .condenaPenal, penaCumplida := false } = false := by decide
 
 /-! ## Art. 142: salida voluntaria -/

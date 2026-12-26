@@ -134,7 +134,7 @@ def suerteDeLaIncompleta (cal : COGEP.Calendario) (pedido completo : Option Nat)
   | none, _ => .archivoProhibido
   | some _, none => .desistida
   | some p, some c =>
-    if c = p ∨ COGEP.enTermino cal terminoParaSubsanar p c = true then .sigue else .desistida
+    if COGEP.enTermino cal terminoParaSubsanar p c = true then .sigue else .desistida
 
 /-- Sin haber pedido la subsanación, nunca hay desistimiento. -/
 theorem sin_pedir_no_hay_desistimiento (cal : COGEP.Calendario) (c : Option Nat) :
@@ -156,7 +156,7 @@ cuentan como hábiles (I-2003). -/
 def inadmisionValida (cal : COGEP.Calendario) (sinFundamentoManifiesto motivada : Bool)
     (recepcion decision : Nat) : Bool :=
   sinFundamentoManifiesto && motivada &&
-    (decide (decision = recepcion) || COGEP.enTermino cal 10 recepcion decision)
+    COGEP.enTermino cal 10 recepcion decision
 
 /-- Art. 142: los expedientes se despachan "de acuerdo con el orden cronológico de recepción, salvo
 que, por razones justificadas, el titular del órgano altere ese orden". -/
@@ -167,11 +167,16 @@ def puedeDespacharseAntes (recepcionPropia recepcionDelOtro : Nat) (razonesJusti
 /-! ## Arts. 149 a 151: personas interesadas -/
 
 /-- Art. 149: el interés legítimo invocado "no puede ser meramente hipotético, potencial o futuro".
-Basta promover el procedimiento con derechos o intereses propios, o acreditar que la decisión los
-puede afectar, o ser la persona destinataria del acto. -/
-def esPersonaInteresada (destinataria titularDeDerechos acreditaInteresAfectado
+Basta ser la persona destinataria del acto o titular de un derecho. Quien promueve el procedimiento
+o comparece con un interés legítimo (números 1, 2 y 3) tiene que mostrar que no es solo hipotético,
+potencial o futuro. -/
+def esPersonaInteresada (destinataria titularDeUnDerecho invocaInteresLegitimo
     interesSoloHipotetico : Bool) : Bool :=
-  destinataria || titularDeDerechos || (acreditaInteresAfectado && !interesSoloHipotetico)
+  destinataria || titularDeUnDerecho || (invocaInteresLegitimo && !interesSoloHipotetico)
+
+/-- Quien promueve el procedimiento por un interés que todavía es hipotético no es parte. -/
+example : esPersonaInteresada false false true true = false ∧
+    esPersonaInteresada false false true false = true := by decide
 
 /-- Art. 151: la tercera persona afectada se llama "para que ejerza sus derechos en el término de
 cinco días". Si no fue llamada, el acto "no tiene efectos con respecto a la persona interesada". -/

@@ -52,6 +52,9 @@ def atendidoATiempo (d : Derecho) (solicitud respuesta : Nat) : Bool :=
 example : atendidoATiempo .eliminacion 0 15 = true := rfl
 example : atendidoATiempo .eliminacion 0 16 = false := rfl
 
+/-- Contestar el mismo día de la solicitud es contestar a tiempo. -/
+example : atendidoATiempo .acceso 0 0 = true := rfl
+
 /-- Lo que se atiende dentro del plazo de quince días también está dentro de un término de
 quince días hábiles: leerlo como término nunca acorta el tiempo que tiene el responsable, y puede
 alargar la espera del titular. El Art. 62 da otro término, de diez días (I-1809). -/
@@ -183,6 +186,12 @@ example : avisoATiempo (fun _ => true) .responsableATitular 6 9 = true ∧
 cinco (5) días, deberá ir acompañada de indicación de los motivos de la dilación." -/
 def debeIndicarMotivos (cal : Calendario) (constancia aviso : Nat) : Bool :=
   !avisoATiempo cal .responsableAAutoridad constancia aviso
+
+/-- Quien avisa el mismo día no tiene dilación que explicar. Con constancia un lunes (día 0), el término
+vence el lunes siguiente (día 7). -/
+example : debeIndicarMotivos (semanaHabil []) 0 0 = false ∧
+    debeIndicarMotivos (semanaHabil []) 0 7 = false ∧
+    debeIndicarMotivos (semanaHabil []) 0 8 = true := by decide
 
 /-- Lo que se sabe de una vulneración. Los juicios entran como datos. -/
 structure Vulneracion where

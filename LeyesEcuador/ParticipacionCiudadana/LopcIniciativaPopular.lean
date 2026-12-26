@@ -119,25 +119,35 @@ inductive ResultadoAdmision where
 de uno o varios de los requisitos establecidos en el artículo anterior." Art. 9: "Dicho
 incumplimiento se notificará a la comisión popular promotora, quien podrá subsanarlo en el plazo
 de treinta días, luego de lo cual, el máximo órgano decidor competente resolverá la procedencia de
-la admisibilidad." `notificado` y `hoy` son días; `cumple` es si hoy se cumplen los requisitos. -/
-def admision (cumple : Bool) (notificado : Option Nat) (hoy : Nat) : ResultadoAdmision :=
-  match cumple, notificado with
-  | true, _ => .seAdmite
-  | false, none => .seNotificaParaSubsanar
-  | false, some n => if hoy - n ≤ plazoParaSubsanar then .seNotificaParaSubsanar else .noSeAdmite
+la admisibilidad." `cumpleDesde` es el día en que se completaron los requisitos, si ya se
+completaron; `notificado` es el día en que se notificó el incumplimiento, si lo hubo. Lo que se
+subsana después de los treinta días no cuenta. -/
+def admision (cumpleDesde notificado : Option Nat) (hoy : Nat) : ResultadoAdmision :=
+  match cumpleDesde, notificado with
+  | some _, none => .seAdmite
+  | none, none => .seNotificaParaSubsanar
+  | some d, some n => if d ≤ n + plazoParaSubsanar then .seAdmite else .noSeAdmite
+  | none, some n => if hoy - n ≤ plazoParaSubsanar then .seNotificaParaSubsanar else .noSeAdmite
 
 /-- Nadie recibe un rechazo directo: sin notificación previa del incumplimiento no hay
 inadmisión. -/
-theorem sin_notificacion_no_hay_rechazo (c : Bool) (hoy : Nat) :
+theorem sin_notificacion_no_hay_rechazo (c : Option Nat) (hoy : Nat) :
     admision c none hoy ≠ .noSeAdmite := by
   cases c <;> simp [admision]
 
-/-- Un proyecto que cumple los requisitos siempre se admite. -/
-theorem si_cumple_se_admite (n : Option Nat) (hoy : Nat) : admision true n hoy = .seAdmite := by
-  simp [admision]
+/-- El proyecto que cumple los requisitos se admite si no hubo notificación de incumplimiento o si se
+subsanó dentro de los treinta días. -/
+theorem si_cumple_a_tiempo_se_admite (d : Nat) (n : Option Nat) (hoy : Nat)
+    (h : n.all (fun n => decide (d ≤ n + plazoParaSubsanar)) = true) :
+    admision (some d) n hoy = .seAdmite := by
+  cases n <;> simp_all [admision]
 
-example : admision false (some 100) 130 = .seNotificaParaSubsanar := by decide
-example : admision false (some 100) 131 = .noSeAdmite := by decide
+example : admision none (some 100) 130 = .seNotificaParaSubsanar := by decide
+example : admision none (some 100) 131 = .noSeAdmite := by decide
+
+/-- Notificado el día 100, subsanar el día 130 vale y el día 131 ya no. -/
+example : admision (some 130) (some 100) 140 = .seAdmite ∧
+    admision (some 131) (some 100) 140 = .noSeAdmite := by decide
 
 /-- Quiénes integran la comisión de calificación. -/
 structure ComisionDeCalificacion where
@@ -173,37 +183,49 @@ def siguePeseALaInadmision (pidioALaCorte corteLaAdmite : Bool) : Bool :=
 
 /-! ## Art. 10: tratamiento en 180 días -/
 
-/-- Hasta dónde llegó el órgano con la propuesta. -/
-inductive EtapaDelTratamiento where
-  | sinEmpezar
-  | empezada
-  | decidida
-  deriving Repr, DecidableEq
-
 /-- Art. 10: "El órgano con competencia normativa deberá tratar la iniciativa popular normativa, en
 el plazo máximo de ciento ochenta días, contados desde la fecha en la que fue notificado por el
 Consejo Nacional Electoral; si no lo hace, la propuesta entrará en vigencia de conformidad con la
-Constitución." Tratar es conocer, analizar y decidir (Sentencia 38-14-AN/20, párr. 40). -/
-def entraEnVigenciaSinDecision (e : EtapaDelTratamiento) (diasDesdeNotificacion : Nat) : Bool :=
-  e != .decidida && 180 < diasDesdeNotificacion
+Constitución." Tratar es conocer, analizar y decidir (Sentencia 38-14-AN/20, párr. 40).
 
-/-- Es la misma regla del Art. 194 del Código de la Democracia. -/
-theorem vigencia_como_codigo_democracia (e : EtapaDelTratamiento) (n : Nat) :
-    entraEnVigenciaSinDecision e n
-      = CodigoDemocracia.entraEnVigenciaPorOmision (e == .decidida) n := rfl
+`decision` es el día en que el órgano decidió, si lo hizo; los días se cuentan desde la notificación.
+La decisión posterior al día 180 llega cuando la propuesta ya entró en vigencia. -/
+def entraEnVigenciaSinDecision (decision : Option Nat) (hoy : Nat) : Bool :=
+  !decision.any (fun d => decide (d ≤ 180)) && decide (180 < hoy)
+
+/-- Es la misma regla del Art. 194 del Código de la Democracia, si por tratada se entiende la propuesta
+decidida dentro de los 180 días. -/
+theorem vigencia_como_codigo_democracia (decision : Option Nat) (hoy : Nat) :
+    entraEnVigenciaSinDecision decision hoy
+      = CodigoDemocracia.entraEnVigenciaPorOmision (decision.any (fun d => decide (d ≤ 180))) hoy :=
+  rfl
 
 /-- La regla hasta 2020, cuando el Art. 10 pedía al órgano "empezar a tratar" la propuesta: con
-empezar bastaba. No rige; sirve para medir lo que cambió la sentencia. -/
-def entrabaEnVigenciaHasta2020 (e : EtapaDelTratamiento) (diasDesdeNotificacion : Nat) : Bool :=
-  e == .sinEmpezar && 180 < diasDesdeNotificacion
+empezar bastaba. No rige; sirve para medir lo que cambió la sentencia. `inicio` es el día en que el
+órgano empezó a tratarla, si lo hizo. -/
+def entrabaEnVigenciaHasta2020 (inicio : Option Nat) (hoy : Nat) : Bool :=
+  !inicio.any (fun d => decide (d ≤ 180)) && decide (180 < hoy)
 
-/-- La sentencia solo cambia el caso de la propuesta empezada y no decidida. -/
-theorem lo_que_cambio_la_sentencia (e : EtapaDelTratamiento) :
-    entraEnVigenciaSinDecision e 181 ≠ entrabaEnVigenciaHasta2020 e 181 ↔ e = .empezada := by
-  cases e <;> decide
+/-- La sentencia solo cambia el caso de la propuesta empezada a tiempo y no decidida a tiempo. La
+hipótesis `h` dice que no se decide sin haber empezado. -/
+theorem lo_que_cambio_la_sentencia (inicio decision : Option Nat) (hoy : Nat) (hoy180 : 180 < hoy)
+    (h : decision.any (fun d => decide (d ≤ 180)) = true →
+      inicio.any (fun d => decide (d ≤ 180)) = true) :
+    entraEnVigenciaSinDecision decision hoy ≠ entrabaEnVigenciaHasta2020 inicio hoy ↔
+      inicio.any (fun d => decide (d ≤ 180)) = true ∧
+        decision.any (fun d => decide (d ≤ 180)) = false := by
+  simp only [entraEnVigenciaSinDecision, entrabaEnVigenciaHasta2020, hoy180, decide_true,
+    Bool.and_true]
+  revert h
+  cases inicio.any (fun d => decide (d ≤ 180)) <;>
+    cases decision.any (fun d => decide (d ≤ 180)) <;> simp
 
-example : entraEnVigenciaSinDecision .empezada 180 = false := by decide
-example : entraEnVigenciaSinDecision .decidida 400 = false := by decide
+example : entraEnVigenciaSinDecision none 180 = false := by decide
+
+/-- Decidida el día 180, la propuesta no entra en vigencia por esta vía; decidida el día 300, ya
+estaba vigente desde el 181. -/
+example : entraEnVigenciaSinDecision (some 180) 400 = false ∧
+    entraEnVigenciaSinDecision (some 300) 400 = true := by decide
 
 /-! ## Art. 11: consulta popular -/
 
@@ -255,7 +277,7 @@ theorem iniciativa_popular_evita_el_anio (dias votos miembros : Nat) (h : dias <
 /-- Art. 12: la autoridad "deberá notificar a la comisión popular promotora de forma inmediata, en
 el plazo de cinco días desde su recepción". -/
 def notificaObjecionATiempo (recepcion notificacion : Nat) : Bool :=
-  recepcion == notificacion || COGEP.enPlazo 5 recepcion notificacion
+  COGEP.enPlazo 5 recepcion notificacion
 
 example : notificaObjecionATiempo 10 10 = true := by decide
 example : notificaObjecionATiempo 10 15 = true := by decide

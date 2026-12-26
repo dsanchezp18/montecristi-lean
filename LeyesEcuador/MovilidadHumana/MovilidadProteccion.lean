@@ -156,7 +156,7 @@ inductive DestinoDelViaje where
 /-- Un viaje autorizado. -/
 structure ViajeAutorizado where
   destino : DestinoDelViaje
-  /-- Días de cada viaje a ese destino en los dos últimos años, con el actual. -/
+  /-- Días de cada viaje anterior a ese destino en los dos últimos años, sin contar la autorización actual. -/
   diasEnDosAnios : List Nat
   /-- Días que concede la autorización actual. -/
   diasConcedidos : Nat
@@ -165,11 +165,12 @@ structure ViajeAutorizado where
   deriving DecidableEq, Repr
 
 /-- Art. 109: la autorización es "por un tiempo limitado que no podrá exceder de noventa" días dentro de un lapso de dos
-años, "cuando se trate del país donde se produjo el hecho generador de la protección internacional". Para los demás
-países, el tiempo máximo lo fija la autoridad y la ley no pone un límite. -/
+años, "cuando se trate del país donde se produjo el hecho generador de la protección internacional". Los días que concede
+la autorización se suman a los de los viajes anteriores. Para los demás países, el tiempo máximo lo fija la autoridad y
+la ley no pone un límite. -/
 def autorizacionDentroDeLaLey (v : ViajeAutorizado) : Bool :=
   match v.destino with
-  | .paisDelHechoGenerador => decide (v.diasEnDosAnios.sum ≤ 90)
+  | .paisDelHechoGenerador => decide (v.diasEnDosAnios.sum + v.diasConcedidos ≤ 90)
   | .otroPais => true
 
 /-- Art. 109: "La persona que se ausente del país sin la autorización" previa "o exceda el plazo autorizado, será sujeta
@@ -181,10 +182,12 @@ def ausenciaAbreRevision : Option ViajeAutorizado → Bool
 /-- Un día de exceso abre la revisión del Art. 109, pero no hace cesar el refugio: el Art. 107 pide además establecerse en
 un tercer país y más de un mes de exceso. -/
 theorem revision_no_es_cesacion :
-    ausenciaAbreRevision (some ⟨.otroPais, [31], 30, 31⟩) = true ∧
+    ausenciaAbreRevision (some ⟨.otroPais, [], 30, 31⟩) = true ∧
       cesa { establecidaEnTercerPais := true, diasDeExceso := 1 } = false := by decide
 
-example : autorizacionDentroDeLaLey ⟨.paisDelHechoGenerador, [60, 30], 30, 30⟩ = true ∧
-    autorizacionDentroDeLaLey ⟨.paisDelHechoGenerador, [60, 31], 31, 31⟩ = false := by decide
+/-- Con sesenta días ya viajados se pueden autorizar treinta y no treinta y uno; de entrada, no más de noventa. -/
+example : autorizacionDentroDeLaLey ⟨.paisDelHechoGenerador, [60], 30, 30⟩ = true ∧
+    autorizacionDentroDeLaLey ⟨.paisDelHechoGenerador, [60], 31, 31⟩ = false ∧
+    autorizacionDentroDeLaLey ⟨.paisDelHechoGenerador, [], 120, 0⟩ = false := by decide
 
 end LeyesEcuador.MovilidadHumana

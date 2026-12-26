@@ -252,13 +252,29 @@ autónomo de instituciones superiores extranjeras". -/
 def programaConExtranjeraPermitido (conjunto convenioAprobado enSedeMatriz : Bool) : Bool :=
   conjunto && convenioAprobado && enSedeMatriz
 
-/-- Art. 134: "Se prohíbe el funcionamiento de instituciones que impartan educación
-superior sean nacionales o extranjeras, sin sujetarse a los procedimientos de
-creación o aprobación establecidos en esta ley." -/
-def puedeImpartirEducacionSuperior (tipo : Constitucion.TipoIES)
-    (acto : Constitucion.ActoDeCreacion) (i : InformesFavorables) (leyOResolucionExpedida : Bool) :
-    Bool :=
-  leyOResolucionExpedida && puedeCrearse tipo acto i
+/-- Art. 134: la oferta de programas "es atribución exclusiva de las instituciones
+legalmente autorizadas". "Se prohíbe el funcionamiento de instituciones que impartan
+educación superior sean nacionales o extranjeras, sin sujetarse a los procedimientos
+de creación o aprobación establecidos en esta ley."
+
+Las que ya estaban autorizadas cuando empezó a regir la ley no pasaron por esos
+procedimientos y siguen: el Art. 203 cuenta con universidades creadas por decreto o
+"por convenio o acuerdo internacional", y la Disposición General Séptima (en la copia
+después del Art. 211) reconoce a las creadas por acuerdos internacionales "que a la
+entrada en vigencia de la presente ley funcionen en el país". -/
+def puedeImpartirEducacionSuperior (autorizadaAntesDeEstaLey : Bool)
+    (tipo : Constitucion.TipoIES) (acto : Constitucion.ActoDeCreacion) (i : InformesFavorables)
+    (leyOResolucionExpedida : Bool) : Bool :=
+  autorizadaAntesDeEstaLey || (leyOResolucionExpedida && puedeCrearse tipo acto i)
+
+/-- Sin uno de los informes, una universidad nueva no puede funcionar aunque se haya
+expedido la ley. La que ya estaba autorizada sigue sin ellos. -/
+example : puedeImpartirEducacionSuperior false .universidadOPolitecnica .ley
+      ⟨true, true, false⟩ true = false ∧
+    puedeImpartirEducacionSuperior false .universidadOPolitecnica .ley
+      ⟨true, true, true⟩ true = true ∧
+    puedeImpartirEducacionSuperior true .universidadOPolitecnica .ley
+      ⟨false, false, false⟩ false = true := by decide
 
 /-! ## Art. 159: autonomía -/
 

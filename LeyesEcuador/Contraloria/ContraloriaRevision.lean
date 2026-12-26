@@ -65,8 +65,9 @@ def procedeLaRevision (p : PedidoDeRevision) : Bool :=
     enPlazo 60 p.notificacion p.interposicion
 
 /-- El Art. 61 y el Art. 64 fijan el mismo borde: el día sesenta cabe y el sesenta y uno
-no. -/
-example : procedeLaRevision ⟨some .documentosIgnorados, false, false, false, true, 0, 60⟩ = true ∧
+no. También cabe el día de la notificación. -/
+example : procedeLaRevision ⟨some .documentosIgnorados, false, false, false, true, 0, 0⟩ = true ∧
+    procedeLaRevision ⟨some .documentosIgnorados, false, false, false, true, 0, 60⟩ = true ∧
     procedeLaRevision ⟨some .documentosIgnorados, false, false, false, true, 0, 61⟩ = false := by
   decide
 
@@ -78,7 +79,9 @@ theorem demandar_cierra_la_revision (p : PedidoDeRevision)
 
 /-- Art. 60: la causal de documentos falsos y la de delitos de los servidores piden que el
 hecho esté "declarados en sentencia ejecutoriada" y "así declarados en sentencia
-ejecutoriada". Las otras dos se prueban en el expediente. -/
+ejecutoriada". El error evidente aparece del propio expediente o de disposiciones legales
+expresas, y los documentos ignorados son los que se conocieron después; ninguno pide una
+sentencia. -/
 def requiereSentenciaPrevia : CausalDeRevision → Bool
   | .documentosFalsosONulosDeclaradosEnSentencia => true
   | .delitoDeServidoresDeLaContraloriaDeclaradoEnSentencia => true
@@ -88,16 +91,21 @@ def requiereSentenciaPrevia : CausalDeRevision → Bool
 de la interposición del recurso". -/
 def calificadoATiempo (interposicion providencia : Nat) : Bool := enPlazo 30 interposicion providencia
 
+example : calificadoATiempo 0 0 = true ∧ calificadoATiempo 0 30 = true ∧
+    calificadoATiempo 0 31 = false := by decide
+
 /-! ## Arts. 62 y 63: efectos y fallo -/
 
 /-- Art. 62: la notificación de la providencia que concede el recurso "suspenderá los efectos
 de la resolución original recurrida". Interponerlo no basta: hace falta que se conceda. Los
-efectos siguen suspendidos hasta el fallo. -/
-def efectosSuspendidos (interpuesto concedidoYNotificado fallado : Bool) : Bool :=
-  interpuesto && concedidoYNotificado && !fallado
+efectos siguen suspendidos hasta el fallo o hasta que pase el año del Art. 71, cuando la
+resolución original queda firme. `caduco` es el resultado de `caducoLaFacultadDeResolver`. -/
+def efectosSuspendidos (interpuesto concedidoYNotificado fallado caduco : Bool) : Bool :=
+  interpuesto && concedidoYNotificado && !fallado && !caduco
 
-example : efectosSuspendidos true false false = false ∧
-    efectosSuspendidos true true false = true := by decide
+example : efectosSuspendidos true false false false = false ∧
+    efectosSuspendidos true true false false = true ∧
+    efectosSuspendidos true true false true = false := by decide
 
 /-- Art. 62: "La revisión no constituye requisito previo para impugnar una resolución ante los
 Tribunales Distritales de lo Contencioso Administrativo." -/
@@ -116,6 +124,9 @@ resolución motivada, en la que confirme, revoque, modifique o sustituya la reso
 original revisada". -/
 def falloATiempo (notificacionDeLaProvidencia fallo : Nat) : Bool :=
   enPlazo 60 notificacionDeLaProvidencia fallo
+
+example : falloATiempo 0 0 = true ∧ falloATiempo 0 60 = true ∧ falloATiempo 0 61 = false := by
+  decide
 
 /-! ## Art. 71, inciso tercero: un año para resolver el recurso -/
 

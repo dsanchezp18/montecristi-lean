@@ -43,8 +43,9 @@ example : debeEntregarse ⟨false, true⟩ = false ∧ debeEntregarse ⟨true, f
 la fecha de recepción del requerimiento". Son días de calendario. -/
 def informacionEntregadaATiempo (recepcion entrega : Nat) : Bool := enPlazo 10 recepcion entrega
 
-example : informacionEntregadaATiempo 0 10 = true ∧ informacionEntregadaATiempo 0 11 = false := by
-  decide
+/-- La información se puede entregar el mismo día del pedido y hasta el día 10. -/
+example : informacionEntregadaATiempo 5 5 = true ∧ informacionEntregadaATiempo 0 10 = true ∧
+    informacionEntregadaATiempo 0 11 = false := by decide
 
 /-! ## Art. 88: quién sanciona al que impide el control -/
 
@@ -133,7 +134,8 @@ def superintendenciaInformaATiempo (cal : Calendario) (recepcion informe : Nat) 
   enTermino cal 15 recepcion informe
 
 /-- Quince días hábiles son tres semanas: petición el lunes 0, informe hasta el lunes 21. -/
-example : superintendenciaInformaATiempo (semanaHabil []) 0 21 = true ∧
+example : superintendenciaInformaATiempo (semanaHabil []) 0 0 = true ∧
+    superintendenciaInformaATiempo (semanaHabil []) 0 21 = true ∧
     superintendenciaInformaATiempo (semanaHabil []) 0 22 = false := by decide
 
 /-! ## Art. 87: nombres reservados -/

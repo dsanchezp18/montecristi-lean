@@ -120,31 +120,40 @@ excepción de cuando esta termine por muerte de uno de los convivientes, en cuyo
 como estado de viudez."
 
 Estado de quien estaba en la unión registrada y no fue quien se casó con otra persona: esa persona
-pasa a casada por su matrimonio. -/
+pasa a casada por su matrimonio. Si los convivientes se casan entre sí, los dos quedan casados: el
+Art. 227 del Código Civil dice que su sociedad de bienes sigue como sociedad conyugal. -/
 def estadoTrasLaUnion (anterior : EstadoCivil) (t : TerminoDeLaUnion) : EstadoCivil :=
-  if terminaLaUnion t then
-    match t with
-    | .muerte => .viudo
-    | _ => anterior
-  else .enUnionDeHecho
+  match t with
+  | .matrimonio false => .casado
+  | .muerte => .viudo
+  | _ => if terminaLaUnion t then anterior else .enUnionDeHecho
 
-/-- Al terminar la unión solo hay tres resultados: sigue en unión, viudez o el estado anterior. No
+/-- Solo hay cuatro resultados: sigue en unión, viudez, matrimonio entre los dos o el estado anterior. No
 existe un estado propio de quien se separó, como sí lo hay para quien se divorcia. -/
 theorem estados_posibles (e : EstadoCivil) (t : TerminoDeLaUnion) :
     estadoTrasLaUnion e t = .enUnionDeHecho ∨ estadoTrasLaUnion e t = .viudo ∨
-      estadoTrasLaUnion e t = e := by
+      estadoTrasLaUnion e t = .casado ∨ estadoTrasLaUnion e t = e := by
   cases t with
   | muerte => exact Or.inr (Or.inl rfl)
-  | mutuoConsentimiento b | voluntadDeUno b | matrimonio b =>
+  | mutuoConsentimiento b | voluntadDeUno b =>
     cases b
     · exact Or.inl rfl
-    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (Or.inr (Or.inr rfl))
+  | matrimonio b =>
+    cases b
+    · exact Or.inr (Or.inr (Or.inl rfl))
+    · exact Or.inr (Or.inr (Or.inr rfl))
 
 /-- Quien era divorciado vuelve a serlo; quien era soltero, también. -/
 example : estadoTrasLaUnion .divorciado (.mutuoConsentimiento true) = .divorciado ∧
     estadoTrasLaUnion .soltero (.voluntadDeUno true) = .soltero ∧
     estadoTrasLaUnion .soltero .muerte = .viudo ∧
     estadoTrasLaUnion .soltero (.voluntadDeUno false) = .enUnionDeHecho := by decide
+
+/-- Si se casan entre sí quedan casados; si la otra persona se casa con un tercero, se vuelve al estado
+anterior. -/
+example : estadoTrasLaUnion .soltero (.matrimonio false) = .casado ∧
+    estadoTrasLaUnion .soltero (.matrimonio true) = .soltero := by decide
 
 /-! ## Art. 60: uniones que no se inscriben -/
 

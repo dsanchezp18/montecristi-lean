@@ -48,19 +48,27 @@ desde el ingreso de la solicitud". -/
 def respuestaATiempo (cal : COGEP.Calendario) (ingreso respuesta : Nat) : Bool :=
   COGEP.enTermino cal 30 ingreso respuesta
 
+/-- La respuesta dada el mismo día del ingreso está a tiempo. -/
+example : respuestaATiempo (COGEP.semanaHabil []) 0 0 = true := by decide
+
 /-- Art. 74.1: "La falta de respuesta a la petición de audiencia pública, en el término previsto;
 configurará la acción prevista en el artículo 52 de la Ley Orgánica de Garantías Jurisdiccionales y
 Control Constitucional." Art. 74.1: además, la ciudadanía podrá pedir al Consejo de Participación
 Ciudadana "que convoque a la audiencia por falta de atención de la autoridad". Los días son
-hábiles desde el ingreso. El silencio abre las dos vías a la vez. -/
-def silencioConfigurado (respondio : Bool) (habilesDesdeElIngreso : Nat) : Bool :=
-  !respondio && 30 < habilesDesdeElIngreso
+hábiles desde el ingreso; `respuesta` es el de la respuesta, si la hubo. La que llega después del día
+30 no deshace el silencio. El silencio abre las dos vías a la vez. -/
+def silencioConfigurado (respuesta : Option Nat) (habilesDesdeElIngreso : Nat) : Bool :=
+  !respuesta.any (fun d => decide (d ≤ 30)) && decide (30 < habilesDesdeElIngreso)
+
+/-- Contestar el día hábil 30 evita la acción; contestar el 45, no. -/
+example : silencioConfigurado (some 30) 60 = false ∧ silencioConfigurado (some 45) 60 = true := by
+  decide
 
 /-- La acción por incumplimiento común pide un reclamo previo y cuarenta días sin respuesta
 (LOGJCC, Art. 54). El Art. 74.1 da por configurada la acción con el solo silencio de treinta días
 (I-2718): el día 31 ya procede aquí, y por la regla común todavía no, ni con reclamo. -/
 theorem silencio_antes_que_el_reclamo_comun (hayReclamo : Bool) :
-    silencioConfigurado false 31 = true ∧
+    silencioConfigurado none 31 = true ∧
       LOGJCC.incumplimientoConfigurado hayReclamo false 31 = false := by
   cases hayReclamo <;> decide
 
@@ -70,8 +78,7 @@ theorem silencio_antes_que_el_reclamo_comun (hayReclamo : Bool) :
 días hábiles de haberse celebrado dicha audiencia, pronunciarse por escrito y de forma motivada". -/
 def pronunciamientoValido (cal : COGEP.Calendario) (audiencia pronunciamiento : Nat)
     (porEscrito motivado : Bool) : Bool :=
-  (audiencia == pronunciamiento || COGEP.enTermino cal 10 audiencia pronunciamiento)
-    && porEscrito && motivado
+  COGEP.enTermino cal 10 audiencia pronunciamiento && porEscrito && motivado
 
 /-- Con el día 0 en lunes y sin feriados, diez días hábiles después de un lunes es el lunes de dos
 semanas más tarde. -/

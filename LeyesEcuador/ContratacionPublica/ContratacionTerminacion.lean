@@ -129,7 +129,7 @@ garantía de buen uso del anticipo "por el monto no devengado." -/
 def seEjecutaLaGarantiaDelAnticipo (cal : Calendario) (notificacion hoy : Nat) (devolucion : Option Nat) :
     Bool :=
   match devolucion with
-  | some d => !(d == notificacion || enTermino cal 30 notificacion d)
+  | some d => !enTermino cal 30 notificacion d
   | none => decide (notificacion < hoy) && !enTermino cal 30 notificacion hoy
 
 /-! ## Art. 109: trámite -/
@@ -137,7 +137,7 @@ def seEjecutaLaGarantiaDelAnticipo (cal : Calendario) (notificacion hoy : Nat) (
 /-- Art. 109: la entidad avisa "con la anticipación de diez (10) días término, sobre su intención de
 terminarlo unilateralmente." El contratista remedia o justifica dentro de ese término. -/
 def remedioATiempo (cal : Calendario) (notificacion remedio : Nat) : Bool :=
-  remedio == notificacion || enTermino cal 10 notificacion remedio
+  enTermino cal 10 notificacion remedio
 
 /-- Art. 109: la resolución se comunica "en un plazo máximo de un mes contado desde que finalizó el término
 de diez (10) días". Antes de que termine ese aviso no se puede terminar el contrato. La Ley no dice qué
@@ -173,24 +173,37 @@ theorem remediar_salva_el_contrato (av m : Bool) (f r : Fecha) :
 /-- Art. 109: "Solo se aducirá mora en el cumplimiento de las obligaciones económicas de la Entidad
 Contratante cuando esté amortizado totalmente el anticipo entregado al contratista, y éste mantenga
 obligaciones económicas pendientes de pago." El Art. 110 repite la regla para la demanda del
-contratista. -/
-def entidadEnMora (anticipo amortizado pendienteDePago : Centavos) : Bool :=
-  decide (anticipo ≤ amortizado) && decide (0 < pendienteDePago)
+contratista. Ese "Solo" pone una condición necesaria, no suficiente: además la deuda tiene que estar
+vencida. Art. 114: la entidad paga "en el plazo máximo de dos (2) meses, una vez cumplida la condición de
+pago". `vencioElPlazoDePago` dice si ya pasaron (ver `pagoDentroDelPlazo`). -/
+def entidadEnMora (anticipo amortizado pendienteDePago : Centavos) (vencioElPlazoDePago : Bool) : Bool :=
+  decide (anticipo ≤ amortizado) && decide (0 < pendienteDePago) && vencioElPlazoDePago
 
 /-- Un centavo de anticipo sin amortizar impide alegar la mora, por grande que sea la deuda. -/
-theorem anticipo_sin_amortizar_excluye_mora (a m p : Nat) (h : m < a) : entidadEnMora a m p = false := by
+theorem anticipo_sin_amortizar_excluye_mora (a m p : Nat) (v : Bool) (h : m < a) :
+    entidadEnMora a m p v = false := by
   have : ¬ a ≤ m := by omega
   simp [entidadEnMora, this]
 
-/-- Sin anticipo, cualquier deuda pendiente pone en mora a la entidad: renunciar a él (Art. 86) deja al
+/-- Sin anticipo, una deuda vencida pone en mora a la entidad: renunciar a él (Art. 86) deja al
 contratista mejor protegido en este punto. -/
-theorem sin_anticipo_hay_mora (p : Nat) (h : 0 < p) : entidadEnMora 0 0 p = true := by
+theorem sin_anticipo_hay_mora (p : Nat) (h : 0 < p) : entidadEnMora 0 0 p true = true := by
   simp [entidadEnMora, h]
+
+/-- Mientras corren los dos meses para pagar no hay mora. -/
+theorem sin_vencer_no_hay_mora (a m p : Nat) : entidadEnMora a m p false = false := by
+  simp [entidadEnMora]
 
 /-- Art. 109: tras la terminación, el contratista tiene "el plazo término de diez (10) días para realizar el
 pago respectivo." Es un término: días hábiles (I-2101). Después corren intereses. -/
 def liquidacionPagadaSinIntereses (cal : Calendario) (notificacion pago : Nat) : Bool :=
-  pago == notificacion || enTermino cal 10 notificacion pago
+  enTermino cal 10 notificacion pago
+
+/-- Remediar, pagar la liquidación o devolver el anticipo el mismo día de la notificación es hacerlo a
+tiempo. -/
+example : remedioATiempo (semanaHabil []) 0 0 = true ∧
+    liquidacionPagadaSinIntereses (semanaHabil []) 0 0 = true ∧
+    seEjecutaLaGarantiaDelAnticipo (semanaHabil []) 0 60 (some 0) = false := by decide
 
 /-! ## Art. 110: demanda del contratista -/
 

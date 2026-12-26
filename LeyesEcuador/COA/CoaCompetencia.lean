@@ -241,6 +241,11 @@ la posesión de su cargo". Se cuentan como hábiles (I-2003). -/
 def informeAlNuevoTitularATiempo (cal : COGEP.Calendario) (posesion informe : Nat) : Bool :=
   COGEP.enTermino cal 3 posesion informe
 
+/-- Posesionado el nuevo titular un lunes, el informe cabe ese mismo día y hasta el jueves. -/
+example : informeAlNuevoTitularATiempo (COGEP.semanaHabil []) 0 0 = true ∧
+    informeAlNuevoTitularATiempo (COGEP.semanaHabil []) 0 3 = true ∧
+    informeAlNuevoTitularATiempo (COGEP.semanaHabil []) 0 4 = false := by decide
+
 /-! ## Arts. 74, 76 y 77: delegación de gestión a privados -/
 
 /-- Situación en que se quiere delegar la gestión a un sujeto privado. -/
