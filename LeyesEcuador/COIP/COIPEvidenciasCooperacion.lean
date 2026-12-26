@@ -159,9 +159,9 @@ def pisoCooperacionReforzada (r : Rango) (contraLaVidaOSexualDeMenores : Bool) :
 example : pisoCooperacionReforzada (rangoAnios 22 26) false = some 562 ∧
     pisoCooperacionReforzada (rangoAnios 10 13) false = some (anios 1) := by decide
 
-/-- El año de piso puede dejar la cooperación reforzada por encima de la común: con un mínimo de cinco
-años, el diez por ciento son 182 días. -/
-example : pisoCooperacionEficaz (rangoAnios 5 7) true = 182 ∧
-    pisoCooperacionReforzada (rangoAnios 5 7) false = some 365 := by decide
+/-- En los delitos de los Arts. 369 a 369.4 el mínimo más bajo es de diez años. Ahí el piso común con
+la cúpula y el reforzado son iguales: 365 días. -/
+example : pisoCooperacionEficaz (rangoAnios 10 13) true = 365 ∧
+    pisoCooperacionReforzada (rangoAnios 10 13) false = some 365 := by decide
 
 end LeyesEcuador.COIP

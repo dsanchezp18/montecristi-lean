@@ -270,9 +270,8 @@ pendientes, con 10.978 citas. Del Código Monetario y Financiero solo se cubre e
 - Las citas se compararon con el Registro Oficial y con el texto vigente de
   Lexis (ver `docs/chequeos.md`). Ecuador no publica un texto consolidado
   oficial, así que el texto vigente viene de una copia privada.
-- Lo que cambiaron las reformas de octubre y diciembre de 2026 al Código Tributario y al COOTAD
-  todavía no está en un consolidado. Esas citas se comparan con una transcripción del Registro
-  Oficial hecha para el proyecto (`data/reformas/`).
+- Lo que cambiaron las reformas recientes que todavía no recoge el consolidado de cada norma se
+  compara con una transcripción del Registro Oficial hecha para el proyecto (`data/reformas/`).
 - Solo se formalizan reglas que se pueden calcular. Los principios generales
   (Art. 1, Art. 33) quedan citados.
 

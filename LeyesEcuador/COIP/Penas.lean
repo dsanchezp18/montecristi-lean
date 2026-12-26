@@ -7,7 +7,8 @@ Autor: Daniel Sánchez
 
 Cómo se llega a la pena de una persona: el rango del tipo penal, el efecto de las atenuantes y
 agravantes, la tentativa, la complicidad, la reincidencia y la acumulación cuando hay varios
-delitos. Todo queda bajo el techo de cuarenta años del Art. 59.
+delitos. El techo es de cuarenta años, y de sesenta cuando se acumulan tres o más delitos dolosos
+cuyas penas suman más de cuarenta (Arts. 20, 55 y 59, I-545).
 
 Las penas se cuentan en días: un mes son 30 días y un año 365 (I-501). Los tercios y las mitades
 se redondean hacia abajo al día (I-502). Los Arts. 140 y 144 (asesinato y homicidio) solo se usan

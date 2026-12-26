@@ -11,7 +11,8 @@ cautelar (Arts. 521 y 536), cuándo cabe la caución y cómo se ejecuta (Arts. 5
 de los valores comisados (Art. 557) y los plazos en horas de la presentación periódica, de las
 órdenes especiales y del parte policial (Arts. 524, 551 y 558).
 
-El Art. 536 se modela como quedó tras las sentencias 8-20-CN/21 y 49-21-CN/25.
+El Art. 536 se modela con las sentencias 8-20-CN/21 y 49-21-CN/25 y con la reforma del
+R.O.-8S. 407, 11-XI-2026. Las dos versiones anteriores se conservan para comparar.
 -/
 
 namespace LeyesEcuador.COIP

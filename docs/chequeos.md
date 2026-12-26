@@ -33,9 +33,10 @@ que nombra el encabezado del archivo). Para eso parte el texto vigente por
 encabezados "Art. N.-", y descarta los que no siguen la numeración, como los
 de las notas de Lexis que copian artículos de otras normas.
 
-Tres normas tienen reformas posteriores a su consolidado, publicadas como imagen: el
-COOTAD (R.O.-3S. 425, 9-XII-2026) y el Código Tributario (R.O.-9S. 392, 19-X-2026, que también
-cambia cinco artículos del COGEP). Los artículos que se citan están transcritos en `data/reformas/<norma>.txt`, con su página. El
+Varias normas tienen reformas que su consolidado no recoge, casi todas publicadas como imagen:
+entre ellas el COOTAD, el Código Tributario, el COGEP, el COIP, el CONA, la LOES y la LOSNCP. La
+lista completa son los archivos de `data/reformas/`, y el encabezado de cada uno dice de qué edición
+sale. Los artículos que se citan están transcritos ahí, con su página. El
 script quita del consolidado lo que dejó de regir y pone lo nuevo; si no encuentra el tramo
 que debe quitar, o si el consolidado ya trae el artículo nuevo, se detiene. Esas citas se
 apoyan en una transcripción revisada contra la imagen, no en un consolidado (ver
@@ -45,8 +46,8 @@ El 24 de diciembre de 2026 se volvieron a bajar los consolidados de las 17 norma
 compararon todas las citas; el 25, tras la revisión del código, se repitió la comparación:
 7.936 de 7.936 en el texto vigente y en su artículo. Con las 53 citas de la Ley de Protección de Datos
 son 7.989 de 7.989. La columna
-`en_original` del Código del Trabajo, el COIP y el COGEP viene de la corrida anterior, porque
-su texto original no estaba en ese entorno.
+`en_original` solo se llena para las normas cuyo texto original está en `data/texto/`; en las demás
+queda vacía.
 
 Desde el 25 de diciembre la comparación es por palabras enteras ("embargable" ya no pasa por
 "inembargable") y no cuenta como ley las sentencias que Lexis copia tras cada artículo. Para los
