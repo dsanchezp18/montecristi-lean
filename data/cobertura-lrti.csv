@@ -72,7 +72,7 @@ innumerado-tras-26-1,formalizado,LeyesEcuador/RegimenTributario/RentaSectorial.l
 35.7,formalizado,LeyesEcuador/RegimenTributario/RentaSectorial.lean,Tarifa de 15 % de los operadores de pronósticos
 35.8,sin_regla,,Declaración según el reglamento
 35.9,sin_regla,,Deberes formales de los operadores no residentes
-36,formalizado,LeyesEcuador/RegimenTributario/RentaPersonas.lean,"Tablas de 2026 (renta y herencias), mitad de tarifas al primer grado por la Sentencia 110-21-IN/22, no residentes, premios, plazos y prescripción (I-305, I-306)"
+36,formalizado,LeyesEcuador/RegimenTributario/RentaPersonas.lean,"Tablas de 2026 y, en LrtiTablas2027.lean, de 2027 (renta y herencias), mitad de tarifas al primer grado por la Sentencia 110-21-IN/22, no residentes, premios, plazos y prescripción (I-305, I-306)"
 innumerado-tras-36-1,formalizado,LeyesEcuador/RegimenTributario/ResidenciaYBeneficios.lean,Deducciones de la herencia
 37,formalizado,LeyesEcuador/RegimenTributario/RentaSociedades.lean,"Tarifa de 25 %, recargo de tres puntos con umbral de 50 % y préstamos a socios (I-313)"
 innumerado-tras-37-1,formalizado,LeyesEcuador/RegimenTributario/RentaSociedades.lean,Estabilidad tributaria: dos puntos más por cinco años
