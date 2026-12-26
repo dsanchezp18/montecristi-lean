@@ -12281,3 +12281,27 @@ LoeiTraslados.lean,251,loei,12,sí,no,1.0,177,177,sí,tengan su domicilio y resi
 LoeiTraslados.lean,252,loei,18,sí,no,1.0,177,177,sí,los docentes fiscales que hayan laborado por más de dos años en zonas rurales y soliciten su traslado
 LoeiTraslados.lean,253,loei,6,sí,no,1.0,177,177,sí,las docentes mujeres jefas de familia
 LoeiTraslados.lean,263,loei,20,sí,no,1.0,169,169,sí,que tengan discapacidad debidamente acreditada y de aquellos que tengan una antigüedad superior a dos años en la carrera
+LotaipGestionOficiosa.lean,21,lotaip,46,sí,no,1.0,40,40,sí,cualquier solicitante que considere que su solicitud no ha sido atendida de conformidad con la calidad dispuesta en esta
+LotaipGestionOficiosa.lean,28,lotaip,22,sí,no,1.0,40,40,sí,tendrá un plazo de diez 10 días para atender dicha solicitud de no hacerlo podrá solicitarse la intervención del defenso
+LotaipGestionOficiosa.lean,46,lotaip,36,sí,no,1.0,41,41,sí,la petición para la gestión oficiosa deberá presentarse ante la defensoría del pueblo dentro de un plazo no mayor a trei
+LotaipGestionOficiosa.lean,80,lotaip,17,sí,no,1.0,41,41,sí,no podrá extenderse más allá del plazo de treinta 30 días desde que sea recibida la petición
+LotaipGestionOficiosa.lean,102,lotaip,20,sí,no,1.0,41,41,sí,en el caso de las personas de derecho privado se notificará con el informe al servicio nacional de contratación pública
+LotaipGestionOficiosa.lean,106,lotaip,39,sí,no,1.0,41,41,sí,en un plazo de diez 10 días contados a partir del vencimiento del tiempo determinado para que el sujeto obligado cumpla
+LotaipSolicitudes.lean,38,lotaip,10,sí,no,1.0,34,34,sí,por causas debidamente justificadas e informadas a la persona solicitante
+LotaipSolicitudes.lean,58,lotaip,36,sí,no,1.0,34,34,sí,toda solicitud de acceso a la información pública deberá ser respondida en el plazo de diez 10 días que puede prorrogars
+LotaipSolicitudes.lean,131,lotaip,38,sí,no,1.0,4,4,sí,es la falta de respuesta de una solicitud de acceso a la información pública en el plazo señalado por la ley el rechazo
+LotaipSolicitudes.lean,199,lotaip,50,sí,no,1.0,4 36,36,sí,la denegación de acceso a la información o la falta de contestación a la solicitud por parte de los sujetos obligados en
+LotaipTransparenciaActiva.lean,21,lotaip,35,sí,no,1.0,8,8,sí,los organismos y entidades que conforman el sector público en los términos de los artículos 225 y 313 de la constitución
+LotaipTransparenciaActiva.lean,25,lotaip,24,sí,no,1.0,8,8,sí,las personas jurídicas cuyas acciones o participaciones pertenezcan en todo o en parte al estado sobre el destino y mane
+LotaipTransparenciaActiva.lean,28,lotaip,10,sí,no,1.0,8,8,sí,las personas jurídicas que reciban intermedien o manejen recursos públicos
+LotaipTransparenciaActiva.lean,31,lotaip,33,sí,no,1.0,8,8,sí,las personas naturales y jurídicas de derecho privado delegatarias o concesionarias del estado o que por cualquier forma
+LotaipTransparenciaActiva.lean,35,lotaip,72,sí,no,1.0,8,8,sí,las corporaciones fundaciones y organismos no gubernamentales ongs aunque tengan el carácter de privadas y sean encargad
+LotaipTransparenciaActiva.lean,42,lotaip,8,sí,no,1.0,8,8,sí,las entidades asociativas de los gobiernos autónomos descentralizados
+LotaipTransparenciaActiva.lean,44,lotaip,10,sí,no,1.0,8,8,sí,las instituciones públicas que presten servicios de salud y educación
+LotaipTransparenciaActiva.lean,46,lotaip,5,sí,no,1.0,8,8,sí,los partidos y movimientos políticos
+LotaipTransparenciaActiva.lean,48,lotaip,17,sí,no,1.0,8,8,sí,las personas jurídicas de derecho privado que posean información pública en los términos manifestados en esta ley
+LotaipTransparenciaActiva.lean,55,lotaip,65,sí,no,1.0,19,19,sí,los sujetos obligados establecidos en los literales a b d f g y h del artículo 8 de la presente ley difundirán a través
+LotaipTransparenciaActiva.lean,80,lotaip,25,sí,no,1.0,19,19,sí,otra información que la entidad considere relevante para el ejercicio del derecho de acceso a la información pública la
+LotaipTransparenciaActiva.lean,86,lotaip,8,sí,no,1.0,8 19,19,sí,texto íntegro de todos los contratos colectivos vigentes
+LotaipTransparenciaActiva.lean,87,lotaip,9,sí,no,1.0,8 19,19,sí,se exceptúa lo determinado como información confidencial o reservada
+LotaipTransparenciaActiva.lean,111,lotaip,13,sí,no,1.0,19 20,19,sí,en formato de datos abiertos promoviendo así su uso difusión redistribución y operabilidad

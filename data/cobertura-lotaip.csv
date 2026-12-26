@@ -1,0 +1,45 @@
+articulo,estado,archivo,nota
+1,sin_regla,,objeto
+2,sin_regla,,finalidad
+3,sin_regla,,ámbito
+4,formalizado,LeyesEcuador/LOTAIP/LotaipSolicitudes.lean,"numeral 3: denegación de información (I-3504, I-3511, I-3513); las demás definiciones no fijan una regla"
+5,sin_regla,,principios
+6,sin_regla,,enfoques
+7,pendiente,,costo máximo y derechos del solicitante
+8,formalizado,LeyesEcuador/LOTAIP/LotaipTransparenciaActiva.lean,clases de sujetos obligados (I-3507)
+9,pendiente,,pedidos de la Asamblea en el mismo plazo
+10,sin_regla,,custodia de la información
+11,pendiente,,informe anual hasta el último día laborable de enero
+12,sin_regla,,órgano rector
+13,sin_regla,,atribuciones de la Defensoría
+14,pendiente,,régimen de excepciones
+15,pendiente,,información reservada
+16,pendiente,,período de reserva de diez a quince años
+17,pendiente,,procedimiento de clasificación y término de diez días
+18,pendiente,,casos de desclasificación
+19,formalizado,LeyesEcuador/LOTAIP/LotaipTransparenciaActiva.lean,"quién publica cada mes, numerales faltantes y meses incumplidos (I-3505 a I-3507)"
+20,sin_regla,,información presupuestaria que publica el Ministerio de Finanzas
+21,sin_regla,,información de contratos de recursos naturales
+22,sin_regla,,sentencias e información procesal
+23,sin_regla,,resoluciones e informes de los organismos de control
+24,pendiente,,publicación mensual de los gobiernos autónomos
+25,sin_regla,,indicadores del Banco Central
+26,pendiente,,publicación semanal de la Asamblea
+27,pendiente,,término de sesenta días del CNE
+28,pendiente,,publicación anual de los partidos
+29,pendiente,,publicación de las empresas públicas
+30,pendiente,,primeros treinta días del ejercicio para el IESS
+31,pendiente,,características de la información
+32,pendiente,,contenido de la solicitud
+33,pendiente,,costo de la reproducción
+34,formalizado,LeyesEcuador/LOTAIP/LotaipSolicitudes.lean,diez días y prórroga de cinco (I-3501 a I-3503)
+35,pendiente,,información inexistente
+36,formalizado,LeyesEcuador/LOTAIP/LotaipSolicitudes.lean,la denegación abre la gestión oficiosa y la acción de la LOGJCC
+37,pendiente,,entrega parcial
+38,pendiente,,la respuesta que solo da un enlace es insuficiente
+39,sin_regla,,responsabilidad por acción u omisión
+40,formalizado,LeyesEcuador/LOTAIP/LotaipGestionOficiosa.lean,corrección ante la misma entidad en diez días (I-3509)
+41,formalizado,LeyesEcuador/LOTAIP/LotaipGestionOficiosa.lean,"ventana y duración de la gestión oficiosa, aviso a la Contraloría (I-3508, I-3510, I-3512)"
+42,sin_regla,,remite a las sanciones de la LOSEP
+43,pendiente,,suspensión del RUP mientras dure el incumplimiento
+44,sin_regla,,vigilancia ciudadana

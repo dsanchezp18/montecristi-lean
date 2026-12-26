@@ -6,11 +6,11 @@ Formalización de normas ecuatorianas en [Lean 4](https://lean-lang.org/).
 Página del proyecto: <https://danielstats.io/montecristi/>. La Constitución se redactó en
 Montecristi y es la base de todo el ordenamiento; por eso el proyecto empieza por ella y lleva su nombre.
 
-Cubre la Constitución de 2008, el Código del Trabajo y otras treinta y tres leyes; el avance de
+Cubre la Constitución de 2008, el Código del Trabajo y otras treinta y cuatro leyes; el avance de
 cada una está en `data/cobertura-<norma>.csv`.
 
 *English summary: a Lean 4 formalization of Ecuadorian law, starting with the
-2008 Constitution, the Labour Code and thirty-three other laws. Each article becomes a definition that
+2008 Constitution, the Labour Code and thirty-four other laws. Each article becomes a definition that
 computes what the law says, plus theorems that Lean checks: bounds,
 monotonicity, and conformity of the Labour Code with the Constitution.*
 
@@ -127,6 +127,7 @@ LeyesEcuador/
 ├── LOGJCC/                         LOGJCC: 10 módulos
 ├── LOSEP/                          LOSEP: 10 módulos
 ├── LOPDP/                          Protección de Datos: 4 módulos
+├── LOTAIP/                         Transparencia y Acceso a la Información: 3 módulos
 ├── Educacion/                      Educación Intercultural: 10 módulos
 ├── MovilidadHumana/                Movilidad Humana: 16 módulos
 ├── Transito/                       Ley de Tránsito: 10 módulos
@@ -230,6 +231,7 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Botellas Plásticas | 13 | 5 | 8 | 0 | 0 | 7 |
 | Ley de Seguridad Social | 352 | 132 | 187 | 33 | 0 | 248 |
 | Protección de Datos | 77 | 13 | 10 | 0 | 54 | 53 |
+| Transparencia y Acceso a la Información | 44 | 7 | 16 | 0 | 21 | 24 |
 | Contratación Pública | 122 | 88 | 34 | 0 | 0 | 228 |
 | Contraloría General del Estado | 108 | 76 | 31 | 1 | 0 | 183 |
 | Educación Superior | 235 | 118 | 105 | 12 | 0 | 284 |
@@ -247,8 +249,8 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Movilidad Humana | 211 | 94 | 101 | 16 | 0 | 258 |
 | Educación Intercultural | 233 | 120 | 113 | 0 | 0 | 277 |
 
-Suman 11.231 artículos: 5.212 formalizados, 5.358 sin regla, 607 derogados y 54
-pendientes, con 10.978 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
+Suman 11.275 artículos: 5.219 formalizados, 5.374 sin regla, 607 derogados y 75
+pendientes, con 11.002 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
 
 ## Cómo agregar un artículo
 

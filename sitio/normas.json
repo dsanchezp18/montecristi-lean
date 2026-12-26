@@ -302,6 +302,21 @@
     "referencias": []
   },
   {
+    "clave": "lotaip",
+    "nombre": "Ley Orgánica de Transparencia y Acceso a la Información Pública",
+    "corto": "Transparencia y Acceso a la Información",
+    "detalle": "Segundo Suplemento del Registro Oficial 245, 7 de febrero de 2023, con la sentencia 21-23-IN/24",
+    "carpeta": "LOTAIP",
+    "norma_citas": "lotaip",
+    "prefijos": [
+      "LOTAIP"
+    ],
+    "total_articulos": null,
+    "ledger": "data/cobertura-lotaip.csv",
+    "tipo": "norma",
+    "referencias": []
+  },
+  {
     "clave": "losncp",
     "nombre": "Ley Orgánica del Sistema Nacional de Contratación Pública",
     "corto": "Contratación Pública",

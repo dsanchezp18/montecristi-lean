@@ -1756,6 +1756,27 @@ La copia tiene errores de digitalización ("de ¡a siguiente manera" en el Art. 
 diarias), que está en la p. 170 del Registro Oficial. La tabla se transcribió en `data/reformas/loei.txt`.
 Las disposiciones generales y transitorias se citan con el Art. 227, porque la copia las trae después.
 
+## Ley Orgánica de Transparencia y Acceso a la Información Pública (LOTAIP)
+
+R.O.-2S. 245, 7-II-2023. Deroga la ley del R.O.-S. 337, 18-V-2004.
+
+| Texto | Última reforma | Enlace |
+|-------|----------------|--------|
+| Consolidado de Lexis, publicado por el Registro Mercantil y de la Propiedad de Playas | 29-V-2024 | <https://www.rmpplayas.gob.ec/wp-content/uploads/2026/01/LOTAIP-05-01-2026.pdf> |
+| Registro Oficial, Segundo Suplemento 245 | texto original | <https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzA2NDc3NGYtMzIzMS00MGU5LTkzYTItNzJjMTZlNmExNzk5LnBkZiJ9> |
+| Registro Oficial, Edición Constitucional 367 (sentencia 21-23-IN/24) | 29-V-2024 | <https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMjQyYjIzNmEtMzQ1NS00NjhkLWIzYjctZDc0ODA5NmYyYTdjLnBkZiJ9> |
+
+El archivo local es `data/raw/comparacion/lotaip-lexis-rmpplayas-2025.pdf` (descargado el 25-XII-2026;
+SHA-256 empieza por `b488fc7573fea43e`). Los Arts. 4, 8, 19, 34, 36, 40 y 41 se compararon palabra por palabra
+con el Registro Oficial: solo difieren los encabezados y pies de página.
+
+La reforma del 29-V-2024 que marca Lexis no es una ley. Es la sentencia 21-23-IN/24 (25-IV-2024), que
+Lexis ubica en el "Suplemento 367" y está en la Edición Constitucional 367. Declara inconstitucional la
+disposición transitoria novena, que pedía llenar un formulario con datos personales antes de entrar al
+portal, y desestima los cargos contra los numerales 14 y 15 del Art. 13. No cambia ningún artículo. También
+recuerda que la información del Art. 19 se actualiza por lo menos cada mes. No se hizo una búsqueda
+de reformas posteriores a la copia de Lexis (1-IX-2025).
+
 ## Normas y sentencias de fuera de las leyes cubiertas
 
 Se usan para decidir qué regla se aplica (ver `docs/interpretaciones.md`). No se citan entre comillas en
