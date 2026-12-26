@@ -55,7 +55,8 @@ structure NombresPropuestos where
 libremente estos dos nombres." Numeral 2: no se asignan "palabras extravagantes, ridículas o que
 denigren la dignidad humana o que expresen cosas o nociones, a menos que su uso como nombres se
 hubiere consagrado tradicionalmente." La libertad de los hijos de extranjeros quita el uso
-general, no el tope de dos ni el numeral 2 (I-3205). -/
+general, no el tope de dos ni el numeral 2. El Art. 38 repite para los hijos de padres extranjeros que
+"podrán escogerse libremente los nombres" y se lee con el mismo alcance (I-3229). -/
 def nombresAdmisibles (padreOMadreExtranjeros : Bool) (p : NombresPropuestos) : Bool :=
   cantidadPermitida p.cantidad && (p.usoGeneralEcuatoriano || padreOMadreExtranjeros) &&
     (!p.extravagantes || p.usoTradicional)

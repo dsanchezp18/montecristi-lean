@@ -12,7 +12,9 @@ el auxilio para funerales.
 El Art. 373 de la Constitución crea el seguro social campesino
 (`Constitucion/SeguridadSocial.lean`). Aquí se prueba que la ley le da las
 mismas prestaciones de salud que al seguro general (Art. 131) con el mismo
-tiempo de espera (Art. 132 contra Art. 107).
+tiempo de espera en maternidad, doce meses. En enfermedad espera más: seis
+meses (Art. 132) contra tres en el general (Disposición General Tercera,
+I-826).
 
 El "salario mínimo de aportación" y su fracción son datos (I-816). Los porcentajes se
 redondean hacia abajo (I-01).

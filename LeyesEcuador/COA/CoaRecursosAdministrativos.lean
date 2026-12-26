@@ -142,7 +142,7 @@ circunstancias": "Que la ejecución pueda causar perjuicios de imposible o difí
 la impugnación se fundamente en alguna de las causas de nulidad de pleno derecho". Los tres días se
 cuentan desde que se interpone el recurso (I-2015). -/
 def puedeSuspenderse (cal : COGEP.Calendario) (p : PedidoDeSuspension) : Bool :=
-  (decide (p.pedido = p.recurso) || COGEP.enTermino cal 3 p.recurso p.pedido) &&
+  COGEP.enTermino cal 3 p.recurso p.pedido &&
     p.perjuicioIrreparable && p.fundadaEnNulidad
 
 /-- Respuesta al pedido: `none` si no la hubo. Art. 229: la falta de resolución "se entenderá como

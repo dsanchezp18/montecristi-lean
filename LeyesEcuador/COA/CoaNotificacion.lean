@@ -17,7 +17,7 @@ Legales con última reforma del 13-I-2026 (ver `docs/fuentes.md`).
 
 namespace LeyesEcuador.COA
 
-/-! ## Arts. 164 y 166: personal y por boletas -/
+/-! ## Arts. 164 a 166: personal, electrónica y por boletas -/
 
 /-- Medios de notificación. -/
 inductive MedioDeNotificacion where
@@ -31,15 +31,51 @@ inductive MedioDeNotificacion where
 /-- Art. 164: "La notificación de la primera actuación de las administraciones públicas se realizará
 personalmente, por boleta o a través del medio de comunicación, ordenado por estas." Las demás se
 practican "por cualquier medio, físico o digital, que permita tener constancia de la transmisión y
-recepción de su contenido". -/
+recepción de su contenido". La lista de la primera actuación es cerrada, así que un correo no basta
+(I-2031). -/
 def medioValido (primeraActuacion : Bool) : MedioDeNotificacion → Bool
   | .personal | .boleta | .medioDeComunicacion => true
   | .otroConConstancia => !primeraActuacion
 
-/-- El primer aviso no puede llegar solo por correo electrónico. -/
+/-- El primer aviso no puede llegar solo por correo electrónico
+(I-2031). -/
 theorem primera_actuacion_no_por_correo :
     medioValido true .otroConConstancia = false ∧ medioValido false .otroConConstancia = true :=
   ⟨rfl, rfl⟩
+
+/-- Art. 165: la notificación personal consta con "La recepción del acto administrativo que la
+persona interesada otorgue a través de cualquier medio físico o digital" o con su negativa "a
+recibir la notificación física, mediante la intervención de un testigo y el notificador". -/
+def constanciaPersonalValida (otorgoLaRecepcion seNego intervinoTestigo
+    intervinoNotificador : Bool) : Bool :=
+  otorgoLaRecepcion || (seNego && intervinoTestigo && intervinoNotificador)
+
+/-- La negativa que nadie atestigua no notifica. -/
+example : constanciaPersonalValida false true true true = true ∧
+    constanciaPersonalValida false true false true = false := by decide
+
+/-- Lo que consta en el procedimiento sobre una notificación electrónica. -/
+structure ConstanciaElectronica where
+  transmisionYRecepcion : Bool
+  fechaYHora : Bool
+  contenidoIntegro : Bool
+  identificaRemitenteYDestinatario : Bool
+  deriving Repr, DecidableEq
+
+/-- Art. 165: "La notificación a través de medios electrónicos es válida y produce efectos, siempre
+que exista constancia en el procedimiento, por cualquier medio, de la transmisión y recepción de la
+notificación, de su fecha y hora, del contenido íntegro de la comunicación y se identifique
+fidedignamente al remitente y al destinatario." Vale para las actuaciones posteriores a la primera
+(I-2031). -/
+def notificacionElectronicaValida (primeraActuacion : Bool) (c : ConstanciaElectronica) : Bool :=
+  medioValido primeraActuacion .otroConConstancia && c.transmisionYRecepcion && c.fechaYHora &&
+    c.contenidoIntegro && c.identificaRemitenteYDestinatario
+
+/-- Un correo con todas las constancias notifica una actuación posterior y no la primera. Sin prueba
+de que se recibió, tampoco notifica la posterior. -/
+example : notificacionElectronicaValida false ⟨true, true, true, true⟩ = true ∧
+    notificacionElectronicaValida true ⟨true, true, true, true⟩ = false ∧
+    notificacionElectronicaValida false ⟨false, true, true, true⟩ = false := by decide
 
 /-- Art. 166: si no se encuentra a la persona, se la notifica "por medio de dos boletas que se
 entregarán en días distintos en su domicilio o residencia a cualquier persona de la familia". Las
@@ -175,7 +211,7 @@ example : notificadoEnLaSede (COGEP.semanaHabil []) 4 8 = false ∧
 que se dictó". "El incumplimiento de este término no es causa que determine la invalidez de la
 notificación". -/
 def ordenDeNotificarATiempo (cal : COGEP.Calendario) (dictado orden : Nat) : Bool :=
-  decide (orden = dictado) || COGEP.enTermino cal 3 dictado orden
+  COGEP.enTermino cal 3 dictado orden
 
 /-- La notificación tardía vale; lo que puede haber es responsabilidad de quien la demoró. -/
 def notificacionTardiaVale (_ordenadaATiempo : Bool) : Bool := true

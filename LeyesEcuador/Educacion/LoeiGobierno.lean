@@ -249,12 +249,14 @@ theorem director_maximo_ocho_anios (p : Nat) (h : puedeNombrarseDirectorEjecutiv
   simp only [puedeNombrarseDirectorEjecutivo, decide_eq_true_eq] at h; omega
 
 /-- Art. 140: "En caso de incumplir con sus funciones podrá ser removido del cargo por mayoría simple de
-los miembros de la Junta Directiva." Mayoría simple: más votos a favor que en contra (I-2303). -/
-def remocionDelDirectorAprobada (incumplio : Bool) (aFavor enContra : Nat) : Bool :=
-  incumplio && decide (enContra < aFavor)
+los miembros de la Junta Directiva." Se cuenta sobre los miembros con voto y no
+sobre los votos emitidos (I-2303). -/
+def remocionDelDirectorAprobada (incumplio : Bool) (aFavor miembrosConVoto : Nat) : Bool :=
+  incumplio && mayoriaAbsoluta aFavor miembrosConVoto
 
-example : remocionDelDirectorAprobada true 2 1 = true := by decide
-example : remocionDelDirectorAprobada false 3 0 = false := by decide
+/-- Con tres miembros con voto hacen falta dos a favor, aunque los demás se abstengan. -/
+example : remocionDelDirectorAprobada true 2 3 = true ∧ remocionDelDirectorAprobada true 1 3 = false ∧
+    remocionDelDirectorAprobada false 3 3 = false := by decide
 
 /-! ## Arts. 153 y 154: Consejo Plurinacional -/
 

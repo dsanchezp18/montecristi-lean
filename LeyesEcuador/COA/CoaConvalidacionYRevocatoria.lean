@@ -196,6 +196,11 @@ persona interesada puede solicitar" la aclaración. Se cuentan como hábiles (I-
 def aclaracionOportuna (cal : COGEP.Calendario) (notificacion pedido : Nat) : Bool :=
   COGEP.enTermino cal 3 notificacion pedido
 
+/-- Notificado el acto un lunes, se puede pedir la aclaración ese mismo día y hasta el jueves. -/
+example : aclaracionOportuna (COGEP.semanaHabil []) 0 0 = true ∧
+    aclaracionOportuna (COGEP.semanaHabil []) 0 3 = true ∧
+    aclaracionOportuna (COGEP.semanaHabil []) 0 4 = false := by decide
+
 /-- Art. 133: el órgano "debe decidir lo que corresponde, en un término de tres días". -/
 def terminoParaAclarar : Nat := 3
 

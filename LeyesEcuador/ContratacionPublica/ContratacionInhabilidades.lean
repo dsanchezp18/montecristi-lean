@@ -41,10 +41,11 @@ example : vinculoInhabilitante (.consanguinidad 4) = true ∧
 structure Proponente where
   /-- Incapacidad del Código Civil o inhabilidad general de la ley (numeral 1). -/
   incapazOInhabilPorLey : Bool
-  /-- Es una de las autoridades del numeral 2: Presidente, Vicepresidente, ministros, autoridades del
-  SERCOP, legisladores, representantes de entidades contratantes, prefectos o alcaldes. -/
-  esAutoridadNacional : Bool
-  /-- Vínculos con esas autoridades. -/
+  /-- Es una de las personas del numeral 2: Presidente, Vicepresidente, ministros y secretarios de Estado,
+  el Director Ejecutivo y demás funcionarios del SERCOP, legisladores, presidentes o representantes
+  legales de entidades contratantes, prefectos o alcaldes. -/
+  esDelNumeral2 : Bool
+  /-- Vínculos con esas personas. -/
   vinculosConAutoridades : List Vinculo
   /-- Servidor con vinculación, responsabilidad o información privilegiada (numeral 3). -/
   servidorVinculadoAlProcedimiento : Bool
@@ -58,7 +59,7 @@ structure Proponente where
 los numerales 1 a 4 y 6; entre ellos "Quienes consten suspendidos en el RUP" y "Los deudores morosos del
 Estado o sus instituciones." -/
 def inhabilGeneral (p : Proponente) : Bool :=
-  p.incapazOInhabilPorLey || p.esAutoridadNacional || p.vinculosConAutoridades.any vinculoInhabilitante ||
+  p.incapazOInhabilPorLey || p.esDelNumeral2 || p.vinculosConAutoridades.any vinculoInhabilitante ||
     p.servidorVinculadoAlProcedimiento || p.suspendidoEnRUP || p.deudorMorosoDelEstado
 
 /-- Un proponente sin ninguna causa. -/
@@ -154,7 +155,7 @@ theorem la_excepcion_es_solo_del_autor (r : RelacionConLaEntidad) (o o' : Objeto
 alcalde lo alcanza la general, en todo el país. -/
 example : inhabilEspecial (.autoridadLocal true) .otro = true ∧
     inhabilEspecial (.autoridadLocal false) .otro = false ∧
-    inhabilGeneral { sinTacha with esAutoridadNacional := true } = true := by decide
+    inhabilGeneral { sinTacha with esDelNumeral2 := true } = true := by decide
 
 /-! ## Arts. 77 a 79: el contrato celebrado igual -/
 
@@ -187,13 +188,20 @@ def pagoTrasTerminarPorProhibicion (liquidacion _indemnizacionReclamada : Centav
 
 /-- Art. 79, numerales 1 a 6: además de lo que pide el Código Civil, el contrato necesita, entre otros,
 "La existencia de disponibilidad presupuestaria y de los recursos financieros necesarios para el
-cumplimiento de las obligaciones". Las garantías se piden solo "en los casos que corresponda". -/
+cumplimiento de las obligaciones". Las garantías se piden solo "en los casos que corresponda", y la
+representación legal se acredita solo "En el caso de personas jurídicas". -/
 def cumpleRequisitosDelContrato (organoCompetente adjudicatarioCapaz disponibilidadPresupuestaria
-    garantiaExigible garantiaRendida representacionAcreditada formalizado : Bool) : Bool :=
+    garantiaExigible garantiaRendida esPersonaJuridica representacionAcreditada formalizado : Bool) :
+    Bool :=
   organoCompetente && adjudicatarioCapaz && disponibilidadPresupuestaria &&
-    (!garantiaExigible || garantiaRendida) && representacionAcreditada && formalizado
+    (!garantiaExigible || garantiaRendida) && (!esPersonaJuridica || representacionAcreditada) &&
+    formalizado
 
-example : cumpleRequisitosDelContrato true true true false false true true = true ∧
-    cumpleRequisitosDelContrato true true true true false true true = false := by decide
+example : cumpleRequisitosDelContrato true true true false false true true true = true ∧
+    cumpleRequisitosDelContrato true true true true false true true true = false := by decide
+
+/-- Una persona natural firma sin acreditar representación legal; una compañía, no. -/
+example : cumpleRequisitosDelContrato true true true false false false false true = true ∧
+    cumpleRequisitosDelContrato true true true false false true false true = false := by decide
 
 end LeyesEcuador.ContratacionPublica

@@ -109,14 +109,20 @@ theorem una_compra_no_subdivide (c : Centavos) (e : Bool) : indicioDeSubdivision
 /-! ## Art. 46: comprar fuera del catálogo -/
 
 /-- Art. 46, letra a: el proveedor externo cumple "sin excepción, con todas las condiciones establecidas
-en la ficha técnica correspondiente" y "la oferta externa representa una mejora mínima del cinco por
-ciento (5%) en relación con el precio vigente en el Catálogo". -/
-def ofertaExternaMejora (cumpleFichaTecnica : Bool) (precioCatalogo precioExterno : Centavos) :
-    Bool :=
-  cumpleFichaTecnica && decide (100 * precioExterno ≤ 95 * precioCatalogo)
+en la ficha técnica correspondiente, el convenio marco vigente y los parámetros del sistema electrónico,
+incluidos los estándares de calidad, plazos de entrega, garantías y niveles de servicio" y "la oferta
+externa representa una mejora mínima del cinco por ciento (5%) en relación con el precio vigente en el
+Catálogo". -/
+def ofertaExternaMejora (cumpleFichaTecnica cumpleConvenioMarcoYParametros : Bool)
+    (precioCatalogo precioExterno : Centavos) : Bool :=
+  cumpleFichaTecnica && cumpleConvenioMarcoYParametros &&
+    decide (100 * precioExterno ≤ 95 * precioCatalogo)
 
-example : ofertaExternaMejora true (usd 100) (usd 95) = true ∧
-    ofertaExternaMejora true (usd 100) (usd 95 + 1) = false := by decide
+example : ofertaExternaMejora true true (usd 100) (usd 95) = true ∧
+    ofertaExternaMejora true true (usd 100) (usd 95 + 1) = false := by decide
+
+/-- Un precio mucho más bajo no compensa entregar más tarde de lo que pide el convenio marco. -/
+example : ofertaExternaMejora true false (usd 100) (usd 50) = false := by decide
 
 /-- Art. 46: el SERCOP autoriza si se cumple la letra a o la letra b, "Cuando las especificaciones
 técnicas o términos de referencia del bien o servicio requerido difieren de lo catalogado." El texto
@@ -128,9 +134,9 @@ def puedeComprarseFueraDelCatalogo (mejoraDeLaOfertaExterna especificacionesDifi
 
 /-- Letra a leída con la "y": quien cumple la ficha técnica del catálogo no puede a la vez ofrecer algo
 que difiere de lo catalogado, y nunca habría autorización. -/
-theorem con_y_nunca_se_autoriza (cumpleFicha difiere : Bool) (pc pe : Centavos)
+theorem con_y_nunca_se_autoriza (cumpleFicha cumpleLoDemas difiere : Bool) (pc pe : Centavos)
     (excluyentes : difiere = !cumpleFicha) :
-    (ofertaExternaMejora cumpleFicha pc pe && difiere) = false := by
+    (ofertaExternaMejora cumpleFicha cumpleLoDemas pc pe && difiere) = false := by
   subst excluyentes
   cases cumpleFicha <;> simp [ofertaExternaMejora]
 

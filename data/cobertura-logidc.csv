@@ -36,7 +36,7 @@ articulo,estado,archivo,nota
 35,formalizado,LeyesEcuador/IdentidadCivil/IdentidadFiliacion.lean,"comparecencia, vínculo registrado y prueba materna (I-3212)"
 36,formalizado,LeyesEcuador/IdentidadCivil/IdentidadNombres.lean,"dos nombres simples o uno compuesto (I-3204, I-3205)"
 37,formalizado,LeyesEcuador/IdentidadCivil/IdentidadApellidos.lean,"orden de los apellidos; sentencias 42-21-CN/22 y 6-17-IN/25 (efecto diferido) (I-3206, I-3207)"
-38,sin_regla,,remite a la ley del país de los padres
+38,formalizado,LeyesEcuador/IdentidadCivil/IdentidadApellidos.lean,orden de los apellidos según la ley del país de los padres extranjeros (I-3228)
 39,formalizado,LeyesEcuador/IdentidadCivil/IdentidadFiliacion.lean,adopción por el cónyuge de la madre
 40,sin_regla,,inscripción de hijos de personas privadas de la libertad; requisitos en el Reglamento
 41,sin_regla,,progenitor con discapacidad mental actúa por su representante; requisitos en el Reglamento

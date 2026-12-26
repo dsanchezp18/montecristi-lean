@@ -72,10 +72,14 @@ example : (Acuerdos.salarioBasico 2026).map (100 * ·) = some (usd 48200) := by 
 /-- Art. 276, números 1 a 3. Deuda "superior a cien salarios básicos": la garantía por la diferencia
 debe ser "suficiente o adecuada". Deuda "igual o menor a cien salarios básicos": si hay garante, debe
 ser idóneo; si "únicamente se ha ofertado mecanismos automatizados de débito", la cuota no puede
-superar "el 50% de los ingresos de la o del deudor en el mismo periodo". -/
+superar "el 50% de los ingresos de la o del deudor en el mismo periodo". Sin garantía suficiente
+hace falta un garante idóneo (Art. 275) o el débito automático que admite el número 3. -/
 def respaldoAceptable (s : SolicitudDeFacilidades) : Bool :=
   if deudaGrande s then s.garantiaSuficiente
-  else s.garanteIdoneo.getD true && (!s.soloDebitoAutomatico || decide (s.cuota * 2 ≤ s.ingresos))
+  else
+    (!necesitaGarante s.garantiaSuficiente || s.garanteIdoneo == some true ||
+      s.soloDebitoAutomatico) &&
+    s.garanteIdoneo.getD true && (!s.soloDebitoAutomatico || decide (s.cuota * 2 ≤ s.ingresos))
 
 /-- Art. 278: tras incumplir, cabe "por una última vez a otra facilidad de pago, con el pago de un
 monto que represente al menos el diez por ciento del capital adeudado". -/
@@ -112,6 +116,14 @@ example :
     facilidadesProceden ⟨usd 5000, usd 482, false, none, true, usd 300, usd 599, 0, 0, false, false,
       false⟩ = false := by decide
 
+/-- La misma deuda sin garantía suficiente, sin garante y sin débito automático no se acepta; con un
+garante idóneo, sí. -/
+example :
+    facilidadesProceden ⟨usd 5000, usd 482, false, none, false, usd 300, usd 600, 0, 0, false,
+      false, false⟩ = false ∧
+    facilidadesProceden ⟨usd 5000, usd 482, false, some true, false, usd 300, usd 600, 0, 0, false,
+      false, false⟩ = true := by decide
+
 /-- Un centavo sobre los cien salarios básicos cambia la regla: el débito automático ya no sirve y
 hace falta una garantía suficiente. -/
 example :
@@ -125,7 +137,7 @@ example :
 /-- Art. 277: aceptada la petición, se paga "en diez días la cantidad ofrecida al contado". Se
 cuentan como hábiles (I-2003). -/
 def pagoAlContadoATiempo (cal : COGEP.Calendario) (notificacion pago : Nat) : Bool :=
-  decide (pago = notificacion) || COGEP.enTermino cal 10 notificacion pago
+  COGEP.enTermino cal 10 notificacion pago
 
 /-- Quién fija el plazo máximo de las cuotas. -/
 inductive RegimenDelPlazo where

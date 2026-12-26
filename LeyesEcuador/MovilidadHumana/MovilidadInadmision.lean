@@ -1,4 +1,5 @@
 import LeyesEcuador.COGEP.Terminos
+import LeyesEcuador.COIP.COIPAgravantesOportunidad
 import LeyesEcuador.MovilidadHumana.MovilidadRetornados
 
 /-!
@@ -69,23 +70,37 @@ def llevaAudiencia (c : CausalDeInadmision) : Bool := c.numeral == 1 || c.numera
 
 /-- Días que la persona inadmitida no puede volver. Art. 140: "queda prohibida de ingresar" al país "por un lapso de dos
 años, exceptuando de esta prohibición las causales contempladas en los numerales 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14,
-15 y 16". En el numeral 4, el tiempo es el de la ley penal. -/
-def diasSinVolver (c : CausalDeInadmision) : Nat :=
-  if [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16].contains c.numeral then 0 else diasDeAnios 2
+15 y 16".
 
-/-- Las dos listas de la ley encajan: hay prohibición de volver exactamente en las causales que llevan audiencia. -/
-theorem prohibicion_solo_con_audiencia (c : CausalDeInadmision) :
+Art. 140: "En el caso del numeral 4 del referido articulo se estará a lo previsto en la ley penal." Son los diez años del Art. 61
+del Código Orgánico Integral Penal, que vuelven a contarse enteros cuando a la persona expulsada se la sorprende en la
+frontera. -/
+def diasSinVolver (c : CausalDeInadmision) : Nat :=
+  if c == .expulsionSinCumplir then COIP.prohibicionRetorno
+  else if [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16].contains c.numeral then 0 else diasDeAnios 2
+
+/-- Las dos listas de la ley encajan: fuera de la causal 4, que sigue la ley penal, hay prohibición de volver exactamente en las
+causales que llevan audiencia. -/
+theorem prohibicion_solo_con_audiencia (c : CausalDeInadmision) (h : c ≠ .expulsionSinCumplir) :
     decide (0 < diasSinVolver c) = llevaAudiencia c := by
-  cases c <;> decide
+  cases c <;> first | contradiction | decide
+
+/-- La causal 4 es la excepción: retorno inmediato, sin audiencia, y diez años sin poder volver. -/
+example : llevaAudiencia .expulsionSinCumplir = false ∧ diasSinVolver .expulsionSinCumplir = diasDeAnios 10 := by decide
 
 /-- Art. 137: quien fue devuelta de inmediato "podrá, con posterioridad, ingresar al país una vez que haya subsanado la
-causal de inadmisión". En las causales 1 y 7 hay que esperar los dos años. -/
+causal de inadmisión". En las causales 1 y 7 hay que esperar los dos años, y en la 4, los diez de la ley penal: esa causal solo se
+subsana con el tiempo. -/
 def puedeVolver (c : CausalDeInadmision) (diasDesdeLaInadmision : Nat) (subsanada : Bool) : Bool :=
-  if llevaAudiencia c then decide (diasSinVolver c ≤ diasDesdeLaInadmision) else subsanada
+  if llevaAudiencia c || c == .expulsionSinCumplir then decide (diasSinVolver c ≤ diasDesdeLaInadmision) else subsanada
 
 /-- Un documento destruido (causal 2) permite volver en cuanto se consigue otro; uno inexacto (causal 1), a los dos años. -/
 example : puedeVolver .documentoDestruido 1 true = true ∧ puedeVolver .documentoInexacto 729 true = false ∧
     puedeVolver .documentoInexacto 730 true = true := by decide
+
+/-- La persona expulsada que intenta volver antes de tiempo espera diez años. -/
+example : puedeVolver .expulsionSinCumplir 1 true = false ∧ puedeVolver .expulsionSinCumplir 3649 true = false ∧
+    puedeVolver .expulsionSinCumplir 3650 false = true := by decide
 
 /-- Cuándo se subsana la causal 11. Art. 137, numeral 11: rige "mientras no cumpla con el pago de la sanción pecuniaria
 impuesta". Quienes no cambiaron a tiempo su condición o se pasaron de su tiempo de turista entran si pagan la multa "siempre
@@ -128,7 +143,7 @@ example : debePermitirIngreso 25 false false false = true ∧ debePermitirIngres
 /-- Art. 138: la autoridad "debe resolver la inadmisión y notificar su resolución en el término máximo de 10 días contados
 desde la fecha de arribo de la persona extranjera". Días hábiles; puede resolver el mismo día del arribo. -/
 def resolucionATiempo (cal : COGEP.Calendario) (diaDeArribo diaDeNotificacion : Nat) : Bool :=
-  decide (diaDeNotificacion = diaDeArribo) || COGEP.enTermino cal 10 diaDeArribo diaDeNotificacion
+  COGEP.enTermino cal 10 diaDeArribo diaDeNotificacion
 
 /-- Art. 138: concluido el término, si la autoridad no se manifiesta "en el plazo de dos meses", "caducará su potestad para
 ordenar la inadmisión y deberá ordenar inmediatamente el archivo del expediente". Días desde que terminó el término; dos
@@ -137,7 +152,7 @@ def caducoLaPotestad (diasDesdeElFinDelTermino : Nat) (seManifesto : Bool) : Boo
   !seManifesto && decide (60 < diasDesdeElFinDelTermino)
 
 /-- Llegada un lunes (día 0): se resuelve a tiempo hasta el lunes de dos semanas después (día 14). -/
-example : resolucionATiempo (COGEP.semanaHabil []) 0 14 = true ∧
+example : resolucionATiempo (COGEP.semanaHabil []) 0 0 = true ∧ resolucionATiempo (COGEP.semanaHabil []) 0 14 = true ∧
     resolucionATiempo (COGEP.semanaHabil []) 0 15 = false := by decide
 
 /-- Qué pasa con una resolución de inadmisión firme que no se ejecuta. -/

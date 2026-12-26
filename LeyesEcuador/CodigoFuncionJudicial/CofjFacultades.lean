@@ -228,13 +228,21 @@ semestre". No hacerlo es "falta disciplinaria". -/
 def mesDeInforme (mes : Nat) : Bool := mes == 1 || mes == 7
 
 /-- Art. 133: los jueces y conjueces "aunque hubiesen cesado en el puesto, continuarán desempeñándolo hasta ser
-legalmente reemplazados, salvo los casos expresamente señalados por la ley." Es la regla general del Art.
-121. -/
-def juezSigueEnElCargo (c : CausaDeCesacion) (reemplazado : Bool) : Bool := continuaProrrogado c reemplazado
+legalmente reemplazados, salvo los casos expresamente señalados por la ley." El Art. 154 señala esos casos: la
+jurisdicción se pierde definitivamente "Por renuncia de su cargo, desde que la misma es aceptada" y "Por posesión en
+otro cargo público", además de la muerte, la remoción y la destitución. Un cargo de elección popular también es otro
+cargo público. -/
+def juezSigueEnElCargo (c : CausaDeCesacion) (reemplazado : Bool) : Bool :=
+  continuaProrrogado c reemplazado && c != .renunciaAceptada && c != .otroCargoPublico && c != .eleccionPopular
 
 /-- A quien se le acaba el período sigue juzgando hasta que llegue su reemplazo. -/
 example : juezSigueEnElCargo .finDelPeriodo false = true ∧ juezSigueEnElCargo .finDelPeriodo true = false := by
   decide
+
+/-- Con la renuncia aceptada deja de juzgar, aunque nadie lo reemplace. A otro servidor judicial el Art. 121 sí lo
+prorroga. -/
+example : juezSigueEnElCargo .renunciaAceptada false = false ∧ juezSigueEnElCargo .otroCargoPublico false = false ∧
+    continuaProrrogado .renunciaAceptada false = true := by decide
 
 /-! ## Art. 136: quién tiene estabilidad -/
 

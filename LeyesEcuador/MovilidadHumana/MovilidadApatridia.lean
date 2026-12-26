@@ -50,26 +50,35 @@ def excluidaDeApatridia (e : ExclusionDeApatridia) : Bool :=
 
 /-- Art. 110: es apátrida "toda persona que no sea considerada como nacional por ningún Estado, conforme a su
 legislación". Se consulta a los Estados con vínculo relevante; hace falta que ninguno la considere nacional, que esté en
-el Ecuador y que no haya una causal de exclusión. -/
-def seReconoceApatrida (respuestas : List RespuestaDelEstado) (enElEcuador : Bool) (e : ExclusionDeApatridia) : Bool :=
-  enElEcuador && !excluidaDeApatridia e && respuestas.all (fun r => consideradaNacional r == some false)
+el Ecuador y que no haya una causal de exclusión.
+
+`respuestas` lleva una entrada por cada Estado con vínculo relevante. Si está vacía, porque la persona no autorizó la
+consulta, es refugiada o no tiene esos vínculos, la falta de nacionalidad tiene que haberse comprobado por otra vía
+(`verificadaPorOtraVia`). -/
+def seReconoceApatrida (respuestas : List RespuestaDelEstado) (verificadaPorOtraVia enElEcuador : Bool)
+    (e : ExclusionDeApatridia) : Bool :=
+  enElEcuador && !excluidaDeApatridia e && (!respuestas.isEmpty || verificadaPorOtraVia) &&
+    respuestas.all (fun r => consideradaNacional r == some false)
 
 /-- El silencio repetido cuenta a favor de la persona: tiene el mismo efecto que una respuesta negativa. -/
-theorem silencio_repetido_como_negativa (rs : List RespuestaDelEstado) (t : Bool) (e : ExclusionDeApatridia) :
-    seReconoceApatrida (.silencio true :: rs) t e = seReconoceApatrida (.noEsNacional :: rs) t e := by
+theorem silencio_repetido_como_negativa (rs : List RespuestaDelEstado) (v t : Bool) (e : ExclusionDeApatridia) :
+    seReconoceApatrida (.silencio true :: rs) v t e = seReconoceApatrida (.noEsNacional :: rs) v t e := by
   simp [seReconoceApatrida, consideradaNacional]
 
 /-- Basta un Estado que la considere nacional para que no haya reconocimiento. -/
-theorem un_estado_basta (rs : List RespuestaDelEstado) (t : Bool) (e : ExclusionDeApatridia)
-    (h : .esNacional ∈ rs) : seReconoceApatrida rs t e = false := by
+theorem un_estado_basta (rs : List RespuestaDelEstado) (v t : Bool) (e : ExclusionDeApatridia)
+    (h : .esNacional ∈ rs) : seReconoceApatrida rs v t e = false := by
   have : rs.all (fun r => consideradaNacional r == some false) = false := by
     rw [List.all_eq_false]
     exact ⟨.esNacional, h, by decide⟩
   simp [seReconoceApatrida, this]
 
 /-- Sin la insistencia todavía no se presume nada. -/
-example : seReconoceApatrida [.silencio false] true {} = false ∧ seReconoceApatrida [.silencio true] true {} = true := by
-  decide
+example : seReconoceApatrida [.silencio false] false true {} = false ∧
+    seReconoceApatrida [.silencio true] false true {} = true := by decide
+
+/-- Sin ninguna respuesta no hay reconocimiento, salvo que la falta de nacionalidad se haya comprobado de otro modo. -/
+example : seReconoceApatrida [] false true {} = false ∧ seReconoceApatrida [] true true {} = true := by decide
 
 /-- Art. 112A: la consulta se hace si la persona "haya dado su autorización". Art. 112A: "En los casos en los cuales se haya
 determinado que la persona solicitante es refugiada, no se realizará la consulta mencionada." -/
@@ -105,9 +114,15 @@ def sancionableSiApatrida (solicitudEnTramite reconocida porIngresoOPermanenciaI
 visa temporal o podrá acceder a una visa de residencia permanente". -/
 def puedeRenovarOAcceder (diasComoApatrida : Nat) : Bool := decide (diasDeAnios 2 ≤ diasComoApatrida)
 
-/-- El mismo día puede pedir la residencia permanente y la carta de naturalización del Art. 71. -/
-theorem permanente_y_carta_a_la_vez (d : Nat) :
-    puedeRenovarOAcceder d = tiempoParaCarta .refugiadaOApatrida d := rfl
+/-- Cuando puede pedir la residencia permanente ya cumple el tiempo de la carta de naturalización, que puede haberse cumplido
+antes: el Art. 114 cuenta desde el reconocimiento y el Art. 71, numeral 2, la permanencia en el país. -/
+theorem con_la_permanente_ya_puede_la_carta (diasComoApatrida diasEnElPais : Nat) (h : diasComoApatrida ≤ diasEnElPais)
+    (hp : puedeRenovarOAcceder diasComoApatrida = true) : tiempoParaCarta .refugiadaOApatrida diasEnElPais = true := by
+  simp only [puedeRenovarOAcceder, tiempoParaCarta, decide_eq_true_eq] at *
+  omega
+
+/-- Quien vivía en el país un año antes del reconocimiento puede pedir la carta un año antes que la permanente. -/
+example : tiempoParaCarta .refugiadaOApatrida 730 = true ∧ puedeRenovarOAcceder 365 = false := by decide
 
 /-- La persona apátrida que se naturaliza por carta es ecuatoriana según el Art. 8 de la Constitución, sin tener que haber
 renunciado a nada. -/

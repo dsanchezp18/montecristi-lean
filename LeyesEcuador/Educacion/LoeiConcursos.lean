@@ -1,7 +1,7 @@
 import LeyesEcuador.LOSEP.Ingreso
 
 /-!
-# Ingreso y concursos docentes (LOEI, Arts. 164 a 169, 173 a 175, 177 a 180, 182 a 184 y 194)
+# Ingreso y concursos docentes (LOEI, Arts. 164 a 169, 173 a 175, 177 a 180, 182 a 184, 194 y Disposición General Séptima)
 
 Autor: Daniel Sánchez
 
@@ -50,13 +50,14 @@ en esta Ley", "Constar en el registro de candidatos aptos", "Participar y ganar 
 concursos de méritos y oposición", "Superar las evaluaciones psicológicas acreditadas por el Sistema
 Nacional de Salud" y no estar en ninguna prohibición. La trayectoria artística no reemplaza el título
 superior que pide el literal b (I-2305). El año rural del literal i es una obligación de quien
-ingresa y no un requisito previo (I-2306). -/
+ingresa y no un requisito previo (I-2306). Es el ingreso ordinario: el bachiller con experiencia en
+docencia artística tiene otra vía en `puedeIngresarComoBachillerArtista`. -/
 def puedeIngresarALaCarrera (p : PuestoDocente) (a : AspiranteDocente) : Bool :=
   decide (18 ≤ a.edad) && a.nacionalidadAdmitida && a.tituloSuperiorRegistrado &&
     a.constaComoCandidatoApto && a.ganoElConcurso && cumpleRequisitoDelPuesto p a &&
     a.superaEvaluacionPsicologica && !a.incursoEnProhibicion
 
-/-- Nadie entra a la carrera docente sin ganar el concurso, y quien lo ganó cumple el literal h del
+/-- Nadie ingresa por el Art. 166 sin ganar el concurso, y quien lo ganó cumple el literal h del
 Art. 5 de la LOSEP para un cargo de carrera. -/
 theorem ingreso_exige_concurso (p : PuestoDocente) (a : AspiranteDocente)
     (h : puedeIngresarALaCarrera p a = true) :
@@ -65,11 +66,31 @@ theorem ingreso_exige_concurso (p : PuestoDocente) (a : AspiranteDocente)
   have hg : a.ganoElConcurso = true := h.1.1.1.2
   exact ⟨hg, by simp [LOSEP.cumpleLiteralH, hg]⟩
 
-/-- Un artista con trayectoria reconocida y sin título superior no ingresa. -/
+/-- Un artista con trayectoria reconocida y sin título superior no ingresa por el Art. 166. -/
 example : puedeIngresarALaCarrera .artesCulturaYPatrimonio
     ⟨40, true, false, true, true, false, true, true, false⟩ = false := by decide
 example : puedeIngresarALaCarrera .artesCulturaYPatrimonio
     ⟨18, true, true, true, true, false, true, true, false⟩ = true := by decide
+
+/-- Art. 227 (Disposición General Séptima, en la copia después de ese artículo): "Hasta que el Sistema
+Nacional de Educación cuente con el número suficiente de docentes en las áreas de formación estética y
+artística, podrán ingresar a la carrera educativa pública, en la categoría correspondiente, los bachilleres
+que acreditaren experiencia en docencia artística". El nombramiento es provisional y dura
+`aniosDelNombramientoArtistico`: por eso no se pide el título superior, el registro de candidatos aptos ni
+el concurso, y sí los demás requisitos del Art. 166 (I-2321). -/
+def puedeIngresarComoBachillerArtista (faltanDocentesDeArte esBachiller experienciaEnDocenciaArtistica : Bool)
+    (a : AspiranteDocente) : Bool :=
+  faltanDocentesDeArte && esBachiller && experienciaEnDocenciaArtistica && decide (18 ≤ a.edad) &&
+    a.nacionalidadAdmitida && a.superaEvaluacionPsicologica && !a.incursoEnProhibicion
+
+/-- El bachiller sin título superior entra por esta vía si tiene experiencia en docencia artística y
+mientras falten docentes de arte. -/
+example : puedeIngresarComoBachillerArtista true true true
+      ⟨40, true, false, false, false, false, true, true, false⟩ = true ∧
+    puedeIngresarComoBachillerArtista true true false
+      ⟨40, true, false, false, false, false, true, true, false⟩ = false ∧
+    puedeIngresarComoBachillerArtista false true true
+      ⟨40, true, false, false, false, false, true, true, false⟩ = false := by decide
 
 /-- Historia de quien quiere ingresar o reingresar. -/
 structure Antecedentes where
@@ -265,21 +286,29 @@ theorem rector_sin_nombramiento_definitivo :
 structure PostulanteADirectivo where
   tituloDeEducacionRegistrado : Bool
   experiencia : Experiencia
+  /-- Si a este concurso le corresponden evaluaciones. -/
+  correspondeEvaluacion : Bool
   aprueboEvaluaciones : Bool
   dominaIdiomaAncestral : Bool
   sinProhibiciones : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 184: "Tener título profesional de tercer o cuarto nivel en el campo de la educación", la
-experiencia, "Aprobar las evaluaciones realizadas por la entidad pública de Evaluación Educativa", el
-idioma ancestral "en el caso de instituciones interculturales bilingües" y no estar en ninguna
-prohibición. -/
+experiencia, "Aprobar las evaluaciones realizadas por la entidad pública de Evaluación Educativa en los
+casos que corresponda", el idioma ancestral "en el caso de instituciones interculturales bilingües" y no
+estar en ninguna prohibición. -/
 def puedeConcursarParaDirectivo (c : CargoDirectivo) (institucionBilingue : Bool)
     (p : PostulanteADirectivo) : Bool :=
-  p.tituloDeEducacionRegistrado && experienciaSuficiente c p.experiencia && p.aprueboEvaluaciones &&
+  p.tituloDeEducacionRegistrado && experienciaSuficiente c p.experiencia &&
+    (!p.correspondeEvaluacion || p.aprueboEvaluaciones) &&
     (!institucionBilingue || p.dominaIdiomaAncestral) && p.sinProhibiciones
 
-example : puedeConcursarParaDirectivo .rector true ⟨true, ⟨12, 12⟩, true, false, true⟩ = false := by
+example : puedeConcursarParaDirectivo .rector true ⟨true, ⟨12, 12⟩, true, true, false, true⟩ = false := by
+  decide
+
+/-- La evaluación no aprobada impide concursar solo cuando corresponde evaluar. -/
+example : puedeConcursarParaDirectivo .rector false ⟨true, ⟨12, 12⟩, true, false, false, true⟩ = false ∧
+    puedeConcursarParaDirectivo .rector false ⟨true, ⟨12, 12⟩, false, false, false, true⟩ = true := by
   decide
 
 /-- Art. 184: en los particulares los requisitos del estatuto "deberán ser al menos los exigidos para las

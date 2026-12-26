@@ -44,9 +44,10 @@ structure PuestoRegional where
 /-- Art. 49, numeral 6: "Elegir, entre sus miembros, a cuatro representantes ciudadanos principales,
 uno por cada región geográfica del país, y sus alternas o alternos". Art. 49, numeral 6: la elección
 "garantizará la paridad de género entre principales y alternos". Se lee por pareja: principal y
-alterno de cada región son de distinto sexo (I-2715). Las regiones se numeran de 0 a 3. -/
+alterno de cada región son de distinto sexo (I-2715). Las regiones se numeran de 0 a 3 y la lista puede
+ir en cualquier orden. -/
 def eleccionRegionalValida (puestos : List PuestoRegional) : Bool :=
-  puestos.map (·.region) == [0, 1, 2, 3]
+  puestos.length == 4 && [0, 1, 2, 3].all (fun r => puestos.any (fun p => p.region == r))
     && puestos.all (fun p => CodigoDemocracia.binomioParitario p.principal p.alterno)
 
 /-- Art. 49, numeral 6: los representantes "durarán en sus funciones cuatro años". Art. 49, numeral
@@ -67,7 +68,15 @@ theorem relevo_reparte_el_periodo (r : Nat) (a b : Sexo)
 example : eleccionRegionalValida
     [⟨0, .mujer, .hombre⟩, ⟨1, .hombre, .mujer⟩, ⟨2, .mujer, .hombre⟩, ⟨3, .hombre, .mujer⟩]
       = true := by decide
+example : eleccionRegionalValida
+    [⟨1, .mujer, .hombre⟩, ⟨0, .hombre, .mujer⟩, ⟨2, .mujer, .hombre⟩, ⟨3, .hombre, .mujer⟩]
+      = true := by decide
 example : eleccionRegionalValida [⟨0, .mujer, .hombre⟩, ⟨1, .hombre, .mujer⟩] = false := by decide
+
+/-- Dos representantes de una misma región dejan a otra sin el suyo. -/
+example : eleccionRegionalValida
+    [⟨0, .mujer, .hombre⟩, ⟨1, .hombre, .mujer⟩, ⟨2, .mujer, .hombre⟩, ⟨2, .hombre, .mujer⟩]
+      = false := by decide
 
 /-! ## Arts. 51, 52 y 65: convocatorias -/
 

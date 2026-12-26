@@ -26,6 +26,9 @@ theorem pacto_mas_largo_no_sirve (cal : Calendario) (n r a : Nat) (h : 10 ≤ n)
     respuestaATiempo cal n r a = enTermino cal 10 r a := by
   simp only [respuestaATiempo, Nat.min_eq_right h]
 
+/-- Responder el mismo día en que llega la petición es responder a tiempo. -/
+example : respuestaATiempo (semanaHabil []) 10 0 0 = true := by decide
+
 /-- Art. 81: si los servidores que intervienen en el pago no concuerdan, "primará la postura del
 administrador del contrato." -/
 def posturaQuePrima (administrador _otroServidor : Bool) : Bool := administrador
@@ -83,8 +86,8 @@ def demoraImputableAlContratista (hayRetardo entidadRetardaPagosSinJustificacion
 
 /-- Lo que cambia una modificación. -/
 structure Modificacion where
-  /-- Corrige un error manifiesto de hecho, transcripción o cálculo, de buena fe. -/
-  corrigeErrorManifiesto : Bool
+  /-- Lo único que hace es corregir un error manifiesto de hecho, transcripción o cálculo, de buena fe. -/
+  soloCorrigeErrorManifiesto : Bool
   /-- Hay causa imprevista o técnica motivada y la ejecución se ha dificultado. -/
   causaMotivadaYEjecucionDificultada : Bool
   mutuoAcuerdo : Bool
@@ -97,15 +100,20 @@ structure Modificacion where
 /-- Art. 83: el contrato modificatorio corrige "errores manifiestos de hecho, de transcripción o de
 cálculo que se hubieren producido de buena fe". Para lo demás hay adendas, que "no podrán alterar en
 ningún momento el objeto y alcance de contratación, aumentar el precio o el plazo, ni tampoco podrán
-subsanar vicios de nulidad." -/
+subsanar vicios de nulidad." Unos y otras piden acuerdo: "En todo caso serán de mutuo acuerdo". El
+instrumento que corrige un error y además cambia otra cosa se juzga como adenda. -/
 def modificacionValida (m : Modificacion) : Bool :=
-  m.corrigeErrorManifiesto ||
-    (m.causaMotivadaYEjecucionDificultada && m.mutuoAcuerdo && !m.alteraObjetoOAlcance &&
-      !m.aumentaElPrecio && !m.aumentaElPlazo && !m.subsanaNulidad)
+  m.mutuoAcuerdo && (m.soloCorrigeErrorManifiesto ||
+    (m.causaMotivadaYEjecucionDificultada && !m.alteraObjetoOAlcance && !m.aumentaElPrecio &&
+      !m.aumentaElPlazo && !m.subsanaNulidad))
+
+/-- Corregir un error basta si las partes están de acuerdo; no, si una se opone. -/
+example : modificacionValida ⟨true, false, true, false, false, false, false⟩ = true ∧
+    modificacionValida ⟨true, false, false, false, false, false, false⟩ = false := by decide
 
 /-- Una adenda no sube el precio aunque las dos partes estén de acuerdo: para eso están los contratos
 complementarios. -/
-theorem adenda_no_sube_el_precio (m : Modificacion) (he : m.corrigeErrorManifiesto = false)
+theorem adenda_no_sube_el_precio (m : Modificacion) (he : m.soloCorrigeErrorManifiesto = false)
     (hp : m.aumentaElPrecio = true) : modificacionValida m = false := by
   simp [modificacionValida, he, hp]
 
@@ -211,7 +219,7 @@ def indicesCalificados (cal : Calendario) (solicitud hoy : Nat) (respuesta : Opt
     Bool :=
   let vencio := decide (solicitud < hoy) && !enTermino cal 5 solicitud hoy
   match respuesta with
-  | some (d, favorable) => if enTermino cal 5 solicitud d || d == solicitud then favorable else vencio
+  | some (d, favorable) => if enTermino cal 5 solicitud d then favorable else vencio
   | none => vencio
 
 /-- La negativa que llega tarde no quita la calificación por silencio. -/

@@ -102,14 +102,22 @@ theorem medios_siempre_obligados :
     obligadoARendirCuentas .medioDeComunicacion = true ∧
       obligadoARendirCuentas (.privado false false) = false := ⟨rfl, rfl⟩
 
-/-- Art. 88: la ciudadanía podrá "solicitar una vez al año la rendición de cuentas", "siempre que tal
+/-- Art. 88: la ciudadanía podrá "solicitar una vez al año la rendición de cuentas a las instituciones
+públicas o privadas que presten servicios públicos, manejen recursos públicos o desarrollen
+actividades de interés público, así como a los medios de comunicación social", "siempre que tal
 rendición de cuentas no esté contemplada mediante otro procedimiento en la Constitución y las
-leyes". La vez al año se cuenta por solicitante e institución (I-2723). -/
-def puedeSolicitarCuentas (s : SujetoDeCuentas) (solicitudesPropiasEsteAnio : Nat)
-    (hayOtroProcedimiento : Bool) : Bool :=
-  obligadoARendirCuentas s && solicitudesPropiasEsteAnio == 0 && !hayOtroProcedimiento
+leyes". A la lista del Art. 90 agrega a quien presta servicios públicos. La vez al año se cuenta por
+solicitante e institución (I-2723). -/
+def puedeSolicitarCuentas (s : SujetoDeCuentas) (prestaServiciosPublicos : Bool)
+    (solicitudesPropiasEsteAnio : Nat) (hayOtroProcedimiento : Bool) : Bool :=
+  (obligadoARendirCuentas s || prestaServiciosPublicos) && solicitudesPropiasEsteAnio == 0
+    && !hayOtroProcedimiento
 
-example : puedeSolicitarCuentas .empresaPublica 1 false = false := by decide
+example : puedeSolicitarCuentas .empresaPublica true 1 false = false := by decide
+
+/-- A una empresa privada que presta un servicio público se le pueden pedir cuentas. -/
+example : puedeSolicitarCuentas (.privado false false) true 0 false = true ∧
+    puedeSolicitarCuentas (.privado false false) false 0 false = false := by decide
 
 /-- Art. 95: "La rendición de cuentas se realizará una vez al año y al final de la gestión". La
 lista tiene las rendiciones de cada año de gestión. El acto final puede ser a la vez el del último

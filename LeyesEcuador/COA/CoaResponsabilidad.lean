@@ -122,7 +122,7 @@ def loPruebaQuienReclama : HechoDelReclamo → Bool
 /-- Art. 340: el reclamo administrativo va "en el término de noventa días, desde el día siguiente al
 de la actuación u omisión administrativa que originó el daño". -/
 def reclamoDeDanioOportuno (cal : COGEP.Calendario) (actuacion reclamo : Nat) : Bool :=
-  decide (reclamo = actuacion) || COGEP.enTermino cal 90 actuacion reclamo
+  COGEP.enTermino cal 90 actuacion reclamo
 
 set_option maxRecDepth 4000 in
 /-- Noventa días hábiles sin feriados son dieciocho semanas. -/

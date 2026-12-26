@@ -199,6 +199,8 @@ example :
 /-- Participación de un representante o directivo en la decisión. -/
 structure Directivo where
   intervino : Bool
+  /-- Forma parte de un órgano colegiado de administración. -/
+  enOrganoColegiado : Bool
   asistio : Bool
   votoEnContraOSalvoElVoto : Bool
   deriving DecidableEq, Repr
@@ -206,18 +208,24 @@ structure Directivo where
 /-- Art. 79: "cuando el infractor sea una persona jurídica y haya incurrido en infracciones muy
 graves, se podrá imponer una multa de hasta 500 Remuneraciones Básicas Unificadas a cada uno de sus
 representantes legales o a las personas que integran los órganos directivos que hayan intervenido en
-el acuerdo o decisión". Quedan excluidas las personas que "no hubieran asistido a las reuniones o
-hubieran votado en contra o salvado su voto." -/
+el acuerdo o decisión". Quedan excluidas las personas que, "formando parte de los órganos colegiados de
+administración, no hubieran asistido a las reuniones o hubieran votado en contra o salvado su voto." El
+representante que decide solo no tiene esa salida. -/
 def multaADirectivo (infractorPersonaJuridica : Bool) (g : Gravedad) (d : Directivo)
     (rbu multa : Nat) : Bool :=
-  infractorPersonaJuridica && g == .muyGrave && d.intervino && d.asistio &&
-    !d.votoEnContraOSalvoElVoto && decide (multa ≤ 500 * rbu)
+  infractorPersonaJuridica && g == .muyGrave && d.intervino &&
+    !(d.enOrganoColegiado && (!d.asistio || d.votoEnContraOSalvoElVoto)) && decide (multa ≤ 500 * rbu)
 
 /-- En 2026 el máximo es de US$ 241.000 por persona, y quien votó en contra no paga. -/
-example : multaADirectivo true .muyGrave ⟨true, true, false⟩ (usd 482) (usd 241000) = true ∧
-    multaADirectivo true .muyGrave ⟨true, true, false⟩ (usd 482) (usd 241000 + 1) = false ∧
-    multaADirectivo true .muyGrave ⟨true, true, true⟩ (usd 482) (usd 1000) = false ∧
-    multaADirectivo true .grave ⟨true, true, false⟩ (usd 482) (usd 1000) = false := by decide
+example : multaADirectivo true .muyGrave ⟨true, true, true, false⟩ (usd 482) (usd 241000) = true ∧
+    multaADirectivo true .muyGrave ⟨true, true, true, false⟩ (usd 482) (usd 241000 + 1) = false ∧
+    multaADirectivo true .muyGrave ⟨true, true, true, true⟩ (usd 482) (usd 1000) = false ∧
+    multaADirectivo true .grave ⟨true, true, true, false⟩ (usd 482) (usd 1000) = false := by decide
+
+/-- El gerente único que firmó el acuerdo sin reunión alguna puede ser multado; el director que faltó a
+la reunión, no. -/
+example : multaADirectivo true .muyGrave ⟨true, false, false, false⟩ (usd 482) (usd 1000) = true ∧
+    multaADirectivo true .muyGrave ⟨true, true, false, false⟩ (usd 482) (usd 1000) = false := by decide
 
 /-- Art. 79: quien no diere la información requerida "o hubiere suministrado información incompleta o
 incorrecta, será sancionado con una multa de hasta 500 Remuneraciones Básicas Unificadas por

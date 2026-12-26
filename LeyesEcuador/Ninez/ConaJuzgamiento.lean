@@ -231,12 +231,18 @@ def cabeMedidaPrivativa (embarazada : Bool) (diasDesdeElParto : Option Nat) (dis
     | none => true
     | some d => decide (90 < d)
 
-/-- Mientras el Art. 23 sustituye la privación de libertad, el Art. 363-C tampoco la permite. -/
+/-- Sin la ampliación del Art. 23 por discapacidad grave del hijo, mientras ese artículo sustituye la
+privación de libertad el Art. 363-C tampoco la permite. -/
 theorem maternidad_como_art23 (d : Nat) (h : privacionDeLibertadSustituida (some d) false 0 = true) :
     cabeMedidaPrivativa false (some d) false = false := by
   simp only [privacionDeLibertadSustituida, Bool.false_eq_true, ite_false, decide_eq_true_eq] at h
   have : ¬ 90 < d := by omega
   simp [cabeMedidaPrivativa, this]
+
+/-- La ampliación del Art. 23 no tiene equivalente en el Art. 363-C: con sesenta días más, en el día
+120 el Art. 363-C ya no impide la medida, pero el Art. 23 todavía la sustituye. -/
+example : cabeMedidaPrivativa false (some 120) false = true ∧
+    privacionDeLibertadSustituida (some 120) true 60 = true := by decide
 
 /-- Art. 365: la tramitación "no podrá exceder de cuarenta y cinco días, contados desde el ingreso
 de la causa a la respectiva Sala." -/

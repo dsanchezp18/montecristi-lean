@@ -18,8 +18,8 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 12.282 citas: 511 de la Constitución, 793 del Código
-del Trabajo y 10.978 de las otras 33 leyes (el detalle por ley está en la
+El informe contiene 12.373 citas: 511 de la Constitución, 793 del Código
+del Trabajo y 11.069 de las otras 33 leyes (el detalle por ley está en la
 cobertura del README). Los controles de cobertura de las 35 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros
 120 caracteres normalizados de la cita actual. La integración continua
@@ -33,9 +33,10 @@ que nombra el encabezado del archivo). Para eso parte el texto vigente por
 encabezados "Art. N.-", y descarta los que no siguen la numeración, como los
 de las notas de Lexis que copian artículos de otras normas.
 
-Tres normas tienen reformas posteriores a su consolidado, publicadas como imagen: el
-COOTAD (R.O.-3S. 425, 9-XII-2026) y el Código Tributario (R.O.-9S. 392, 19-X-2026, que también
-cambia cinco artículos del COGEP). Los artículos que se citan están transcritos en `data/reformas/<norma>.txt`, con su página. El
+Varias normas tienen reformas que su consolidado no recoge, casi todas publicadas como imagen:
+entre ellas el COOTAD, el Código Tributario, el COGEP, el COIP, el CONA, la LOES y la LOSNCP. La
+lista completa son los archivos de `data/reformas/`, y el encabezado de cada uno dice de qué edición
+sale. Los artículos que se citan están transcritos ahí, con su página. El
 script quita del consolidado lo que dejó de regir y pone lo nuevo; si no encuentra el tramo
 que debe quitar, o si el consolidado ya trae el artículo nuevo, se detiene. Esas citas se
 apoyan en una transcripción revisada contra la imagen, no en un consolidado (ver
@@ -45,8 +46,8 @@ El 24 de diciembre de 2026 se volvieron a bajar los consolidados de las 17 norma
 compararon todas las citas; el 25, tras la revisión del código, se repitió la comparación:
 7.936 de 7.936 en el texto vigente y en su artículo. Con las 53 citas de la Ley de Protección de Datos
 son 7.989 de 7.989. La columna
-`en_original` del Código del Trabajo, el COIP y el COGEP viene de la corrida anterior, porque
-su texto original no estaba en ese entorno.
+`en_original` solo se llena para las normas cuyo texto original está en `data/texto/`; en las demás
+queda vacía.
 
 Desde el 25 de diciembre la comparación es por palabras enteras ("embargable" ya no pasa por
 "inembargable") y no cuenta como ley las sentencias que Lexis copia tras cada artículo. Para los
@@ -86,6 +87,28 @@ GAD (I-743), la adopción (I-1542), las servidumbres de agua (I-1543), los pasaj
 Cuando otra norma desplaza un artículo que sigue en el texto, el módulo conserva la regla del artículo,
 lo dice en el comentario y agrega la que se aplica. Las normas de fuera de las 18 leyes no se citan entre
 comillas, porque el verificador no las compara. Están en la última sección de `docs/fuentes.md`.
+
+## Segunda revisión del código
+
+El 26 de diciembre de 2026, 16 agentes compararon con el texto vigente los módulos de la LOPDP y de las
+dieciséis leyes agregadas en diciembre, los archivos que cambiaron después de la primera revisión, las
+decisiones registradas y la página. Otros 4 intentaron refutar cada hallazgo. De 157 hallazgos quedaron
+150 confirmados, uno dudoso y 6 refutados. Los 150 están corregidos. El dudoso (pasaporte de emergencia,
+Art. 154 de la LOMH) no se tocó.
+
+Los cambios que alcanzan a más de una ley:
+
+- **Actos del mismo día.** `enTermino` y `enPlazo` rechazaban el acto hecho el día de la notificación.
+  Ahora lo aceptan (I-601). El mínimo de días, cuando la ley lo fija, se comprueba aparte.
+- **Actos tardíos.** Varias definiciones recibían solo si el acto ocurrió. Ahora reciben el día, y el
+  acto posterior al plazo no cuenta.
+- **Mayoría simple de los integrantes.** En el Art. 27 de la ley de tránsito y en la remoción del Director
+  Ejecutivo de la LOEI se cuenta sobre los integrantes y no sobre los votos emitidos (I-2203, I-2303).
+
+La fila I-2710 pedía el 10 % de firmas también sin desacato; ahora aplica la escala del Art. 26 de la LOPC.
+Las correcciones que dependen de una lectura del texto abrieron 23 filas, que siguen abiertas:
+I-1811, I-1927 a I-1929, I-2030, I-2031, I-2230, I-2231, I-2321, I-2322, I-2434, I-2435, I-2541 a I-2543,
+I-2634, I-2824, I-3031, I-3127, I-3128 e I-3228 a I-3230.
 
 ## Ley de Protección de Datos Personales
 

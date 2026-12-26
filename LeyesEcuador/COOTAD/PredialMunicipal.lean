@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Impuestos prediales urbano y rural (COOTAD, Arts. 495, 496, 503 a 510, 512, 517, 518, 520 a 523, 525, 526 y 526.1)
+# Impuestos prediales urbano y rural (COOTAD, Arts. 495, 496, 503 a 510, 512, 517, 518, 520 a 523, 525 y 526)
 
 Autor: Daniel Sánchez
 
@@ -284,7 +284,7 @@ def dividendoRuralAPagar (dividendo diasDeAnticipacion : Nat) : Nat :=
 example : dividendoRuralAPagar (usd 50) 15 = usd 45 := by decide
 example : dividendoRuralAPagar (usd 50) 14 = usd 50 := by decide
 
-/-! ## Arts. 525, 526 y 526.1: catastro -/
+/-! ## Arts. 525 y 526: catastro -/
 
 /-- Art. 525, literales a) y b): multa "que fluctúe entre el 25% y el 125% de la
 remuneración mínima unificada del trabajador privado en general". Literal c):

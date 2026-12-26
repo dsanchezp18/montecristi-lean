@@ -404,7 +404,10 @@ for file_name, folder_norm, line, words, comment, header_text in quotes:
             "norma": norm,
             "palabras": len(tokens),
             "en_vigente": "sí" if contains(words, current) else "no",
-            "en_original": "sí" if contains(words, sources[norm]["original"]) else "no",
+            # Vacío cuando no hay texto original con qué comparar: no es lo mismo que "no".
+            "en_original": ""
+            if not sources[norm]["original"]
+            else ("sí" if contains(words, sources[norm]["original"]) else "no"),
             "coincidencia_vigente": round(
                 sum(contains(span, current) for span in spans) / len(spans), 2
             ),

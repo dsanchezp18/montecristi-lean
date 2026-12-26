@@ -68,9 +68,10 @@ como en el calendario del COGEP (día 0, lunes). -/
 def informeInternoRemitidoATiempo (cal : Calendario) (suscripcion envio : Nat) : Bool :=
   enTermino cal 8 suscripcion envio
 
-/-- Un informe firmado el lunes (día 0) se puede enviar hasta el jueves de la
+/-- Un informe firmado el lunes (día 0) se puede enviar ese mismo día y hasta el jueves de la
 semana siguiente (día 10). -/
-example : informeInternoRemitidoATiempo (semanaHabil []) 0 10 = true ∧
+example : informeInternoRemitidoATiempo (semanaHabil []) 0 0 = true ∧
+    informeInternoRemitidoATiempo (semanaHabil []) 0 10 = true ∧
     informeInternoRemitidoATiempo (semanaHabil []) 0 11 = false := by decide
 
 /-! ## Arts. 15 y 25: independencia del auditor -/
@@ -169,6 +170,10 @@ theorem los_dos_terminos_hacen_falta :
       tramiteEnTermino soloHabiles ⟨0, 10, 60⟩ = true ∧
       aprobacionEnTermino soloHabiles ⟨0, 10, 60⟩ = false := by decide
 
+set_option maxRecDepth 4000 in
+/-- El informe que se aprueba el mismo día en que se firma se aprobó con competencia. -/
+example : informeAprobadoConCompetencia (semanaHabil []) ⟨0, 50, 50⟩ = true := by decide
+
 /-- El término del Art. 26 y el plazo del Art. 56 tienen el mismo número y no duran
 lo mismo: lo que llega dentro de ciento ochenta días de calendario siempre llega
 dentro de ciento ochenta días hábiles. -/
@@ -176,14 +181,20 @@ theorem termino_art26_no_menor_que_plazo_de_180 (cal : Calendario) (t : TramiteD
     (h : enPlazo 180 t.ordenDeTrabajo t.aprobacion = true) : tramiteEnTermino cal t = true :=
   plazo_dentro_de_termino cal h
 
-/-- Aprobar antes, después de la firma, nunca hace perder la competencia. -/
+/-- Aprobar antes, desde el día de la firma, nunca hace perder la competencia. -/
 theorem aprobar_antes_no_perjudica (cal : Calendario) (t : TramiteDelInforme) (antes : Nat)
-    (ho : t.ordenDeTrabajo < antes) (hs : t.suscripcion < antes) (ha : antes ≤ t.aprobacion)
+    (ho : t.ordenDeTrabajo ≤ antes) (hs : t.suscripcion ≤ antes) (ha : antes ≤ t.aprobacion)
     (h : informeAprobadoConCompetencia cal t = true) :
     informeAprobadoConCompetencia cal { t with aprobacion := antes } = true := by
   simp only [informeAprobadoConCompetencia, tramiteEnTermino, aprobacionEnTermino,
     Bool.and_eq_true] at h ⊢
-  exact ⟨enTermino_antes cal ho ha h.1, enTermino_antes cal hs ha h.2⟩
+  have paso : ∀ {dias n : Nat}, n ≤ antes → enTermino cal dias n t.aprobacion = true →
+      enTermino cal dias n antes = true := by
+    intro dias n hn ht
+    rcases Nat.lt_or_eq_of_le hn with hlt | heq
+    · exact enTermino_antes cal hlt ha ht
+    · simp [enTermino, heq]
+  exact ⟨paso ho h.1, paso hs h.2⟩
 
 /-! ## Art. 23.2: auditoría forense detectiva -/
 

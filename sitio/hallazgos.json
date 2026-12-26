@@ -316,7 +316,7 @@
     "titulo": "El silencio puede aceptar un pedido antes de que venza el plazo para negarlo",
     "citas": [],
     "texto": [
-      "Si la administración no contesta en treinta días hábiles, el pedido se entiende aceptado. Con un período de prueba, el plazo para resolver puede vencer después. Sin contar feriados, un pedido del 1 de septiembre de 2026 queda aceptado el 13 de octubre, y el plazo para resolver llega al 14 de noviembre."
+      "Si la administración no contesta en treinta días hábiles, el pedido se entiende aceptado. Con un período de prueba, el plazo para resolver puede vencer después. Sin contar feriados, un pedido del 1 de septiembre de 2026 queda aceptado si no hay respuesta hasta el 13 de octubre, y el plazo para resolver llega al 14 de noviembre."
     ],
     "teorema": "silencio_antes_del_plazo_para_resolver"
   },

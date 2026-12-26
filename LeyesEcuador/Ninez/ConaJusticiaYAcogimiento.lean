@@ -1,4 +1,5 @@
 import LeyesEcuador.CodigoCivil.Parentesco
+import LeyesEcuador.Ninez.ConaAdopcionTramite
 import LeyesEcuador.Ninez.ConaMedidasProteccion
 
 /-!
@@ -81,23 +82,43 @@ structure AdopcionInternacional where
   idoneidadGarantizada : Bool
   garantiasIgualesOMayores : Bool
   domiciliadoFuera : Bool
-  /-- Meses de domicilio en el Ecuador, si vive aquí. -/
-  mesesEnElPais : Nat
+  /-- Si vive fuera, dice si lo hace en su país de origen. -/
+  enPaisDeOrigen : Bool
+  /-- Meses de residencia en el país donde vive, sea el Ecuador u otro. -/
+  mesesDeResidencia : Nat
   deriving Repr
 
 /-- Art. 182: hace falta "La existencia de un tratado o convenio internacional sobre adopción entre
 el Ecuador y el país de residencia u origen" y, a falta de él, un convenio con una entidad que
 intermedie. Los adoptantes son extranjeros "domiciliados fuera del territorio nacional, domiciliados
 en el país por un tiempo inferior a tres años o residentes en otro país diferente al de origen por
-igual período". Aquí `domiciliadoFuera` reúne el primer y el tercer caso. Los requisitos del Art.
-159 van aparte. -/
+igual período". El Art. 180 aclara ese período para quien vive en un tercer país: "una residencia
+mínima de tres años". El convenio con la entidad suple al que falta con el Estado
+(I-1928). Los requisitos del Art. 159 van aparte. -/
 def esAdopcionInternacionalViable (a : AdopcionInternacional) : Bool :=
   (a.tratadoEntrePaises || a.convenioConEntidad) && a.idoneidadGarantizada && a.garantiasIgualesOMayores &&
-    (a.domiciliadoFuera || decide (a.mesesEnElPais < 36))
+    (if a.domiciliadoFuera then a.enPaisDeOrigen || decide (36 ≤ a.mesesDeResidencia)
+      else decide (a.mesesDeResidencia < 36))
 
 /-- Un extranjero que lleva tres años domiciliado en el Ecuador ya no adopta por esta vía. -/
-example : esAdopcionInternacionalViable ⟨true, false, true, true, false, 36⟩ = false ∧
-    esAdopcionInternacionalViable ⟨true, false, true, true, false, 35⟩ = true := by decide
+example : esAdopcionInternacionalViable ⟨true, false, true, true, false, false, 36⟩ = false ∧
+    esAdopcionInternacionalViable ⟨true, false, true, true, false, false, 35⟩ = true := by decide
+
+/-- En un tercer país es al revés: con un año de residencia no puede y con tres sí. En su país de origen
+no se mira el tiempo. -/
+example : esAdopcionInternacionalViable ⟨true, false, true, true, true, false, 12⟩ = false ∧
+    esAdopcionInternacionalViable ⟨true, false, true, true, true, false, 36⟩ = true ∧
+    esAdopcionInternacionalViable ⟨false, true, true, true, true, true, 0⟩ = true := by decide
+
+/-- Lo que el Art. 182 permite es una adopción internacional según el Art. 180. -/
+theorem viable_es_internacional (a : AdopcionInternacional)
+    (h : esAdopcionInternacionalViable a = true) :
+    esAdopcionInternacional
+      (if a.domiciliadoFuera then
+        .enElExterior a.tratadoEntrePaises a.convenioConEntidad a.enPaisDeOrigen a.mesesDeResidencia
+      else .enEcuador true a.mesesDeResidencia) = true := by
+  simp only [esAdopcionInternacionalViable, Bool.and_eq_true] at h
+  cases hf : a.domiciliadoFuera <;> simp_all [esAdopcionInternacional]
 
 /-! ## Arts. 225 a 233: acogimiento -/
 
@@ -159,15 +180,20 @@ structure Declaracion where
   acompanadoPorProgenitorOGuardador : Bool
   acompanadoPorCuradorEspecial : Bool
   reservada : Bool
-  preguntasPorMedioDelJuez : Bool
+  /-- Las partes interrogaron sin pasar por el juez. -/
+  partesPreguntanDirectamente : Bool
   deriving Repr
 
 /-- Art. 258: declaran "sin juramento, ante la presencia de sus progenitores o guardador." A falta
 de ellos, el juez posesiona un curador especial. "La declaración deberá practicarse en forma
-reservada", y el juez puede "autorizar el interrogatorio de las partes por su intermedio." -/
+reservada", y el juez "podrá autorizar el interrogatorio de las partes por su intermedio." El
+interrogatorio es opcional; lo que no cabe es que las partes pregunten directamente. -/
 def declaracionValida (d : Declaracion) : Bool :=
   !d.juramentado && (d.acompanadoPorProgenitorOGuardador || d.acompanadoPorCuradorEspecial) && d.reservada &&
-    d.preguntasPorMedioDelJuez
+    !d.partesPreguntanDirectamente
+
+example : declaracionValida ⟨false, true, false, true, false⟩ = true ∧
+    declaracionValida ⟨false, true, false, true, true⟩ = false := by decide
 
 /-- Nadie declara solo. -/
 theorem nadie_declara_solo (j r p : Bool) : declaracionValida ⟨j, false, false, r, p⟩ = false := by

@@ -221,9 +221,9 @@ permite además un receso de hasta tres días hábiles en la audiencia de prueba
 cuentan desde la denuncia (I-1926). -/
 def procedimientoATiempo (cal : Calendario) (p : ProcedimientoDeProteccion) : Bool :=
   (match p.audienciaDePrueba with
-    | some (d, f) => enTermino cal 5 p.audiencia d && (decide (f = d) || enTermino cal 3 d f)
+    | some (d, f) => enTermino cal 5 p.audiencia d && enTermino cal 3 d f
     | none => true) &&
-  (decide (p.resolucion = p.ultimaAudiencia) || enTermino cal 2 p.ultimaAudiencia p.resolucion) &&
+  enTermino cal 2 p.ultimaAudiencia p.resolucion &&
   enTermino cal 30 p.denuncia p.resolucion
 
 /-- Denuncia el lunes 0, audiencia el lunes 28, sin prueba y resolución el miércoles 30: a tiempo.
@@ -235,6 +235,9 @@ example : procedimientoATiempo (semanaHabil []) ⟨0, 28, none, 30⟩ = true ∧
 lunes 21. Si la prueba empieza el martes 15, ya son seis días hábiles. -/
 example : procedimientoATiempo (semanaHabil []) ⟨0, 7, some (14, 17), 21⟩ = true ∧
     procedimientoATiempo (semanaHabil []) ⟨0, 7, some (15, 15), 16⟩ = false := by decide
+
+/-- La resolución dictada en la misma audiencia está a tiempo. -/
+example : procedimientoATiempo (semanaHabil []) ⟨0, 28, none, 28⟩ = true := by decide
 
 /-- El tope de treinta días hábiles manda aunque cada paso haya cumplido el suyo. -/
 theorem tope_de_treinta_dias (cal : Calendario) (p : ProcedimientoDeProteccion)
@@ -249,7 +252,7 @@ def avocaATiempo (horas : Nat) : Bool := decide (horas ≤ 48)
 /-- Art. 240: los requerimientos urgentes se cumplen de inmediato "o en su defecto dentro del plazo
 de cinco días contados desde la notificación de la resolución correspondiente". -/
 def requerimientoCumplidoATiempo (notificacion cumplimiento : Nat) : Bool :=
-  decide (cumplimiento = notificacion) || enPlazo 5 notificacion cumplimiento
+  enPlazo 5 notificacion cumplimiento
 
 /-- Art. 241: la reposición "debe proponerse en el término de tres días" y la apelación "debe
 interponerse en el término de tres días contados desde que se dictó la resolución impugnada o se

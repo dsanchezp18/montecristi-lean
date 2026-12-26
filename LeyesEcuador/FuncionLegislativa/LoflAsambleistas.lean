@@ -254,9 +254,9 @@ example : coordinacionAlDia [1, 2, 1] = true ∧ coordinacionAlDia [2, 0, 1] = f
 "Cada bancada podrá solicitar al Consejo de Administración la contratación de dos asesores". -/
 def personalMaximo (asambleistas bancadas : Nat) : Nat := 4 * asambleistas + 2 * bancadas
 
-/-- Con 151 asambleístas y las diez bancadas que como mucho caben, hasta 624 contratos, sin contar
+/-- Con 151 asambleístas y las nueve bancadas que como mucho caben, hasta 622 contratos, sin contar
 comisiones, autoridades ni consultorías. -/
-example : personalMaximo 151 10 = 624 := by decide
+example : personalMaximo 151 9 = 622 := by decide
 
 /-- Art. 160: hay compensación por vivienda si la residencia habitual está "a más de sesenta
 kilómetros a la redonda del Distrito Metropolitano de Quito". -/

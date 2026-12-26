@@ -168,6 +168,11 @@ manera general, se suscribirán en un término máximo de 15 días." -/
 def suscripcionATiempo (cal : Calendario) (firmeza suscripcion : Nat) : Bool :=
   enTermino cal 15 firmeza suscripcion
 
+/-- Informar el mismo día del pedido (Art. 23) y firmar el mismo día en que la adjudicación causa estado
+(Art. 80) es hacerlo a tiempo. -/
+example : informeDelConsultorATiempo (semanaHabil []) 0 0 = true ∧
+    suscripcionATiempo (semanaHabil []) 0 0 = true := by decide
+
 /-- A quién se imputa que el contrato no se firme. -/
 inductive CausaDeNoFirmar where
   | delAdjudicatario
@@ -215,6 +220,8 @@ def autorizaConsultoriaExtranjera (solicitud hoy : Nat) (nacionales : List (Nat 
 
 example : autorizaConsultoriaExtranjera 0 9 [(3, false), (10, true)] = true := by decide
 example : autorizaConsultoriaExtranjera 0 9 [(8, true)] = false := by decide
+/-- El consultor nacional capaz que responde el mismo día del aviso también cierra la puerta. -/
+example : autorizaConsultoriaExtranjera 0 9 [(0, true)] = false := by decide
 example : autorizaConsultoriaExtranjera 0 8 [] = false := by decide
 
 /-- Art. 40: el consultor individual debe tener "por lo menos título profesional de tercer nivel", y si

@@ -167,13 +167,20 @@ representar a la Fiscalía en una provincia. -/
 theorem tiempos_minimos_de_carrera : aniosMinimosHasta 3 = 6 ∧ aniosMinimosHasta 5 = 12 := ⟨rfl, rfl⟩
 
 /-- Arts. 47 y 49: el subrogante es "quien ostente el más alto puntaje y categoría de la carrera".
-Reemplaza al titular en la ausencia temporal; en la definitiva "se procederá a llenar esta vacante en
-forma inmediata." El Art. 47 pide además que la ausencia temporal sea justificada. -/
+El Art. 47 pide que la ausencia temporal sea justificada. En la definitiva "se procederá a llenar esta
+vacante en forma inmediata." Art. 290: "En caso de ausencia temporal o definitiva de la máxima autoridad
+del órgano autónomo, le reemplazará la o el subrogante". En la definitiva actúa hasta que se llene la
+vacante (I-2541). -/
 def reemplazaElSubrogante (ausenciaDefinitiva justificada esFiscalia : Bool) : Bool :=
-  !ausenciaDefinitiva && (justificada || !esFiscalia)
+  ausenciaDefinitiva || justificada || !esFiscalia
 
-theorem ausencia_definitiva_no_la_cubre_el_subrogante (j f : Bool) :
-    reemplazaElSubrogante true j f = false := rfl
+/-- La ausencia definitiva la cubre el subrogante mientras dura el concurso. -/
+theorem la_ausencia_definitiva_la_cubre_el_subrogante (j f : Bool) :
+    reemplazaElSubrogante true j f = true := rfl
+
+/-- A la Fiscalía no la subroga nadie en una ausencia temporal sin justificar. -/
+example : reemplazaElSubrogante false false true = false ∧ reemplazaElSubrogante false true true = true := by
+  decide
 
 /-! ## Arts. 82, 87 y 89.1: escuela y evaluación -/
 

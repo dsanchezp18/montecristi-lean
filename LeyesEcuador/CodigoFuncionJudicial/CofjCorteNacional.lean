@@ -1,7 +1,7 @@
 import LeyesEcuador.CodigoFuncionJudicial.CofjCompetencia
 
 /-!
-# Corte Nacional de Justicia (Código Orgánico de la Función Judicial, Arts. 173, 173.1, 173.2, 175, 177, 179, 180, 181, 182, 183, 185, 186, 189, 190, 191, 192, 194, 195, 198, 199, 200, 201, 203 y 204)
+# Corte Nacional de Justicia (Código Orgánico de la Función Judicial, Arts. 173, 173.1, 173.2, 175, 177, 179, 180, 181, 182, 183, 185, 186, 189, 190, 191, 192, 194, 195, 198, 199, 200, 201, 202, 203 y 204)
 
 Autor: Daniel Sánchez
 
@@ -245,7 +245,8 @@ theorem fuero_civil_como_penal : juecesPorInstanciaCivilConFuero.sum = juecesPar
 /-- Conjueces que hay que sortear para completar una causa de fuero, según los titulares de la sala. -/
 def conjuecesNecesarios (titulares : Nat) : Nat := juecesParaTresInstancias - titulares
 
-/-- Aunque la Sala Penal recibiera todo el refuerzo posible, seis jueces, no completaría sola las tres instancias. -/
+/-- Si cada juez integra una sola sala, la Sala Penal llega a lo sumo a seis jueces y no completa sola las tres
+instancias. El Art. 183 permite que el Pleno asigne un juez a más de una sala; ese caso queda fuera. -/
 theorem la_sala_penal_no_alcanza (n : Sala → Nat) (h : integracionValida n = true)
     (hs : (salas.map n).sum = Constitucion.juecesCorteNacional) : 1 ≤ conjuecesNecesarios (n .penal) := by
   have := holgura_de_tres n h hs .penal
@@ -263,6 +264,13 @@ def aniosDePresidencia (esReemplazo : Bool) (aniosYaCorridos : Nat) : Nat :=
 
 theorem presidencia_como_constitucion : aniosDePresidencia false 0 = Constitucion.aniosPresidenciaCorteNacional :=
   rfl
+
+/-- Art. 202: cada sala especializada elige su presidencia "En la segunda quincena de cada año". Se lee como del 16 al 31
+de enero (I-2543). -/
+def eleccionDePresidenciaDeSalaATiempo (mes dia : Nat) : Bool := mes == 1 && decide (16 ≤ dia ∧ dia ≤ 31)
+
+example : eleccionDePresidenciaDeSalaATiempo 1 16 = true ∧ eleccionDePresidenciaDeSalaATiempo 1 15 = false ∧
+    eleccionDePresidenciaDeSalaATiempo 2 1 = false := by decide
 
 /-- Art. 200: los conjueces salen de quienes concursaron para la Corte Nacional y "no fueron titularizados de acuerdo con
 la nota obtenida"; si no alcanzan, se designa a jueces "a partir del nivel octavo de la carrera judicial." El

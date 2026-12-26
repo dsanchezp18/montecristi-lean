@@ -19,7 +19,8 @@ El Art. 3 (ámbito territorial) está pendiente. Quedan sin regla que se pueda c
 (objeto) y la cláusula abierta de los datos sensibles ("aquellos cuyo tratamiento indebido pueda dar origen a
 discriminación"), que pide un juicio caso por caso (I-1803).
 
-Las lecturas que el texto no fija son I-1801 a I-1803 e I-1808 en `docs/interpretaciones.md`.
+Las lecturas que el texto no fija son I-1801 a I-1803, I-1808 e I-1811 en
+`docs/interpretaciones.md`.
 -/
 
 namespace LeyesEcuador.LOPDP
@@ -44,8 +45,8 @@ inductive Exclusion where
   del Estado". Sin esa normativa no hay exclusión. -/
   | desastresOSeguridad
   /-- Literal f: datos para la prevención, investigación, detección o enjuiciamiento de infracciones
-  penales, si los tratan "los organismos estatales competentes en cumplimiento de sus funciones
-  legales". -/
+  penales o de ejecución de sanciones penales, si los tratan "los organismos estatales
+  competentes en cumplimiento de sus funciones legales". -/
   | penal
   /-- Literal g: "Datos que identifican o hacen identificable a personas jurídicas." -/
   | personaJuridica
@@ -112,6 +113,8 @@ inductive TipoDato where
   | salud
   | biometrico
   | genetico
+  -- Solo en la definición sin título del Art. 4 (I-1811).
+  | apatridaORefugiado
   -- El literal d del Art. 25.
   | relativoADiscapacidad
   /-- Cualquier otro dato personal: cédula, domicilio, teléfono personal, imagen sin uso de
@@ -121,12 +124,14 @@ inductive TipoDato where
 
 /-- Art. 4: "Datos sensibles: Datos relativos a: etnia, identidad de género, identidad cultural,
 religión, ideología, filiación política, pasado judicial, condición migratoria, orientación
-sexual, salud, datos biométricos, datos genéticos". La cláusula abierta que sigue queda fuera
-del modelo (I-1803). -/
+sexual, salud, datos biométricos, datos genéticos". Art. 4: otra definición, impresa sin título, repite
+la lista y agrega los "datos relativos a las personas apátridas y refugiados que requieren protección
+internacional"; se lee como parte de la misma (I-1811). La cláusula abierta que sigue
+queda fuera del modelo (I-1803). -/
 def esSensible : TipoDato → Bool
   | .etnia | .identidadDeGenero | .identidadCultural | .religion | .ideologia
   | .filiacionPolitica | .pasadoJudicial | .condicionMigratoria | .orientacionSexual
-  | .salud | .biometrico | .genetico => true
+  | .salud | .biometrico | .genetico | .apatridaORefugiado => true
   | _ => false
 
 /-- Art. 4: "Dato biométrico: Dato personal único, relativo a las características físicas o
@@ -134,6 +139,9 @@ fisiológicas, o conductas de una persona natural que permita o confirme la iden
 de dicha persona". Una huella de voz usada para identificar a quien habla es un dato biométrico
 (I-1801). -/
 theorem biometrico_es_sensible : esSensible .biometrico = true := rfl
+
+/-- El dato de que una persona es apátrida o refugiada es sensible. -/
+example : esSensible .apatridaORefugiado = true := rfl
 
 /-- Art. 25: "Se considerarán categorías especiales de datos personales, los siguientes: a) Datos
 sensibles; b) Datos de niñas, niños y adolescentes; c) Datos de salud; y, d) Datos de personas

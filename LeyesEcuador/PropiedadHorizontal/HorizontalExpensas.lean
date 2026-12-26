@@ -145,19 +145,44 @@ theorem no_paga_otra_torre (gasto bloque : Nat) (us : List Unidad) (u : Unidad)
     (h : u.bloque ≠ bloque) : cuotaEnElBloque gasto bloque us u = 0 := by
   simp [cuotaEnElBloque, pesoEnElBloque, h]
 
-/-- Lo que paga una unidad: su parte en los gastos generales y su parte en los de su bloque. -/
-def cuotaTotal (gastoGeneral : Nat) (gastoDelBloque : Nat → Nat) (unidades : List Unidad)
-    (u : Unidad) : Nat :=
+/-- Peso de una unidad en las escaleras y los ascensores de un bloque. Las exentas no pesan. -/
+def pesoEnLasEscaleras (bloque : Nat) (u : Unidad) : Nat :=
+  if exentoDeEscaleras u then 0 else pesoEnElBloque bloque u
+
+/-- Art. 5: entre los bienes individuales de cada bloque están "las escaleras y ascensores que son
+utilizados por los copropietarios o usuarios de cada bloque". Cuota de una unidad en mantenerlos. -/
+def cuotaEnLasEscaleras (gastoDeEscaleras bloque : Nat) (unidades : List Unidad) (u : Unidad) :
+    Nat :=
+  gastoDeEscaleras * pesoEnLasEscaleras bloque u / (unidades.map (pesoEnLasEscaleras bloque)).sum
+
+/-- La exención del Art. 5 vale también con varias torres. -/
+theorem exento_no_paga_escaleras (gasto bloque : Nat) (us : List Unidad) (u : Unidad)
+    (h : exentoDeEscaleras u = true) : cuotaEnLasEscaleras gasto bloque us u = 0 := by
+  simp [cuotaEnLasEscaleras, pesoEnLasEscaleras, h]
+
+/-- Lo que paga una unidad: su parte en los gastos generales, su parte en los de su bloque y su
+parte en las escaleras y los ascensores de su bloque. `gastoDelBloque` no incluye escaleras ni
+ascensores, que van en `escalerasDelBloque`. -/
+def cuotaTotal (gastoGeneral : Nat) (gastoDelBloque escalerasDelBloque : Nat → Nat)
+    (unidades : List Unidad) (u : Unidad) : Nat :=
   gastoGeneral * u.avaluoMunicipal / (unidades.map (·.avaluoMunicipal)).sum +
-    cuotaEnElBloque (gastoDelBloque u.bloque) u.bloque unidades u
+    cuotaEnElBloque (gastoDelBloque u.bloque) u.bloque unidades u +
+    cuotaEnLasEscaleras (escalerasDelBloque u.bloque) u.bloque unidades u
 
 /-- Dos torres de dos departamentos iguales. Solo la segunda tiene ascensor, que cuesta US$ 200:
 sus dueños pagan US$ 200 cada uno y los de la primera, US$ 100. -/
 example :
     let us : List Unidad := [⟨usd 60000, .alta, true, 1⟩, ⟨usd 60000, .alta, true, 1⟩,
       ⟨usd 60000, .alta, true, 2⟩, ⟨usd 60000, .alta, true, 2⟩]
-    us.map (cuotaTotal (usd 400) (fun b => if b = 2 then usd 200 else 0) us) =
+    us.map (cuotaTotal (usd 400) (fun _ => 0) (fun b => if b = 2 then usd 200 else 0) us) =
       [usd 100, usd 100, usd 200, usd 200] := by decide
+
+/-- En una torre con un local en la planta baja que no es condómino de las escaleras y un
+departamento alto del mismo avalúo, los dos comparten los US$ 100 de los accesos y solo el
+departamento paga los US$ 200 del ascensor. -/
+example :
+    let us : List Unidad := [⟨usd 60000, .plantaBaja, false, 2⟩, ⟨usd 60000, .alta, true, 2⟩]
+    us.map (cuotaTotal 0 (fun _ => usd 100) (fun _ => usd 200) us) = [usd 50, usd 250] := by decide
 
 /-! ## Art. 13: cobro ejecutivo de las expensas -/
 

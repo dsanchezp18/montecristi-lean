@@ -74,12 +74,17 @@ inductive CausaDeAmpliacion where
 
 /-- Art. 54: "El plazo de ejecución no será sujeto a modificaciones salvo exclusivamente en los casos de
 fuerza mayor o caso fortuito." Art. 57: en ingeniería, procura y construcción se agrega "o por
-variaciones en el alcance de la ejecución." -/
-def puedeAmpliarseElPlazo : ModalidadDeObra → CausaDeAmpliacion → Bool
-  | .preciosUnitarios, _ => true
-  | _, .fuerzaMayorOCasoFortuito => true
-  | .ingenieriaProcuraConstruccion, .variacionDelAlcance => true
-  | _, _ => false
+variaciones en el alcance de la ejecución." Para los precios unitarios estos artículos no dicen nada
+(`none`); una adenda, en todo caso, no puede aumentar el plazo (Art. 83, ver `modificacionValida`). -/
+def puedeAmpliarseElPlazo : ModalidadDeObra → CausaDeAmpliacion → Option Bool
+  | .preciosUnitarios, _ => none
+  | _, .fuerzaMayorOCasoFortuito => some true
+  | .ingenieriaProcuraConstruccion, .variacionDelAlcance => some true
+  | _, _ => some false
+
+example : puedeAmpliarseElPlazo .precioFijo .variacionDelAlcance = some false ∧
+    puedeAmpliarseElPlazo .ingenieriaProcuraConstruccion .variacionDelAlcance = some true ∧
+    puedeAmpliarseElPlazo .preciosUnitarios .otra = none := by decide
 
 /-- Art. 57: se prohíbe "cualquier otro mecanismo de variación de precios, salvo variaciones por
 causales contractualmente estipuladas en el alcance de la ejecución definida por la entidad
@@ -176,15 +181,25 @@ theorem contrato_de_emergencia_hasta_sesenta (d n i p : Nat) (hi : d ≤ i)
   have h2 := sin_ampliacion_sesenta_dias d n
   omega
 
-/-- Art. 59: no se usa la emergencia "para realizar contrataciones que se encontraban planificadas en la
+/-- Art. 59: la entidad contrata lo que se requiera "de manera estricta para superar la situación de
+emergencia", y toda contratación tiene "relación directa y objetiva con el problema o situación
+suscitada." No se usa la emergencia "para realizar contrataciones que se encontraban planificadas en la
 entidad, salvo que la contratación fuese estrictamente necesaria y tenga relación directa con la
-situación de emergencia." -/
-def contratacionCabeEnLaEmergencia (planificada necesaria relacionDirecta : Bool) : Bool :=
-  relacionDirecta && (!planificada || necesaria)
+situación de emergencia": lo planificado cabe con las mismas dos condiciones que lo demás. -/
+def contratacionCabeEnLaEmergencia (_planificada necesaria relacionDirecta : Bool) : Bool :=
+  necesaria && relacionDirecta
+
+/-- Lo que no es necesario para superar la emergencia no se contrata, aunque no estuviera planificado y
+tenga relación con ella. Lo necesario cabe aunque estuviera planificado. -/
+example : contratacionCabeEnLaEmergencia false false true = false ∧
+    contratacionCabeEnLaEmergencia true true true = true := by decide
 
 /-- Art. 60: si falta una publicación, el SERCOP avisa a la Contraloría "en el término máximo de diez
 (10) días contados desde la fecha de emisión del respectivo informe." -/
 def avisoALaContraloriaATiempo (cal : Calendario) (informe aviso : Nat) : Bool :=
   enTermino cal 10 informe aviso
+
+/-- El aviso del mismo día del informe está a tiempo. -/
+example : avisoALaContraloriaATiempo (semanaHabil []) 0 0 = true := by decide
 
 end LeyesEcuador.ContratacionPublica

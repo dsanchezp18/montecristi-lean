@@ -27,25 +27,34 @@ open LeyesEcuador.COGEP
 /-- Formas de notificar, en el orden en que la ley las admite. -/
 inductive FormaDeNotificar where
   | correoElectronico
+  /-- El que da la Contraloría, si la persona lo tiene. -/
+  | casilleroElectronico
   | personalOPorBoleta
   | prensa
   deriving Repr, DecidableEq
 
 /-- Art. 90: las notificaciones se harán "en el correo electrónico constante en el Acuerdo
-de uso de Medios o Servicios Electrónicos o contratos celebrados con el Estado". "En caso
-de desconocerse el domicilio electrónico para la notificación electrónica, podrá
-realizarse la notificación personal o por boleta y ante la falta de esto, se notificará por
-la prensa". -/
-def formaQueCorresponde (seConoceElCorreo seConoceElDomicilio : Bool) : FormaDeNotificar :=
+de uso de Medios o Servicios Electrónicos o contratos celebrados con el Estado". "También
+podrá notificarse en el casillero electrónico provisto por la Contraloría General del
+Estado, en caso de tenerlo." "En caso de desconocerse el domicilio electrónico para la
+notificación electrónica, podrá realizarse la notificación personal o por boleta y ante la
+falta de esto, se notificará por la prensa". Quien tiene casillero tiene un domicilio
+electrónico conocido (I-2824). -/
+def formaQueCorresponde (seConoceElCorreo tieneCasillero seConoceElDomicilio : Bool) :
+    FormaDeNotificar :=
   if seConoceElCorreo then .correoElectronico
+  else if tieneCasillero then .casilleroElectronico
   else if seConoceElDomicilio then .personalOPorBoleta
   else .prensa
 
-/-- La prensa es el último recurso: solo cabe si no se conoce ni el correo ni el
-domicilio. -/
-theorem prensa_solo_al_final (c d : Bool) :
-    formaQueCorresponde c d = .prensa ↔ c = false ∧ d = false := by
-  cases c <;> cases d <;> simp [formaQueCorresponde]
+/-- La prensa es el último recurso: solo cabe si no se conoce el correo ni el domicilio y la
+persona no tiene casillero. -/
+theorem prensa_solo_al_final (c k d : Bool) :
+    formaQueCorresponde c k d = .prensa ↔ c = false ∧ k = false ∧ d = false := by
+  cases c <;> cases k <;> cases d <;> simp [formaQueCorresponde]
+
+/-- Sin correo conocido y con casillero, se notifica en el casillero. -/
+example : formaQueCorresponde false true false = .casilleroElectronico := by decide
 
 /-- Lo que debe constar en el expediente sobre una notificación electrónica. -/
 structure ConstanciaDeNotificacion where
@@ -82,7 +91,8 @@ theorem primerHabilDesde_ge (cal : Calendario) (d n : Nat) : d ≤ primerHabilDe
 /-- Art. 90: si la notificación es en persona, por correo electrónico o por boleta, el
 plazo del Art. 53 "se contará desde el día hábil siguiente. Si se efectuare por publicación
 por la prensa, ocho días después de la fecha de la publicación por la prensa". Primer día
-del plazo (I-2814). Se busca un día hábil en los treinta siguientes. -/
+del plazo (I-2814). El casillero electrónico sigue la regla del correo. Se busca un día hábil
+en los treinta siguientes. -/
 def primerDiaDelPlazo (cal : Calendario) (forma : FormaDeNotificar) (notificacion : Nat) : Nat :=
   match forma with
   | .prensa => notificacion + 8
@@ -96,6 +106,8 @@ theorem no_empieza_el_mismo_dia (cal : Calendario) (f : FormaDeNotificar) (n : N
     omega
   · have := primerHabilDesde_ge cal (n + 1) 30
     omega
+  · have := primerHabilDesde_ge cal (n + 1) 30
+    omega
   · omega
 
 /-- Último día de un plazo de `dias` cuyo primer día se da. -/
@@ -105,7 +117,7 @@ def ultimoDiaDelPlazo (primerDia dias : Nat) : Nat := primerDia + dias - 1
 `notificacion`. -/
 def dentroDelPlazo (cal : Calendario) (forma : FormaDeNotificar) (dias notificacion acto : Nat) :
     Bool :=
-  decide (notificacion < acto) &&
+  decide (notificacion ≤ acto) &&
     decide (acto ≤ ultimoDiaDelPlazo (primerDiaDelPlazo cal forma notificacion) dias)
 
 /-- Empezar en el día hábil siguiente solo puede favorecer a quien tiene el plazo: todo lo
@@ -137,8 +149,10 @@ def contestaGlosaATiempo (cal : Calendario) (forma : FormaDeNotificar) (notifica
 
 set_option maxRecDepth 4000 in
 /-- Una glosa notificada un viernes (día 4) empieza a correr el lunes (día 7) y se contesta
-hasta el día 66. Notificada el lunes 0, empieza el martes y vence el día 60. -/
-example : contestaGlosaATiempo (semanaHabil []) .correoElectronico 4 66 = true ∧
+hasta el día 66; contestarla el mismo viernes también vale. Notificada el lunes 0, empieza el
+martes y vence el día 60. -/
+example : contestaGlosaATiempo (semanaHabil []) .correoElectronico 4 4 = true ∧
+    contestaGlosaATiempo (semanaHabil []) .correoElectronico 4 66 = true ∧
     contestaGlosaATiempo (semanaHabil []) .correoElectronico 4 67 = false ∧
     contestaGlosaATiempo (semanaHabil []) .correoElectronico 0 60 = true ∧
     contestaGlosaATiempo (semanaHabil []) .correoElectronico 0 61 = false := by decide
@@ -177,6 +191,9 @@ treinta días contados a partir de la recepción de la petición y su resolució
 definitiva, pero podrá impugnarse en la vía contencioso administrativa". -/
 def reconsideracionResueltaATiempo (recepcion resolucion : Nat) : Bool :=
   enPlazo 30 recepcion resolucion
+
+example : reconsideracionResueltaATiempo 0 0 = true ∧ reconsideracionResueltaATiempo 0 30 = true ∧
+    reconsideracionResueltaATiempo 0 31 = false := by decide
 
 /-- Quien recibe una orden de reintegro tiene más tiempo que quien recibe una glosa: lo que
 llega dentro de los sesenta días llega dentro de los noventa. -/

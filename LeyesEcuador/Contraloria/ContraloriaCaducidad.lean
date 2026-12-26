@@ -136,7 +136,8 @@ theorem deuda_por_corrupcion_no_prescribe (d : DelitoDeCorrupcion) (desde hoy : 
 /-- Art. 74: interrumpen la prescripción "el reconocimiento expreso o tácito de la obligación por
 parte del deudor" y "la citación legal del auto de pago". La citación no interrumpe "cuando la
 ejecución coactiva hubiere dejado de continuarse por más de cinco años, salvo que la suspensión
-hubiere sido ordenada por decisión judicial". Meses completos sin continuar la coactiva. -/
+hubiere sido ordenada por decisión judicial". `mesesSinContinuar` cuenta la fracción de mes como un
+mes entero: cinco años exactos son 60 y cinco años y un día son 61. -/
 def interrumpeLaPrescripcion (reconocio citacionLegal : Bool) (mesesSinContinuar : Nat)
     (suspendidaPorUnJuez : Bool) : Bool :=
   reconocio || (citacionLegal && (decide (mesesSinContinuar ≤ 60) || suspendidaPorUnJuez))

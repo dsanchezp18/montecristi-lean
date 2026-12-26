@@ -63,6 +63,27 @@ def pasaporteDeServicioDomesticoVigente (diasDesdeElFinDelContrato : Nat) : Bool
 
 example : pasaporteDeServicioDomesticoVigente 15 = true ∧ pasaporteDeServicioDomesticoVigente 16 = false := by decide
 
+/-! ## Art. 152: pasaporte diplomático de quien ejerció la Presidencia o Vicepresidencia -/
+
+/-- Cómo terminó el mandato de quien ejerció la Presidencia o Vicepresidencia de la República, y sus condenas. -/
+structure Exmandatario where
+  destituido : Bool := false
+  mandatoRevocado : Bool := false
+  /-- Sentencia por alguno de los delitos que enumera el Art. 152, numeral 2. -/
+  sentenciadoPorDelitoDeLaLista : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 152, numeral 2: lo reciben "Las personas que hayan ejercido la Presidencia o Vicepresidencia de la República". Se niega "a los
+mandatarios que hayan sido destituidos del cargo o a quienes les hayan revocado el mandato". Art. 152, numeral 2: "Tampoco se otorgará
+pasaporte diplomático a los mandatarios sentenciados por delitos de peculado, cohecho, concusión, enriquecimiento ilícito, delitos
+contra la vida, de lesa humanidad, contra la fe pública, de agresión o violencia sexual". -/
+def exmandatarioRecibeDiplomatico (m : Exmandatario) : Bool :=
+  !(m.destituido || m.mandatoRevocado || m.sentenciadoPorDelitoDeLaLista)
+
+/-- Basta uno de los tres motivos, aunque haya terminado su período. -/
+example : exmandatarioRecibeDiplomatico {} = true ∧ exmandatarioRecibeDiplomatico { mandatoRevocado := true } = false ∧
+    exmandatarioRecibeDiplomatico { sentenciadoPorDelitoDeLaLista := true } = false := by decide
+
 /-! ## Art. 154: pasaporte de emergencia -/
 
 /-- Quién pide el pasaporte de emergencia. -/

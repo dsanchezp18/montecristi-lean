@@ -52,6 +52,9 @@ def atendidoATiempo (d : Derecho) (solicitud respuesta : Nat) : Bool :=
 example : atendidoATiempo .eliminacion 0 15 = true := rfl
 example : atendidoATiempo .eliminacion 0 16 = false := rfl
 
+/-- Contestar el mismo día de la solicitud es contestar a tiempo. -/
+example : atendidoATiempo .acceso 0 0 = true := rfl
+
 /-- Lo que se atiende dentro del plazo de quince días también está dentro de un término de
 quince días hábiles: leerlo como término nunca acorta el tiempo que tiene el responsable, y puede
 alargar la espera del titular. El Art. 62 da otro término, de diez días (I-1809). -/
@@ -141,11 +144,19 @@ def cadenaATiempo (cal : Calendario) (conoceEncargado avisaEncargado avisaRespon
 de que lo supo el encargado: dos más cinco. -/
 theorem cadena_en_siete_dias (cal : Calendario) {c e r : Nat} (h : cadenaATiempo cal c e r = true) :
     enTermino cal 7 c r = true := by
-  simp only [cadenaATiempo, avisoATiempo, enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
-  obtain ⟨⟨hce, h₁⟩, her, h₂⟩ := h
-  replace h₁ : habilesTranscurridos cal c (e - 1 - c) < 2 := h₁
-  replace h₂ : habilesTranscurridos cal e (r - 1 - e) < 5 := h₂
-  refine ⟨by omega, ?_⟩
+  simp only [cadenaATiempo, Bool.and_eq_true] at h
+  obtain ⟨h₁, h₂⟩ := h
+  replace h₁ : enTermino cal 2 c e = true := h₁
+  replace h₂ : enTermino cal 5 e r = true := h₂
+  -- Si uno de los dos avisos se da el mismo día, la cadena es el término del otro.
+  by_cases hce : c = e
+  · subst hce; exact enTermino_mono_dias cal (by decide) h₂
+  by_cases her : e = r
+  · subst her; exact enTermino_mono_dias cal (by decide) h₁
+  simp only [enTermino, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
+  replace h₁ : c < e ∧ habilesTranscurridos cal c (e - 1 - c) < 2 := by omega
+  replace h₂ : e < r ∧ habilesTranscurridos cal e (r - 1 - e) < 5 := by omega
+  refine ⟨by omega, Or.inr ?_⟩
   have hs : r - 1 - c = (e - 1 - c) + 1 + (r - 1 - e) := by omega
   have he : c + ((e - 1 - c) + 1) = e := by omega
   rw [hs, habiles_en_dos_tramos, he]
@@ -175,6 +186,12 @@ example : avisoATiempo (fun _ => true) .responsableATitular 6 9 = true ∧
 cinco (5) días, deberá ir acompañada de indicación de los motivos de la dilación." -/
 def debeIndicarMotivos (cal : Calendario) (constancia aviso : Nat) : Bool :=
   !avisoATiempo cal .responsableAAutoridad constancia aviso
+
+/-- Quien avisa el mismo día no tiene dilación que explicar. Con constancia un lunes (día 0), el término
+vence el lunes siguiente (día 7). -/
+example : debeIndicarMotivos (semanaHabil []) 0 0 = false ∧
+    debeIndicarMotivos (semanaHabil []) 0 7 = false ∧
+    debeIndicarMotivos (semanaHabil []) 0 8 = true := by decide
 
 /-- Lo que se sabe de una vulneración. Los juicios entran como datos. -/
 structure Vulneracion where

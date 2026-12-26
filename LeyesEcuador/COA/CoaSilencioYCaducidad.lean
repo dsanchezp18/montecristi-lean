@@ -171,15 +171,23 @@ silencio administrativo"; en los sancionadores o de gravamen "se produce la cadu
 autorización "se entiende aprobada", y la apelación "contra la estimación por silencio
 administrativo de una solicitud" se entiende aprobada si no hay resolución expresa (I-2013).
 
+Art. 213: los demás procedimientos de oficio "se entienden caducados" dos meses después de vencido
+el plazo para resolver (I-2014). Es lo que pasa con uno favorable en el que nadie compareció.
+
 Art. 229: la falta de resolución del pedido de suspensión "se entenderá como negativa tácita". Art.
 233: el recurso de revisión sin admitir "se entenderá desestimado". Art. 234: admitido y sin
 resolver, también. -/
 def efectoDeNoResolver : ProcedimientoSinResolver → EfectoDeNoResolver
   | .reclamoOPedido | .autorizacion | .apelacionDelSilencio => .aceptado
-  | .deOficioFavorable comparecio => if comparecio then .aceptado else .ninguno
+  | .deOficioFavorable comparecio => if comparecio then .aceptado else .caducado
   | .deOficioGravoso => .caducado
   | .accesoAInformacionPublica => .ninguno
   | .suspensionDelActo | .recursoDeRevision => .rechazado
+
+/-- En un procedimiento de oficio favorable, quien compareció gana por silencio. Si nadie
+compareció, el procedimiento caduca. -/
+example : efectoDeNoResolver (.deOficioFavorable true) = .aceptado ∧
+    efectoDeNoResolver (.deOficioFavorable false) = .caducado := by decide
 
 /-- El silencio solo vale como un no en dos casos: el pedido de suspender un acto y el recurso
 extraordinario de revisión. -/

@@ -109,6 +109,10 @@ def actualizacionATiempo (cal : Calendario) (hecho actualizacion : Nat) : Bool :
 example : actualizacionATiempo (semanaHabil []) 0 14 = true ∧
     actualizacionATiempo (semanaHabil []) 0 15 = false := by decide
 
+/-- Entregar la información o actualizar los datos el mismo día es hacerlo a tiempo. -/
+example : informacionATiempo (semanaHabil []) 0 0 = true ∧
+    actualizacionATiempo (semanaHabil []) 0 0 = true := by decide
+
 /-- Clase de proveedor para los pagos del RUP. -/
 inductive ClaseDeProveedor where
   | economiaPopularYSolidaria

@@ -131,15 +131,18 @@ example : (multaPorEntrarALaPlaya true false).map (usd 482 * · / 100) = some 19
 
 /-! ## Arts. 214C a 214E: vehículos eléctricos -/
 
-/-- Art. 214C: los eléctricos "estarán exentos de las medidas de restricción a la circulación vehicular",
-salvo las dictadas "por razones de seguridad o emergencia." -/
-def restriccionAplica (cientoPorCientoElectrico porSeguridadOEmergencia : Bool) : Bool :=
-  !cientoPorCientoElectrico || porSeguridadOEmergencia
+/-- Art. 214C: los vehículos "ciento por ciento eléctricos o de cero emisiones estarán exentos de las medidas de
+restricción a la circulación vehicular", salvo las dictadas "por razones de seguridad o emergencia." -/
+def restriccionAplica (electricoOCeroEmisiones porSeguridadOEmergencia : Bool) : Bool :=
+  !electricoOCeroEmisiones || porSeguridadOEmergencia
 
-/-- Art. 214D: los eléctricos "tendrán gratuidad en el uso de los espacios de parqueo público
-tarifados". -/
-def tarifaDeParqueo (tarifa : Nat) (cientoPorCientoElectrico : Bool) : Nat :=
-  if cientoPorCientoElectrico then 0 else tarifa
+/-- Art. 214D: los vehículos "ciento por ciento eléctricos o de cero emisiones tendrán gratuidad en el uso de
+los espacios de parqueo público tarifados". Un vehículo de hidrógeno también entra. -/
+def tarifaDeParqueo (tarifa : Nat) (electricoOCeroEmisiones : Bool) : Nat :=
+  if electricoOCeroEmisiones then 0 else tarifa
+
+example : restriccionAplica true false = false ∧ restriccionAplica true true = true ∧
+    tarifaDeParqueo 100 true = 0 ∧ tarifaDeParqueo 100 false = 100 := by decide
 
 /-- Art. 214E: se reserva "un porcentaje mínimo del 2% del total de plazas de parqueo habilitados, para el
 uso preferencial de vehículos eléctricos". Es un mínimo, así que se compara sin redondear (I-2227). -/

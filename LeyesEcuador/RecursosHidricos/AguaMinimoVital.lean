@@ -90,7 +90,7 @@ theorem la_gratuidad_es_del_agua_cruda (vital personas dias entregado : Nat)
 
 /-! ## Arts. 57 y 85: el contenido del derecho -/
 
-/-- Atributos del agua a la que tiene derecho toda persona. -/
+/-- Atributos del agua y del servicio a los que tiene derecho toda persona. -/
 structure AguaRecibida where
   limpia : Bool
   suficiente : Bool
@@ -98,13 +98,19 @@ structure AguaRecibida where
   aceptable : Bool
   accesible : Bool
   asequible : Bool
+  continua : Bool
+  conCobertura : Bool
+  /-- Acceso al saneamiento ambiental. -/
+  conSaneamiento : Bool
   deriving DecidableEq, Repr
 
 /-- Art. 57: es "el derecho de todas las personas a disponer de agua limpia, suficiente, salubre,
-aceptable, accesible y asequible para el uso personal y doméstico". Los seis atributos se exigen
-juntos. -/
+aceptable, accesible y asequible para el uso personal y doméstico en cantidad, calidad, continuidad y
+cobertura". Art. 57: "Forma parte de este derecho el acceso al saneamiento ambiental". Todo se exige
+junto; la cantidad y la calidad son que el agua sea suficiente, limpia y salubre. -/
 def satisfaceElDerecho (a : AguaRecibida) : Bool :=
-  a.limpia && a.suficiente && a.salubre && a.aceptable && a.accesible && a.asequible
+  a.limpia && a.suficiente && a.salubre && a.aceptable && a.accesible && a.asequible &&
+    a.continua && a.conCobertura && a.conSaneamiento
 
 /-- Art. 57: "El derecho humano al agua es fundamental e irrenunciable", las mismas palabras del Art. 12
 de la Constitución, y "Ninguna persona puede ser privada y excluida o despojada de este derecho". Que
@@ -112,7 +118,14 @@ la persona haya renunciado no cambia el resultado: importa solo si recibe el agu
 def derechoVulnerado (a : AguaRecibida) (_renuncio : Bool) : Bool := !satisfaceElDerecho a
 
 /-- Agua limpia y barata pero insuficiente no cumple el derecho, aunque la persona haya renunciado. -/
-example : derechoVulnerado ⟨true, false, true, true, true, true⟩ true = true := by decide
+example : derechoVulnerado ⟨true, false, true, true, true, true, true, true, true⟩ true = true := by
+  decide
+
+/-- Tampoco lo cumple el agua buena que llega a ratos, ni la que llega sin saneamiento. -/
+example : derechoVulnerado ⟨true, true, true, true, true, true, false, true, true⟩ false = true ∧
+    derechoVulnerado ⟨true, true, true, true, true, true, true, true, false⟩ false = true ∧
+    derechoVulnerado ⟨true, true, true, true, true, true, true, true, true⟩ false = false := by
+  decide
 
 /-- Art. 85: el Estado no puede tomar medidas "de carácter regresivo que supongan una restricción o
 empeoramiento significativo de las formas y condiciones de acceso al agua o signifiquen una limitación

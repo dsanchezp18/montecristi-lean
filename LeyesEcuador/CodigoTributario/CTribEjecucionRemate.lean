@@ -431,11 +431,15 @@ theorem diez_excepciones (e : ExcepcionCoactiva) :
 
 /-- Art. 212, numeral 7: "Hallarse en trámite la petición de facilidades para el
 pago o no estar vencido ninguno de los plazos concedidos, ni en mora de alguno
-de los dividendos correspondientes". -/
-def procedeExcepcionDeFacilidades (enTramite plazoVencido dividendoEnMora : Bool) : Bool :=
-  enTramite || (!plazoVencido && !dividendoEnMora)
+de los dividendos correspondientes". La segunda parte supone que las facilidades
+se concedieron. -/
+def procedeExcepcionDeFacilidades
+    (enTramite facilidadesConcedidas plazoVencido dividendoEnMora : Bool) : Bool :=
+  enTramite || (facilidadesConcedidas && !plazoVencido && !dividendoEnMora)
 
-example : procedeExcepcionDeFacilidades false false true = false := by decide
+/-- Ni quien está en mora de una cuota ni quien nunca pidió facilidades tiene la excepción. -/
+example : procedeExcepcionDeFacilidades false true false true = false ∧
+    procedeExcepcionDeFacilidades false false false false = false := by decide
 
 /-- Art. 216: "podrá imponer una multa de veinte a cuatrocientos dólares, sin
 perjuicio de ordenar la destitución del cargo del funcionario ejecutor en caso

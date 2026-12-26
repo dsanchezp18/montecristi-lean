@@ -52,6 +52,10 @@ example : apelacionATiempo (semanaHabil []) 0 28 = true ∧
     apelacionATiempo (semanaHabil []) 0 29 = false ∧
     firmePorNoApelar (semanaHabil []) 0 29 none = true := by decide
 
+/-- Quien apela el mismo día de la notificación impide que el acto quede firme. -/
+example : apelacionATiempo (semanaHabil []) 0 0 = true ∧
+    firmePorNoApelar (semanaHabil []) 0 29 (some 0) = false := by decide
+
 /-- Art. 67: "El plazo máximo para dictar y notificar la resolución será de 60 días calendario." -/
 def apelacionResueltaATiempo (interposicion resolucion : Nat) : Bool :=
   enPlazo 60 interposicion resolucion
@@ -95,6 +99,9 @@ def demandaATiempo (cal : Calendario) (notificacion dia : Nat) : Bool :=
 theorem igual_que_el_cogep (cal : Calendario) (n d : Nat) :
     demandaATiempo cal n d = COGEP.demandaSubjetivaOportuna cal n d := rfl
 
+/-- Se puede demandar el mismo día de la notificación. -/
+example : demandaATiempo (semanaHabil []) 0 0 = true := by decide
+
 /-- Art. 69: se impugnan los actos "siempre que no se encuentren firmes". Lectura literal: la
 firmeza del Art. 67 cierra también la demanda. -/
 def demandaATiempoLecturaLiteral (cal : Calendario) (notificacion dia : Nat) (apelo : Option Nat) :
@@ -105,8 +112,12 @@ def demandaATiempoLecturaLiteral (cal : Calendario) (notificacion dia : Nat) (ap
 theorem lectura_literal_deja_veinte_dias (cal : Calendario) (n d : Nat) :
     demandaATiempoLecturaLiteral cal n d none = enTermino cal 20 n d := by
   cases h : enTermino cal 20 n d
-  · by_cases hnd : n < d
-    · simp [demandaATiempoLecturaLiteral, firmePorNoApelar, apelacionATiempo, h, hnd]
+  · by_cases hnd : n ≤ d
+    · have hne : n ≠ d := by
+        intro he
+        simp [he, enTermino] at h
+      have hlt : n < d := by omega
+      simp [demandaATiempoLecturaLiteral, firmePorNoApelar, apelacionATiempo, h, hlt]
     · simp [demandaATiempoLecturaLiteral, demandaATiempo, enTermino, hnd]
   · have h90 := COGEP.enTermino_mono_dias cal (show 20 ≤ 90 by decide) h
     simp [demandaATiempoLecturaLiteral, demandaATiempo, firmePorNoApelar, apelacionATiempo, h, h90]

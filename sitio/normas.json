@@ -110,7 +110,7 @@
     "clave": "coip",
     "nombre": "Código Orgánico Integral Penal",
     "corto": "COIP",
-    "detalle": "Registro Oficial Suplemento 180, 10 de febrero de 2014, con sus reformas hasta el 2 de octubre de 2026",
+    "detalle": "Registro Oficial Suplemento 180, 10 de febrero de 2014, con sus reformas hasta el 11 de noviembre de 2026",
     "carpeta": "COIP",
     "norma_citas": "coip",
     "prefijos": [
@@ -230,7 +230,7 @@
     "clave": "comf",
     "nombre": "Código Orgánico Monetario y Financiero, Libro I",
     "corto": "Código Monetario",
-    "detalle": "Segundo Suplemento del Registro Oficial 332, 12 de septiembre de 2014, con sus reformas hasta el 13 de octubre de 2025",
+    "detalle": "Segundo Suplemento del Registro Oficial 332, 12 de septiembre de 2014, con sus reformas hasta el 4 de junio de 2026 y la sentencia 6-23-IN/26",
     "carpeta": "CodigoMonetario",
     "norma_citas": "comf",
     "prefijos": [
@@ -395,7 +395,7 @@
     "clave": "propiedad-horizontal",
     "nombre": "Ley de Propiedad Horizontal",
     "corto": "Propiedad Horizontal",
-    "detalle": "Codificación 2005-013, Registro Oficial 119, 6 de octubre de 2005, con sus reformas hasta el 27 de septiembre de 2011",
+    "detalle": "Codificación 2005-013, Registro Oficial 119, 6 de octubre de 2005, con sus reformas hasta el 22 de mayo de 2015",
     "carpeta": "PropiedadHorizontal",
     "norma_citas": "propiedad-horizontal",
     "prefijos": [

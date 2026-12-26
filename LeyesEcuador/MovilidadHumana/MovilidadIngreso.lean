@@ -30,6 +30,7 @@ structure PasoPorControl where
   visaVigente : Bool := false
   /-- Pertenece a un pueblo o nacionalidad transfronteriza. -/
   transfronteriza : Bool := false
+  solicitaProteccionInternacional : Bool := false
   deriving DecidableEq, Repr
 
 /-- Art. 123: son requisitos "Documento de viaje o documento de identificación válido y vigente", el registro y la visa
@@ -39,11 +40,17 @@ def cumpleRequisitosDePaso (p : PasoPorControl) : Bool :=
   p.transfronteriza || (p.documentoValidoYVigente && p.registrado && (!p.visaRequerida || p.visaVigente))
 
 /-- Art. 125: "Las personas ecuatorianas tienen libertad de ingresar al territorio ecuatoriano sin restricción alguna."
-A una persona ecuatoriana no se le niega la entrada aunque le falte un requisito (I-3122). -/
-def puedeIngresar (esEcuatoriana : Bool) (p : PasoPorControl) : Bool := esEcuatoriana || cumpleRequisitosDePaso p
+A una persona ecuatoriana no se le niega la entrada aunque le falte un requisito (I-3122).
 
-/-- Con el pasaporte vencido, la persona ecuatoriana entra y la extranjera no. -/
+Art. 123: "Para los casos de protección internacional se considera lo dispuesto en esta Ley y los instrumentos internacionales
+aplicables". Art. 137: "No serán aplicables las causales de inadmisión a las personas solicitantes de protección internacional", y
+la falta de documento o de visa es una de esas causales. -/
+def puedeIngresar (esEcuatoriana : Bool) (p : PasoPorControl) : Bool :=
+  esEcuatoriana || p.solicitaProteccionInternacional || cumpleRequisitosDePaso p
+
+/-- Con el pasaporte vencido entran la persona ecuatoriana y quien pide protección internacional; otra persona extranjera, no. -/
 example : puedeIngresar true { documentoValidoYVigente := false } = true ∧
+    puedeIngresar false { documentoValidoYVigente := false, solicitaProteccionInternacional := true } = true ∧
     puedeIngresar false { documentoValidoYVigente := false } = false := by decide
 
 /-! ## Art. 126: registro con doble nacionalidad -/

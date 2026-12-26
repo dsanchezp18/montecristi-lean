@@ -1,7 +1,7 @@
 import LeyesEcuador.IdentidadCivil.IdentidadNombres
 
 /-!
-# Apellidos (LOGIDC, Arts. 37, 47, 79 y 79.1)
+# Apellidos (LOGIDC, Arts. 37, 38, 47, 79 y 79.1)
 
 Autor: Daniel Sánchez
 
@@ -22,7 +22,7 @@ namespace LeyesEcuador.IdentidadCivil
 
 open CodigoCivil
 
-/-! ## Art. 37: apellidos -/
+/-! ## Arts. 37 y 38: apellidos -/
 
 /-- Los apellidos de una persona; el segundo puede faltar. -/
 structure Apellidos where
@@ -39,15 +39,27 @@ inductive Orden where
 el resto de la descendencia de este vínculo." Para el primer hijo vale el acuerdo y, si no lo
 hay, "precederá el apellido paterno al materno". Sirve para una madre y un padre: si las
 filiaciones son dos maternas o dos paternas (184-18-SEP-CC), el texto no dice qué hacer sin
-acuerdo (I-3206). -/
-def ordenDeApellidos (ordenDelPrimerHijo acuerdo : Option Orden) : Orden :=
-  match ordenDelPrimerHijo, acuerdo with
-  | some o, _ => o
-  | none, some o => o
-  | none, none => .paternoPrimero
+acuerdo (I-3206).
 
-/-- Un acuerdo posterior de la pareja no cambia el orden ya usado: todos los hijos del mismo
-vínculo llevan el del primero. -/
+Art. 38: en las inscripciones de hijos de padres extranjeros, "los apellidos se asignarán en el orden
+y en el género facultados por la legislación vigente del país del padre o de la madre del inscrito o
+inscrita". `ordenPorLeyExtranjera` es ese orden; si lo hay, va antes que las reglas del Art. 37
+(I-3228). -/
+def ordenDeApellidos (ordenDelPrimerHijo acuerdo : Option Orden)
+    (ordenPorLeyExtranjera : Option Orden := none) : Orden :=
+  match ordenPorLeyExtranjera, ordenDelPrimerHijo, acuerdo with
+  | some o, _, _ => o
+  | none, some o, _ => o
+  | none, none, some o => o
+  | none, none, none => .paternoPrimero
+
+/-- Sin acuerdo va primero el apellido paterno, salvo que la ley del país de los padres extranjeros
+ponga primero el materno. -/
+example : ordenDeApellidos none none = .paternoPrimero ∧
+    ordenDeApellidos none none (some .maternoPrimero) = .maternoPrimero := by decide
+
+/-- Bajo el Art. 37, un acuerdo posterior de la pareja no cambia el orden ya usado: todos los hijos del
+mismo vínculo llevan el del primero. -/
 theorem hermanos_mismo_orden (acuerdo1 acuerdo2 acuerdo3 : Option Orden) :
     ordenDeApellidos (some (ordenDeApellidos none acuerdo1)) acuerdo2 =
       ordenDeApellidos (some (ordenDeApellidos none acuerdo1)) acuerdo3 := rfl
@@ -87,15 +99,18 @@ structure CambioJudicialDeOrden where
   escuchoALosProgenitores : Bool
   deriving Repr
 
-/-- Art. 37 como se aplica mientras la Asamblea no cumpla la sentencia 6-17-IN/25: en la vía
-administrativa el orden queda fijo; solo un juez puede cambiarlo, en el supuesto de la sentencia
-42-21-CN/22 (I-3207). -/
+/-- Art. 37 como se aplica mientras la Asamblea no cumpla la sentencia 6-17-IN/25: el cambio de orden
+que abrió la sentencia 42-21-CN/22 lo decide un juez y es para personas menores de edad. `edad` es la
+que tenía la persona cuando se presentó el pedido: a quien cumplió dieciocho durante el proceso
+también le alcanza (I-3207). Esta función cubre solo esa vía. La de la posesión notoria del Art. 79
+sigue abierta y está en `viaDeLosApellidos`. -/
 def puedeCambiarseElOrden (edad : Nat) (c : CambioJudicialDeOrden) : Bool :=
   esMenorDeEdad edad && c.afectaLaIntegridadPsiquica && c.escuchoALaPersona &&
     c.huboEvaluacionesTecnicas && c.escuchoALosProgenitores
 
-/-- La sentencia de 2022 no alcanza a quien ya cumplió dieciocho años. -/
-theorem orden_no_cambia_para_mayores (e : Nat) (c : CambioJudicialDeOrden)
+/-- La vía de la sentencia 42-21-CN/22 no sirve a quien ya tenía dieciocho años al presentar el pedido.
+Le queda la posesión notoria del Art. 79. -/
+theorem la_via_de_42_21_no_cambia_el_orden_de_mayores (e : Nat) (c : CambioJudicialDeOrden)
     (h : esMayorDeEdad e = true) : puedeCambiarseElOrden e c = false := by
   simp [puedeCambiarseElOrden, esMenorDeEdad, h]
 

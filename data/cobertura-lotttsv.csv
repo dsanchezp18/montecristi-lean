@@ -79,7 +79,7 @@ innumerado-tras-49A-5,sin_regla,,Art. 49A.5: contenido de la resolución sancion
 64C,sin_regla,,define el transporte de bienes a domicilio en motocicleta
 64D,formalizado,LeyesEcuador/Transito/TransitoMovilidad.lean,"requisitos del repartidor en motocicleta, comparados con el COIP 389.13 a 15 (I-2226)"
 64E,formalizado,LeyesEcuador/Transito/TransitoLicencias.lean,el extranjero deja de poder conducir al terminar la visita temporal
-64F,sin_regla,,registro nacional de repartidores; la inscripción se exige en el Art. 64D
+64F,formalizado,LeyesEcuador/Transito/TransitoTitulos.lean,registro nacional de repartidores: se contrata a la persona natural inscrita (I-2231)
 64G,sin_regla,,"define las motocicletas y similares eléctricos y manda pagar la tasa SPPAT, que ya cubre a todo vehículo"
 64H,sin_regla,,define los vehículos de movilidad personal
 64I,formalizado,LeyesEcuador/Transito/TransitoMovilidad.lean,vías donde no circula la micromovilidad
@@ -95,7 +95,7 @@ innumerado-tras-49A-5,sin_regla,,Art. 49A.5: contenido de la resolución sancion
 71,sin_regla,,especificaciones técnicas que quedan en los reglamentos
 72,formalizado,LeyesEcuador/Transito/TransitoTitulos.lean,clases de título; el Estado opera sin contrato; dos o más cantones van a la Agencia
 72.1,sin_regla,,dispositivo electrónico de identificación; remite a la normativa secundaria
-73,formalizado,LeyesEcuador/Transito/TransitoTitulos.lean,"estudio de necesidad, salvo en la carga pesada"
+73,formalizado,LeyesEcuador/Transito/TransitoTitulos.lean,"estudio de necesidad, salvo en la carga pesada y en la cuenta propia con registro del Art. 58"
 73A,sin_regla,,el procedimiento lo regula cada autoridad
 74,formalizado,LeyesEcuador/Transito/TransitoTitulos.lean,títulos que da la Agencia (I-2212)
 75,formalizado,LeyesEcuador/Transito/TransitoTitulos.lean,"títulos intracantonales del GAD, salvo escolar e institucional"

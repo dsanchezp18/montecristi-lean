@@ -1,4 +1,5 @@
 import LeyesEcuador.Basico
+import LeyesEcuador.CodigoFuncionJudicial.CofjAbogacia
 import LeyesEcuador.Constitucion.Asamblea
 import LeyesEcuador.Constitucion.Educacion
 
@@ -225,13 +226,29 @@ theorem repetir_se_paga (e : SituacionDelEstudiante) (vez : Nat) (x : Bool) (h :
   have : decide (vez = 1) = false := by simp; omega
   simp [materiaGratuita, this]
 
+/-- El servicio previo al grado, según la carrera. -/
+inductive ServicioPrevioAlGrado where
+  | aLaComunidad (acreditado : Bool)
+  /-- Carrera de Derecho: el año de asistencia legal gratuita o su exoneración. -/
+  | enDerecho (e : CodigoFuncionJudicial.Egresado)
+  deriving DecidableEq, Repr
+
 /-- Art. 87: "Como requisito previo a la obtención del grado académico, los y las
 estudiantes deberán acreditar servicios a la comunidad mediante programas,
 proyectos de vinculación con la sociedad, prácticas o pasantías
 preprofesionales". En derecho "se estará a lo dispuesto en el Código Orgánico
-de la Función Judicial", que el modelo no cubre: `none`. -/
-def puedeGraduarse (carreraDeDerecho mallaAprobada serviciosAcreditados : Bool) : Option Bool :=
-  if carreraDeDerecho then none else some (mallaAprobada && serviciosAcreditados)
+de la Función Judicial", cuya regla está en
+`CodigoFuncionJudicial.puedeObtenerElTitulo`. -/
+def puedeGraduarse (mallaAprobada : Bool) : ServicioPrevioAlGrado → Bool
+  | .aLaComunidad acreditado => mallaAprobada && acreditado
+  | .enDerecho e => mallaAprobada && CodigoFuncionJudicial.puedeObtenerElTitulo e
+
+/-- En derecho hace falta el año de asistencia legal con evaluación satisfactoria, o
+dos años en un consultorio jurídico gratuito. -/
+example : puedeGraduarse true (.aLaComunidad false) = false ∧
+    puedeGraduarse true (.enDerecho ⟨true, true, 0, 0⟩) = true ∧
+    puedeGraduarse true (.enDerecho ⟨true, false, 0, 0⟩) = false ∧
+    puedeGraduarse true (.enDerecho ⟨false, false, 2, 0⟩) = true := by decide
 
 /-! ## Art. 77: becas -/
 

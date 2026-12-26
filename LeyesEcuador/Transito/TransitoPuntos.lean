@@ -41,56 +41,76 @@ theorem publico_ebrio_pierde_todo (nivel saldo : Nat) (h : 10 < nivel) (hs : sal
 /-- Art. 98: los puntos que da cada curso según los ya aprobados en la vigencia de la licencia.
 "Aprobado el curso, podrá recuperar hasta quince (15) puntos." La segunda vez "podrá recuperar hasta
 diez (10) puntos" y la tercera "podrá recuperar únicamente hasta cinco (5) puntos." -/
-def recuperacionVoluntaria (cursosPrevios : Nat) : Nat :=
+def puntosDelCursoVoluntario (cursosPrevios : Nat) : Nat :=
   match cursosPrevios with
   | 0 => 15
   | 1 => 10
   | 2 => 5
   | _ => 0
 
-/-- Art. 98: el curso se abre "Cuando el conductor registre en su licencia de conducir quince (15)
-puntos o menos". Se recupera "como máximo una vez cada año, no pudiendo superar un máximo de tres
-recuperaciones durante la vigencia del título habilitante". `diasDesdeLaUltima` es `none` si no hubo
-otra; un año tiene 365 días (I-02). -/
-def puedeTomarCurso (saldo cursosPrevios : Nat) (diasDesdeLaUltima : Option Nat)
-    (licenciaVigente : Bool) : Bool :=
-  licenciaVigente && decide (saldo ≤ 15) && decide (cursosPrevios < 3) &&
-    match diasDesdeLaUltima with
-    | none => true
-    | some d => decide (365 ≤ d)
-
-example : puedeTomarCurso 15 0 none true = true ∧ puedeTomarCurso 16 0 none true = false ∧
-    puedeTomarCurso 5 1 (some 364) true = false ∧ puedeTomarCurso 5 3 (some 400) true = false := by
-  decide
-
-/-- Quien puede tomar el curso nunca pasa de treinta puntos al aprobarlo. -/
-theorem curso_no_pasa_de_treinta (s c : Nat) (d : Option Nat) (v : Bool)
-    (h : puedeTomarCurso s c d v = true) :
-    s + recuperacionVoluntaria c ≤ puntosIniciales := by
-  simp only [puedeTomarCurso, Bool.and_eq_true, decide_eq_true_eq] at h
-  have hr : recuperacionVoluntaria c ≤ 15 := by
-    unfold recuperacionVoluntaria; split <;> omega
-  show s + recuperacionVoluntaria c ≤ 30
-  omega
-
 /-- Art. 98: "En ningún caso el conductor podrá recuperar más de treinta (30) puntos durante el periodo
 total de vigencia de su licencia." -/
 def topeDeRecuperacion : Nat := 30
 
-/-- Los tres cursos voluntarios suman justo el tope de treinta: para esta vía el tope no quita nada. -/
+/-- Puntos que devuelve el curso voluntario con el tope del Art. 98. `recuperadosEnLaVigencia` son los ya
+recuperados con la misma licencia, también en los cursos obligatorios del Art. 98A (I-2205). -/
+def recuperacionVoluntaria (cursosPrevios recuperadosEnLaVigencia : Nat) : Nat :=
+  min (puntosDelCursoVoluntario cursosPrevios) (topeDeRecuperacion - recuperadosEnLaVigencia)
+
+/-- Art. 98: el curso se abre "Cuando el conductor registre en su licencia de conducir quince (15)
+puntos o menos". Se recupera "como máximo una vez cada año, no pudiendo superar un máximo de tres
+recuperaciones durante la vigencia del título habilitante". `diasDesdeLaUltima` es `none` si no hubo
+otra; un año tiene 365 días (I-02). Quien ya recuperó los treinta puntos del tope no tiene nada que
+recuperar. -/
+def puedeTomarCurso (saldo cursosPrevios recuperadosEnLaVigencia : Nat) (diasDesdeLaUltima : Option Nat)
+    (licenciaVigente : Bool) : Bool :=
+  licenciaVigente && decide (saldo ≤ 15) && decide (cursosPrevios < 3) &&
+    decide (recuperadosEnLaVigencia < topeDeRecuperacion) &&
+    match diasDesdeLaUltima with
+    | none => true
+    | some d => decide (365 ≤ d)
+
+example : puedeTomarCurso 15 0 0 none true = true ∧ puedeTomarCurso 16 0 0 none true = false ∧
+    puedeTomarCurso 5 1 15 (some 364) true = false ∧ puedeTomarCurso 5 3 30 (some 400) true = false := by
+  decide
+
+/-- Dos cursos obligatorios del Art. 98A ya dieron treinta puntos: no queda curso voluntario. Con uno solo,
+el primer voluntario da quince y el segundo, nada. -/
+example : puedeTomarCurso 10 0 30 (some 400) true = false ∧ recuperacionVoluntaria 0 30 = 0 ∧
+    recuperacionVoluntaria 0 15 = 15 ∧ recuperacionVoluntaria 1 30 = 0 := by decide
+
+/-- Quien puede tomar el curso nunca pasa de treinta puntos al aprobarlo. -/
+theorem curso_no_pasa_de_treinta (s c r : Nat) (d : Option Nat) (v : Bool)
+    (h : puedeTomarCurso s c r d v = true) :
+    s + recuperacionVoluntaria c r ≤ puntosIniciales := by
+  simp only [puedeTomarCurso, Bool.and_eq_true, decide_eq_true_eq] at h
+  have hp : puntosDelCursoVoluntario c ≤ 15 := by
+    unfold puntosDelCursoVoluntario; split <;> omega
+  have hr : recuperacionVoluntaria c r ≤ 15 := Nat.le_trans (Nat.min_le_left _ _) hp
+  show s + recuperacionVoluntaria c r ≤ 30
+  omega
+
+/-- Los tres cursos voluntarios suman justo el tope de treinta: si no hubo un curso obligatorio del
+Art. 98A, el tope no quita nada. -/
 theorem tres_cursos_llenan_el_tope :
-    recuperacionVoluntaria 0 + recuperacionVoluntaria 1 + recuperacionVoluntaria 2 =
+    recuperacionVoluntaria 0 0 + recuperacionVoluntaria 1 15 + recuperacionVoluntaria 2 25 =
       topeDeRecuperacion := by decide
+
+/-- Ningún curso voluntario hace pasar del tope lo recuperado en la vigencia. -/
+theorem voluntario_respeta_el_tope (c r : Nat) (h : r ≤ topeDeRecuperacion) :
+    r + recuperacionVoluntaria c r ≤ topeDeRecuperacion := by
+  have hr : recuperacionVoluntaria c r ≤ topeDeRecuperacion - r := Nat.min_le_right _ _
+  omega
 
 /-- Una contravención de primera clase no abre el curso a quien tenía los treinta puntos; dos sí. -/
 theorem dos_de_primera_clase_abren_curso :
-    puedeTomarCurso (trasSancion 30 (primeraClase .excesoVelocidad)) 0 none true = false ∧
+    puedeTomarCurso (trasSancion 30 (primeraClase .excesoVelocidad)) 0 0 none true = false ∧
       puedeTomarCurso (trasSancion (trasSancion 30 (primeraClase .excesoVelocidad))
-        (primeraClase .excesoVelocidad)) 0 none true = true := by decide
+        (primeraClase .excesoVelocidad)) 0 0 none true = true := by decide
 
 /-- Una sola conducción bajo efecto de drogas (COIP, Art. 384) deja quince puntos y abre el curso. -/
 theorem una_por_drogas_abre_curso :
-    puedeTomarCurso (trasSancion 30 conduccionDrogado) 0 none true = true := by decide
+    puedeTomarCurso (trasSancion 30 conduccionDrogado) 0 0 none true = true := by decide
 
 /-! ## Art. 98A: pérdida total -/
 
@@ -121,12 +141,24 @@ def perdidaTotal (previas : Nat) : PerdidaTotal :=
   | _ => ⟨5 * 365, 0⟩
 
 /-- Art. 98A: "La aprobación del curso no significará el cese de la suspensión", y cumplir la suspensión
-"no releva de la aprobación del mismo". Hacen falta las dos cosas. -/
-def recobraLicencia (previas diasSuspendido : Nat) (cursoAprobado : Bool) : Bool :=
-  decide (previas < 3) && decide ((perdidaTotal previas).suspension ≤ diasSuspendido) && cursoAprobado
+"no releva de la aprobación del mismo". Hacen falta las dos cosas.
 
-example : recobraLicencia 0 60 true = true ∧ recobraLicencia 0 59 true = false ∧
-    recobraLicencia 0 1000 false = false ∧ recobraLicencia 3 3000 true = false := by decide
+Art. 98A: "La recuperación de puntos se realizará máximo una (1) vez al año". `diasDesdeLaUltimaRecuperacion`
+es `none` si no hubo otra; un año tiene 365 días (I-02). -/
+def recobraLicencia (previas diasSuspendido : Nat) (cursoAprobado : Bool)
+    (diasDesdeLaUltimaRecuperacion : Option Nat) : Bool :=
+  decide (previas < 3) && decide ((perdidaTotal previas).suspension ≤ diasSuspendido) && cursoAprobado &&
+    match diasDesdeLaUltimaRecuperacion with
+    | none => true
+    | some d => decide (365 ≤ d)
+
+example : recobraLicencia 0 60 true none = true ∧ recobraLicencia 0 59 true none = false ∧
+    recobraLicencia 0 1000 false none = false ∧ recobraLicencia 3 3000 true (some 3000) = false := by decide
+
+/-- Una segunda pérdida total poco después de la primera: pasan los 120 días de suspensión, pero hay que
+completar un año desde la recuperación anterior. -/
+example : recobraLicencia 1 120 true (some 200) = false ∧ recobraLicencia 1 285 true (some 365) = true := by
+  decide
 
 /-- La tabla del Art. 98A suma cuarenta puntos, diez más que el tope nuevo del Art. 98. -/
 theorem tabla_de_perdida_total_pasa_el_tope :
@@ -134,7 +166,7 @@ theorem tabla_de_perdida_total_pasa_el_tope :
       topeDeRecuperacion + 10 := by decide
 
 /-- Puntos que devuelve el curso obligatorio con el tope del Art. 98: `recuperadosEnLaVigencia` son los
-ya recuperados con la misma licencia. El tope vale por vigencia, así que la tabla del Art. 98A se
+ya recuperados con la misma licencia, también en cursos voluntarios. El tope vale por vigencia, así que la tabla del Art. 98A se
 cumple entera si el curso cae en otra licencia (I-2205). -/
 def recuperaTrasPerdidaTotal (previas recuperadosEnLaVigencia : Nat) : Nat :=
   min (perdidaTotal previas).recupera (topeDeRecuperacion - recuperadosEnLaVigencia)

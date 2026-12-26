@@ -88,8 +88,15 @@ structure PersonaPorExpulsar where
   /-- Días de matrimonio o unión de hecho con una persona ecuatoriana antes de la infracción. -/
   diasDeUnionConEcuatoriana : Option Nat := none
   hijosEcuatorianos : Bool := false
+  /-- Necesita protección internacional o por razones humanitarias. -/
+  proteccionInternacionalOHumanitaria : Bool := false
+  /-- Padre o madre ecuatorianos, o padre, madre o hijos extranjeros que residen en el país. -/
+  otroVinculoDePrimerGrado : Bool := false
+  /-- Días de matrimonio o unión de hecho con una persona extranjera residente antes de la infracción. -/
+  diasDeUnionConResidente : Option Nat := none
   graveConmocion : Bool := false
-  /-- Alguno de los delitos que excluye el Art. 61 del Código Orgánico Integral Penal. -/
+  /-- Alguno de los delitos que excluye el Art. 61 del Código Orgánico Integral Penal, o una amenaza o riesgo para el Estado
+  determinado por la autoridad competente. -/
   delitoExcluidoPorCOIP : Bool := false
   deriving DecidableEq, Repr
 
@@ -99,9 +106,13 @@ hijos ecuatorianos." No pide un tiempo mínimo. En grave conmoción interna "no 
 def exceptuadaPorArt147 (p : PersonaPorExpulsar) : Bool :=
   !p.graveConmocion && (p.diasDeUnionConEcuatoriana.isSome || p.hijosEcuatorianos)
 
-/-- La excepción del Art. 61 del Código Orgánico Integral Penal para la misma persona. -/
+/-- La excepción del Art. 61 del Código Orgánico Integral Penal para la misma persona. Cubre además a quien necesita protección
+internacional o humanitaria y los vínculos con personas extranjeras residentes, y tampoco vale en grave conmoción interna. -/
 def exceptuadaPorCOIP (p : PersonaPorExpulsar) : Bool :=
-  COIP.expulsionExceptuada false p.hijosEcuatorianos p.diasDeUnionConEcuatoriana p.delitoExcluidoPorCOIP
+  let excluido := p.delitoExcluidoPorCOIP || p.graveConmocion
+  COIP.expulsionExceptuada p.proteccionInternacionalOHumanitaria (p.hijosEcuatorianos || p.otroVinculoDePrimerGrado)
+      p.diasDeUnionConEcuatoriana excluido ||
+    COIP.expulsionExceptuada false false p.diasDeUnionConResidente excluido
 
 /-- Las dos leyes chocan con un matrimonio de menos de dos años y con los delitos que el Código excluye: el Art. 147 impide la
 expulsión y el Código no. -/
@@ -111,18 +122,32 @@ theorem choque_con_el_coip :
       exceptuadaPorArt147 { hijosEcuatorianos := true, delitoExcluidoPorCOIP := true } = true ∧
       exceptuadaPorCOIP { hijosEcuatorianos := true, delitoExcluidoPorCOIP := true } = false := by decide
 
-/-- Fuera de la grave conmoción, el Art. 147 protege en todos los casos familiares en que protege el Código. -/
-theorem art147_protege_mas (p : PersonaPorExpulsar) (hg : p.graveConmocion = false)
-    (h : exceptuadaPorCOIP p = true) : exceptuadaPorArt147 p = true := by
-  rcases p with ⟨a, u, hijos, g, d⟩
-  simp only at hg
-  subst hg
-  cases u <;> cases hijos <;> cases d <;> simp_all [exceptuadaPorCOIP, exceptuadaPorArt147, COIP.expulsionExceptuada]
+/-- Con hijas, hijos, cónyuge o pareja ecuatorianos, el Art. 147 protege en todos los casos en que protege el Código. -/
+theorem art147_protege_mas_a_la_familia_ecuatoriana (p : PersonaPorExpulsar)
+    (hp : p.proteccionInternacionalOHumanitaria = false) (hv : p.otroVinculoDePrimerGrado = false)
+    (hr : p.diasDeUnionConResidente = none) (h : exceptuadaPorCOIP p = true) : exceptuadaPorArt147 p = true := by
+  rcases p with ⟨a, u, hijos, i, v, r, g, d⟩
+  simp only at hp hv hr
+  subst hp hv hr
+  cases u <;> cases hijos <;> cases g <;> cases d <;>
+    simp_all [exceptuadaPorCOIP, exceptuadaPorArt147, COIP.expulsionExceptuada]
+
+/-- En los demás casos solo protege el Código: la protección internacional, el vínculo con el padre o la madre y la unión de dos
+años con una persona residente no están en el Art. 147. -/
+theorem coip_protege_a_otras_personas :
+    exceptuadaPorCOIP { proteccionInternacionalOHumanitaria := true } = true ∧
+      exceptuadaPorArt147 { proteccionInternacionalOHumanitaria := true } = false ∧
+      exceptuadaPorCOIP { otroVinculoDePrimerGrado := true } = true ∧
+      exceptuadaPorArt147 { otroVinculoDePrimerGrado := true } = false ∧
+      exceptuadaPorCOIP { diasDeUnionConResidente := some 730 } = true ∧
+      exceptuadaPorCOIP { diasDeUnionConResidente := some 729 } = false ∧
+      exceptuadaPorArt147 { diasDeUnionConResidente := some 730 } = false := by decide
 
 /-- Si procede la expulsión. Art. 147: es para quien "ha cumplido una pena privativa de la libertad"; en grave conmoción no hace
-falta. Se aplica la excepción más favorable a la persona, la del Art. 147 (I-3123). -/
+falta. Basta que la proteja una de las dos leyes: la familia ecuatoriana se rige por el Art. 147 y los demás casos, por el Código
+(I-3123, I-3128). -/
 def procedeExpulsion (p : PersonaPorExpulsar) : Bool :=
-  (p.penaCumplida || p.graveConmocion) && !exceptuadaPorArt147 p
+  (p.penaCumplida || p.graveConmocion) && !exceptuadaPorArt147 p && !exceptuadaPorCOIP p
 
 /-- Días que la persona expulsada no puede volver. Art. 147: "quedando prohibido su retorno al Ecuador por un lapso de diez años
 según lo establece la ley penal". En grave conmoción, el Art. 141 fija cuarenta. -/
@@ -135,5 +160,12 @@ theorem diez_anios_en_las_dos_leyes :
 
 example : procedeExpulsion {} = true ∧ procedeExpulsion { hijosEcuatorianos := true } = false ∧
     procedeExpulsion { hijosEcuatorianos := true, graveConmocion := true } = true := by decide
+
+/-- La protección internacional impide la expulsión, salvo por un delito excluido o en grave conmoción. -/
+example : procedeExpulsion { proteccionInternacionalOHumanitaria := true } = false ∧
+    procedeExpulsion { otroVinculoDePrimerGrado := true } = false ∧
+    procedeExpulsion { diasDeUnionConResidente := some 730 } = false ∧
+    procedeExpulsion { proteccionInternacionalOHumanitaria := true, delitoExcluidoPorCOIP := true } = true ∧
+    procedeExpulsion { proteccionInternacionalOHumanitaria := true, graveConmocion := true } = true := by decide
 
 end LeyesEcuador.MovilidadHumana

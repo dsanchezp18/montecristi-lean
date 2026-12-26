@@ -81,16 +81,19 @@ theorem desde_veintiuno_nadie {e : Nat} (v : VinculoPrevio) (h : 21 ≤ e) :
 
 /-! ## Art. 159: requisitos de los adoptantes -/
 
-/-- Condena que consta en los antecedentes. -/
+/-- Delito por el que hay una condena en los antecedentes. -/
 inductive Antecedente where
   | contraLaIntegridadSexual
   | violenciaContraLaMujerOElNucleo
-  | otro (mesesDePena : Nat)
+  /-- Otro delito, con la pena máxima que la ley le fija, en meses. No es la pena que recibió la
+  persona condenada. -/
+  | otro (penaMaximaDelDelito : Nat)
   deriving Repr, DecidableEq
 
 /-- Art. 159, numeral 9: no registrar antecedentes por "delitos contra la integridad sexual y
 reproductiva, delitos de violencia contra la mujer o miembros del núcleo familiar, y otros delitos
-sancionados con pena privativa de libertad superior a cinco años." -/
+sancionados con pena privativa de libertad superior a cinco años." Cuenta la pena máxima del delito
+(I-1929). -/
 def Antecedente.impide : Antecedente → Bool
   | .contraLaIntegridadSexual => true
   | .violenciaContraLaMujerOElNucleo => true
@@ -173,7 +176,8 @@ example : adopcionProcede ⟨.pareja { edad := 40 } { edad := 30 } true 48 0, 8,
 example : adopcionProcede ⟨.unaPersona { edad := 25 } true, 17,
     { parentesco := some CodigoCivil.tioYSobrino }⟩ = true := by decide
 
-/-- Una condena de cinco años justos no impide adoptar; una de cinco años y un mes, sí. -/
+/-- Un delito con pena máxima de cinco años justos no impide adoptar; uno con pena máxima mayor, sí,
+aunque la condena haya sido más corta. -/
 example : ({ edad := 30, antecedentes := [.otro 60] } : Candidato).cumpleLoPersonal = true ∧
     ({ edad := 30, antecedentes := [.otro 61] } : Candidato).cumpleLoPersonal = false := by decide
 

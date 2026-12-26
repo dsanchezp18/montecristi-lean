@@ -217,7 +217,7 @@ articulo,estado,archivo,nota
 199,formalizado,LeyesEcuador/CodigoFuncionJudicial/CofjCorteNacional.lean,
 200,formalizado,LeyesEcuador/CodigoFuncionJudicial/CofjCorteNacional.lean,
 201,sin_regla,,Funciones de los conjueces
-202,sin_regla,,Funciones del presidente de sala; la triple reiteración está en el Art. 182
+202,formalizado,LeyesEcuador/CodigoFuncionJudicial/CofjCorteNacional.lean,Fecha de la elección; la triple reiteración está en el Art. 182
 203,formalizado,LeyesEcuador/CodigoFuncionJudicial/CofjCorteNacional.lean,
 204,formalizado,LeyesEcuador/CodigoFuncionJudicial/CofjCorteNacional.lean,
 205,sin_regla,,Remite a las reglas de la Corte Nacional

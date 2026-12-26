@@ -2,7 +2,7 @@ import LeyesEcuador.Constitucion.Ambiente
 import LeyesEcuador.COGEP.Terminos
 
 /-!
-# Autorizaciones de uso y aprovechamiento (Ley Orgánica de Recursos Hídricos, Arts. 6, 60, 63, 76, 87, 89 a 91, 93, 95, 96, 125, 127 y 132)
+# Autorizaciones de uso y aprovechamiento (Ley Orgánica de Recursos Hídricos, Arts. 6, 23, 60, 63, 76, 87, 89 a 91, 93, 95, 96, 125, 127 y 132)
 
 Autor: Daniel Sánchez
 
@@ -199,7 +199,7 @@ example : renovable .productiva
         cumplioRequisitosYObligaciones := true } = false ∧
     duracionTotal 120 2 = 360 := by decide
 
-/-! ## Arts. 76, 90 y 95: condiciones para otorgarla -/
+/-! ## Arts. 23, 76, 90 y 95: condiciones para otorgarla -/
 
 /-- Lo que verifica la Autoridad antes de otorgar una autorización. -/
 structure Condiciones where
@@ -210,28 +210,51 @@ structure Condiciones where
   certificacionDeCalidadImplementada : Bool
   estudiosAprobados : Bool
   asumeDaniosAmbientales : Bool
+  /-- Arts. 90 y 95, literal d): se obliga a contribuir al buen manejo del agua autorizada. -/
+  seObligaAlBuenManejo : Bool
   usoInmediatoOEnPlazoFijado : Bool
   /-- Art. 76: la resolución establece y considera el caudal ecológico. -/
   fijaElCaudalEcologico : Bool
+  /-- Art. 23, literal ñ): la Agencia de Regulación y Control informó a favor antes de otorgarla. -/
+  informeFavorableDeLaAgencia : Bool
   deriving DecidableEq, Repr
 
-/-- Art. 90: "Que se respete el orden de prelación establecido en la Constitución y esta Ley"; "Que se
-haya certificado, la disponibilidad del agua en calidad y cantidad suficientes"; que los estudios
+/-- Art. 90: "Que se respete el orden de prelación establecido en la Constitución y esta Ley"; "Que
+se haya certificado, la disponibilidad del agua en calidad y cantidad suficientes"; que los estudios
 "hayan sido aprobados previamente por la Autoridad Única del Agua"; "Que el beneficiario se
-responsabilice por la prevención y mitigación de los daños ambientales que ocasione"; y "Que la
-utilización del agua sea inmediata o en un plazo determinado". Art. 95: pide lo mismo para el
-aprovechamiento productivo, con "Respeto a la prelación de usos y la prioridad de aprovechamientos
-productivos del agua". La certificación de calidad se implementa "de manera progresiva" (Arts. 90 y
-95): donde no existe todavía, no se exige (I-2909). Art. 76: la resolución "deberá establecer y
-considerar el caudal ecológico que fue determinado para ello". -/
+responsabilice por la prevención y mitigación de los daños ambientales que ocasione, y se obligue a
+contribuir al buen manejo del agua autorizada"; y "Que la utilización del agua sea inmediata o en un
+plazo determinado". Art. 95: pide lo mismo para el aprovechamiento productivo, con "Respeto a la
+prelación de usos y la prioridad de aprovechamientos productivos del agua". La certificación de
+calidad se implementa "de manera progresiva" (Arts. 90 y 95): donde no existe todavía, no se exige
+(I-2909). Art. 76: la resolución "deberá establecer y considerar el caudal ecológico que fue
+determinado para ello". Art. 23, literal ñ): a la Agencia de Regulación y Control le toca "Emitir
+informe previo vinculante para el otorgamiento de las autorizaciones para todos los usos y
+aprovechamientos del agua". -/
 def otorgable (c : Condiciones) : Bool :=
   c.respetaLaPrelacion && c.cantidadCertificada &&
     (c.calidadCertificada || !c.certificacionDeCalidadImplementada) && c.estudiosAprobados &&
-    c.asumeDaniosAmbientales && c.usoInmediatoOEnPlazoFijado && c.fijaElCaudalEcologico
+    c.asumeDaniosAmbientales && c.seObligaAlBuenManejo && c.usoInmediatoOEnPlazoFijado &&
+    c.fijaElCaudalEcologico && c.informeFavorableDeLaAgencia
 
 /-- La cantidad se certifica siempre; solo la calidad espera a que haya proceso de certificación. -/
 theorem la_cantidad_no_espera (c : Condiciones) (h : c.cantidadCertificada = false) :
     otorgable c = false := by simp [otorgable, h]
+
+/-- El informe de la Agencia es vinculante: sin él a favor no hay autorización, aunque se cumpla todo lo
+demás. -/
+theorem sin_informe_favorable_no_se_otorga (c : Condiciones)
+    (h : c.informeFavorableDeLaAgencia = false) : otorgable c = false := by simp [otorgable, h]
+
+/-- Todo en regla menos el compromiso con el buen manejo del agua: no se otorga. -/
+example :
+    let c : Condiciones :=
+      { respetaLaPrelacion := true, cantidadCertificada := true, calidadCertificada := true,
+        certificacionDeCalidadImplementada := true, estudiosAprobados := true,
+        asumeDaniosAmbientales := true, seObligaAlBuenManejo := true,
+        usoInmediatoOEnPlazoFijado := true, fijaElCaudalEcologico := true,
+        informeFavorableDeLaAgencia := true }
+    otorgable c = true ∧ otorgable { c with seObligaAlBuenManejo := false } = false := by decide
 
 /-! ## Art. 125: plazo para resolver -/
 
@@ -326,5 +349,8 @@ proceda con la cancelación de la misma; caso contrario, será sancionado". -/
 def sancionPorNoAvisar (usaElCaudal aviso : Bool) : Bool := !usaElCaudal && !aviso
 
 example : aprobacionDeObrasATiempo 0 60 = true ∧ aprobacionDeObrasATiempo 0 61 = false := by decide
+
+/-- La aprobación del mismo día está a tiempo. -/
+example : aprobacionDeObrasATiempo 5 5 = true := by decide
 
 end LeyesEcuador.RecursosHidricos

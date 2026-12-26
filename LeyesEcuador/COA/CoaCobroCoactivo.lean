@@ -106,8 +106,7 @@ de cobro". La liquidación llega hasta un día que no dista más de quince hábi
 (I-2018). -/
 def esDeterminada (cal : COGEP.Calendario) (deudorIdentificado : Bool)
     (corteDeLaLiquidacion ordenDeCobro : Nat) : Bool :=
-  deudorIdentificado && (decide (corteDeLaLiquidacion = ordenDeCobro) ||
-    COGEP.enTermino cal 15 corteDeLaLiquidacion ordenDeCobro)
+  deudorIdentificado && COGEP.enTermino cal 15 corteDeLaLiquidacion ordenDeCobro
 
 /-- Modalidad de la obligación, con el día del hecho que la hace exigible. -/
 inductive Exigibilidad where
@@ -143,8 +142,7 @@ notificación". Se cuentan como hábiles (I-2003). -/
 def diasParaElPagoVoluntario : Nat := 10
 
 def pagoVoluntarioATiempo (cal : COGEP.Calendario) (notificacion pago : Nat) : Bool :=
-  decide (pago = notificacion) ||
-    COGEP.enTermino cal diasParaElPagoVoluntario notificacion pago
+  COGEP.enTermino cal diasParaElPagoVoluntario notificacion pago
 
 /-- Art. 269: el reclamo cabe "exclusivamente respecto a los requisitos del título de crédito o del
 derecho de la administración para su emisión, dentro del término concedido para el pago
@@ -167,14 +165,26 @@ theorem embargo_antes_que_en_tributos :
 /-- Art. 272: notificada la orden de cobro, el ejecutor "únicamente puede suspender el procedimiento
 de ejecución coactiva si se ha concedido facilidades de pago o si la suspensión ha sido dispuesta
 judicialmente". Los Arts. 278, 325 y 327 agregan la solicitud de facilidades en trámite, la tercería
-con título y la demanda de excepciones con garantía. -/
-def coactivaSuspendida (facilidadesConcedidas ordenJudicial facilidadesEnTramite
-    terceriaConTitulo excepcionesConGarantia : Bool) : Bool :=
-  facilidadesConcedidas || ordenJudicial || facilidadesEnTramite || terceriaConTitulo ||
-    excepcionesConGarantia
+con título y la demanda de excepciones con garantía.
 
-/-- Reclamar o negociar por fuera de esos cinco caminos no detiene el cobro. -/
-theorem nada_mas_suspende : coactivaSuspendida false false false false false = false := rfl
+Art. 325: la tercería con título no suspende si el ejecutor prefiere embargar otros bienes.
+`terceriaConTituloSinOtrosBienes` es falso en ese caso.
+
+Art. 269: hecho un reclamo sobre el título de crédito, la coactiva "se efectuará en razón del acto
+administrativo que ponga fin al procedimiento". Mientras el reclamo está pendiente, el cobro espera
+(I-2030). -/
+def coactivaSuspendida (facilidadesConcedidas ordenJudicial facilidadesEnTramite
+    terceriaConTituloSinOtrosBienes excepcionesConGarantia reclamoContraElTituloPendiente : Bool) :
+    Bool :=
+  facilidadesConcedidas || ordenJudicial || facilidadesEnTramite ||
+    terceriaConTituloSinOtrosBienes || excepcionesConGarantia || reclamoContraElTituloPendiente
+
+/-- Sin ninguno de esos seis motivos, el ejecutor no detiene el cobro. -/
+theorem nada_mas_suspende :
+    coactivaSuspendida false false false false false false = false := rfl
+
+/-- Un reclamo pendiente contra el título de crédito basta para que el cobro espere. -/
+example : coactivaSuspendida false false false false false true = true := by decide
 
 /-! ## Art. 281: medidas cautelares -/
 
