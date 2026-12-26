@@ -102,9 +102,9 @@ theorem termino_no_menor_que_el_judicial (sede persona : List Nat) {dias desde a
     intro hd
     exact ⟨hd.1, fun hm => hd.2 (Or.inl hm)⟩
   simp only [enTermino, feriadosDelProcedimiento, COGEP.enTermino, Bool.and_eq_true,
-    decide_eq_true_eq] at *
-  exact ⟨h.1, decide_eq_true
-    (Nat.lt_of_le_of_lt (COGEP.habiles_de_menos _ _ hs desde (acto - 1 - desde)) h.2)⟩
+    Bool.or_eq_true, decide_eq_true_eq] at *
+  exact ⟨h.1, h.2.imp id fun h2 =>
+    decide_eq_true <| Nat.lt_of_le_of_lt (COGEP.habiles_de_menos _ _ hs desde (acto - 1 - desde)) h2⟩
 
 /-- Un feriado local de la persona sí cambia el resultado. Diez días notificados un lunes (día 0)
 vencen el lunes 14. Si el martes 8 es feriado solo donde vive la persona, vencen el martes 15. -/

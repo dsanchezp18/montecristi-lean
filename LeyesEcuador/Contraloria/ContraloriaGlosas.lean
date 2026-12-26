@@ -105,7 +105,7 @@ def ultimoDiaDelPlazo (primerDia dias : Nat) : Nat := primerDia + dias - 1
 `notificacion`. -/
 def dentroDelPlazo (cal : Calendario) (forma : FormaDeNotificar) (dias notificacion acto : Nat) :
     Bool :=
-  decide (notificacion < acto) &&
+  decide (notificacion ≤ acto) &&
     decide (acto ≤ ultimoDiaDelPlazo (primerDiaDelPlazo cal forma notificacion) dias)
 
 /-- Empezar en el día hábil siguiente solo puede favorecer a quien tiene el plazo: todo lo

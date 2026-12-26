@@ -141,11 +141,19 @@ def cadenaATiempo (cal : Calendario) (conoceEncargado avisaEncargado avisaRespon
 de que lo supo el encargado: dos más cinco. -/
 theorem cadena_en_siete_dias (cal : Calendario) {c e r : Nat} (h : cadenaATiempo cal c e r = true) :
     enTermino cal 7 c r = true := by
-  simp only [cadenaATiempo, avisoATiempo, enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
-  obtain ⟨⟨hce, h₁⟩, her, h₂⟩ := h
-  replace h₁ : habilesTranscurridos cal c (e - 1 - c) < 2 := h₁
-  replace h₂ : habilesTranscurridos cal e (r - 1 - e) < 5 := h₂
-  refine ⟨by omega, ?_⟩
+  simp only [cadenaATiempo, Bool.and_eq_true] at h
+  obtain ⟨h₁, h₂⟩ := h
+  replace h₁ : enTermino cal 2 c e = true := h₁
+  replace h₂ : enTermino cal 5 e r = true := h₂
+  -- Si uno de los dos avisos se da el mismo día, la cadena es el término del otro.
+  by_cases hce : c = e
+  · subst hce; exact enTermino_mono_dias cal (by decide) h₂
+  by_cases her : e = r
+  · subst her; exact enTermino_mono_dias cal (by decide) h₁
+  simp only [enTermino, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
+  replace h₁ : c < e ∧ habilesTranscurridos cal c (e - 1 - c) < 2 := by omega
+  replace h₂ : e < r ∧ habilesTranscurridos cal e (r - 1 - e) < 5 := by omega
+  refine ⟨by omega, Or.inr ?_⟩
   have hs : r - 1 - c = (e - 1 - c) + 1 + (r - 1 - e) := by omega
   have he : c + ((e - 1 - c) + 1) = e := by omega
   rw [hs, habiles_en_dos_tramos, he]

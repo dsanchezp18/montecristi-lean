@@ -105,8 +105,12 @@ def demandaATiempoLecturaLiteral (cal : Calendario) (notificacion dia : Nat) (ap
 theorem lectura_literal_deja_veinte_dias (cal : Calendario) (n d : Nat) :
     demandaATiempoLecturaLiteral cal n d none = enTermino cal 20 n d := by
   cases h : enTermino cal 20 n d
-  · by_cases hnd : n < d
-    · simp [demandaATiempoLecturaLiteral, firmePorNoApelar, apelacionATiempo, h, hnd]
+  · by_cases hnd : n ≤ d
+    · have hne : n ≠ d := by
+        intro he
+        simp [he, enTermino] at h
+      have hlt : n < d := by omega
+      simp [demandaATiempoLecturaLiteral, firmePorNoApelar, apelacionATiempo, h, hlt]
     · simp [demandaATiempoLecturaLiteral, demandaATiempo, enTermino, hnd]
   · have h90 := COGEP.enTermino_mono_dias cal (show 20 ≤ 90 by decide) h
     simp [demandaATiempoLecturaLiteral, demandaATiempo, firmePorNoApelar, apelacionATiempo, h, h90]

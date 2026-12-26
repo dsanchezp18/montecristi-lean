@@ -150,6 +150,7 @@ sesenta días". Los sesenta corren desde que vence la defensa (I-2811). Fuera de
 autoridad pierde la competencia, también para la multa (Resolución 13-2024). -/
 def sancionResueltaATiempo (t : TramiteDeSancion) : Bool :=
   decide (t.diasParaLaDefensa ≤ 30) &&
+    decide (t.notificacionDeLaDesviacion + t.diasParaLaDefensa < t.resolucion) &&
     enPlazo 60 (t.notificacionDeLaDesviacion + t.diasParaLaDefensa) t.resolucion
 
 example : sancionResueltaATiempo ⟨0, 30, 90⟩ = true ∧

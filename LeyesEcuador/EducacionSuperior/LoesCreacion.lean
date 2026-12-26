@@ -131,7 +131,7 @@ sean los feriados. -/
 theorem noventa_corridos_bastan (cal : COGEP.Calendario) (c t : Nat) (h1 : c < t)
     (h2 : t - c ≤ 90) : transferenciaATiempo cal c t = true := by
   apply COGEP.plazo_dentro_de_termino
-  simp [COGEP.enPlazo, h1, h2]
+  simp [COGEP.enPlazo, Nat.le_of_lt h1, h2]
 
 /-- Art. 113: si no transfieren, el Consejo pide a la Asamblea "la derogatoria de
 la Ley de creación de la universidad o escuela politécnica respectiva, la que

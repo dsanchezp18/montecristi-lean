@@ -248,10 +248,13 @@ theorem silencio_al_dia_61 (cal : Calendario) (p : Nat) :
 theorem prorroga_no_adelanta_el_silencio (cal : Calendario) (t : Tramite) (p n d : Nat) (r : Bool)
     (h : autorizadaPorSilencio cal t p n d r = true) :
     autorizadaPorSilencio cal t p 0 d r = true := by
-  simp only [autorizadaPorSilencio, aTiempoDeDecidir, enTermino, Bool.and_eq_true,
+  simp only [autorizadaPorSilencio, aTiempoDeDecidir, Bool.and_eq_true,
     Bool.not_eq_true', Bool.or_eq_false_iff, decide_eq_true_eq] at *
   refine ⟨h.1, h.2.1, ?_⟩
-  simp
+  cases hx : enTermino cal (min 0 60) (p + 60) d
+  · rfl
+  · rw [COGEP.enTermino_mono_dias cal (by omega) hx] at h
+    simp at h
 
 /-- Si los primeros sesenta días se contaran como hábiles, la autorización tácita nunca llegaría
 antes que con la lectura de este módulo. -/
@@ -262,7 +265,11 @@ theorem lectura_en_habiles_llega_despues (cal : Calendario) (p d : Nat) (hpd : p
     cases hx : enPlazo 60 p d
     · rfl
     · rw [COGEP.plazo_dentro_de_termino cal hx] at h; cases h
+  have hd : p + 60 < d := by
+    simp only [enPlazo, Bool.and_eq_false_iff, decide_eq_false_iff_not] at hp
+    omega
   simp [autorizadaPorSilencio, aTiempoDeDecidir, hp, enTermino, hpd]
+  omega
 
 set_option maxRecDepth 8000 in
 /-- Solicitud presentada un lunes (día 0) con la prórroga máxima y sin feriados: el último día para

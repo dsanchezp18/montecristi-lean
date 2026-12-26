@@ -237,10 +237,14 @@ theorem la_objecion_llega_a_tiempo (cal : Calendario) {entrega comunicacion obje
     (h₂ : objecionOportuna cal comunicacion objecion = true) :
     restitucionOportuna cal entrega objecion = true := by
   simp only [comunicadoEnPlazo, objecionOportuna, restitucionOportuna, enTermino,
-    Bool.and_eq_true, decide_eq_true_eq] at *
+    Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
   obtain ⟨h1, h2⟩ := h₁
   obtain ⟨h3, h4⟩ := h₂
   refine ⟨by omega, ?_⟩
+  by_cases hm : objecion = comunicacion
+  · have := habiles_le cal entrega (objecion - 1 - entrega)
+    omega
+  refine Or.inr ?_
   have e : objecion - 1 - entrega =
       (comunicacion - entrega) + (objecion - 1 - comunicacion) := by omega
   have hs := habiles_suma cal entrega (comunicacion - entrega) (objecion - 1 - comunicacion)

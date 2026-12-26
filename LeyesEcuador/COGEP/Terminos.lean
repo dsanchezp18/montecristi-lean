@@ -76,33 +76,35 @@ notificación. Su vencimiento ocurre el último momento hábil de la jornada lab
 
 Un acto del día `acto` está dentro de un término de `dias` días notificado el día `notificacion`
 si, antes del día del acto, no se han cumplido todavía los `dias` días hábiles. Así vale el acto
-del último día hábil y no vale el del sábado que lo sigue (I-601). -/
+del último día hábil y no vale el del sábado que lo sigue. También vale el del mismo día de la
+notificación: el término fija hasta cuándo se puede actuar, no desde cuándo (I-601). -/
 def enTermino (cal : Calendario) (dias notificacion acto : Nat) : Bool :=
-  decide (notificacion < acto) &&
-    decide (habilesTranscurridos cal notificacion (acto - 1 - notificacion) < dias)
+  decide (notificacion ≤ acto) &&
+    (decide (acto = notificacion) ||
+      decide (habilesTranscurridos cal notificacion (acto - 1 - notificacion) < dias))
 
-/-- Un plazo, en cambio, corre en días de calendario. -/
+/-- Un plazo, en cambio, corre en días de calendario. Tampoco es tarde el acto del mismo día. -/
 def enPlazo (dias notificacion acto : Nat) : Bool :=
-  decide (notificacion < acto) && decide (acto - notificacion ≤ dias)
+  decide (notificacion ≤ acto) && decide (acto - notificacion ≤ dias)
 
 /-- Lo que está dentro de un plazo de `n` días está dentro del término de `n` días: el término
 nunca es más corto que el plazo del mismo número. -/
 theorem plazo_dentro_de_termino (cal : Calendario) {dias n a : Nat}
     (h : enPlazo dias n a = true) : enTermino cal dias n a = true := by
-  simp only [enPlazo, enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
+  simp only [enPlazo, enTermino, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
   have := habiles_le cal n (a - 1 - n)
   omega
 
 /-- Un término más largo admite todo lo que admite uno más corto. -/
 theorem enTermino_mono_dias (cal : Calendario) {d₁ d₂ n a : Nat} (hd : d₁ ≤ d₂)
     (h : enTermino cal d₁ n a = true) : enTermino cal d₂ n a = true := by
-  simp only [enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
+  simp only [enTermino, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
   omega
 
 /-- Si un acto llega a tiempo, también llega el que se hace antes (después de la notificación). -/
 theorem enTermino_antes (cal : Calendario) {dias n a b : Nat} (hna : n < a) (hab : a ≤ b)
     (h : enTermino cal dias n b = true) : enTermino cal dias n a = true := by
-  simp only [enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
+  simp only [enTermino, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
   have := habiles_mono cal n (show a - 1 - n ≤ b - 1 - n by omega)
   omega
 
@@ -110,7 +112,7 @@ theorem enTermino_antes (cal : Calendario) {dias n a b : Nat} (hna : n < a) (hab
 theorem feriados_alargan (feriados : List Nat) {dias n a : Nat}
     (h : enTermino (semanaHabil []) dias n a = true) :
     enTermino (semanaHabil feriados) dias n a = true := by
-  simp only [enTermino, Bool.and_eq_true, decide_eq_true_eq] at *
+  simp only [enTermino, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at *
   have := habiles_de_menos (semanaHabil feriados) (semanaHabil []) (feriado_no_agrega feriados)
     n (a - 1 - n)
   omega

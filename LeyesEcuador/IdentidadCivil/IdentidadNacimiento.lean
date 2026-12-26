@@ -54,9 +54,9 @@ def causalDeDestitucionPorNotificar (h : HechoNotificable) (dias : Nat) : Bool :
 example : notificacionATiempo .nacimiento 3 = true ∧ notificacionATiempo .nacimiento 4 = false ∧
     notificacionATiempo .otroActo 30 = true ∧ notificacionATiempo .otroActo 31 = false := by decide
 
-/-- Desde el día siguiente al hecho, el Art. 19 cuenta como el plazo en días de calendario del
+/-- El Art. 19 cuenta como el plazo en días de calendario del
 COGEP: son días corridos y no hábiles, porque el artículo dice plazo. -/
-theorem notificacion_como_plazo (h : HechoNotificable) (hecho acto : Nat) (ha : hecho < acto) :
+theorem notificacion_como_plazo (h : HechoNotificable) (hecho acto : Nat) (ha : hecho ≤ acto) :
     notificacionATiempo h (acto - hecho) = COGEP.enPlazo (plazoParaNotificar h) hecho acto := by
   simp [notificacionATiempo, COGEP.enPlazo, ha]
 
