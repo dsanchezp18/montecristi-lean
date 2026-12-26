@@ -241,6 +241,11 @@ import LeyesEcuador.LOPDP.LopdpAmbito
 import LeyesEcuador.LOPDP.LopdpSensibles
 import LeyesEcuador.LOPDP.LopdpPlazos
 import LeyesEcuador.LOPDP.LopdpSanciones
+import LeyesEcuador.LOPDP.LopdpCrediticiosYSalud
+import LeyesEcuador.LOPDP.LopdpDerechos
+import LeyesEcuador.LOPDP.LopdpInfracciones
+import LeyesEcuador.LOPDP.LopdpLegitimidad
+import LeyesEcuador.LOPDP.LopdpTransferencias
 import LeyesEcuador.LeySeguridadSocial.LssMoraYCertificados
 import LeyesEcuador.LeySeguridadSocial.LssPrestacionesYTransicion
 import LeyesEcuador.CodigoDemocracia.CdJuntasYEscrutinio
@@ -268,6 +273,7 @@ import LeyesEcuador.Discapacidades.LopdVehiculos
 import LeyesEcuador.Discapacidades.LopdSeguridadSocial
 import LeyesEcuador.Discapacidades.LopdSanciones
 import LeyesEcuador.RegimenTributario.LrtiPagosIvaIce
+import LeyesEcuador.RegimenTributario.LrtiTablas2027
 import LeyesEcuador.ImpuestoBotellas.BotellasPlasticas
 import LeyesEcuador.COIP.COIPRangos
 import LeyesEcuador.COIP.COIPGravesViolaciones

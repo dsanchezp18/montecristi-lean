@@ -11,8 +11,8 @@ está prohibido, el fin de archivo o investigación no basta sin las otras tres 
 excepción de salud no sirve para otros datos sensibles.
 
 Si cada circunstancia concurre lo decide quien aplica la ley; el modelo la recibe como dato
-(I-1804). Que los datos no sensibles se puedan tratar depende de las bases del Art. 7, que este
-módulo no cubre.
+(I-1804). Que los datos no sensibles se puedan tratar depende de las bases del Art. 7, que están
+en `LopdpLegitimidad.lean`.
 -/
 
 namespace LeyesEcuador.LOPDP

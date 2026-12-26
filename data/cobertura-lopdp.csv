@@ -1,13 +1,13 @@
 articulo,estado,archivo,nota
 1,sin_regla,,objeto y finalidad
 2,formalizado,LeyesEcuador/LOPDP/LopdpAmbito.lean,"exclusiones, principios que se conservan y datos accesibles al público (I-1802, I-1808)"
-3,pendiente,,ámbito de aplicación territorial
+3,formalizado,LeyesEcuador/LOPDP/LopdpLegitimidad.lean,conexión territorial con el Ecuador (I-1812)
 4,formalizado,LeyesEcuador/LOPDP/LopdpAmbito.lean,"datos sensibles y biométricos (I-1801, I-1803, I-1811)"
 5,sin_regla,,integrantes del sistema de protección de datos personales
-6,pendiente,,normas aplicables al ejercicio de derechos
-7,pendiente,,bases de legitimidad
-8,pendiente,,requisitos del consentimiento
-9,pendiente,,interés legítimo
+6,sin_regla,,por qué vías se ejercen los derechos; el reglamento no puede limitarlos
+7,formalizado,LeyesEcuador/LOPDP/LopdpLegitimidad.lean,ocho bases de legitimidad; el dato sensible pide además el Art. 26 (I-1813)
+8,formalizado,LeyesEcuador/LOPDP/LopdpLegitimidad.lean,"validez, finalidades y revocación del consentimiento"
+9,formalizado,LeyesEcuador/LOPDP/LopdpLegitimidad.lean,interés legítimo: solo datos necesarios y tratamiento transparente
 10,formalizado,LeyesEcuador/LOPDP/LopdpSanciones.lean,cuándo la inexactitud de un dato no se imputa al responsable (letra h)
 11,sin_regla,,normativa especializada
 12,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,informar en 30 días o en la primera comunicación (I-1807)
@@ -15,64 +15,64 @@ articulo,estado,archivo,nota
 14,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,rectificación: plazo de quince días (I-1806)
 15,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,eliminación: plazo de quince días (I-1806)
 16,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,oposición: plazo de quince días (I-1806)
-17,pendiente,,derecho a la portabilidad
-18,pendiente,,excepciones a los derechos
-19,pendiente,,derecho a la suspensión del tratamiento
-20,pendiente,,decisiones automatizadas
-21,pendiente,,decisiones automatizadas sobre menores
-22,pendiente,,derecho de consulta
+17,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,"portabilidad: condiciones, destino y eliminación posterior"
+18,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,diez excepciones a los derechos
+19,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,suspensión del tratamiento y usos permitidos (I-1814)
+20,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,decisiones automatizadas y sus excepciones
+21,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,"datos sensibles y de menores en valoraciones automatizadas (I-1815, I-1816)"
+22,sin_regla,,consulta gratuita al Registro Nacional
 23,sin_regla,,derecho a la educación digital
-24,pendiente,,ejercicio de derechos
+24,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,desde qué edad se ejercen los derechos sin representante (I-1815)
 25,formalizado,LeyesEcuador/LOPDP/LopdpAmbito.lean,categorías especiales
 26,formalizado,LeyesEcuador/LOPDP/LopdpSensibles.lean,"prohibición de datos sensibles y sus excepciones (I-1804, I-1805)"
-27,pendiente,,datos de personas fallecidas
-28,pendiente,,datos crediticios
-29,pendiente,,derechos de titulares de datos crediticios
-30,pendiente,,datos relativos a la salud
-31,pendiente,,tratamiento de datos relativos a la salud
-32,pendiente,,tratamiento de datos de salud por entes privados y públicos con fines de investigación
-33,pendiente,,transferencia o comunicación
-34,pendiente,,acceso a datos personales por parte del encargado
-35,pendiente,,acceso a datos personales por parte de terceros
-36,pendiente,,excepciones de consentimiento para transferir
-37,pendiente,,seguridad de datos personales
-38,pendiente,,medidas de seguridad en el ámbito del sector público
-39,pendiente,,protección de datos personales desde el diseño y por defecto
-40,pendiente,,"análisis de riesgo, amenazas y vulnerabilidades"
-41,pendiente,,determinación de medidas de seguridad aplicables
-42,pendiente,,cuándo es obligatoria la evaluación de impacto
+27,formalizado,LeyesEcuador/LOPDP/LopdpDerechos.lean,quién pide los datos de una persona fallecida
+28,formalizado,LeyesEcuador/LOPDP/LopdpCrediticiosYSalud.lean,"fuentes, finalidad y límite de cinco años (I-1817)"
+29,formalizado,LeyesEcuador/LOPDP/LopdpCrediticiosYSalud.lean,"acceso gratuito, quince días para la fuente y advertencia en el reporte"
+30,formalizado,LeyesEcuador/LOPDP/LopdpCrediticiosYSalud.lean,salud sin consentimiento por interés público
+31,formalizado,LeyesEcuador/LOPDP/LopdpCrediticiosYSalud.lean,"salud sin consentimiento y autorización de datos anonimizados (I-1818, I-1819)"
+32,formalizado,LeyesEcuador/LOPDP/LopdpCrediticiosYSalud.lean,investigación con datos de salud (I-1819)
+33,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,tres condiciones para entregar datos a un tercero
+34,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,acceso del encargado: contrato y cierre
+35,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,acceso de terceros que prestan un servicio
+36,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,seis casos sin consentimiento
+37,sin_regla,,principio de seguridad y medidas posibles
+38,sin_regla,,medidas de seguridad del sector público
+39,sin_regla,,protección desde el diseño y por defecto
+40,sin_regla,,criterios para el análisis de riesgos
+41,sin_regla,,criterios para elegir medidas de seguridad
+42,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,cuándo y hasta cuándo evaluar el impacto
 43,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,"términos de cinco y dos días para avisar una vulneración (I-1806, I-1810)"
-44,pendiente,,acceso a datos personales para atención a emergencias e incidentes informáticos
-45,pendiente,,garantía del secreto de las comunicaciones y seguridad de datos personales
+44,sin_regla,,acceso de los equipos de respuesta a incidentes
+45,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,grabación de comunicaciones solo con orden judicial
 46,formalizado,LeyesEcuador/LOPDP/LopdpPlazos.lean,término de tres días para avisar al titular y sus tres excepciones (I-1806)
-47,pendiente,,obligaciones del responsable y encargado del tratamiento de datos personales
-48,pendiente,,cuándo es obligatorio el delegado
-49,pendiente,,funciones del delegado de protección de datos personales
-50,pendiente,,consideraciones especiales para el delegado de protección de datos personales
-51,pendiente,,registro Nacional de protección de datos personales
+47,sin_regla,,lista de obligaciones del responsable; las que tienen regla propia están en sus artículos
+48,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,cuándo hace falta un delegado (I-1821)
+49,sin_regla,,funciones del delegado
+50,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,el delegado no puede ser sancionado por cumplir su función
+51,sin_regla,,información que se reporta al Registro Nacional
 52,sin_regla,,autorregulación
 53,sin_regla,,códigos de conducta
 54,sin_regla,,entidades de Certificación
-55,pendiente,,transferencia o comunicación internacional de datos personales
-56,pendiente,,transferencia a países con nivel adecuado
-57,pendiente,,transferencia o comunicación mediante garantías adecuadas
-58,pendiente,,normas corporativas vinculantes
-59,pendiente,,autorización para transferencia internacional
-60,pendiente,,transferencias internacionales excepcionales
-61,pendiente,,control continuo
-62,pendiente,,requerimiento directo del titular del dato de carácter personal al responsable del tratami
-63,pendiente,,actuaciones previas
-64,pendiente,,procedimiento administrativo
-65,pendiente,,medidas correctivas
-66,pendiente,,aplicación de medidas correctivas
-67,pendiente,,infracciones leves del responsable
-68,pendiente,,infracciones graves del responsable
-69,pendiente,,infracciones leves del encargado
-70,pendiente,,infracciones graves del encargado
+55,sin_regla,,remisión a las reglas del capítulo
+56,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,países con nivel adecuado de protección
+57,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,garantías en un instrumento vinculante
+58,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,once condiciones de las normas corporativas vinculantes
+59,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,autorización y registro previo (I-1820)
+60,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,once casos excepcionales
+61,formalizado,LeyesEcuador/LOPDP/LopdpTransferencias.lean,efecto de la resolución de no adecuación
+62,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,término de diez días para contestar (I-1809)
+63,sin_regla,,"actuaciones previas, remite al COA"
+64,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,cuándo se puede reclamar ante la Autoridad
+65,sin_regla,,finalidad y ejemplos de medidas correctivas
+66,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,sanción directa o medidas correctivas primero (I-1822 a I-1824)
+67,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,infracciones leves del responsable
+68,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,infracciones graves del responsable (I-1825)
+69,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,infracciones leves del encargado
+70,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,infracciones graves del encargado
 71,formalizado,LeyesEcuador/LOPDP/LopdpSanciones.lean,multas leves
 72,formalizado,LeyesEcuador/LOPDP/LopdpSanciones.lean,multas graves
-73,pendiente,,volumen de negocio
-74,pendiente,,medidas provisionales o cautelares
+73,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,volumen de negocio sin impuestos
+74,sin_regla,,"medidas provisionales, remite a la norma administrativa"
 75,sin_regla,,autoridad de protección de datos personales
 76,sin_regla,,funciones atribuciones y facultades
-77,pendiente,,"requisitos y período de cinco años del superintendente"
+77,formalizado,LeyesEcuador/LOPDP/LopdpInfracciones.lean,requisitos y período de quien dirige la Superintendencia

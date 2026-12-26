@@ -341,5 +341,18 @@
       "El escalafón le da una ruta para las categorías F, E, D, B y A, pero no para la C, que está en medio. En las demás, su ruta pide ocho años más que la del licenciado."
     ],
     "teorema": "tecnico_no_llega_a_C"
+  },
+  {
+    "tipo": "teorema",
+    "norma": "lopdp",
+    "articulos": "Art. 66",
+    "titulo": "Una infracción leve puede ir directo a sanción; una grave empieza por medidas correctivas",
+    "citas": [
+      "aplicará en primera instancia medidas correctivas"
+    ],
+    "texto": [
+      "A quien ya consta en el registro de incumplidos se le abre el procedimiento sancionatorio por una infracción leve de protección de datos. Por una grave, recibe primero medidas correctivas. Si las cumple a tiempo y por completo, no hay multa."
+    ],
+    "teorema": "reincidente_sancion_directa_solo_por_leve"
   }
 ]

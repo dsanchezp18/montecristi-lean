@@ -15,7 +15,7 @@ Aquí están los casos excluidos, qué datos hace públicos el Art. 2, cuáles s
 son de categoría especial. El teorema central dice que ningún dato que el Art. 2 hace público es
 sensible: la voz o el rostro de un servidor público, usados para identificarlo, siguen protegidos.
 
-El Art. 3 (ámbito territorial) está pendiente. Quedan sin regla que se pueda calcular el Art. 1
+El Art. 3 (ámbito territorial) está en `LopdpLegitimidad.lean`. Quedan sin regla que se pueda calcular el Art. 1
 (objeto) y la cláusula abierta de los datos sensibles ("aquellos cuyo tratamiento indebido pueda dar origen a
 discriminación"), que pide un juicio caso por caso (I-1803).
 

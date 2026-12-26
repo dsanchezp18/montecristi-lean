@@ -18,8 +18,8 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 12.373 citas: 511 de la Constitución, 793 del Código
-del Trabajo y 11.069 de las otras 33 leyes (el detalle por ley está en la
+El informe contiene 12.577 citas: 511 de la Constitución, 793 del Código
+del Trabajo y 11.273 de las otras 33 leyes (el detalle por ley está en la
 cobertura del README). Los controles de cobertura de las 35 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros
 120 caracteres normalizados de la cita actual. La integración continua
@@ -113,11 +113,26 @@ I-2634, I-2824, I-3031, I-3127, I-3128 e I-3228 a I-3230.
 
 ## Ley de Protección de Datos Personales
 
-Los cuatro módulos son de Luis Reinoso (PR #19). El 25 de diciembre de 2026 se fusionaron con las
+Los cuatro primeros módulos son de Luis Reinoso (PR #19). El 25 de diciembre de 2026 se fusionaron con las
 correcciones de la revisión: la condición que faltaba en el literal f del Art. 26, las excepciones al
 aviso del Art. 46 y sus dos umbrales de riesgo, los días de inicio de los Arts. 43 y 46, los principios
 que rigen los casos excluidos del Art. 2 y las comunicaciones anteriores a la obtención de los datos
-(Art. 12). Quedan 54 artículos pendientes.
+(Art. 12).
+
+El 26 de diciembre se leyeron los 54 artículos que faltaban: 39 tienen una regla que se puede calcular y
+están en cinco módulos nuevos (`LopdpLegitimidad`, `LopdpDerechos`, `LopdpCrediticiosYSalud`,
+`LopdpTransferencias` y `LopdpInfracciones`); los otros 15 se marcaron sin regla. Abrieron 14 lecturas, de la
+I-1812 a la I-1825. No queda ningún artículo pendiente.
+
+## Registro Oficial del 17 al 24 de diciembre de 2026
+
+El 26 de diciembre se revisaron los suplementos y las ediciones constitucionales publicados en esas fechas en
+busca de reformas a las leyes formalizadas (42 ediciones). La única es la de la Ley de Inquilinato (R.O.-7S.
+433, 21-XII-2026), que ya estaba incorporada. La reforma a la ley de diabetes (R.O.-6S. 433) solo cambia esa
+ley. La Resolución NAC-DGERCGC26-00000045 del SRI (R.O.-7S. 434, 22-XII-2026) trae las tablas del impuesto a la
+renta de 2027, que se agregaron en `LrtiTablas2027.lean`. No aparecen las reformas al COIP ni al Código Monetario que la prensa
+dio por aprobadas en diciembre. La sentencia 171-21-JD/26 (R.O.-E.C. 372, 17-XII-2026) interpreta la LOPDP y
+se agregó a `LopdpDerechos.lean`.
 
 ## Citas y reformas
 

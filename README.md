@@ -126,7 +126,7 @@ LeyesEcuador/
 ├── ImpuestoBotellas/              Decreto-Ley 877: 1 módulo
 ├── LOGJCC/                         LOGJCC: 10 módulos
 ├── LOSEP/                          LOSEP: 10 módulos
-├── LOPDP/                          Protección de Datos: 4 módulos
+├── LOPDP/                          Protección de Datos: 9 módulos
 ├── Educacion/                      Educación Intercultural: 10 módulos
 ├── MovilidadHumana/                Movilidad Humana: 16 módulos
 ├── Transito/                       Ley de Tránsito: 10 módulos
@@ -145,7 +145,7 @@ LeyesEcuador/
 ├── ContratacionPublica/            Contratación Pública: 12 módulos
 ├── LeyCompanias/                   Ley de Compañías: 25 módulos
 ├── LeySeguridadSocial/             Ley de Seguridad Social: 11 módulos
-├── RegimenTributario/              LRTI: 11 módulos
+├── RegimenTributario/              LRTI: 12 módulos
 ├── Acuerdos/
 │   └── SalarioBasico.lean          salario básico 2024-2026
 └── CodigoTrabajo/                  Código del Trabajo: 51 módulos
@@ -229,7 +229,7 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | LRTI | 229 | 92 | 99 | 38 | 0 | 268 |
 | Botellas Plásticas | 13 | 5 | 8 | 0 | 0 | 7 |
 | Ley de Seguridad Social | 352 | 132 | 187 | 33 | 0 | 248 |
-| Protección de Datos | 77 | 14 | 9 | 0 | 54 | 58 |
+| Protección de Datos | 77 | 53 | 24 | 0 | 0 | 262 |
 | Contratación Pública | 122 | 88 | 34 | 0 | 0 | 233 |
 | Contraloría General del Estado | 108 | 76 | 31 | 1 | 0 | 184 |
 | Educación Superior | 235 | 118 | 105 | 12 | 0 | 293 |
@@ -247,8 +247,8 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Movilidad Humana | 211 | 96 | 99 | 16 | 0 | 274 |
 | Educación Intercultural | 233 | 120 | 113 | 0 | 0 | 284 |
 
-Suman 11.231 artículos: 5.222 formalizados, 5.348 sin regla, 607 derogados y 54
-pendientes, con 11.069 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
+Suman 11.231 artículos: 5.261 formalizados, 5.363 sin regla, 607 derogados y 0
+pendientes, con 11.273 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
 
 ## Cómo agregar un artículo
 

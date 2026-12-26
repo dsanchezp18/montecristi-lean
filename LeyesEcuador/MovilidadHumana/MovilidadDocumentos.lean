@@ -104,7 +104,7 @@ inductive RespuestaDeEmergencia where
   deriving DecidableEq, Repr
 
 /-- Art. 154: se confiere "en caso de pérdida o robo de su pasaporte vigente o necesidad urgente debidamente comprobada". A las
-personas extranjeras "también podrá ser entregado", con la identidad validada, "sin que esto implique la obligación de otorgar
+personas extranjeras "también podrá ser entregado", con la identidad validada (I-3129), "sin que esto implique la obligación de otorgar
 dicho documento de viaje". -/
 def pasaporteDeEmergencia (s : SolicitanteDeEmergencia) (identidadValidada : Bool) : RespuestaDeEmergencia :=
   match s with

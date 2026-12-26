@@ -729,6 +729,8 @@ Notas:
   a la mitad para el primer grado. El modelo sigue ese texto (I-306).
 - Las tablas de la base imponible de personas naturales (Art. 36) y otras cifras en dólares las
   actualiza cada año una resolución del SRI. Los módulos reciben esas cifras como parámetro.
+- Las tablas de 2027 vienen de la Resolución NAC-DGERCGC26-00000045 (R.O.-7S. 434, 22-XII-2026) y están en
+  `LrtiTablas2027.lean`. Rigen desde el 1-I-2027.
 
 ### Texto que perdió vigencia el 31 de diciembre de 2024
 
@@ -906,6 +908,13 @@ comprobaron solo contra este consolidado.
 
 El 25-XII-2026 se buscó en la web y en el buscador de la Corte Constitucional: no se encontró una reforma
 ni una sentencia que cambie los artículos formalizados.
+
+Sentencias de la Corte Constitucional:
+
+- **171-21-JD/26** (R.O.-E.C. 372, 17-XII-2026). Trata el nombre y la cédula asociados a una causa penal como
+  datos sensibles (párrafo 61). Si el proceso terminó sin condena y el titular lo pide, hay que ocultar su
+  nombre en la consulta pública de causas, salvo interés público prevalente (párrafo 99). No vale para
+  procesos en trámite.
 
 
 ## Ley Orgánica del Sistema Nacional de Contratación Pública
