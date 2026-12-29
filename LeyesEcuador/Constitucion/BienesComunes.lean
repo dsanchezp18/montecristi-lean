@@ -7,7 +7,7 @@ Autor: Daniel Sánchez
 
 Qué actos prohíbe la Constitución sobre el agua y los recursos naturales no renovables, qué
 conocimientos y recursos no pueden apropiarse, qué armas y sustancias están prohibidas, y la
-restauración de la naturaleza. Lo que el texto no nombra queda sin respuesta (I-1804).
+restauración de la naturaleza. Lo que el texto no nombra queda sin respuesta (I-1833).
 -/
 
 namespace LeyesEcuador.Constitucion
@@ -33,7 +33,7 @@ irrenunciable e imprescriptible". Art. 317: "pertenecen al patrimonio inalienabl
 imprescriptible del Estado". Art. 12: "El agua constituye patrimonio nacional estratégico de uso
 público, inalienable, imprescriptible, inembargable y esencial para la vida", y el derecho al
 agua "es fundamental e irrenunciable". Es verdadero cuando alguno de los tres artículos prohíbe
-el acto. Falso significa que estos artículos no lo prohíben, no que esté permitido (I-1804). -/
+el acto. Falso significa que estos artículos no lo prohíben, no que esté permitido (I-1833). -/
 def actoProhibidoSobreBien : BienEstrategico → ActoSobreBien → Bool
   | .recursoNoRenovable, .embargar => false
   | _, _ => true
@@ -108,7 +108,7 @@ orgánicos persistentes altamente tóxicos, agroquímicos internacionalmente pro
 "organismos genéticamente modificados perjudiciales para la salud humana o que atenten contra la
 soberanía alimentaria o los ecosistemas, así como la introducción de residuos nucleares y
 desechos tóxicos al territorio nacional". Las armas y los residuos se prohíben siempre; los demás,
-solo con el calificativo del texto, que entra como dato (I-1805). -/
+solo con el calificativo del texto, que entra como dato (I-1834). -/
 def prohibidoPorArt15 : ObjetoPeligroso → Bool
   | .contaminanteOrganicoPersistente toxico => toxico
   | .agroquimico prohibido => prohibido

@@ -275,7 +275,7 @@ theorem art93_es_art114 (n : Nat) : puedeReelegirseArt93 n = puedeReelegirseArt1
 subrogación definitiva", "siempre que tal subrogación se haya producido con dos
 años de anticipación por lo menos, a la fecha de presentación de sus
 candidaturas". Esa subrogación cuenta como una elección para el cargo al que
-pasó (I-1022). `anios` son los transcurridos desde la subrogación. -/
+pasó (I-1033). `anios` son los transcurridos desde la subrogación. -/
 def vecesEnElCargo (elecciones : Nat) (subrogacionHaceAnios : Option Nat) : Nat :=
   match subrogacionHaceAnios with
   | some a => if 2 ≤ a then elecciones + 1 else elecciones

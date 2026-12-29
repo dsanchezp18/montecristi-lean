@@ -10,7 +10,7 @@ Cuándo se puede obligar a alguien a trabajar, qué comisión califica los riesg
 cuántos miembros, quién paga la protección de la vista, cuándo vuelve a funcionar una máquina
 paralizada, y qué hace falta para multar o cerrar un local.
 
-La lectura que el texto no fija es I-1811 en `docs/interpretaciones.md`.
+La lectura que el texto no fija es I-1840 en `docs/interpretaciones.md`.
 -/
 
 namespace LeyesEcuador.CodigoTrabajo
@@ -44,7 +44,7 @@ inductive ComisionDeRiesgos where
 /-- Art. 408: "En Quito, Guayaquil, Cuenca y Ambato funcionarán comisiones centrales de
 calificación". Art. 404: hay comisión calificadora "En los lugares en que el Ministerio de Trabajo y
 Empleo creyere conveniente". Art. 406: "En los lugares en que no hubiere Comisión Calificadora, se
-constituirá una comisión especial". En las cuatro ciudades actúa la central (I-1811). -/
+constituirá una comisión especial". En las cuatro ciudades actúa la central (I-1840). -/
 def comisionQueActua (enCiudadConComisionCentral elMinisterioCreoUna : Bool) : ComisionDeRiesgos :=
   if enCiudadConComisionCentral then .central
   else if elMinisterioCreoUna then .calificadora

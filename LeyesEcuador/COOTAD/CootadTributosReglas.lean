@@ -13,7 +13,7 @@ En qué sector tributa un predio partido por el límite urbano, cómo se reparte
 impuesto entre condóminos, qué paga quien compra un predio rematado, qué parte de
 una partición causa alcabala, quién no paga el impuesto a los vehículos ni la
 patente y qué costos no entran en la contribución de mejoras. El dinero va en
-centavos y se redondea hacia abajo (I-01).
+centavos y se redondea hacia abajo (I-1).
 -/
 
 namespace LeyesEcuador.COOTAD
@@ -49,7 +49,7 @@ inductive SectorDelPredio where
 /-- Art. 501: "Cuando un predio resulte cortado por la línea divisoria de los
 sectores urbano y rural, se considerará incluido, a los efectos tributarios, en el
 sector donde quedará más de la mitad del valor de la propiedad." `none` si queda
-en dos mitades iguales, caso que el texto no resuelve (I-735). -/
+en dos mitades iguales, caso que el texto no resuelve (I-744). -/
 def sectorDelPredio (valorEnLoUrbano valorEnLoRural : Nat) : Option SectorDelPredio :=
   if valorEnLoRural < valorEnLoUrbano then some .urbano
   else if valorEnLoUrbano < valorEnLoRural then some .rural
@@ -248,7 +248,7 @@ la respectiva jurisdicción municipal o metropolitana, que ejerzan permanentemen
 actividades comerciales, industriales, financieras, inmobiliarias y
 profesionales." La Ley Orgánica de Incentivos Tributarios (Art. 5, R.O.-S. 860,
 12-X-2016) interpretó el artículo: los productores agrícolas, pecuarios y
-acuícolas y las plantaciones forestales no pagan la patente (I-738). -/
+acuícolas y las plantaciones forestales no pagan la patente (I-747). -/
 def obligadoALaPatente (a : ActividadEconomica) (domicilioOEstablecimiento permanente : Bool) :
     Bool :=
   domicilioOEstablecimiento && permanente &&

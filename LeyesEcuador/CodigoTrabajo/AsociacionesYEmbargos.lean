@@ -11,8 +11,8 @@ reforma de estatutos, quién es socio, quién dirige y cuándo rinde cuentas. Al
 ordena la autoridad del trabajo frente a otro anterior. Los números del sindicato y del comité están
 en `Sindicatos.lean`.
 
-Las lecturas que el texto no fija son I-1812 e I-1813 en `docs/interpretaciones.md`. Un año tiene
-365 días (I-02).
+Las lecturas que el texto no fija son I-1841 e I-1842 en `docs/interpretaciones.md`. Un año tiene
+365 días (I-2).
 -/
 
 namespace LeyesEcuador.CodigoTrabajo
@@ -22,7 +22,7 @@ namespace LeyesEcuador.CodigoTrabajo
 /-- Art. 442: si la asociación "ha realizado actos jurídicos antes de su inscripción en el registro
 y luego de la remisión de los documentos de que trata el artículo siguiente, el efecto de la
 inscripción se retrotrae a la fecha de la celebración de dichos actos jurídicos". Día desde el que la
-asociación tiene personería para un acto; el acto anterior a la remisión no se beneficia (I-1812).
+asociación tiene personería para un acto; el acto anterior a la remisión no se beneficia (I-1841).
 Los días se cuentan sobre una misma escala. -/
 def personeriaParaElActo (acto remision inscripcion : Nat) : Nat :=
   if remision ≤ acto ∧ acto < inscripcion then acto else inscripcion
@@ -120,7 +120,7 @@ def puedePresentarseComoTercerista (e : EmbargoAnterior) : Bool := cancelaElEmba
 
 /-- Art. 494: el registrador "que no cancelare la inscripción del embargo anterior, cuando se trate
 de inmuebles, y no inscribiere el embargo ordenado por el funcionario del trabajo, será destituido".
-La destitución pide las dos omisiones (I-1813). -/
+La destitución pide las dos omisiones (I-1842). -/
 def seDestituyeAlRegistrador (esInmueble canceloElAnterior inscribioElNuevo : Bool) : Bool :=
   esInmueble && !canceloElAnterior && !inscribioElNuevo
 

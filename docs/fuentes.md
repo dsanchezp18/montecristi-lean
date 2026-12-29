@@ -360,7 +360,7 @@ Notas sobre el texto:
   consumos especiales, los vehículos y los combustibles. Lexis conserva el inciso y lo anota.
 - **Arts. 547 y 553.** Dos leyes los interpretan sin cambiar su texto: la de Incentivos Tributarios
   (Art. 5, R.O.-S. 860, 12-X-2016), que excluye de la patente a los productores agropecuarios,
-  acuícolas y forestales (ver I-738), y la de Simplificación y Progresividad Tributaria (Art. 60,
+  acuícolas y forestales (ver I-747), y la de Simplificación y Progresividad Tributaria (Art. 60,
   R.O.-S. 111, 31-XII-2019), que define domicilio y establecimiento.
 ## Ley Orgánica del Servicio Público (LOSEP)
 

@@ -11,7 +11,7 @@ cuadro y la tabla de agudeza visual. El cuadro se toma de la codificación de 20
 Oficial, Suplemento 167, páginas 48 a 54), porque la copia de Lexis no lo trae (I-193). Se
 comparó con el de Ediciones Legales; las diferencias están en `docs/fuentes.md`.
 
-Las lecturas que el texto no fija son I-1807 a I-1810 en `docs/interpretaciones.md`.
+Las lecturas que el texto no fija son I-1836 a I-1839 en `docs/interpretaciones.md`.
 -/
 
 namespace LeyesEcuador.CodigoTrabajo
@@ -20,7 +20,7 @@ namespace LeyesEcuador.CodigoTrabajo
 
 /-- Art. 438: "La disminución de capacidad para el trabajo se valorará según el cuadro siguiente".
 Cada fila es (número de la lesión en el cuadro, mínimo, máximo), en porcentaje. Cuando el cuadro da
-una sola cifra, el mínimo y el máximo son iguales (I-1807). Faltan los números que no fijan un
+una sola cifra, el mínimo y el máximo son iguales (I-1836). Faltan los números que no fijan un
 porcentaje: 140 a 142 y 169 son ajustes, 143 remite a otras lesiones, y 183 a 192 son la tabla de
 agudeza visual. -/
 def cuadroValorativo : List (Nat × Nat × Nat) := [
@@ -148,9 +148,9 @@ inductive AjusteDelCuadro where
 
 /-- Art. 438: "Si el miembro lesionado es el menos útil, se reducirá la indemnización, calculada"
 con la tabla, en un quince por ciento; "En caso de prótesis, con mejoría funcional comprobada", diez
-por ciento menos (I-1807). Número 142: "En los músicos, mecanógrafos, linotipistas, la pérdida,
+por ciento menos (I-1836). Número 142: "En los músicos, mecanógrafos, linotipistas, la pérdida,
 anquilosis, pseudoartrosis, parálisis, retracciones cicatriciales y rigideces de los dedos medio" y
-los otros dos se aumenta hasta el doscientos por ciento, que se lee como el doble (I-1808). Da el
+los otros dos se aumenta hasta el doscientos por ciento, que se lee como el doble (I-1837). Da el
 máximo que se puede pagar. -/
 def indemnizacionAjustada (a : AjusteDelCuadro) (indemnizacion : Centavos) : Centavos :=
   match a with
@@ -177,7 +177,7 @@ theorem reducciones_ordenadas (m : Nat) :
 /-- Art. 438: "Disminución permanente de la agudeza visual cuando ya no puede ser mejorada con
 anteojos". La visión del ojo afectado va en centésimas de la unidad; el resultado es (mínimo,
 máximo) en porcentaje, con el otro ojo normal. La segunda columna es para la profesión que requiere
-agudeza visual determinada. El cuadro no da valores intermedios (I-1809). -/
+agudeza visual determinada. El cuadro no da valores intermedios (I-1838). -/
 def perdidaPorAgudezaVisual (requiereAgudeza : Bool) (visionEnCentesimas : Nat) :
     Option (Nat × Nat) :=
   match visionEnCentesimas, requiereAgudeza with
@@ -232,7 +232,7 @@ example : perdidaBilateral true 0 0 = some (70, 70) := by decide
 /-- Art. 437: los porcentajes del cuadro "podrán modificarse favorablemente al trabajador en la
 misma proporción en que lo fueren por el Instituto Ecuatoriano de Seguridad Social". `antes` y
 `despues` son el porcentaje del IESS para la misma lesión. Si el IESS lo baja, el del cuadro no
-cambia (I-1810). -/
+cambia (I-1839). -/
 def porcentajeModificado (delCuadro antes despues : Nat) : Nat :=
   if antes < despues then delCuadro * despues / antes else delCuadro
 

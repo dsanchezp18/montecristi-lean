@@ -105,7 +105,7 @@ example : figuraAsociativa true true = .mancomunidad := by decide
 
 /-- Art. 291: "Las normas para la conformación y el funcionamiento de los
 consorcios serán similares a las establecidas en el presente Código para las
-mancomunidades." El modelo usa los mismos cuatro pasos del Art. 287 (I-737). -/
+mancomunidades." El modelo usa los mismos cuatro pasos del Art. 287 (I-746). -/
 def consorcioConformado (t : TramiteDeMancomunidad) : Bool := mancomunidadConformada t
 
 theorem consorcio_sigue_el_tramite_de_mancomunidad (t : TramiteDeMancomunidad) :

@@ -275,7 +275,7 @@ innumerado-tras-156-5,sin_regla,,derecho a conocer los resultados y a su confide
 242,sin_regla,,las asociaciones ejercen las acciones del contrato en nombre propio
 243,sin_regla,,los asociados siguen en las condiciones del colectivo si la asociación se disuelve
 244,formalizado,LeyesEcuador/CodigoTrabajo/ContratoColectivo.lean,preeminencia del colectivo sobre el individual; contraste con el Art. 326.2; I-144
-245,formalizado,LeyesEcuador/CodigoTrabajo/ContratoColectivo.lean,representantes mayores de dieciocho años; I-04
+245,formalizado,LeyesEcuador/CodigoTrabajo/ContratoColectivo.lean,representantes mayores de dieciocho años; I-4
 246,formalizado,LeyesEcuador/CodigoTrabajo/ContratoColectivo.lean,la nulidad sigue la regla del Art. 40
 247,formalizado,LeyesEcuador/CodigoTrabajo/ContratoColectivo.lean,no ampara a directivos ni administrativos de entidades públicas
 innumerado-tras-247-1,formalizado,LeyesEcuador/CodigoTrabajo/ContratoColectivo.lean,la negociación colectiva pública solo rige a quienes eran trabajadores antes del 21-XII-2015
@@ -441,11 +441,11 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 401,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,Crédito de las indemnizaciones antes que el hipotecario (I-192)
 402,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,"Plazo de 30 a 60 días, recargo del 50 % y rentas dobladas (I-191)"
 403,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,Prescripción de tres años y tope de cuatro (I-190)
-404,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,comisión calificadora de tres miembros (I-1811)
+404,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,comisión calificadora de tres miembros (I-1840)
 405,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,informe que sirve de base; en caso de muerte basta el del médico
-406,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,"comisión especial donde no hay calificadora, de uno o más miembros (I-1811)"
+406,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,"comisión especial donde no hay calificadora, de uno o más miembros (I-1840)"
 407,sin_regla,,"el informe pericial se basa en exámenes clínicos y, ""si fuese menester"", de laboratorio; qué exámenes hacen falta es criterio médico"
-408,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,comisiones centrales de tres miembros en cuatro ciudades (I-1811)
+408,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,comisiones centrales de tres miembros en cuatro ciudades (I-1840)
 409,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionRiesgos.lean,Revisión central si la cuantía pasa de US$ 200 (I-200); lo demás es organización
 410,sin_regla,,Obligación de prevención y causa de terminación; sin cifra
 411,sin_regla,,Aprobación de planos por la autoridad
@@ -474,12 +474,12 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 434,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,"Reglamento de higiene sobre diez trabajadores, renovado cada dos años (I-199)"
 435,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,"multa solo por reincidencia o negligencia, con el tope del Art. 628"
 436,formalizado,LeyesEcuador/CodigoTrabajo/ComisionesYPrevencion.lean,cierre de locales con dictamen previo
-437,formalizado,LeyesEcuador/CodigoTrabajo/CuadroValorativo.lean,"modificación proporcional de los porcentajes, solo a favor del trabajador (I-1810)"
-438,formalizado,LeyesEcuador/CodigoTrabajo/CuadroValorativo.lean,"cuadro de 221 lesiones con rango, ajustes y tabla de agudeza visual (I-193, I-1807 a I-1809)"
+437,formalizado,LeyesEcuador/CodigoTrabajo/CuadroValorativo.lean,"modificación proporcional de los porcentajes, solo a favor del trabajador (I-1839)"
+438,formalizado,LeyesEcuador/CodigoTrabajo/CuadroValorativo.lean,"cuadro de 221 lesiones con rango, ajustes y tabla de agudeza visual (I-193, I-1836 a I-1838)"
 439,formalizado,LeyesEcuador/CodigoTrabajo/PrevencionRiesgos.lean,Deformación estética indemnizable solo si baja la capacidad
 440,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Afiliación desde los quince años (I-201) y 30 trabajadores por sucursal
 441,sin_regla,,"el Estado protege a las asociaciones con fines de capacitación, cultura o ayuda mutua; el cuarto fin es abierto (mejoramiento económico o social)"
-442,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,la personería se retrotrae al acto posterior a la remisión de documentos (I-1812)
+442,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,la personería se retrotrae al acto posterior a la remisión de documentos (I-1841)
 443,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Treinta fundadores trabajadores o tres empleadores
 444,formalizado,LeyesEcuador/CodigoTrabajo/Sindicatos.lean,Personería reconocida de hecho si el Ministro no responde en treinta días (I-202)
 445,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,se niega el registro si los estatutos contrarían la Constitución o la ley
@@ -531,7 +531,7 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 491,sin_regla,,"el Ministerio hace cumplir los fallos por medio de quien presidió el tribunal, con el COGEP como norma supletoria"
 492,sin_regla,,"multa por incumplir el fallo, ""concordante"" con el Art. 628 y graduada por la gravedad y el tamaño de la empresa; la obligación subsiste"
 493,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,"el embargo laboral cancela el no laboral anterior, salvo el de alimentos"
-494,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,destitución del registrador que omite cancelar e inscribir (I-1813)
+494,formalizado,LeyesEcuador/CodigoTrabajo/AsociacionesYEmbargos.lean,destitución del registrador que omite cancelar e inscribir (I-1842)
 495,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,Depósito del trabajador en el remate (I-216)
 496,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,La ejecución solo se suspende con pago en efectivo o cheque certificado
 497,formalizado,LeyesEcuador/CodigoTrabajo/ConflictoColectivo.lean,"Las siete causales de huelga (I-210, I-211, I-212, I-213)"

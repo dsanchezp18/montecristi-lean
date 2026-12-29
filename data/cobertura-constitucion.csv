@@ -1,6 +1,6 @@
 articulo,estado,archivo,nota
 1,formalizado,BienesComunes.lean,"recursos no renovables inalienables, irrenunciables e imprescriptibles; la forma de Estado y la soberanía son declaraciones"
-2,formalizado,DerechosYAcciones.lean,idiomas oficiales y uso de los ancestrales en su zona (I-1803)
+2,formalizado,DerechosYAcciones.lean,idiomas oficiales y uso de los ancestrales en su zona (I-1832)
 3,sin_regla,,"ocho deberes primordiales del Estado, enunciados como fines (garantizar, promover, proteger) sin medida de cumplimiento"
 4,sin_regla,,"describe el territorio y fija la capital en Quito; los límites los dan los tratados, no este artículo"
 5,sin_regla,,prohibición sin condición
@@ -13,7 +13,7 @@ articulo,estado,archivo,nota
 12,formalizado,BienesComunes.lean,"el agua es inalienable, imprescriptible e inembargable"
 13,sin_regla,,"derecho a alimentos sanos y suficientes, con preferencia por lo local; el texto no mide la suficiencia ni la preferencia"
 14,sin_regla,,"derecho al ambiente sano y declaratoria de interés público de su preservación, sin efecto condicionado"
-15,formalizado,BienesComunes.lean,"armas, sustancias y residuos prohibidos (I-1805)"
+15,formalizado,BienesComunes.lean,"armas, sustancias y residuos prohibidos (I-1834)"
 16,sin_regla,,cinco derechos de comunicación; el reparto de frecuencias lo regula la ley
 17,sin_regla,,pluralidad en la comunicación sin cifra ni condición computable
 18,formalizado,DerechosYAcciones.lean,numeral 2: entidades obligadas a informar y límite de la reserva
@@ -52,7 +52,7 @@ articulo,estado,archivo,nota
 51,formalizado,Garantias.lean,"asistencia humanitaria preferente, privados de libertad y acceso a la información"
 52,sin_regla,,derechos de consumidores sin cifra ni condición computable
 53,sin_regla,,deberes de servicios públicos sin cifra; la regla de responsabilidad remite a la ley
-54,formalizado,DerechosYAcciones.lean,tres causas de responsabilidad del proveedor (I-1806); la mala práctica profesional la califica el juez
+54,formalizado,DerechosYAcciones.lean,tres causas de responsabilidad del proveedor (I-1835); la mala práctica profesional la califica el juez
 55,sin_regla,,permite asociaciones de consumidores y prohíbe la afiliación forzosa; no pide número de miembros
 56,sin_regla,,nombra a los pueblos y nacionalidades que forman parte del Estado único e indivisible
 57,formalizado,Propiedad.lean,numeral 4
@@ -156,7 +156,7 @@ articulo,estado,archivo,nota
 155,sin_regla,,facultad del Presidente sin cifra ni condición
 156,sin_regla,,misión de los consejos nacionales para la igualdad; su integración paritaria está en el Art. 157
 157,formalizado,FuncionEjecutiva.lean,consejos de igualdad: integración paritaria
-158,formalizado,ApoyoFuerzasArmadas.lean,"apoyo militar a la Policía según la reforma de 2024: motivos, 180 días más 30 y aviso en 24 horas (I-1801, I-1802)"
+158,formalizado,ApoyoFuerzasArmadas.lean,"apoyo militar a la Policía según la reforma de 2024: motivos, 180 días más 30 y aviso en 24 horas (I-1830, I-1831)"
 159,formalizado,ApoyoFuerzasArmadas.lean,la obediencia no exime a quien ejecuta la orden
 160,formalizado,FuerzasArmadas.lean,jurisdicción y actividades económicas de las Fuerzas Armadas
 161,formalizado,ApoyoFuerzasArmadas.lean,servicio voluntario y sin destinos de alto riesgo

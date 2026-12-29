@@ -91,7 +91,7 @@ def contribucionConAporteComunitario (contribucion : Nat) (hayAporte : Bool) : N
 /-- Art. 281: la cogestión con la comunidad "estará exenta del pago de la
 contribución especial por mejoras y del incremento del impuesto predial por un
 tiempo acordado con la comunidad." El tiempo acordado limita las dos exenciones
-(I-736). Contribución e incremento del predial que se cobran, con los meses
+(I-745). Contribución e incremento del predial que se cobran, con los meses
 transcurridos y los acordados. -/
 def cobroEnCogestion (contribucion incrementoPredial meses mesesAcordados : Nat) : Nat × Nat :=
   if meses < mesesAcordados then (0, 0) else (contribucion, incrementoPredial)

@@ -9,7 +9,7 @@ Dónde es oficial cada idioma, cuándo una entidad debe entregar información, q
 quien pide asilo, qué hace responsable a quien presta un servicio o vende un bien, y qué puede
 hacerse cuando un derecho está solo amenazado.
 
-Las lecturas que el texto no fija son I-1803 e I-1806 en `docs/interpretaciones.md`.
+Las lecturas que el texto no fija son I-1832 e I-1835 en `docs/interpretaciones.md`.
 -/
 
 namespace LeyesEcuador.Constitucion
@@ -33,7 +33,7 @@ def esDeRelacionIntercultural : Idioma → Bool
 
 /-- Art. 2: "Los demás idiomas ancestrales son de uso oficial para los pueblos indígenas en las
 zonas donde habitan y en los términos que fija la ley." Para esos idiomas se piden las dos cosas:
-ser de un pueblo indígena y estar en su zona (I-1803). -/
+ser de un pueblo indígena y estar en su zona (I-1832). -/
 def usoOficial (i : Idioma) (delPuebloIndigena enSuZona : Bool) : Bool :=
   match i with
   | .castellano | .kichwa | .shuar => true
@@ -121,7 +121,7 @@ structure FallaDelProveedor where
 responsables civil y penalmente por la deficiente prestación del servicio, por la calidad
 defectuosa del producto, o cuando sus condiciones no estén de acuerdo con la publicidad efectuada
 o con la descripción que incorpore". Basta una de las tres. El modelo dice que hay causa de
-responsabilidad, no la pena ni el monto (I-1806). -/
+responsabilidad, no la pena ni el monto (I-1835). -/
 def hayCausaDeResponsabilidad (f : FallaDelProveedor) : Bool :=
   f.servicioDeficiente || f.productoDefectuoso || f.noCoincideConLaPublicidad
 

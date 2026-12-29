@@ -11,7 +11,7 @@ delitos, cuántos días dura y en cuántas horas se notifica. Además, la respon
 órdenes y el carácter voluntario del servicio cívico-militar.
 
 El texto de 2024 se publicó en el Registro Oficial, Suplemento 554, 9 de mayo de 2024. Las
-lecturas que el texto no fija son I-1801 e I-1802 en `docs/interpretaciones.md`.
+lecturas que el texto no fija son I-1830 e I-1831 en `docs/interpretaciones.md`.
 -/
 
 namespace LeyesEcuador.Constitucion
@@ -36,7 +36,7 @@ inductive MotivoDeApoyo where
 /-- Art. 158: el apoyo "se ceñirá a los delitos de narcotráfico, lavado de activos, tráfico de
 armas, tráfico de personas, terrorismo, minería ilegal, extorsión e intimidación, delincuencia
 organizada". Y "podrá brindarse cuando existe grave conmoción interna en el sistema
-penitenciario". La lista es cerrada (I-1802). -/
+penitenciario". La lista es cerrada (I-1831). -/
 def motivoAdmiteApoyo : MotivoDeApoyo → Bool
   | .otroDelito | .ordenPublicoEnGeneral => false
   | _ => true
@@ -78,7 +78,7 @@ def renovacionMaximaDeApoyo : Nat := 30
 /-- Art. 158: el apoyo dura "un término máximo de ciento ochenta días con una renovación por el
 término máximo de treinta días en caso de que las causas que motivaron la emisión del decreto
 persistan". Los días por encima del máximo no rigen, y sin causas que persistan la renovación
-no cuenta (I-1801). -/
+no cuenta (I-1830). -/
 def diasDeApoyo (d : DecretoDeApoyo) : Nat :=
   if apoyoProcede d then
     min d.dias diasMaximosDeApoyo
