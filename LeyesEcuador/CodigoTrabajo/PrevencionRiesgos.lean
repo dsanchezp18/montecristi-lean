@@ -15,11 +15,11 @@ trabajadores, el peso que se marca en los fardos, el reglamento de higiene y
 las deformaciones estéticas. Un año tiene 365 días (I-02).
 
 Quedan sin regla que se pueda calcular los demás artículos del capítulo
-(410, 411, 412 salvo el numeral 5, 413, 414, 416, 418, 420, 423 a 428, 432, 433,
-435 y 436): declaran obligaciones sin cifra, describen trámites o dejan la
-medida a la autoridad. Los Arts. 437 y 438 remiten a un cuadro de valoración de
-la disminución de capacidad que Lexis no copia ("Para leer Cuadro, ver Registro
-Oficial Suplemento 167"): sin el cuadro no hay porcentaje que calcular (I-193).
+(410, 411, 412 salvo el numeral 5, 413, 416, 418, 420, 423, 424, 426 a 428,
+432 y 433): declaran obligaciones sin cifra, describen trámites o dejan la
+medida a la autoridad. Los Arts. 414, 425, 435 y 436 están en
+`ComisionesYPrevencion.lean`. Los Arts. 437 y 438, con el cuadro de valoración
+que Lexis no copia, están en `CuadroValorativo.lean` (I-193).
 
 Las lecturas que el texto no fija son I-193 a I-199 en
 `docs/interpretaciones.md`.

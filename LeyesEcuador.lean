@@ -31,6 +31,10 @@ import LeyesEcuador.Constitucion.Salud
 import LeyesEcuador.Constitucion.Cultura
 import LeyesEcuador.Constitucion.Reformas
 import LeyesEcuador.Constitucion.Escanos2025
+import LeyesEcuador.Constitucion.ApoyoFuerzasArmadas
+import LeyesEcuador.Constitucion.BienesComunes
+import LeyesEcuador.Constitucion.DerechosYAcciones
+import LeyesEcuador.Constitucion.SistemasPublicos
 import LeyesEcuador.Acuerdos.SalarioBasico
 import LeyesEcuador.CodigoTrabajo.Principios
 import LeyesEcuador.CodigoTrabajo.Contratos
@@ -84,6 +88,9 @@ import LeyesEcuador.CodigoTrabajo.ContratoColectivoVigencia
 import LeyesEcuador.CodigoTrabajo.TrabajoDelHogar
 import LeyesEcuador.CodigoTrabajo.TrabajoADomicilio
 import LeyesEcuador.CodigoTrabajo.Artesanos
+import LeyesEcuador.CodigoTrabajo.CuadroValorativo
+import LeyesEcuador.CodigoTrabajo.ComisionesYPrevencion
+import LeyesEcuador.CodigoTrabajo.AsociacionesYEmbargos
 import LeyesEcuador.LOGJCC.NormasComunes
 import LeyesEcuador.LOGJCC.MedidasCautelares
 import LeyesEcuador.LOGJCC.AccionProteccion
@@ -250,6 +257,10 @@ import LeyesEcuador.LeySeguridadSocial.LssMoraYCertificados
 import LeyesEcuador.LeySeguridadSocial.LssPrestacionesYTransicion
 import LeyesEcuador.CodigoDemocracia.CdJuntasYEscrutinio
 import LeyesEcuador.CodigoDemocracia.CdFinanciamientoYContencioso
+import LeyesEcuador.CodigoDemocracia.CdVotoYOrganos
+import LeyesEcuador.CodigoDemocracia.CdCampanaYCuentas
+import LeyesEcuador.CodigoDemocracia.CdJusticiaElectoral
+import LeyesEcuador.CodigoDemocracia.CdVidaInterna
 import LeyesEcuador.CodigoTributario.CTribReforma2026
 import LeyesEcuador.CodigoTributario.CTribRevisionYMultas
 import LeyesEcuador.CodigoTributario.CTribNotificacionYCorreccion
@@ -268,6 +279,12 @@ import LeyesEcuador.COOTAD.CootadReformaTerritorio
 import LeyesEcuador.COOTAD.CootadReformaAutoridades
 import LeyesEcuador.COOTAD.CootadReformaGestion
 import LeyesEcuador.COOTAD.CootadReformaPlazos
+import LeyesEcuador.COOTAD.CootadOrganizacion
+import LeyesEcuador.COOTAD.CootadSistemaCompetencias
+import LeyesEcuador.COOTAD.CootadIngresosPresupuesto
+import LeyesEcuador.COOTAD.CootadGestionYFunciones
+import LeyesEcuador.COOTAD.CootadPatrimonio
+import LeyesEcuador.COOTAD.CootadTributosReglas
 import LeyesEcuador.DefensaConsumidor.ConsumidorSanciones
 import LeyesEcuador.Discapacidades.LopdVehiculos
 import LeyesEcuador.Discapacidades.LopdSeguridadSocial

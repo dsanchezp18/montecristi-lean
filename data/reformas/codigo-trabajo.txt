@@ -1,0 +1,15 @@
+# Código del Trabajo: cuadro de disminución de capacidad del Art. 438
+# Lexis no copia el cuadro y remite al R.O.-S. 167, 16-XII-2005, pp. 48 a 54. No es una reforma:
+# este archivo agrega al artículo los fragmentos del cuadro que citan los módulos, para que se
+# puedan comprobar. Transcritos de la edición de Ediciones Legales de la ESPOL (R.O.-S. 167 en el
+# texto). Formato en scripts/articulos_citas.py (read_reforms). Fuente: docs/fuentes.md.
+
+== 438 | reforma | R.O.-S. 167, 16-XII-2005, pp. 48 a 54
+Si el miembro lesionado es el menos útil se reducirá la indemnización calculada conforme a esta
+tabla.
+En caso de prótesis, con mejoría funcional comprobada.
+En los músicos, mecanógrafos, linotipistas, la pérdida, anquilosis, pseudoartrosis, parálisis,
+retracciones cicatriciales y rigideces de los dedos medio, anular y meñique.
+Disminución permanente de la agudeza visual cuando ya no puede ser mejorada con anteojos.
+Se sumará el porcentaje de incapacidad que corresponde a cada ojo, considerando como si el otro
+tuviera visión igual a la unidad.

@@ -18,8 +18,8 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 12.647 citas: 511 de la Constitución, 835 del Código
-del Trabajo y 11.301 de las otras 34 leyes (el detalle por ley está en la
+El informe contiene 13.024 citas: 536 de la Constitución, 861 del Código
+del Trabajo y 11.627 de las otras 34 leyes (el detalle por ley está en la
 cobertura del README). Los controles de cobertura de las 36 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros
 120 caracteres normalizados de la cita actual. La integración continua
@@ -428,14 +428,14 @@ Hay cuatro, para revisar a mano (`data/fallas/codigo-trabajo.csv`):
 
 ## Cobertura de la Constitución
 
-`data/cobertura-constitucion.csv` clasifica los 444 artículos. Al cierre de la lectura completa: 140 formalizados, 200 sin regla y 104 pendientes (computables claros, por formalizar). Hoy: 270 formalizados, 174 sin regla y 0 pendientes. `scripts/cobertura_constitucion.py`
+`data/cobertura-constitucion.csv` clasifica los 444 artículos. Al cierre de la lectura completa: 140 formalizados, 200 sin regla y 104 pendientes (computables claros, por formalizar). Hoy: 286 formalizados, 158 sin regla y 0 pendientes. `scripts/cobertura_constitucion.py`
 cuenta el ledger y confirma que cada formalizado aparece en el texto que cita
 su módulo. Las citas de los módulos están en el texto vigente y ninguna
 queda fuera de su artículo.
 
-**Formalizados (270):** 5–8, 11, 18, 28, 35–38, 41–42, 46–47, 49, 51, 53–54, 57, 61–68, 76–77, 79–80, 84, 86–94, 99–101, 103–110, 112–115, 117–140, 142–154, 157, 159–162, 164–166, 168, 171–172, 174, 176, 179–190, 192–193, 195–196, 200, 202–203, 205–210, 212–213, 215–216, 218–226, 228–233, 235–238, 240, 243–247, 249, 251–258, 261–264, 266–267, 269, 271, 273–274, 279–280, 286–301, 303, 305, 307–309, 311–313, 315–316, 318, 322–323, 326–328, 330, 332, 339, 345, 348, 352–356, 362, 364–366, 369–374, 376, 378–379, 389–390, 396–398, 401–402, 405, 407–408, 411, 417–420, 422, 424–426, 428–429, 431–438, 440–442, 444.
+**Formalizados (286):** 1–2, 5–8, 11–12, 15, 18, 28, 35–38, 41–42, 46–47, 49–51, 53–54, 57, 61–68, 72–74, 76–77, 79–80, 84–94, 98–101, 103–110, 112–115, 117–140, 142–154, 157–162, 164–166, 168, 171–172, 174, 176, 179–190, 192–193, 195–196, 200, 202–203, 205–213, 215–216, 218–226, 228–233, 235–238, 240, 243–247, 249, 251–258, 261–264, 266–267, 269, 271, 273–274, 279–280, 286–301, 303, 305, 307–309, 311–313, 315–318, 322–323, 326–328, 330, 332, 339, 345, 348, 352–356, 360, 362, 364–366, 369–374, 376, 378–379, 384, 386, 389–390, 396–398, 401–402, 405, 407–408, 411, 417–420, 422, 424–426, 428–429, 431–438, 440–442, 444.
 
-**Sin regla (174):** principios, declaraciones de derechos sin condición
+**Sin regla (158):** principios, declaraciones de derechos sin condición
 computable, y los artículos que son solo organización o remisión a la ley.
 
 **Reclasificados de pendiente a sin regla (16):**
@@ -459,6 +459,9 @@ vigente. Estos quince fijan una prohibición, una responsabilidad o una proceden
 que se puede comprobar, el mismo criterio de los Arts. 51, 76 y 91. Los otros 174 enuncian
 principios, objetivos o deberes generales, o remiten a la ley. Las lecturas nuevas son I-260 a I-263,
 decididas el mismo día a pedido del titular, junto con I-422 a I-425 e I-735 a I-740.
+
+**Reclasificados de sin regla a formalizado (16), 29-XII-2026:** 1, 2, 12, 15, 50, 72, 73, 74, 85, 98, 158, 211, 317, 360, 384 y 386. Vienen de la
+rama de revisión del 22-XII-2026, que se fusionó ese día.
 
 **Interpretaciones abiertas nuevas:** I-25 a I-47, abiertas en ese
 momento y decididas después (`docs/interpretaciones.md`). Cubren los Arts. 122, 133, 222, 224, 145, 146,

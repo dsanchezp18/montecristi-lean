@@ -21,6 +21,13 @@ Ambiente.lean,200,constitucion-2008,25,sí,sí,1.0,405,405,sí,las personas natu
 Ambiente.lean,214,constitucion-2008,50,sí,sí,1.0,407,407,sí,se prohíbe la actividad extractiva de recursos no renovables en las áreas protegidas y en zonas declaradas como intangib
 Ambiente.lean,225,constitucion-2008,20,sí,no,1.0,407,407,sí,se prohíbe todo tipo de minería metálica en cualquiera de sus fases en áreas protegidas centros urbanos y zonas intangib
 Ambiente.lean,246,constitucion-2008,26,sí,sí,1.0,408,408,sí,el estado participará en los beneficios del aprovechamiento de estos recursos en un monto que no será inferior a los de
+ApoyoFuerzasArmadas.lean,36,constitucion-2008,24,sí,no,1.0,158,158,sí,se ceñirá a los delitos de narcotráfico lavado de activos tráfico de armas tráfico de personas terrorismo minería ilegal
+ApoyoFuerzasArmadas.lean,38,constitucion-2008,11,sí,no,1.0,158,158,sí,podrá brindarse cuando existe grave conmoción interna en el sistema penitenciario
+ApoyoFuerzasArmadas.lean,44,constitucion-2008,20,sí,no,1.0,158,158,sí,la protección interna y el mantenimiento del orden público son funciones privativas del estado y responsabilidad de la p
+ApoyoFuerzasArmadas.lean,63,constitucion-2008,8,sí,no,1.0,158,158,sí,previa solicitud del comandante general de la policía
+ApoyoFuerzasArmadas.lean,64,constitucion-2008,13,sí,no,1.0,158,158,sí,con base en el informe emitido suscribirá de forma inmediata el decreto ejecutivo
+ApoyoFuerzasArmadas.lean,78,constitucion-2008,30,sí,no,1.0,158,158,sí,un término máximo de ciento ochenta días con una renovación por el término máximo de treinta días en caso de que las cau
+ApoyoFuerzasArmadas.lean,105,constitucion-2008,23,sí,no,1.0,158,158,sí,dentro del plazo de veinticuatro horas siguientes a la suscripción del decreto ejecutivo notificará a la corte constituc
 Asamblea.lean,66,constitucion-2008,21,sí,sí,1.0,118,118,sí,la función legislativa se ejerce por la asamblea nacional que se integrará por asambleístas elegidos para un periodo de
 Asamblea.lean,73,constitucion-2008,6,sí,sí,1.0,118,118,sí,quince asambleístas elegidos en circunscripción nacional
 Asamblea.lean,79,constitucion-2008,31,sí,sí,1.0,118,118,sí,dos asambleístas elegidos por cada provincia y uno más por cada doscientos mil habitantes o fracción que supere los cien
@@ -55,6 +62,15 @@ AtencionPrioritaria.lean,69,constitucion-2008,13,sí,sí,1.0,47,37 47,sí,rebaja
 AtencionPrioritaria.lean,81,constitucion-2008,32,sí,sí,1.0,47,47,sí,las personas con discapacidad que no puedan ser atendidas por sus familiares durante el día o que no tengan donde residi
 AtencionPrioritaria.lean,95,constitucion-2008,9,sí,sí,1.0,47,47,sí,se garantizará su educación dentro de la educación regular
 AtencionPrioritaria.lean,107,constitucion-2008,16,sí,sí,1.0,330,330,sí,se prohíbe disminuir la remuneración del trabajador con discapacidad por cualquier circunstancia relativa a su condición
+BienesComunes.lean,31,constitucion-2008,8,sí,no,1.0,1 12 317,1,sí,pertenecen a su patrimonio inalienable irrenunciable e imprescriptible
+BienesComunes.lean,32,constitucion-2008,8,sí,no,1.0,1 12 317,317,sí,pertenecen al patrimonio inalienable e imprescriptible del estado
+BienesComunes.lean,33,constitucion-2008,17,sí,no,1.0,1 12 317,12,sí,el agua constituye patrimonio nacional estratégico de uso público inalienable imprescriptible inembargable y esencial pa
+BienesComunes.lean,54,constitucion-2008,8,sí,no,1.0,74 322 402,74,sí,los servicios ambientales no serán susceptibles de apropiación
+BienesComunes.lean,72,constitucion-2008,27,sí,no,1.0,15,15,sí,se prohíbe el desarrollo producción tenencia comercialización importación transporte almacenamiento y uso de armas quími
+BienesComunes.lean,75,constitucion-2008,31,sí,no,1.0,15,15,sí,organismos genéticamente modificados perjudiciales para la salud humana o que atenten contra la soberanía alimentaria o
+BienesComunes.lean,92,constitucion-2008,20,sí,no,1.0,73,73,sí,que puedan conducir a la extinción de especies la destrucción de ecosistemas o la alteración permanente de los ciclos na
+BienesComunes.lean,99,constitucion-2008,21,sí,no,1.0,73,73,sí,se prohíbe la introducción de organismos y material orgánico e inorgánico que puedan alterar de manera definitiva el pat
+BienesComunes.lean,114,constitucion-2008,31,sí,no,1.0,72,72,sí,esta restauración será independiente de la obligación que tienen el estado y las personas naturales o jurídicas de indem
 Competencias.lean,24,constitucion-2008,8,sí,sí,1.0,261,261,sí,la defensa nacional protección interna y orden público
 Competencias.lean,35,constitucion-2008,8,sí,sí,1.0,261,261,sí,políticas económica tributaria aduanera arancelaria fiscal y monetaria
 Competencias.lean,41,constitucion-2008,10,sí,sí,1.0,262 263 264 267,262 263 264 267,sí,gestionar la cooperación internacional para el cumplimiento de sus competencias
@@ -87,6 +103,14 @@ DerechosPoliticos.lean,78,constitucion-2008,12,sí,sí,1.0,63,63,sí,siempre que
 DerechosPoliticos.lean,88,constitucion-2008,36,sí,sí,1.0,64,64,sí,por las razones siguientes 1 interdicción judicial mientras ésta subsista salvo en caso de insolvencia o quiebra que no
 DerechosPoliticos.lean,120,constitucion-2008,13,sí,sí,1.0,61 63 119 142,61,sí,las personas extranjeras gozarán de estos derechos en lo que les sea aplicable
 DerechosPoliticos.lean,155,constitucion-2008,14,sí,sí,1.0,65,65,sí,en las candidaturas a las elecciones pluripersonales se respetará su participación alternada y secuencial
+DerechosYAcciones.lean,27,constitucion-2008,21,sí,no,1.0,2,2,sí,el castellano es el idioma oficial del ecuador el castellano el kichwa y el shuar son idiomas oficiales de relación inte
+DerechosYAcciones.lean,33,constitucion-2008,25,sí,no,1.0,2,2,sí,los demás idiomas ancestrales son de uso oficial para los pueblos indígenas en las zonas donde habitan y en los términos
+DerechosYAcciones.lean,55,constitucion-2008,27,sí,no,1.0,50,50,sí,el estado garantizará a toda persona que sufra de enfermedades catastróficas o de alta complejidad el derecho a la atenc
+DerechosYAcciones.lean,76,constitucion-2008,24,sí,no,1.0,85,85,sí,vulneren o amenacen con vulnerar derechos constitucionales la política o prestación deberá reformularse o se adoptarán m
+DerechosYAcciones.lean,90,constitucion-2008,33,sí,no,1.0,87,87,sí,se podrán ordenar medidas cautelares conjunta o independientemente de las acciones constitucionales de protección de der
+DerechosYAcciones.lean,100,constitucion-2008,25,sí,no,1.0,98,98,sí,frente a acciones u omisiones del poder público o de las personas naturales o jurídicas no estatales que vulneren o pued
+DerechosYAcciones.lean,106,constitucion-2008,25,sí,no,1.0,99,99,sí,se ejercerá en forma individual o en representación de la colectividad cuando se produzca la violación de un derecho o l
+DerechosYAcciones.lean,108,constitucion-2008,11,sí,no,1.0,99,99,sí,impedirá las demás acciones garantizadas en la constitución y la ley
 Educacion.lean,22,constitucion-2008,10,sí,sí,1.0,356,356,sí,la educación superior pública será gratuita hasta el tercer nivel
 Educacion.lean,42,constitucion-2008,12,sí,sí,1.0,28,28,sí,la obligatoriedad en el nivel inicial básico y bachillerato o su equivalente
 Educacion.lean,48,constitucion-2008,21,sí,sí,1.0,28,28,sí,la educación pública será universal y laica en todos sus niveles y gratuita hasta el tercer nivel de educación superior
@@ -469,6 +493,10 @@ ServicioPublico.lean,166,constitucion-2008,35,sí,sí,1.0,54,54,sí,serán respo
 ServicioPublico.lean,191,constitucion-2008,30,sí,sí,1.0,225 229,229,sí,serán servidoras o servidores públicos todas las personas que en cualquier forma o a cualquier título trabajen presten s
 ServicioPublico.lean,203,constitucion-2008,13,sí,sí,1.0,229 326,229,sí,las obreras y obreros del sector público estarán sujetos al código de trabajo
 ServicioPublico.lean,206,constitucion-2008,34,sí,sí,1.0,229 326,326,sí,en las entidades de derecho privado en las que haya participación mayoritaria de recursos públicos quienes cumplan activ
+SistemasPublicos.lean,22,constitucion-2008,30,sí,no,1.0,211,211,sí,la utilización de los recursos estatales y la consecución de los objetivos de las instituciones del estado y de las pers
+SistemasPublicos.lean,46,constitucion-2008,21,sí,no,1.0,360,360,sí,estará conformada por el conjunto articulado de establecimientos estatales de la seguridad social y con otros proveedore
+SistemasPublicos.lean,59,constitucion-2008,26,sí,no,1.0,384,384,sí,por las instituciones y actores de carácter público las políticas y la normativa y los actores privados ciudadanos y com
+SistemasPublicos.lean,69,constitucion-2008,16,sí,no,1.0,386,386,sí,en tanto realizan actividades de investigación desarrollo tecnológico innovación y aquellas ligadas a los saberes ancest
 Territorio.lean,15,constitucion-2008,14,sí,sí,1.0,243,243,sí,dos o más regiones provincias cantones o parroquias contiguas podrán agruparse y formar mancomunidades
 Territorio.lean,22,constitucion-2008,41,sí,sí,1.0,244,244,sí,dos o más provincias con continuidad territorial superficie regional mayor a veinte mil kilómetros cuadrados y un número
 Territorio.lean,40,constitucion-2008,6,sí,sí,1.0,251,251,sí,por un período de cuatro años
@@ -505,6 +533,8 @@ Trabajo.lean,96,constitucion-2008,16,sí,sí,1.0,328,328,sí,en las empresas en 
 Trabajo.lean,105,constitucion-2008,25,sí,sí,1.0,332,332,sí,se prohíbe el despido de la mujer trabajadora asociado a su condición de gestación y maternidad así como la discriminaci
 Trabajo.lean,124,constitucion-2008,12,sí,sí,1.0,327,327,sí,la relación laboral entre personas trabajadoras y empleadoras será bilateral y directa
 Trabajo.lean,125,constitucion-2008,41,sí,sí,1.0,327,327,sí,se prohíbe toda forma de precarización como la intermediación laboral y la tercerización en las actividades propias y ha
+ReformaEjemplo.lean,29,constitucion-2008,7,sí,sí,1.0,326,326,sí,los derechos laborales son irrenunciables e intangibles
+Remuneraciones.lean,85,constitucion-2008,16,sí,sí,1.0,328,328,sí,en las empresas en las cuales el estado tenga participación mayoritaria no habrá pago de utilidades
 Aprendices.lean,28,codigo-trabajo,11,sí,,1.0,157 168,157,sí,por tiempo determinado el que no podrá exceder de un año
 Aprendices.lean,30,codigo-trabajo,31,sí,,1.0,157 168,157,sí,el contrato de aprendizaje de los adolescentes no durará más de dos años en el caso del trabajo artesanal y seis meses e
 Aprendices.lean,34,codigo-trabajo,25,sí,,1.0,157 168,168,sí,tendrán una duración máxima de dos años en caso de trabajo artesanal y de seis meses en el trabajo industrial u otro tip
@@ -564,6 +594,14 @@ ArtesanosYEmpleadosPrivados.lean,176,codigo-trabajo,27,sí,,1.0,310,310,sí,esto
 ArtesanosYEmpleadosPrivados.lean,178,codigo-trabajo,13,sí,,1.0,310,310,sí,cuando el empleado revele secretos o haga divulgaciones que ocasionen perjuicios al empleador
 ArtesanosYEmpleadosPrivados.lean,180,codigo-trabajo,14,sí,,1.0,310,310,sí,cuando el empleado haya inducido al empleador a celebrar el contrato mediante certificados falsos
 ArtesanosYEmpleadosPrivados.lean,199,codigo-trabajo,20,sí,,1.0,315,315,sí,las obligaciones laborales de éstas se regularán a prorrata del valor de las comisiones pagadas por cada una de ellas
+AsociacionesYEmbargos.lean,22,codigo-trabajo,42,sí,sí,1.0,442,442,sí,ha realizado actos jurídicos antes de su inscripción en el registro y luego de la remisión de los documentos de que trat
+AsociacionesYEmbargos.lean,42,codigo-trabajo,33,sí,sí,1.0,445,445,sí,si los estatutos contuvieren disposiciones contrarias a la constitución política de la república o a las leyes el minist
+AsociacionesYEmbargos.lean,54,codigo-trabajo,38,sí,sí,1.0,446,446,sí,toda modificación de los estatutos será aprobada por la asamblea general de la asociación profesional o sindicato el mis
+AsociacionesYEmbargos.lean,66,codigo-trabajo,9,sí,sí,1.0,462,462,sí,deberán ser aprobados por el comité en asamblea general
+AsociacionesYEmbargos.lean,70,codigo-trabajo,23,sí,no,1.0,462,462,sí,responder y rendir cuentas ante la asamblea general de trabajadores de manera anual por el uso y administración de los f
+AsociacionesYEmbargos.lean,86,codigo-trabajo,36,sí,sí,1.0,493,493,sí,el embargo de bienes que ya estuviesen embargados por providencia dictada en un juicio no laboral exceptuado el de alime
+AsociacionesYEmbargos.lean,97,codigo-trabajo,13,sí,sí,1.0,493,493,sí,el acreedor cuyo embargo se canceló conservará el derecho de presentarse como tercerista
+AsociacionesYEmbargos.lean,101,codigo-trabajo,26,sí,sí,1.0,494,494,sí,que no cancelare la inscripción del embargo anterior cuando se trate de inmuebles y no inscribiere el embargo ordenado p
 AutoridadesTrabajo.lean,21,codigo-trabajo,34,sí,,1.0,518,518,sí,para desempeñar el cargo de director regional del trabajo se requiere estar en ejercicio de los derechos políticos ser a
 AutoridadesTrabajo.lean,32,codigo-trabajo,40,sí,,1.0,518,518,sí,para desempeñar la función de secretario de la dirección regional del trabajo o de los tribunales superiores de concilia
 AutoridadesTrabajo.lean,37,codigo-trabajo,31,sí,,1.0,522,522,sí,de estas resoluciones se podrá apelar dentro de dos días ante el subsecretario de trabajo de la respectiva jurisdicción
@@ -669,6 +707,19 @@ ClasesContrato.lean,354,codigo-trabajo,9,sí,,1.0,innumerado-tras-16-1,innumerad
 ClasesContrato.lean,363,codigo-trabajo,29,sí,,1.0,innumerado-tras-16-1,innumerado-tras-16-1,sí,no se considerará teletrabajo si el trabajador presta servicios en lugares designados y habilitados por el empleador aun
 ClasesContrato.lean,376,codigo-trabajo,18,sí,,1.0,innumerado-tras-16-1,innumerado-tras-16-1,sí,el tiempo de desconexión deberá ser de al menos doce horas continuas en un periodo de veinticuatro horas
 ClasesContrato.lean,382,codigo-trabajo,25,sí,,1.0,innumerado-tras-16-1,innumerado-tras-16-1,sí,en ningún caso el empleador podrá establecer comunicaciones ni formular órdenes u otros requerimientos en días de descan
+ComisionesYPrevencion.lean,20,codigo-trabajo,30,sí,sí,1.0,3,3,sí,ninguna persona podrá ser obligada a realizar trabajos gratuitos ni remunerados que no sean impuestos por la ley salvo l
+ComisionesYPrevencion.lean,44,codigo-trabajo,11,sí,sí,1.0,404 406 408,408,sí,en quito guayaquil cuenca y ambato funcionarán comisiones centrales de calificación
+ComisionesYPrevencion.lean,45,codigo-trabajo,13,sí,sí,1.0,404 406 408,404,sí,en los lugares en que el ministerio de trabajo y empleo creyere conveniente
+ComisionesYPrevencion.lean,46,codigo-trabajo,14,sí,sí,1.0,404 406 408,406,sí,en los lugares en que no hubiere comisión calificadora se constituirá una comisión especial
+ComisionesYPrevencion.lean,53,codigo-trabajo,14,sí,sí,1.0,404 406 408,404,sí,de un médico del instituto ecuatoriano de seguridad social y de un médico municipal
+ComisionesYPrevencion.lean,55,codigo-trabajo,13,sí,sí,1.0,404 406 408,408,sí,y por un profesional médico del departamento de seguridad e higiene del trabajo
+ComisionesYPrevencion.lean,56,codigo-trabajo,14,sí,sí,1.0,404 406 408,406,sí,por uno o más facultativos o personas entendidas en la materia de la reclamación
+ComisionesYPrevencion.lean,74,codigo-trabajo,25,sí,sí,1.0,414,414,sí,si lo hicieren independientemente deberán usar por su cuenta medios preventivos adecuados si trabajaren por cuenta de un
+ComisionesYPrevencion.lean,85,codigo-trabajo,6,sí,sí,1.0,425,425,sí,ordenará la paralización de dicha máquina
+ComisionesYPrevencion.lean,86,codigo-trabajo,17,sí,sí,1.0,425,425,sí,después de cerciorarse de que el funcionamiento no ofrece peligro permitirá que la máquina continúe su trabajo
+ComisionesYPrevencion.lean,97,codigo-trabajo,25,sí,,1.0,435,435,sí,prevendrá a los remisos y en caso de reincidencia o negligencia impondrá multas de conformidad con lo previsto en el art
+ComisionesYPrevencion.lean,111,codigo-trabajo,28,sí,sí,1.0,436,436,sí,en los que se atentare o afectare a la salud y seguridad e higiene de los trabajadores o se contraviniere a las medidas
+ComisionesYPrevencion.lean,113,codigo-trabajo,15,sí,sí,1.0,436,436,sí,tal decisión requerirá dictamen previo del jefe del departamento de seguridad e higiene del trabajo
 ConflictoColectivo.lean,33,codigo-trabajo,5,sí,,1.0,468,227 468,sí,concediéndole tres días para contestar
 ConflictoColectivo.lean,48,codigo-trabajo,6,sí,,1.0,497,497,sí,no contestare en el término legal
 ConflictoColectivo.lean,52,codigo-trabajo,27,sí,,1.0,469,469,sí,si la contestación fuere favorable a las peticiones de los trabajadores se extenderá un acta firmada por las partes ante
@@ -781,6 +832,13 @@ Contratos.lean,11,codigo-trabajo,70,sí,,1.0,3 15,15,sí,en todo contrato de pla
 Contratos.lean,11,codigo-trabajo,62,sí,,1.0,3 15,15,sí,el empleador no podrá mantener simultáneamente trabajadores con período a prueba por un número que exceda al quince por
 Contratos.lean,11,codigo-trabajo,40,sí,,1.0,3 15,15,sí,para el caso de ampliación o diversificación la exoneración del porcentaje no se aplicará con respecto a todos los traba
 Contratos.lean,77,codigo-trabajo,22,sí,,1.0,15,15,sí,el excedente de trabajadores del porcentaje antes indicado pasen a ser trabajadores permanentes en orden de antigüedad e
+CuadroValorativo.lean,21,codigo-trabajo,13,sí,sí,1.0,438,438,sí,la disminución de capacidad para el trabajo se valorará según el cuadro siguiente
+CuadroValorativo.lean,149,codigo-trabajo,13,sí,sí,1.0,438,438,sí,si el miembro lesionado es el menos útil se reducirá la indemnización calculada
+CuadroValorativo.lean,150,codigo-trabajo,8,sí,sí,1.0,438,438,sí,en caso de prótesis con mejoría funcional comprobada
+CuadroValorativo.lean,151,codigo-trabajo,18,sí,sí,1.0,438,438,sí,en los músicos mecanógrafos linotipistas la pérdida anquilosis pseudoartrosis parálisis retracciones cicatriciales y rig
+CuadroValorativo.lean,177,codigo-trabajo,14,sí,sí,1.0,438,438,sí,disminución permanente de la agudeza visual cuando ya no puede ser mejorada con anteojos
+CuadroValorativo.lean,209,codigo-trabajo,22,sí,sí,1.0,438,438,sí,se sumará el porcentaje de incapacidad que corresponde a cada ojo considerando como si el otro tuviera visión igual a la
+CuadroValorativo.lean,232,codigo-trabajo,20,sí,sí,1.0,437,437,sí,podrán modificarse favorablemente al trabajador en la misma proporción en que lo fueren por el instituto ecuatoriano de
 Decimos.lean,31,codigo-trabajo,26,sí,,1.0,111,111,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el veinte y cuatr
 Decimos.lean,37,codigo-trabajo,23,sí,,1.0,95 111,111,sí,la remuneración a que se refiere el inciso anterior se calculará de acuerdo a lo dispuesto en el artículo 95 de este cód
 Decimos.lean,59,codigo-trabajo,62,sí,,1.0,112,112,sí,el goce de la decimotercera remuneración no se considerará como parte de la remuneración anual para el efecto del pago d
@@ -1077,7 +1135,6 @@ Prescripcion.lean,95,codigo-trabajo,6,sí,,1.0,636,636,sí,prescriben en un mes 
 Prescripcion.lean,97,codigo-trabajo,17,sí,,1.0,636,636,sí,la de los trabajadores para volver a ocupar el puesto que hayan dejado provisionalmente por causas legales
 Prescripcion.lean,99,codigo-trabajo,16,sí,,1.0,636,636,sí,la de los empleadores para despedir o dar por terminado el contrato con el trabajador y
 Prescripcion.lean,101,codigo-trabajo,20,sí,,1.0,636,636,sí,la de los empleadores para exigir del trabajador indemnización por imperfecta o defectuosa ejecución del trabajo ya conc
-PrevencionRiesgos.lean,21,codigo-trabajo,8,sí,,1.0,412 415 417 419 421 429 430 431 434 437 438 439,438,sí,para leer cuadro ver registro oficial suplemento 167
 PrevencionRiesgos.lean,33,codigo-trabajo,39,sí,,1.0,412,412,sí,constituye justa causa para la terminación del contrato de trabajo siempre que hubieren decurrido treinta días desde la
 PrevencionRiesgos.lean,50,codigo-trabajo,8,sí,,1.0,415,415,sí,los andamios de altura superior a tres metros
 PrevencionRiesgos.lean,51,codigo-trabajo,15,sí,,1.0,415,415,sí,a cada lado de un pasamano de defensa de noventa centímetros o más de altura
@@ -1125,7 +1182,6 @@ ProteccionMenores.lean,375,codigo-trabajo,17,sí,,1.0,136 150,150,sí,prohíbese
 ProteccionMenores.lean,411,codigo-trabajo,8,sí,,1.0,156,156,sí,pena que se doblará en caso de reincidencia
 ProteccionMenores.lean,423,codigo-trabajo,34,sí,,1.0,innumerado-tras-156-2,innumerado-tras-156-2,sí,tales exámenes médicos se practicarán al menos una vez al año o cuando el menor o sus padres lo solicitaren serán gratui
 ProteccionMenores.lean,437,codigo-trabajo,28,sí,,1.0,innumerado-tras-156-3,innumerado-tras-156-3,sí,previo a la incorporación de adolescentes mayores de quince años a las actividades permitidas por la legislación ecuator
-ReformaEjemplo.lean,29,constitucion-2008,7,sí,sí,1.0,326,326,sí,los derechos laborales son irrenunciables e intangibles
 ReglasIndemnizacion.lean,18,codigo-trabajo,5,sí,,1.0,389 390 391 392 393 394 395 396 397 398 399 400,393,sí,por acuerdo de los interesados
 ReglasIndemnizacion.lean,24,codigo-trabajo,6,sí,,1.0,389 390 391 392 393 394 395 396 397 398 399 400,389,sí,cuadros estadísticos de accidentes de trabajo
 ReglasIndemnizacion.lean,46,codigo-trabajo,30,sí,,1.0,389,389,sí,el inspector del trabajo impondrá una multa de conformidad con lo previsto en este código al empleador que no hubiere de
@@ -1146,7 +1202,6 @@ Remuneraciones.lean,24,codigo-trabajo,19,sí,,1.0,97 97.1 111 113,97,sí,se divi
 Remuneraciones.lean,29,codigo-trabajo,6,sí,,1.0,97 97.1 111 113,97,sí,en proporción a sus cargas familiares
 Remuneraciones.lean,44,codigo-trabajo,19,sí,,1.0,97 97.1 111 113,97,sí,quienes no hubieren trabajado durante el año completo recibirán por tales participaciones la parte proporcional al tiemp
 Remuneraciones.lean,48,codigo-trabajo,20,sí,,1.0,97 97.1 111 113,97,sí,cónyuge o conviviente en unión de hecho los hijos menores de dieciocho años y los hijos minusválidos de cualquier edad
-Remuneraciones.lean,85,constitucion-2008,16,sí,sí,1.0,328,328,sí,en las empresas en las cuales el estado tenga participación mayoritaria no habrá pago de utilidades
 Remuneraciones.lean,93,codigo-trabajo,27,sí,,1.0,111,111,sí,los trabajadores tienen derecho a que sus empleadores les paguen mensualmente la parte proporcional a la doceava parte d
 Remuneraciones.lean,99,codigo-trabajo,26,sí,,1.0,111,111,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el veinte y cuatr
 Remuneraciones.lean,114,codigo-trabajo,19,sí,,1.0,113,113,sí,una bonificación mensual equivalente a la doceava parte de la remuneración básica mínima unificada para los trabajadores
@@ -3427,6 +3482,122 @@ CootadGestionTesoreria.lean,104,cootad,12,sí,,1.0,347,347,sí,serán sancionado
 CootadGestionTesoreria.lean,112,cootad,14,sí,,1.0,348 349,348,sí,los fondos de los gobiernos autónomos descentralizados serán depositados diariamente en la subcuenta propia
 CootadGestionTesoreria.lean,113,cootad,9,sí,,1.0,348 349,349,sí,el tesorero depositará diariamente los fondos correspondientes a terceros
 CootadGestionTesoreria.lean,114,cootad,22,sí,,1.0,348 349,349,sí,en los lugares en que no existieren sucursales o agencias de los prenombrados bancos se transferirán vía electrónica los
+CootadGestionYFunciones.lean,28,cootad,24,sí,no,1.0,275,275,sí,en forma directa por contrato gestión compartida por delegación a otro nivel de gobierno o cogestión con la comunidad y
+CootadGestionYFunciones.lean,31,cootad,24,sí,no,1.0,275,275,sí,en forma directa por contrato o gestión compartida mediante la suscripción de convenios con los gobiernos provinciales m
+CootadGestionYFunciones.lean,39,cootad,11,sí,no,1.0,277,277,sí,los gobiernos regional provincial metropolitano o municipal podrán crear empresas públicas
+CootadGestionYFunciones.lean,40,cootad,14,sí,no,1.0,277,277,sí,la creación de estas empresas se realizará por acto normativo del órgano de legislación
+CootadGestionYFunciones.lean,50,cootad,9,sí,no,1.0,279,279,sí,esta delegación requerirá acto normativo del órgano legislativo correspondiente
+CootadGestionYFunciones.lean,51,cootad,5,sí,no,1.0,279,279,sí,las partes suscribirán un convenio
+CootadGestionYFunciones.lean,51,cootad,19,sí,no,1.0,279,279,sí,ningún nivel de gobierno podrá delegar la prestación de servicios públicos que le hubiere delegado otro nivel de gobiern
+CootadGestionYFunciones.lean,65,cootad,29,sí,no,1.0,283,283,sí,cuando el gobierno autónomo descentralizado respectivo no se encuentre en capacidad técnica y económica de gestionar dir
+CootadGestionYFunciones.lean,68,cootad,7,sí,no,1.0,283,283,sí,será debidamente justificada por la autoridad ejecutiva
+CootadGestionYFunciones.lean,78,cootad,25,sí,no,1.0,283,283,sí,la selección correspondiente deberá realizarse mediante concurso público con excepción de la delegación de las competenc
+CootadGestionYFunciones.lean,95,cootad,15,sí,no,1.0,285 290,290,sí,los gobiernos autónomos descentralizados de distintos niveles o que no fueren contiguos podrán formar consorcios
+CootadGestionYFunciones.lean,96,cootad,5,sí,no,1.0,285 290,285,sí,podrán formar mancomunidades entre sí
+CootadGestionYFunciones.lean,97,cootad,20,sí,no,1.0,285 290,285,sí,del mismo nivel de gobierno que no fueran contiguos o entre gobiernos autónomos descentralizados de distintos niveles se
+CootadGestionYFunciones.lean,106,cootad,23,sí,no,1.0,287 291,291,sí,las normas para la conformación y el funcionamiento de los consorcios serán similares a las establecidas en el presente
+CootadGestionYFunciones.lean,114,cootad,21,sí,no,1.0,292,292,sí,deberá previamente asumir los compromisos económicos que le correspondan derivados de la gestión compartida y en ningún
+CootadGestionYFunciones.lean,125,cootad,20,sí,no,1.0,300,300,sí,emitirán resolución favorable sobre las prioridades estratégicas de desarrollo como requisito indispensable para su apro
+CootadGestionYFunciones.lean,134,cootad,25,sí,no,1.0,302,302,sí,no se podrá cobrar valor alguno por peticiones o reuniones ni por ejercer ningún derecho de participación ciudadana salv
+CootadGestionYFunciones.lean,156,cootad,14,sí,no,1.0,51 329 331 356,329,sí,desempeñar cualquier otro cargo público aún cuando no fuere remunerado excepto la cátedra universitaria
+CootadGestionYFunciones.lean,158,cootad,12,sí,no,1.0,51 329 331 356,329,sí,podrán ejercer cualquier otra función como servidor o servidora pública o docente
+CootadGestionYFunciones.lean,160,cootad,27,sí,no,1.0,51 329 331 356,331,sí,ejercer su profesión o desempeñar otro cargo público aún cuando no fuere remunerado excepto la cátedra universitaria con
+CootadGestionYFunciones.lean,162,cootad,13,sí,no,1.0,51 329 331 356,356,sí,no podrán desempeñar otros cargos ni ejercer la profesión excepto la cátedra universitaria
+CootadGestionYFunciones.lean,164,cootad,11,sí,no,1.0,51 329 331 356,51,sí,no podrá desempeñar otra función con excepción de la cátedra universitaria
+CootadGestionYFunciones.lean,190,cootad,21,sí,no,1.0,329 331,329,sí,gestionar en su propio interés de terceros o de personas incluidas hasta el cuarto grado de consanguinidad y segundo de
+CootadGestionYFunciones.lean,193,cootad,25,sí,no,1.0,329 331,331,sí,asignar cargos y contratos a parientes que se encuentren dentro del cuarto grado de consanguinidad y segundo de afinidad
+CootadGestionYFunciones.lean,206,cootad,44,sí,no,1.0,330,330,sí,dentro del cuarto grado de consanguinidad o segundo de afinidad cuyos bienes fueren expropiados por el respectivo gobier
+CootadGestionYFunciones.lean,231,cootad,7,sí,no,1.0,335,335,sí,ésta se la presentará ante su subrogante
+CootadGestionYFunciones.lean,232,cootad,18,sí,no,1.0,335,335,sí,si la denuncia es en contra del viceprefecto o viceprefecta ésta será sustanciada por el prefecto o prefecta
+CootadGestionYFunciones.lean,238,cootad,19,sí,no,1.0,335,335,sí,será designado por el consejo de fuera de su seno de una terna presentada por el prefecto o prefecta
+CootadGestionYFunciones.lean,245,cootad,29,sí,no,1.0,336 337,337,sí,dentro del término previsto solicita la consulta sobre el cumplimiento de formalidades y procedimiento seguirá en el eje
+CootadGestionYFunciones.lean,261,cootad,27,sí,no,1.0,357,357,sí,designarán de fuera de su seno de una terna presentada por el respectivo ejecutivo a la secretaria o el secretario que s
+CootadGestionYFunciones.lean,264,cootad,11,sí,no,1.0,357,357,sí,un profesional en el área relacionada con el cargo a desempeñar
+CootadGestionYFunciones.lean,283,cootad,25,sí,no,1.0,359,359,sí,el procurador síndico el tesorero los asesores y los directores de los gobiernos regional provincial metropolitano y mun
+CootadGestionYFunciones.lean,289,cootad,28,sí,no,1.0,359,359,sí,volverá a ocupar el puesto o cargo que estuvo ocupando con anterioridad a la designación del cargo de libre remoción ind
+CootadIngresosPresupuesto.lean,20,cootad,12,sí,no,1.0,172,172,sí,sólo los gobiernos autónomos regionales podrán organizar loterías para generarse ingresos propios
+CootadIngresosPresupuesto.lean,24,cootad,24,sí,no,1.0,172,172,sí,las tasas que por un concepto determinado creen los gobiernos autónomos descentralizados en ejercicio de sus competencia
+CootadIngresosPresupuesto.lean,44,cootad,34,sí,no,1.0,177,177 178,sí,el impuesto a los consumos especiales sobre vehículos motorizados y aviones avionetas y helicópteros excepto aquellas de
+CootadIngresosPresupuesto.lean,57,cootad,14,sí,no,1.0,178,178,sí,será distribuida entre los gobiernos regionales en razón del domicilio de los sujetos incididos
+CootadIngresosPresupuesto.lean,76,cootad,14,sí,no,1.0,177,177,sí,previa resolución del servicio de rentas internas o sentencia judicial que así lo determine
+CootadIngresosPresupuesto.lean,83,cootad,22,sí,no,1.0,183 570,183,sí,con la participación pecuniaria o aportación de trabajo de las comunidades organizadas en cuyo caso éstas no pagarán con
+CootadIngresosPresupuesto.lean,86,cootad,6,sí,no,1.0,183 570,570,sí,éstas no pagarán contribución de mejoras
+CootadIngresosPresupuesto.lean,91,cootad,23,sí,no,1.0,281,281,sí,estará exenta del pago de la contribución especial por mejoras y del incremento del impuesto predial por un tiempo acord
+CootadIngresosPresupuesto.lean,104,cootad,26,sí,no,1.0,189,189,sí,los ingresos de capital que administra el tesoro nacional exceptuando los de financiamiento entre los cuales consta la c
+CootadIngresosPresupuesto.lean,122,cootad,32,sí,no,1.0,211,211,sí,únicamente financiarán egresos no permanentes es decir programas y proyectos de mediano y largo plazo debidamente priori
+CootadIngresosPresupuesto.lean,136,cootad,21,sí,no,1.0,214,214,sí,únicamente en situaciones excepcionales calificadas por el presidente de la república y previo dictamen favorable del co
+CootadIngresosPresupuesto.lean,139,cootad,22,sí,no,1.0,214,214,sí,para la restitución de los valores al gobierno central y de contra garantías necesarias así como un plan de reducción de
+CootadIngresosPresupuesto.lean,176,cootad,13,sí,no,1.0,223 225 226 227,223,sí,título i ingresos tributarios título ii ingresos no tributarios y título iii empréstitos
+CootadIngresosPresupuesto.lean,178,cootad,6,sí,no,1.0,223 225 226 227,225,sí,únicamente las que recaude la tesorería
+CootadIngresosPresupuesto.lean,179,cootad,15,sí,no,1.0,223 225 226 227,225,sí,no incluyéndose por consiguiente las tasas que recauden las empresas de los gobiernos autónomos descentralizados
+CootadIngresosPresupuesto.lean,181,cootad,5,sí,no,1.0,223 225 226 227,226,sí,capítulo ii transferencias y aportes
+CootadIngresosPresupuesto.lean,181,cootad,5,sí,no,1.0,223 225 226 227,226,sí,capítulo iii venta de activos
+CootadIngresosPresupuesto.lean,182,cootad,6,sí,no,1.0,223 225 226 227,227,sí,capítulo i internos capítulo ii externos
+CootadIngresosPresupuesto.lean,211,cootad,21,sí,no,1.0,237 238,238,sí,el cálculo definitivo de ingresos será presentado en el mismo plazo del artículo anterior por el ejecutivo en la asamble
+CootadIngresosPresupuesto.lean,220,cootad,19,sí,no,1.0,241 242,241,sí,antes de su presentación al órgano legislativo correspondiente y emitirá mediante resolución su conformidad con las prio
+CootadIngresosPresupuesto.lean,222,cootad,10,sí,no,1.0,241 242,241,sí,la resolución de dicho organismo se adjuntará a la documentación
+CootadIngresosPresupuesto.lean,233,cootad,26,sí,no,1.0,253,253,sí,los fondos de terceros no podrán servir para cubrir egresos que no sean los que correspondan a las entregas que deben ha
+CootadIngresosPresupuesto.lean,242,cootad,10,sí,no,1.0,253,253,sí,y el tesorero que lo hiciere con o sin orden
+CootadIngresosPresupuesto.lean,254,cootad,30,sí,no,1.0,264,264,sí,legalmente recibidos antes del cierre del ejercicio financiero conservarán su validez en el próximo año presupuestario d
+CootadIngresosPresupuesto.lean,261,cootad,14,sí,no,1.0,254,254,sí,no se podrá efectuar ningún egreso sino con cargo al presupuesto del ejercicio vigente
+CootadIngresosPresupuesto.lean,284,cootad,16,sí,no,1.0,255,255,sí,sólo podrá ser reformado por alguno de los siguientes medios traspasos suplementos y reducciones de créditos
+CootadIngresosPresupuesto.lean,288,cootad,17,sí,no,1.0,258,258,sí,deberá informar al legislativo correspondiente en la sesión más próxima acerca de los traspasos que hubiere autorizado
+CootadIngresosPresupuesto.lean,293,cootad,14,sí,no,1.0,261,261,sí,los ingresos efectivos tienden a ser inferiores a las cantidades asignadas en el presupuesto
+CootadIngresosPresupuesto.lean,294,cootad,23,sí,no,1.0,261,261,sí,a petición del ejecutivo y previo informe de la persona responsable de la unidad financiera resolverá la reducción de la
+CootadIngresosPresupuesto.lean,315,cootad,21,sí,no,1.0,271,271,sí,facultad del gerente de la empresa autorizar los traspasos suplementos y reducciones de créditos de las partidas de un m
+CootadIngresosPresupuesto.lean,317,cootad,10,sí,no,1.0,271,271,sí,requerirán además del informe favorable del directorio de la empresa
+CootadIngresosPresupuesto.lean,326,cootad,29,sí,no,1.0,272,272,sí,los excedentes correspondientes a los gobiernos autónomos descentralizados que no fueren invertidos ni reinvertidos se c
+CootadOrganizacion.lean,42,cootad,15,sí,no,1.0,7 8,7,sí,la capacidad para dictar normas de carácter general a través de ordenanzas acuerdos y resoluciones
+CootadOrganizacion.lean,44,cootad,7,sí,no,1.0,7 8,8,sí,tienen capacidad para dictar acuerdos y resoluciones
+CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,18,sí,la creación de provincias se realizará mediante ley
+CootadOrganizacion.lean,70,cootad,8,sí,no,1.0,18 21 25,21,sí,la creación de cantones se realizará mediante ley
+CootadOrganizacion.lean,72,cootad,9,sí,no,1.0,18 21 25,25,sí,la creación o modificación de parroquias rurales mediante ordenanza
+CootadOrganizacion.lean,78,cootad,28,sí,no,1.0,18 21 25,18,sí,contendrá la descripción del territorio que comprende la provincia sus límites la designación de la capital provincial y
+CootadOrganizacion.lean,91,cootad,14,sí,no,1.0,18 21,18,sí,presentado por iniciativa del presidente de la república en ejercicio de su atribución privativa
+CootadOrganizacion.lean,93,cootad,11,sí,no,1.0,18 21,21,sí,el proyecto será presentado por iniciativa del presidente de la república
+CootadOrganizacion.lean,101,cootad,10,sí,no,1.0,13,13,sí,su inobservancia acarreará la nulidad absoluta del acto normativo correspondiente
+CootadOrganizacion.lean,121,cootad,18,sí,no,1.0,37 43 56 66 86,37 50 70 90,sí,el ejecutivo tendrá voto dirimente en caso de empate en las votaciones del órgano legislativo y de fiscalización
+CootadOrganizacion.lean,123,cootad,11,sí,no,1.0,37 43 56 66 86,56,sí,por el alcalde o alcaldesa que lo presidirá con voto dirimente
+CootadOrganizacion.lean,124,cootad,10,sí,no,1.0,37 43 56 66 86,86,sí,el alcalde o alcaldesa metropolitana lo presidirá con voto dirimente
+CootadOrganizacion.lean,134,cootad,40,sí,no,1.0,43 44 45,43,sí,por el prefecto o prefecta quien lo presidirá con voto dirimente el viceprefecto o viceprefecta por alcaldes o alcaldesa
+CootadOrganizacion.lean,138,cootad,9,sí,no,1.0,43 44 45,44,sí,cada cantón tendrá un representante en el consejo provincial
+CootadOrganizacion.lean,156,cootad,12,sí,no,1.0,66,66,sí,de entre los cuales el más votado lo presidirá con voto dirimente
+CootadOrganizacion.lean,168,cootad,11,sí,no,1.0,99,99,sí,estos niveles de gobierno dejarán de existir en la circunscripción correspondiente
+CootadOrganizacion.lean,176,cootad,23,sí,no,1.0,57 103,103,sí,la propiedad imprescriptible de sus tierras comunitarias que serán inalienables inembargables e indivisibles y que estar
+CootadOrganizacion.lean,187,cootad,7,sí,no,1.0,103,103,sí,exentas del pago de tasas e impuestos
+CootadPatrimonio.lean,19,cootad,32,sí,no,1.0,415,415,sí,los bienes se dividen en bienes del dominio privado y bienes del dominio público estos últimos se subdividen a su vez en
+CootadPatrimonio.lean,41,cootad,12,sí,no,1.0,417 418 419,417,sí,las calles avenidas puentes pasajes y demás vías de comunicación y circulación
+CootadPatrimonio.lean,42,cootad,7,sí,no,1.0,417 418 419,417,sí,siempre que no sean de propiedad privada
+CootadPatrimonio.lean,44,cootad,14,sí,no,1.0,417 418 419,417,sí,siempre y cuando hayan sido parte del porcentaje que obligatoriamente deben dejar los urbanizadores
+CootadPatrimonio.lean,45,cootad,11,sí,no,1.0,417 418 419,418,sí,los edificios destinados a la administración de los gobiernos autónomos descentralizados
+CootadPatrimonio.lean,47,cootad,6,sí,no,1.0,417 418 419,418,sí,tales como cementerios y casas comunales
+CootadPatrimonio.lean,48,cootad,20,sí,no,1.0,417 418 419,419,sí,los bienes del activo de las empresas de los gobiernos autónomos descentralizados que no prestan los servicios de su com
+CootadPatrimonio.lean,49,cootad,10,sí,no,1.0,417 418 419,419,sí,los bienes mostrencos situados dentro de las respectivas circunscripciones territoriales
+CootadPatrimonio.lean,74,cootad,30,sí,no,1.0,416,416,sí,los bienes de dominio público son inalienables inembargables e imprescriptibles en consecuencia no tendrán valor alguno
+CootadPatrimonio.lean,77,cootad,19,sí,no,1.0,416,416,sí,podrán ser entregados como aporte de capital del gobierno autónomo descentralizado para la constitución de empresas públ
+CootadPatrimonio.lean,78,cootad,10,sí,no,1.0,416,416,sí,siempre que el objetivo sea la prestación de servicios públicos
+CootadPatrimonio.lean,92,cootad,12,sí,no,1.0,417 418,417,sí,no figurarán contablemente en el activo del balance del gobierno autónomo descentralizado
+CootadPatrimonio.lean,94,cootad,15,sí,no,1.0,417 418,418,sí,en cuanto tengan precio o sean susceptibles de avalúo figurarán en el activo del balance
+CootadPatrimonio.lean,103,cootad,19,sí,no,1.0,426,426,sí,todos los bienes valorizados del dominio privado y de los afectados al servicio público que sean susceptibles de valoriz
+CootadPatrimonio.lean,114,cootad,8,sí,no,1.0,426,426,sí,los catastros de estos bienes se actualizarán anualmente
+CootadPatrimonio.lean,122,cootad,39,sí,no,1.0,432,432,sí,excepcionalmente y siempre que sea para uso público se podrá ejecutar previo informe favorable de la autoridad ambiental
+CootadPatrimonio.lean,125,cootad,18,sí,no,1.0,432,432,sí,sin estrechar su cauce o dificultar el curso de las aguas o causar daño a las propiedades vecinas
+CootadPatrimonio.lean,138,cootad,6,sí,no,1.0,432,432,sí,serán destruidas a costa del infractor
+CootadPatrimonio.lean,157,cootad,23,sí,no,1.0,438,438,sí,se observarán las mismas solemnidades que para la venta de bienes inmuebles en lo que fueren aplicables a excepción del
+CootadPatrimonio.lean,165,cootad,33,sí,no,1.0,439,439,sí,será permitida la permuta de bienes del dominio privado a cuando con una operación de esta clase el patrimonio del gobie
+CootadPatrimonio.lean,167,cootad,20,sí,no,1.0,439,439,sí,b cuando deba tomarse todo o parte del inmueble ajeno para aumentar las áreas de predios destinados a servicios públicos
+CootadPatrimonio.lean,169,cootad,19,sí,no,1.0,439,439,sí,para proyectos de interés social y que deberán estar contemplados en el plan de uso y gestión de suelo
+CootadPatrimonio.lean,181,cootad,29,sí,no,1.0,440,440,sí,solo se procederá a la hipoteca de los bienes del dominio privado cuando sea necesario garantizar obligaciones propias d
+CootadPatrimonio.lean,189,cootad,22,sí,no,1.0,446,446,sí,el precio de venta de los terrenos comprenderá únicamente el valor de las expropiaciones y de las obras básicas de mejor
+CootadPatrimonio.lean,197,cootad,26,sí,no,1.0,447,447,sí,mediante acto debidamente motivado en el que constará en forma obligatoria la individualización del bien o bienes requer
+CootadPatrimonio.lean,200,cootad,17,sí,no,1.0,447,447,sí,el certificado del registrador de la propiedad el informe de valoración del bien y la certificación presupuestaria
+CootadPatrimonio.lean,217,cootad,24,sí,no,1.0,447,447,sí,si el gobierno parroquial requiriera la expropiación de bienes inmuebles solicitará documentadamente la declaratoria de
+CootadPatrimonio.lean,224,cootad,22,sí,no,1.0,456,456,sí,a partir de la notificación de la declaratoria no se generarán sobre el bien impuestos tasas derechos o cualquier otra p
+CootadPatrimonio.lean,233,cootad,12,sí,no,1.0,594 595,595,sí,podrá expropiar inmuebles comprendidos en los casos previstos en el artículo precedente
+CootadPatrimonio.lean,234,cootad,23,sí,no,1.0,594 595,595,sí,siempre que el solicitante justifique la necesidad y el interés social del programa así como su capacidad económica o de
+CootadPatrimonio.lean,236,cootad,7,sí,no,1.0,594 595,595,sí,consigne el valor del inmueble a expropiarse
+CootadPatrimonio.lean,258,cootad,23,sí,no,1.0,473,473,sí,y no se podrá realizar la partición sino con informe favorable del respectivo concejo si de hecho se realiza la partició
+CootadPatrimonio.lean,260,cootad,11,sí,no,1.0,473,473,sí,la autorización respectiva sin la cual no podrá realizarse la partición
 CootadReformaAutoridades.lean,36,cootad,37,sí,,1.0,52.1,39.1 52.1 62.1 71.1 92.1,sí,la realización de actuaciones mediante medios telemáticos electrónicos o mecanismos de comunicación a distancia no inter
 CootadReformaAutoridades.lean,52,cootad,40,sí,,1.0,39.1 52.1 62.1 71.1 92.1,39.1,sí,la ausencia temporal del gobernador regional no podrá exceder de noventa 90 días continuos transcurrido dicho plazo la a
 CootadReformaAutoridades.lean,55,cootad,13,sí,,1.0,39.1 52.1 62.1 71.1 92.1,52.1,sí,la ausencia temporal del prefecto no podrá exceder de noventa 90 días continuos
@@ -3516,6 +3687,33 @@ CootadReformaTerritorio.lean,184,cootad,7,sí,,1.0,42 55 129,55 129,sí,planific
 CootadReformaTerritorio.lean,187,cootad,30,sí,,1.0,42 55 129,129,sí,las facultades de planificar y mantener en coordinación con el gobierno autónomo descentralizado provincial la vialidad
 CootadReformaTerritorio.lean,198,cootad,22,sí,,1.0,129,129,sí,cuando la continuidad de una vía del sistema provincial requiera la intervención o mantenimiento de tramos que pertenezc
 CootadReformaTerritorio.lean,200,cootad,13,sí,,1.0,129,129,sí,sin que ello altere la titularidad de sus respectivas competencias constitucionales y legales
+CootadSistemaCompetencias.lean,19,cootad,31,sí,no,1.0,107,107,sí,los talentos humanos y recursos financieros materiales y tecnológicos correspondientes los cuales en ningún caso podrán
+CootadSistemaCompetencias.lean,33,cootad,8,sí,no,1.0,109,109,sí,se clasifican en sectores privativos estratégicos y comunes
+CootadSistemaCompetencias.lean,41,cootad,30,sí,no,1.0,110 111,110,sí,son sectores privativos la defensa nacional protección interna y orden público las relaciones internacionales las políti
+CootadSistemaCompetencias.lean,44,cootad,43,sí,no,1.0,110 111,111,sí,son sectores estratégicos la generación de energía en todas sus formas las telecomunicaciones los recursos naturales no
+CootadSistemaCompetencias.lean,67,cootad,9,sí,no,1.0,112,112,sí,son todos los demás sectores de responsabilidad del estado
+CootadSistemaCompetencias.lean,78,cootad,14,sí,no,1.0,110 111,110,sí,todas las competencias y facultades corresponden exclusivamente al gobierno central y no son descentralizables
+CootadSistemaCompetencias.lean,80,cootad,17,sí,no,1.0,110 111,111,sí,el ejercicio de las restantes facultades y competencias podrá ser concurrente en los distintos niveles de gobierno
+CootadSistemaCompetencias.lean,85,cootad,22,sí,no,1.0,110 111,111,sí,la facultad de rectoría y la definición del modelo de gestión de cada sector estratégico corresponden de manera exclusiv
+CootadSistemaCompetencias.lean,101,cootad,36,sí,no,1.0,149,149,sí,son competencias adicionales aquellas que son parte de los sectores o materias comunes y que al no estar asignadas expre
+CootadSistemaCompetencias.lean,108,cootad,38,sí,no,1.0,150,150,sí,son competencias residuales aquellas que no están asignadas en la constitución o en la ley a favor de los gobiernos autó
+CootadSistemaCompetencias.lean,130,cootad,7,sí,no,1.0,122,122,sí,de una terna presentada por su presidente
+CootadSistemaCompetencias.lean,141,cootad,28,sí,no,1.0,130,130,sí,a los gobiernos autónomos descentralizados municipales les corresponde de forma exclusiva planificar regular y controlar
+CootadSistemaCompetencias.lean,144,cootad,10,sí,no,1.0,130,130,sí,y el cantonal en tanto no lo asuman los municipios
+CootadSistemaCompetencias.lean,163,cootad,9,sí,no,1.0,133,133,sí,está asignada constitucionalmente a los gobiernos autónomos descentralizados provinciales
+CootadSistemaCompetencias.lean,165,cootad,8,sí,no,1.0,133,133,sí,la mancomunidad que deberá conformarse para el efecto
+CootadSistemaCompetencias.lean,166,cootad,17,sí,no,1.0,133,133,sí,cuando se trate de sistemas de riego binacionales la responsabilidad de esta competencia será del gobierno central
+CootadSistemaCompetencias.lean,179,cootad,13,sí,no,1.0,133,133,sí,el servicio de riego será prestado únicamente por personas jurídicas estatales o comunitarias
+CootadSistemaCompetencias.lean,191,cootad,22,sí,no,1.0,136,136,sí,en los cantones en los que el gobierno autónomo descentralizado municipal no se haya calificado esta facultad le corresp
+CootadSistemaCompetencias.lean,193,cootad,21,sí,no,1.0,136,136,sí,en el caso de proyectos de carácter estratégico la emisión de la licencia ambiental será responsabilidad de la autoridad
+CootadSistemaCompetencias.lean,200,cootad,37,sí,no,1.0,136,136,sí,cuando un municipio ejecute por administración directa obras que requieran de licencia ambiental no podrá ejercer como e
+CootadSistemaCompetencias.lean,219,cootad,7,sí,no,1.0,141,141,sí,establecerán y recaudarán la regalía que corresponda
+CootadSistemaCompetencias.lean,220,cootad,17,sí,no,1.0,141,141,sí,deberán autorizar el acceso sin costo al aprovechamiento de los materiales pétreos necesarios para la obra pública
+CootadSistemaCompetencias.lean,232,cootad,25,sí,no,1.0,155,155,sí,dentro de los plazos determinados en la constitución este código y por el consejo nacional de competencias serán sancion
+CootadSistemaCompetencias.lean,235,cootad,19,sí,no,1.0,155,155,sí,será motivo de enjuiciamiento político por parte de la función legislativa si se tratase de autoridades sometidas a fisc
+CootadSistemaCompetencias.lean,248,cootad,23,sí,no,1.0,162,162,sí,le fijará un plazo determinado si esta exigencia no es atendida oportunamente solicitará a la autoridad nominadora la de
+CootadSistemaCompetencias.lean,265,cootad,20,sí,no,1.0,156,156,sí,el consejo nacional de competencias presentará anualmente a la asamblea nacional un informe sobre el cumplimiento del pr
+CootadSistemaCompetencias.lean,274,cootad,34,sí,no,1.0,161,161,sí,en cualquier momento aún antes del vencimiento del tiempo mediante resolución motivada o por el solo transcurso del tiem
 CootadSuelo.lean,22,cootad,21,sí,,1.0,475,475,sí,el concejo podrá acordar la suspensión hasta por un año del otorgamiento de autorizaciones de fraccionamiento de terreno
 CootadSuelo.lean,27,cootad,33,sí,,1.0,476,476,sí,la municipalidad podrá sancionar con una multa equivalente al avalúo del terreno a los responsables excepto cuando el co
 CootadSuelo.lean,36,cootad,35,sí,,1.0,479,479,sí,en el término de sesenta días contados desde la entrega de tales documentos lo hará la municipalidad el costo más un rec
@@ -3537,6 +3735,41 @@ CootadSuelo.lean,139,cootad,27,sí,,1.0,596,596,sí,previo al pago del justo pre
 CootadSuelo.lean,142,cootad,26,sí,,1.0,596,596,sí,si quien alega ser el propietario del inmueble que pretende regularizarse lo hubiere lotizado contraviniendo disposicion
 CootadSuelo.lean,151,cootad,43,sí,,1.0,596,596,sí,los lotes adjudicados quedarán constituidos en patrimonio familiar y no podrán ser enajenados durante un plazo de diez a
 CootadSuelo.lean,160,cootad,20,sí,,1.0,598,598,sí,los consejos cantonales para la protección de derechos se constituirán con la participación paritaria de representantes
+CootadTributosReglas.lean,23,cootad,16,sí,no,1.0,497,497,sí,será revisado el monto de los impuestos prediales urbano y rural que regirán para el bienio
+CootadTributosReglas.lean,34,cootad,18,sí,no,1.0,499,499,sí,con su valor real el cual no será inferior al valor de la propiedad registrado en el catastro
+CootadTributosReglas.lean,49,cootad,36,sí,no,1.0,501,501,sí,cuando un predio resulte cortado por la línea divisoria de los sectores urbano y rural se considerará incluido a los efe
+CootadTributosReglas.lean,71,cootad,24,sí,no,1.0,506 519,506 519,sí,se podrán dividir los títulos prorrateando el valor del impuesto causado entre todos los copropietarios en relación dire
+CootadTributosReglas.lean,73,cootad,10,sí,no,1.0,506 519,506 519,sí,prorrateando el valor del impuesto causado entre todos los copropietarios
+CootadTributosReglas.lean,85,cootad,15,sí,no,1.0,506 519,506,sí,se dividirá y se aplicará a prorrata del valor de los derechos de cada uno
+CootadTributosReglas.lean,86,cootad,13,sí,no,1.0,506 519,519,sí,el valor de las hipotecas se deducirá a prorrata del valor del predio
+CootadTributosReglas.lean,87,cootad,18,sí,no,1.0,506 519,506,sí,cada dueño tendrá derecho a que se aplique la tarifa del impuesto según el valor de su parte
+CootadTributosReglas.lean,97,cootad,11,sí,no,1.0,519,519,sí,presentada la solicitud la enmienda tendrá efecto el año inmediato siguiente
+CootadTributosReglas.lean,103,cootad,34,sí,no,1.0,511,511,sí,con base en todas las modificaciones operadas en los catastros hasta el 31 de diciembre de cada año determinarán el impu
+CootadTributosReglas.lean,112,cootad,42,sí,no,1.0,516,516,sí,para efectos de cálculo del impuesto del valor de los inmuebles rurales se deducirán los gastos e inversiones realizadas
+CootadTributosReglas.lean,129,cootad,22,sí,no,1.0,524,524,sí,el adjudicatario de un predio rematado responderá por todos los impuestos no satisfechos por los anteriores propietarios
+CootadTributosReglas.lean,138,cootad,8,sí,no,1.0,524,524,sí,que efectuaren las inscripciones sin cumplir este requisito
+CootadTributosReglas.lean,139,cootad,8,sí,no,1.0,524,524,sí,serán responsables solidarios con el deudor del tributo
+CootadTributosReglas.lean,146,cootad,20,sí,no,1.0,528,528,sí,en la parte en que las adjudicaciones excedan de la cuota a la que cada condómino o socio tiene derecho
+CootadTributosReglas.lean,166,cootad,26,sí,no,1.0,529,529,sí,no habrá lugar a la devolución del impuesto que se haya pagado en los casos de reforma nulidad resolución o rescisión de
+CootadTributosReglas.lean,168,cootad,28,sí,no,1.0,529,529,sí,los casos en que la nulidad fuere declarada por causas que no pudieron ser previstas por las partes y en el caso de nuli
+CootadTributosReglas.lean,170,cootad,5,sí,no,1.0,529,529,sí,se tomará como pago indebido
+CootadTributosReglas.lean,178,cootad,29,sí,no,1.0,529,529,sí,la reforma de los actos o contratos causará derechos de alcabala solamente cuando hubiere aumento de la cuantía más alta
+CootadTributosReglas.lean,189,cootad,23,sí,no,1.0,531,531,sí,la obligación tributaria se causará únicamente en proporción al beneficio que corresponda a la parte o partes que no goz
+CootadTributosReglas.lean,195,cootad,16,sí,no,1.0,531,531,sí,salvo estipulación específica se presumirá que el beneficio es mutuo y proporcional a la respectiva cuantía
+CootadTributosReglas.lean,202,cootad,21,sí,no,1.0,538,538,sí,aún cuando la propiedad del vehículo hubiere pasado a otro dueño quién será responsable si el anterior no lo hubiere pag
+CootadTributosReglas.lean,219,cootad,8,sí,no,1.0,541,541,sí,de los miembros del cuerpo diplomático y consular
+CootadTributosReglas.lean,220,cootad,8,sí,no,1.0,541,541,sí,de organismos internacionales aplicando el principio de reciprocidad
+CootadTributosReglas.lean,221,cootad,5,sí,no,1.0,541,541,sí,de la cruz roja ecuatoriana
+CootadTributosReglas.lean,221,cootad,5,sí,no,1.0,541,541,sí,de los cuerpos de bomberos
+CootadTributosReglas.lean,221,cootad,8,sí,no,1.0,541,541,sí,los vehículos en tránsito no deberán el impuesto
+CootadTributosReglas.lean,223,cootad,8,sí,no,1.0,541,541,sí,según lo establecido por la ley sobre discapacidades
+CootadTributosReglas.lean,246,cootad,21,sí,no,1.0,5 547,547,sí,domiciliadas o con establecimiento en la respectiva jurisdicción municipal o metropolitana que ejerzan permanentemente a
+CootadTributosReglas.lean,259,cootad,18,sí,no,1.0,550,550,sí,estarán exentos del impuesto únicamente los artesanos calificados como tales por la junta nacional de defensa del artesa
+CootadTributosReglas.lean,273,cootad,24,sí,no,1.0,558,558,sí,le sea reintegrado el valor correspondiente no habrá lugar al ejercicio de este derecho si quien pagó el impuesto hubier
+CootadTributosReglas.lean,281,cootad,37,sí,no,1.0,573,573,sí,existe el beneficio a que se refiere el artículo anterior cuando una propiedad resulta colindante con una obra pública o
+CootadTributosReglas.lean,294,cootad,55,sí,no,1.0,587,587,sí,beneficie en forma directa e indudable a propiedades ubicadas fuera de su jurisdicción y si mediare un convenio con el g
+CootadTributosReglas.lean,316,cootad,25,sí,no,1.0,589,589,sí,en ningún caso se incluirán en el costo los gastos generales de administración mantenimiento y depreciación de las obras
+CootadTributosReglas.lean,325,cootad,24,sí,no,1.0,591,591,sí,se incluirán todas las propiedades beneficiadas las exenciones establecidas por el órgano normativo competente serán de
 CreacionCircunscripciones.lean,25,cootad,45,sí,,1.0,15,15,sí,dos o más provincias con continuidad territorial superficie regional mayor a veinte mil kilómetros cuadrados y un número
 CreacionCircunscripciones.lean,28,cootad,19,sí,,1.0,15,15,sí,que el territorio de la región a conformarse no supere el veinte por ciento del total del territorio nacional
 CreacionCircunscripciones.lean,51,cootad,26,sí,,1.0,16,16,sí,se iniciará con las resoluciones adoptadas por los consejos provinciales respectivos con el voto favorable de las dos te
@@ -3842,7 +4075,6 @@ Nepotismo.lean,135,losep,13,sí,,1.0,7,7,sí,carecerán de validez jurídica no 
 Nepotismo.lean,137,losep,25,sí,,1.0,7,7,sí,la autoridad nominadora que designe o contrate personal contraviniendo la prohibición de nepotismo establecida en esta l
 Nepotismo.lean,158,losep,31,sí,,1.0,7,7,sí,se excluye de esta sanción a los servidores que previo al registro y posesión del nombramiento o contrato notificaron po
 Nepotismo.lean,168,losep,24,sí,,1.0,8,8,sí,comprendidos hasta el cuarto grado de consanguinidad o segundo de afinidad con el contralor subcontralor y directores re
-Nepotismo.lean,212,constitucion-2008,5,sí,no,1.0,233,233,sí,desempeñar empleos o cargos públicos
 Nepotismo.lean,219,losep,33,sí,,1.0,10,10,sí,delitos de peculado enriquecimiento ilícito concusión cohecho tráfico de influencias oferta de realizar tráfico de influ
 Nepotismo.lean,223,losep,6,sí,,1.0,10,10,sí,defraudaciones a las instituciones del estado
 Nepotismo.lean,224,losep,22,sí,,1.0,10,10,sí,delitos aduaneros tráfico de sustancias estupefacientes y psicotrópicas lavado de activos acoso sexual explotación sexua
@@ -6785,6 +7017,37 @@ Candidaturas.lean,247,codigo-democracia,13,sí,,1.0,105,105,sí,se subsanen en l
 Candidaturas.lean,266,codigo-democracia,9,sí,,1.0,107,107,sí,dentro de las veinticuatro horas posteriores a la calificación
 Candidaturas.lean,272,codigo-democracia,32,sí,,1.0,108,108,sí,ninguna persona podrá ser candidato o candidata para más de una dignidad de elección popular y si de hecho esto se produ
 Candidaturas.lean,286,codigo-democracia,18,sí,,1.0,112,112,sí,serán utilizadas las papeletas ya impresas computándose para el nuevo candidato los votos emitidos para el inscrito ante
+CdCampanaYCuentas.lean,32,codigo-democracia,24,sí,no,1.0,203,203,sí,durante la campaña electoral se prohíbe la publicidad o propaganda de las instituciones del estado en todos los niveles
+CdCampanaYCuentas.lean,34,codigo-democracia,9,sí,no,1.0,203,203,sí,sobre cierres o habilitación de vías u obras alternas
+CdCampanaYCuentas.lean,44,codigo-democracia,25,sí,no,1.0,203,203,sí,se prohíbe durante la campaña electoral la contratación y difusión de propaganda y publicidad por parte de sujetos de de
+CdCampanaYCuentas.lean,57,codigo-democracia,19,sí,no,1.0,204,204,sí,no podrán entregar donaciones dádivas o regalos a las ciudadanas y ciudadanos a excepción de los artículos promocionales
+CdCampanaYCuentas.lean,69,codigo-democracia,26,sí,no,1.0,205,205,sí,a partir de la convocatoria a elecciones se prohíbe cualquier tipo de publicidad con fines electorales con excepción de
+CdCampanaYCuentas.lean,75,codigo-democracia,12,sí,no,1.0,208,208,sí,desde la convocatoria a elecciones hasta el inicio de la campaña electoral
+CdCampanaYCuentas.lean,77,codigo-democracia,19,sí,no,1.0,208,208,sí,siempre que no implique para este efecto la contratación en prensa escrita radio televisión medios digitales y vallas pu
+CdCampanaYCuentas.lean,89,codigo-democracia,18,sí,no,1.0,123 207,207,sí,cuarenta y ocho horas antes del día de los comicios y hasta las 17h00 del día del sufragio
+CdCampanaYCuentas.lean,104,codigo-democracia,15,sí,no,1.0,207,207,sí,no podrá exceder al promedio mensual del último año anterior a la convocatoria a elecciones
+CdCampanaYCuentas.lean,116,codigo-democracia,13,sí,no,1.0,211.1,211.1,sí,deberá reportarse en lapsos continuos de máximo quince días al consejo nacional electoral
+CdCampanaYCuentas.lean,137,codigo-democracia,10,sí,no,1.0,213,213,sí,en el plazo de ocho días de notificado el pedido
+CdCampanaYCuentas.lean,138,codigo-democracia,5,sí,no,1.0,213,213,sí,argumentando sigilo o reserva bancaria
+CdCampanaYCuentas.lean,152,codigo-democracia,21,sí,no,1.0,214,214,sí,al responsable del manejo económico al contador al representante o procurador común en caso de alianzas y al jefe de cam
+CdCampanaYCuentas.lean,153,codigo-democracia,19,sí,no,1.0,214,214,sí,no será obligatoria la inscripción de jefe de campaña en elecciones a concejales municipales y miembros de juntas parroq
+CdCampanaYCuentas.lean,169,codigo-democracia,15,sí,no,1.0,216 219,216,sí,personas naturales de nacionalidad ecuatoriana sea que residan en el país o en el extranjero
+CdCampanaYCuentas.lean,170,codigo-democracia,8,sí,no,1.0,216 219,216,sí,las personas naturales extranjeras residentes en el ecuador
+CdCampanaYCuentas.lean,192,codigo-democracia,15,sí,no,1.0,217,217,sí,serán nulos los aportes en especie contribuciones o donaciones si no tuvieren el correspondiente comprobante
+CdCampanaYCuentas.lean,196,codigo-democracia,27,sí,no,1.0,220,220,sí,cuando los aportes no sean mediante transferencia bancaria los aportantes deberán suscribir los formularios de aportació
+CdCampanaYCuentas.lean,206,codigo-democracia,32,sí,no,1.0,353,353,sí,únicamente a través del sistema financiero nacional la que se realizará en la cuenta bancaria única registrada en el con
+CdCampanaYCuentas.lean,216,codigo-democracia,21,sí,no,1.0,356,356,sí,solo si previamente han presentado la documentación contable correspondiente al último ejercicio económico y no tuvieren
+CdCampanaYCuentas.lean,229,codigo-democracia,5,sí,no,1.0,359,359,sí,no podrán existir contribuciones anónimas
+CdCampanaYCuentas.lean,230,codigo-democracia,11,sí,no,1.0,359,359,sí,con un monto superior al valor de 200 canastas básicas familiares
+CdCampanaYCuentas.lean,230,codigo-democracia,16,sí,no,1.0,359,359,sí,o que suponga más del diez por ciento del presupuesto anual de la organización política respectiva
+CdCampanaYCuentas.lean,259,codigo-democracia,20,sí,no,1.0,362 363.1,362,sí,los libros y documentos de respaldo de todas las transacciones serán conservados durante siete años después de realizada
+CdCampanaYCuentas.lean,261,codigo-democracia,6,sí,no,1.0,362 363.1,363.1,sí,durante siete años desde su expedición
+CdCampanaYCuentas.lean,278,codigo-democracia,5,sí,no,1.0,363.1,363.1,sí,a auditorías cada tres años
+CdCampanaYCuentas.lean,279,codigo-democracia,14,sí,no,1.0,363.1,363.1,sí,debiéndose alternar la designación de auditores sin poder ejercer la función de manera consecutiva
+CdCampanaYCuentas.lean,289,codigo-democracia,33,sí,no,1.0,363.1,363.1,sí,en caso de no justificar la totalidad de los fondos públicos asignados el consejo nacional electoral retendrá el valor n
+CdCampanaYCuentas.lean,300,codigo-democracia,11,sí,no,1.0,364,364,sí,únicamente cuando estos estén dedicados para fines políticos de la organización
+CdCampanaYCuentas.lean,305,codigo-democracia,25,sí,no,1.0,364,364,sí,con una duración no menor a dos procesos electorales continuos tendrán una rebaja del 50 por ciento en el pago del impue
+CdCampanaYCuentas.lean,315,codigo-democracia,20,sí,no,1.0,378.1,378.1,sí,el cien por ciento de los valores que le fueron entregados como fondo partidario más los correspondientes intereses de l
 CdFinanciamientoYContencioso.lean,19,codigo-democracia,32,sí,,1.0,72 269,72,sí,excepto en los casos previstos en los numerales 12 13 y 15 del artículo 269 de la presente ley y el recurso excepcional
 CdFinanciamientoYContencioso.lean,37,codigo-democracia,17,sí,,1.0,202.2,202.2,sí,en las elecciones presidenciales el consejo nacional electoral realizará un debate obligatorio en primera y segunda vuel
 CdFinanciamientoYContencioso.lean,39,codigo-democracia,14,sí,,1.0,202.2,202.2,sí,organizará debates obligatorios en aquellas jurisdicciones que cuenten con más de cien mil electores
@@ -6864,6 +7127,123 @@ CdJuntasYEscrutinio.lean,360,codigo-democracia,10,sí,,1.0,167,167,sí,asumirá 
 CdJuntasYEscrutinio.lean,370,codigo-democracia,15,sí,,1.0,167.1,167.1,sí,aquellos candidatos principales y suplentes que sigan en la lista en el orden de votación
 CdJuntasYEscrutinio.lean,372,codigo-democracia,10,sí,,1.0,167.1,167.1,sí,al candidato siguiente según la votación de la lista nacional
 CdJuntasYEscrutinio.lean,373,codigo-democracia,11,sí,,1.0,167.1,167.1,sí,el candidato o candidata correspondiente de la siguiente lista más votada
+CdJusticiaElectoral.lean,45,codigo-democracia,8,sí,no,1.0,244,244,sí,exclusivamente cuando sus derechos subjetivos hayan sido vulnerados
+CdJusticiaElectoral.lean,46,codigo-democracia,9,sí,no,1.0,244,244,sí,quienes hayan solicitado el ejercicio de la democracia directa
+CdJusticiaElectoral.lean,47,codigo-democracia,12,sí,no,1.0,244,244,sí,servidor público de elección popular a quien se solicite revocar el mandato
+CdJusticiaElectoral.lean,48,codigo-democracia,15,sí,no,1.0,244,244,sí,que se hubieran registrado en el consejo nacional electoral para participar activamente en estos procesos
+CdJusticiaElectoral.lean,50,codigo-democracia,7,sí,no,1.0,244,244,sí,las veedurías ciudadanas no constituyen parte procesal
+CdJusticiaElectoral.lean,67,codigo-democracia,5,sí,no,1.0,244.1,244.1,sí,hasta antes de dictar sentencia
+CdJusticiaElectoral.lean,68,codigo-democracia,7,sí,no,1.0,244.1,244.1,sí,interés directo y legítimo en una causa
+CdJusticiaElectoral.lean,69,codigo-democracia,18,sí,no,1.0,244.1,244.1,sí,un escrito de amicus curiae que será admitido al expediente para mejor resolver hasta antes de la sentencia
+CdJusticiaElectoral.lean,82,codigo-democracia,37,sí,no,1.0,269.1,269.1,sí,únicamente podrá presentar el recurso la persona afectada por sí misma o mediante procuración judicial salvo cuando la n
+CdJusticiaElectoral.lean,95,codigo-democracia,13,sí,no,1.0,245.1 269,245.1,sí,íntegro y sin calificarlo dentro del plazo o término máximo de dos días
+CdJusticiaElectoral.lean,96,codigo-democracia,18,sí,no,1.0,245.1 269,269,sí,deberán remitir al tribunal contencioso electoral el expediente íntegro y original dentro del plazo máximo de dos días
+CdJusticiaElectoral.lean,106,codigo-democracia,8,sí,no,1.0,245.2,245.2,sí,a excepción de los numerales 1 y 6
+CdJusticiaElectoral.lean,107,codigo-democracia,9,sí,no,1.0,245.2,245.2,sí,mandará a aclarar y o completar en dos días
+CdJusticiaElectoral.lean,107,codigo-democracia,6,sí,no,1.0,245.2,245.2 251,sí,dispondrá el archivo de la causa
+CdJusticiaElectoral.lean,125,codigo-democracia,11,sí,no,1.0,245.2 248.2,245.2,sí,en el plazo de dos días admitir a trámite la causa
+CdJusticiaElectoral.lean,140,codigo-democracia,9,sí,no,1.0,245.4,245.4,sí,agotado las instancias internas dentro de las organizaciones políticas
+CdJusticiaElectoral.lean,142,codigo-democracia,6,sí,no,1.0,245.4,245.4,sí,presentados fuera del tiempo legal establecido
+CdJusticiaElectoral.lean,165,codigo-democracia,5,sí,no,1.0,245.5 248.3,245.5 248.3,sí,incidentes de recusación o excusa
+CdJusticiaElectoral.lean,165,codigo-democracia,11,sí,no,1.0,245.5 248.3,245.5 248.3,sí,diligencias de apertura de urnas y verificación de los paquetes electorales
+CdJusticiaElectoral.lean,167,codigo-democracia,11,sí,no,1.0,245.5 248.3,245.5,sí,en el recurso excepcional de revisión los plazos podrán ser suspendidos
+CdJusticiaElectoral.lean,168,codigo-democracia,7,sí,no,1.0,245.5 248.3,248.3,sí,los plazos o términos podrán ser suspendidos
+CdJusticiaElectoral.lean,196,codigo-democracia,7,sí,no,1.0,248,248,sí,cuando exista identidad de sujeto y acción
+CdJusticiaElectoral.lean,197,codigo-democracia,7,sí,no,1.0,248,248,sí,a aquella que primero haya sido admitida
+CdJusticiaElectoral.lean,228,codigo-democracia,18,sí,no,1.0,248.1,248.1,sí,ser pariente hasta el cuarto grado de consanguinidad o segundo de afinidad de alguna de las partes procesales
+CdJusticiaElectoral.lean,229,codigo-democracia,31,sí,no,1.0,248.1,248.1,sí,haber sido afiliado o adherente permanente de la organización política que interviene en la causa como parte procesal de
+CdJusticiaElectoral.lean,232,codigo-democracia,12,sí,no,1.0,248.1,248.1,sí,dentro de los últimos cinco años previos al conocimiento de la causa
+CdJusticiaElectoral.lean,233,codigo-democracia,14,sí,no,1.0,248.1,248.1,sí,en un periodo no menor a cinco años antes del ejercicio de la causa
+CdJusticiaElectoral.lean,249,codigo-democracia,18,sí,no,1.0,248.1,248.1,sí,la misma parte procesal no podrá proponer más de un incidente de recusación dentro de la misma causa
+CdJusticiaElectoral.lean,255,codigo-democracia,18,sí,no,1.0,263,263,sí,transcurrido el plazo de tres días posterior a la notificación la sentencia causará ejecutoria y deberá cumplirse inmedi
+CdJusticiaElectoral.lean,269,codigo-democracia,17,sí,no,1.0,269,269,sí,dentro de tres días posteriores al día siguiente de la notificación de la resolución que se recurra
+CdJusticiaElectoral.lean,284,codigo-democracia,11,sí,no,1.0,269,269,sí,tendrá efecto suspensivo respecto a la ejecución de la resolución recurrida
+CdJusticiaElectoral.lean,285,codigo-democracia,33,sí,no,1.0,269,269,sí,en los recursos relativos a la declaración de validez o nulidad de votaciones escrutinios y elecciones así como en los c
+CdJusticiaElectoral.lean,302,codigo-democracia,34,sí,no,1.0,269.4,269.4,sí,siempre que se hayan agotado las instancias internas de la organización política salvo que los órganos competentes no es
+CdJusticiaElectoral.lean,309,codigo-democracia,21,sí,no,1.0,371,371,sí,únicamente cuando se agoten los recursos internos de la organización los interesados tendrán derecho de acudir ante el t
+CdJusticiaElectoral.lean,321,codigo-democracia,33,sí,no,1.0,269.4,269.4,sí,dentro del plazo de tres días contados a partir de la fecha de la notificación de la resolución de la organización polít
+CdJusticiaElectoral.lean,324,codigo-democracia,7,sí,no,1.0,269.4,104 106 248.2 269.4,sí,en el plazo máximo de dos días
+CdJusticiaElectoral.lean,332,codigo-democracia,23,sí,no,1.0,284,284,sí,las infracciones electorales serán resueltas dentro de los treinta días posteriores a la fecha en la que se admitió a tr
+CdJusticiaElectoral.lean,346,codigo-democracia,20,sí,no,1.0,248.2 284,248.2,sí,excepto cuando se trate de casos propios del proceso electoral que se resolverán en el plazo máximo de treinta días
+CdVidaInterna.lean,24,codigo-democracia,14,sí,no,1.0,309,309,sí,no podrán formar ni participar en organizaciones políticas mientras se encuentren en servicio activo
+CdVidaInterna.lean,35,codigo-democracia,10,sí,no,1.0,334,334,sí,los ciudadanos y ciudadanas con derecho al sufragio pueden afiliarse
+CdVidaInterna.lean,36,codigo-democracia,7,sí,no,1.0,334,334,sí,con los requisitos que establezca el estatuto
+CdVidaInterna.lean,42,codigo-democracia,24,sí,no,1.0,334,334,sí,deberán presentar una declaración de no pertenecer a otro movimiento o partido político además de cumplir con los requis
+CdVidaInterna.lean,56,codigo-democracia,13,sí,no,1.0,335 342,335,sí,se adquiere con la inscripción en el registro correspondiente de la organización política
+CdVidaInterna.lean,57,codigo-democracia,14,sí,no,1.0,335 342,342,sí,por desafiliación o renuncia por expulsión o por la extinción de la organización política
+CdVidaInterna.lean,78,codigo-democracia,8,sí,no,1.0,310,310,sí,de cualquier dignidad en cualquier nivel de gobierno
+CdVidaInterna.lean,79,codigo-democracia,10,sí,no,1.0,310,310,sí,únicamente para elecciones de la jurisdicción a la que correspondan
+CdVidaInterna.lean,86,codigo-democracia,11,sí,no,1.0,325,325,sí,dos o más organizaciones políticas de cualquier tipo pueden formar alianzas
+CdVidaInterna.lean,87,codigo-democracia,12,sí,no,1.0,325,325,sí,hasta quince días antes del inicio del período de inscripción de candidaturas
+CdVidaInterna.lean,92,codigo-democracia,17,sí,no,1.0,325,325,sí,prórroga del acuerdo de alianza a otros procesos electorales que no consten expresamente señalados en dicho acuerdo
+CdVidaInterna.lean,107,codigo-democracia,9,sí,no,1.0,326,326,sí,cancelará el registro de las organizaciones firmantes del acuerdo
+CdVidaInterna.lean,109,codigo-democracia,10,sí,no,1.0,326,326,sí,en cuyo caso se cancelará la inscripción de estos últimos
+CdVidaInterna.lean,126,codigo-democracia,22,sí,no,1.0,330,330,sí,si cuentan con un número de asambleístas que represente al menos el diez por ciento de los miembros de la asamblea nacio
+CdVidaInterna.lean,134,codigo-democracia,15,sí,no,1.0,331,331,sí,al menos el cincuenta por ciento de los recursos recibidos para la formación y capacitación
+CdVidaInterna.lean,136,codigo-democracia,7,sí,no,1.0,331,331 355,sí,a publicaciones investigaciones o el funcionamiento institucional
+CdVidaInterna.lean,137,codigo-democracia,14,sí,no,1.0,331,331,sí,no destinarán más de treinta por ciento de los recursos recibidos para funcionamiento institucional
+CdVidaInterna.lean,158,codigo-democracia,8,sí,no,1.0,331,331,sí,al menos un veinticinco por ciento de jóvenes
+CdVidaInterna.lean,165,codigo-democracia,25,sí,no,1.0,332,332,sí,que comprenderá al menos al cincuenta por ciento de las provincias del país dos de las cuales deberán corresponder a las
+CdVidaInterna.lean,180,codigo-democracia,11,sí,no,1.0,321 323,321 323,sí,los directivos podrán ser reelegidos una sola vez inmediatamente o no
+CdVidaInterna.lean,199,codigo-democracia,9,sí,no,1.0,108 343,343,sí,conformación paritaria entre mujeres y hombres en sus directivas
+CdVidaInterna.lean,208,codigo-democracia,7,sí,no,1.0,344,344,sí,conformado por un mínimo de tres miembros
+CdVidaInterna.lean,213,codigo-democracia,12,sí,no,1.0,338 345,345,sí,o un mínimo de diez por ciento de afiliados o adherentes permanentes
+CdVidaInterna.lean,218,codigo-democracia,23,sí,no,1.0,345,345,sí,en un periodo de quince días que inicia sesenta días previos a la fecha de cierre de la fase de inscripción de candidatu
+CdVidaInterna.lean,237,codigo-democracia,22,sí,no,1.0,348,348,sí,a través de órganos internos que representen al menos el 0 5 de los afiliados o adherentes permanentes de la organizació
+CdVidaInterna.lean,243,codigo-democracia,13,sí,no,1.0,78 348,348,sí,toda persona en goce de derechos políticos que sea mayor de 16 años
+CdVidaInterna.lean,244,codigo-democracia,12,sí,no,1.0,78 348,348,sí,siempre que hayan residido legalmente en el país al menos cinco años
+CdVidaInterna.lean,256,codigo-democracia,23,sí,no,1.0,348,348,sí,serán publicados cuarenta y cinco días antes de la elección para permitir su verificación y se cierra treinta días antes
+CdVidaInterna.lean,262,codigo-democracia,16,sí,no,1.0,350,350,sí,sólo si existe un acuerdo unánime entre ellos de tal forma que ninguna precandidatura se perjudique
+CdVidaInterna.lean,270,codigo-democracia,32,sí,no,1.0,352,352,sí,no podrán gastar más de un 15 del monto máximo asignado para cada dignidad si supera este monto se imputará el excedente
+CdVidaInterna.lean,285,codigo-democracia,11,sí,no,1.0,384.1,384.1,sí,obligatoriamente al menos una vez al inicio de cada proceso electoral
+CdVidaInterna.lean,295,codigo-democracia,13,sí,no,1.0,388,388,sí,gozarán de fuero de corte provincial de justicia si no tuvieren otro especial
+CdVidaInterna.lean,303,codigo-democracia,9,sí,no,1.0,391,391,sí,que no podrá ser de rango inferior a ministro
+CdVotoYOrganos.lean,32,codigo-democracia,20,sí,no,1.0,8,8,sí,que no sean resueltas con el acuerdo de las partes se someterán a conocimiento y resolución de la corte constitucional
+CdVotoYOrganos.lean,48,codigo-democracia,12,sí,no,1.0,12,12,sí,se probará por la constancia de su nombre en el registro electoral
+CdVotoYOrganos.lean,49,codigo-democracia,30,sí,no,1.0,12,12,sí,con la presentación de la cédula de identidad el pasaporte o el documento de identidad consular la no vigencia de estos
+CdVotoYOrganos.lean,60,codigo-democracia,26,sí,no,1.0,50,50,sí,rechazar el voto de las personas que porten su cédula de identidad pasaporte o el documento de identidad consular y que
+CdVotoYOrganos.lean,62,codigo-democracia,12,sí,no,1.0,50,50,sí,recibir el voto de personas que no consten en el registro electoral
+CdVotoYOrganos.lean,70,codigo-democracia,11,sí,no,1.0,50,50,sí,dentro del recinto electoral y en un perímetro de cien metros
+CdVotoYOrganos.lean,74,codigo-democracia,25,sí,no,1.0,50,50,sí,recibir el voto de los electores antes o después del horario señalado para la correspondiente elección con las excepcion
+CdVotoYOrganos.lean,97,codigo-democracia,24,sí,no,1.0,13,13,sí,parlamentarias y parlamentarios andinos consejeras y consejeros del consejo de participación ciudadana y control social
+CdVotoYOrganos.lean,124,codigo-democracia,10,sí,no,1.0,56,56,sí,de la circunscripción en la que se encuentren sus unidades
+CdVotoYOrganos.lean,125,codigo-democracia,6,sí,no,1.0,56,56,sí,en las mismas juntas que resguardan
+CdVotoYOrganos.lean,126,codigo-democracia,11,sí,no,1.0,56,56,sí,en las juntas receptoras especiales de su jurisdicción en el exterior
+CdVotoYOrganos.lean,127,codigo-democracia,11,sí,no,1.0,56,56,sí,podrán votar en las juntas receptoras de su lugar de domicilio
+CdVotoYOrganos.lean,135,codigo-democracia,21,sí,no,1.0,57,57,sí,las personas empadronadas que se encuentren privadas de la libertad en centros de rehabilitación social sin haber obteni
+CdVotoYOrganos.lean,151,codigo-democracia,36,sí,no,1.0,19,19,sí,no podrán ser privados de su libertad ni procesados penalmente salvo los casos de delito flagrante delitos sexuales y de
+CdVotoYOrganos.lean,163,codigo-democracia,25,sí,no,1.0,19,19,sí,estará impedida de iniciarlo una vez que se hubiere efectuado la convocatoria al proceso electoral y hasta que éste conc
+CdVotoYOrganos.lean,178,codigo-democracia,26,sí,no,1.0,26,26,sí,las dirigirá la presidenta o presidente en su ausencia la vicepresidenta o vicepresidente y ocasionalmente la consejera
+CdVotoYOrganos.lean,187,codigo-democracia,11,sí,no,1.0,34,34,sí,la secretaría general convocará al siguiente para que asuma su condición
+CdVotoYOrganos.lean,210,codigo-democracia,26,sí,no,1.0,67,67,sí,se requerirán los mismos requisitos exigidos para ser juez o jueza de la corte nacional de justicia y aquellos estableci
+CdVotoYOrganos.lean,221,codigo-democracia,21,sí,no,1.0,70,70,sí,en los casos de fallos contradictorios por mayoría de votos de sus miembros la disposición que debe regir para el futuro
+CdVotoYOrganos.lean,236,codigo-democracia,12,sí,no,1.0,37,37,sí,dentro del plazo de dos días contados a partir de la presentación
+CdVotoYOrganos.lean,241,codigo-democracia,13,sí,no,1.0,49,49,sí,una multa del valor equivalente al diez por ciento del salario básico unificado
+CdVotoYOrganos.lean,249,codigo-democracia,14,sí,no,1.0,52,52,sí,en el plazo máximo de quince días desde la fecha de convocatoria a elecciones
+CdVotoYOrganos.lean,254,codigo-democracia,16,sí,no,1.0,82,82,sí,que se hubieren realizado hasta noventa 90 días plazo antes de la convocatoria al proceso electoral
+CdVotoYOrganos.lean,267,codigo-democracia,13,sí,no,1.0,93,93,sí,podrán reelegirse por una sola vez consecutiva o no para el mismo cargo
+CdVotoYOrganos.lean,275,codigo-democracia,23,sí,no,1.0,93,93,sí,siempre que tal subrogación se haya producido con dos años de anticipación por lo menos a la fecha de presentación de su
+CdVotoYOrganos.lean,296,codigo-democracia,14,sí,no,1.0,93,93,sí,renunciar al que desempeñan antes de presentar la solicitud de inscripción de su candidatura
+CdVotoYOrganos.lean,298,codigo-democracia,10,sí,no,1.0,93,93,sí,licencia sin remuneración desde el inicio de la campaña electoral
+CdVotoYOrganos.lean,299,codigo-democracia,10,sí,no,1.0,93,93,sí,no estén en el ejercicio de las funciones de principales
+CdVotoYOrganos.lean,308,codigo-democracia,27,sí,no,1.0,94,94,sí,al menos el cincuenta por ciento de todas las listas de candidaturas pluripersonales y unipersonales para elecciones pri
+CdVotoYOrganos.lean,328,codigo-democracia,5,sí,no,1.0,100 207,99 100 102 214 231 236 237 240 242 243 292 318 345 362 363.1 368 380 393,sí,ante el consejo nacional electoral
+CdVotoYOrganos.lean,328,codigo-democracia,11,sí,no,1.0,100 207,100,sí,ante el consejo nacional electoral o ante los consulados del ecuador
+CdVotoYOrganos.lean,329,codigo-democracia,6,sí,no,1.0,100 207,100,sí,ante la junta provincial electoral correspondiente
+CdVotoYOrganos.lean,348,codigo-democracia,9,sí,no,1.0,136,136,sí,ser firmada al menos por el presidente y secretario
+CdVotoYOrganos.lean,359,codigo-democracia,15,sí,no,1.0,136,136,sí,si los escrutinios duran más de un día se levantará un acta por cada jornada
+CdVotoYOrganos.lean,360,codigo-democracia,7,sí,no,1.0,136,136,sí,se levantará por duplicado el acta general
+CdVotoYOrganos.lean,364,codigo-democracia,20,sí,no,1.0,141,141,sí,no antes de tres 3 días ni después de siete 7 contados desde aquel en que se realizaron las elecciones
+CdVotoYOrganos.lean,382,codigo-democracia,10,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,incapacidad o inhabilidad de uno o más de sus vocales
+CdVotoYOrganos.lean,386,codigo-democracia,7,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,la falta de posesión de un vocal
+CdVotoYOrganos.lean,392,codigo-democracia,8,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,el error en el nombre de un vocal
+CdVotoYOrganos.lean,394,codigo-democracia,5,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,un homónimo del vocal nombrado
+CdVotoYOrganos.lean,396,codigo-democracia,10,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,la ausencia del presidente de un vocal o del secretario
+CdVotoYOrganos.lean,398,codigo-democracia,12,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,el error de cálculo o cualquier otro error evidente en las actas
+CdVotoYOrganos.lean,402,codigo-democracia,11,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,solo faltare la firma del presidente o solo la del secretario
+CdVotoYOrganos.lean,404,codigo-democracia,9,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,que no reúnan los requisitos señalados en estas normas
+CdVotoYOrganos.lean,406,codigo-democracia,6,sí,no,1.0,8 12 13 19 26 34 37 49 50 52 56 57 67 70 82 93 94 100 136 141 146,146,sí,sin contar con la correspondiente designación
+CdVotoYOrganos.lean,416,codigo-democracia,14,sí,no,1.0,143 146,146,sí,en general en caso de duda se estará por la validez de las votaciones
 ConsultasYRevocatoria.lean,24,codigo-democracia,17,sí,,1.0,187,187,sí,el respaldo de al menos el ocho por ciento de las personas inscritas en el registro electoral
 ConsultasYRevocatoria.lean,31,codigo-democracia,19,sí,,1.0,188,188,sí,el respaldo de al menos el uno por ciento de ciudadanas y ciudadanos inscritos en el registro electoral nacional
 ConsultasYRevocatoria.lean,39,codigo-democracia,24,sí,,1.0,193,193,sí,un número no inferior al cero punto veinte y cinco por ciento de las personas inscritas en el registro electoral de la j
@@ -8041,7 +8421,6 @@ LopdInclusionLaboral.lean,37,lopd,5,sí,,1.0,42 52 53 54 56 57 58 64 108 195.3,7
 LopdInclusionLaboral.lean,53,lopd,30,sí,,1.0,52,52,sí,la o el empleador público o privado que cuente con un número mínimo de veinticinco trabajadores está obligado a contrata
 LopdInclusionLaboral.lean,76,lopd,36,sí,,1.0,53,53,sí,las personas en calidad de sustitutas podrán formar parte del porcentaje de cumplimiento de la cuota de inclusión labora
 LopdInclusionLaboral.lean,84,lopd,27,sí,,1.0,52,52,sí,para efectos del cálculo del porcentaje de inclusión laboral se excluirán todos aquellos contratos que la ley de la mate
-LopdInclusionLaboral.lean,126,codigo-trabajo,5,sí,,1.0,42 52,42,sí,al menos a una persona
 LopdInclusionLaboral.lean,168,lopd,24,sí,,1.0,54,54,sí,de las y los trabajadores que tengan cónyuge pareja en unión de hecho o hijo con discapacidad y que se encuentren bajo s
 LopdInclusionLaboral.lean,175,lopd,50,sí,,1.0,54,54,sí,las o los empleadores podrán deducir el ciento cincuenta por ciento adicional para el cálculo de la base imponible del i
 LopdInclusionLaboral.lean,179,lopd,22,sí,,1.0,54,54,sí,siempre que no hayan sido contratados para cumplir con la exigencia del personal mínimo con discapacidad fijado en el cu
@@ -10909,7 +11288,6 @@ LoflAsambleistas.lean,42,lofl,12,sí,,1.0,111,111,sí,no se contesta en el plazo
 LoflAsambleistas.lean,43,lofl,13,sí,,1.0,111,111,sí,requerirá el voto favorable de la mayoría calificada de los integrantes del pleno
 LoflAsambleistas.lean,73,lofl,15,sí,,1.0,111 128,111,sí,excepto en los casos que no se encuentren relacionados con el ejercicio de sus funciones
 LoflAsambleistas.lean,83,lofl,33,sí,,1.0,111,111,sí,en caso de delito flagrante sentencia condenatoria ejecutoriada en las causas que no tengan relación con el ejercicio de
-LoflAsambleistas.lean,90,constitucion-2008,15,sí,sí,1.0,128,128,sí,solo se les podrá privar de libertad en caso de delito flagrante o sentencia ejecutoriada
 LoflAsambleistas.lean,114,lofl,22,sí,,1.0,112,112,sí,las y los asambleístas principales serán reemplazados por sus suplentes y en ausencia o imposibilidad de asistir de esto
 LoflAsambleistas.lean,121,lofl,8,sí,,1.0,112,20 28 112,sí,por lo menos con veinticuatro horas de anticipación
 LoflAsambleistas.lean,122,lofl,7,sí,,1.0,112,112,sí,con al menos doce horas de antelación
@@ -11198,7 +11576,6 @@ LoflJuicioPresidencial.lean,103,lofl,6,sí,,1.0,93,81.1 84 93,sí,el lapso máxi
 LoflJuicioPresidencial.lean,104,lofl,7,sí,,1.0,93,84 93 95.5 166,sí,por un tiempo máximo de una hora
 LoflJuicioPresidencial.lean,104,lofl,11,sí,,1.0,93,93,sí,por un tiempo máximo de diez minutos sin derecho a réplica
 LoflJuicioPresidencial.lean,113,lofl,37,sí,,1.0,94,94,sí,en el plazo de cinco días de concluido el debate señalado en el artículo anterior la presidenta o presidente de la asamb
-LoflJuicioPresidencial.lean,118,constitucion-2008,20,sí,sí,1.0,129,129 130 146 148,sí,en un plazo de setenta y dos horas concluido el procedimiento establecido en la ley la asamblea nacional resolverá motiv
 LoflJuicioPresidencial.lean,131,lofl,14,sí,,1.0,94 95,51 95 98,sí,el voto favorable de la mayoría calificada de los integrantes de la asamblea nacional
 LoflJuicioPresidencial.lean,132,lofl,13,sí,,1.0,94 95,95,sí,en ningún caso podrá volverse a proponer juicio político por los mismos hechos
 LoflJuicioPresidencial.lean,133,lofl,16,sí,,1.0,94 95,94,sí,de no presentarse en dicha sesión una moción de censura y destitución se archivará la solicitud

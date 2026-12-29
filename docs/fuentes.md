@@ -108,6 +108,19 @@ Notas sobre artículos formalizados:
 - **Art. 136.** Remite al Art. 119 para la remuneración de adolescentes, pero
   el Art. 119 trata desde 2015 del Consejo Nacional del Trabajo y Salarios. La
   remisión quedó desactualizada.
+- **Art. 438** (cuadro de disminución de capacidad). Lexis no lo copia. Las cifras
+  de `CuadroValorativo.lean` son las del R.O.-S. 167, 16-XII-2005, páginas 48 a
+  54, y se compararon con la copia de Ediciones Legales. En 26 filas el
+  texto extraído del Registro Oficial separa la cifra del enunciado; allí se tomó la de
+  Ediciones Legales. Esa copia tiene erratas: en el número 86 dice "rodilla" por
+  "rótula", en el 111 "5a1" por "5 a 15" y en el 190 "7" por "0.7".
+- **Módulos `CuadroValorativo.lean`, `ComisionesYPrevencion.lean` y
+  `AsociacionesYEmbargos.lean`** (Arts. 3, 404 a 406, 408, 414, 425, 435 a 438, 442, 445,
+  446, 448, 449, 462, 493 y 494). Sus citas se comprobaron el 22-XII-2026 solo
+  contra la edición de Ediciones Legales de la ESPOL, porque la de Lexis no se
+  pudo bajar. El 29-XII-2026 se repitió la comparación con Lexis: se corrigió la
+  cita del Art. 435 ("prevendrá", "impondrá") y los fragmentos del cuadro del
+  Art. 438, que Lexis no copia, se comprueban con `data/reformas/codigo-trabajo.txt`.
 
 ## Salario básico unificado
 
@@ -379,6 +392,15 @@ Notas sobre el texto:
 - **Transitorias de la ley del R.O.-6S. 229.** La primera aplica la regla del Art. 198.1 por etapas:
   65 % en 2026, 68 % en 2027 y 70 % desde 2028. La tercera hace que los GAD obligados empiecen 2027
   con el presupuesto codificado de 2026. Lexis las trae al final del COOTAD.
+- **Art. 31.** Lexis repite los literales i) y j): deja la versión anterior y la que puso la ley del
+  R.O.-S. 266 (13-VIII-2020).
+- **Art. 179.** La Corte Constitucional (Resolución 58, R.O.-S. 852, 24-I-2017) declaró
+  inconstitucional el inciso segundo, que permitía a las regiones fijar un monto adicional sobre los
+  consumos especiales, los vehículos y los combustibles. Lexis conserva el inciso y lo anota.
+- **Arts. 547 y 553.** Dos leyes los interpretan sin cambiar su texto: la de Incentivos Tributarios
+  (Art. 5, R.O.-S. 860, 12-X-2016), que excluye de la patente a los productores agropecuarios,
+  acuícolas y forestales (ver I-747), y la de Simplificación y Progresividad Tributaria (Art. 60,
+  R.O.-S. 111, 31-XII-2019), que define domicilio y establecimiento.
 ## Ley Orgánica del Servicio Público (LOSEP)
 
 R.O.-2S. 294, 6-X-2010.
@@ -692,6 +714,16 @@ Notas sobre artículos formalizados:
   de gasto, aportes prohibidos, cuentas no presentadas) están en el OCR de esa edición. Del Art. 282
   la ley de 2025 solo cambió el primer inciso; la réplica, la segunda vuelta y la veda de encuestas
   vienen de la reforma de 2020.
+- **Arts. 203 y 207.** La Corte Constitucional (Resolución 28, R.O.-S. 811, 17-X-2012) condicionó la
+  interpretación de las excepciones del Art. 203 y declaró inconstitucional la frase "ya sea a través
+  de reportajes especiales o cualquier otra forma de mensaje", que Lexis conserva en el texto. No se
+  cita. El Art. 207 vigente es el de la ley de 2025.
+- **Art. 245.2.** Remite a "los requisitos previstos en el artículo anterior, a excepción de los
+  numerales 1 y 6". El Art. 245.1 no tiene numerales: los requisitos son los nueve del propio artículo,
+  y así se formaliza.
+- **Art. 248.1, numeral 7.** "En un periodo no menor a cinco años" parece una errata (I-1027).
+- **Arts. 52, 93, 100 y demás formalizados el 22-XII-2026.** Se citan solo por la copia de Lexis; no se
+  compararon con el OCR de la edición de 2025.
 
 ## Ley de Régimen Tributario Interno
 

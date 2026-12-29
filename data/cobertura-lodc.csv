@@ -55,7 +55,7 @@ articulo,estado,archivo,nota
 53,sin_regla,,controles de autoridades
 54,derogado,,"Derogado por la ley del R.O.-S. 555, 13-X-2011"
 55,formalizado,LeyesEcuador/DefensaConsumidor/ConsumidorCredito.lean LeyesEcuador/DefensaConsumidor/ConsumidorLlamadas.lean,numerales 8 y 9: redondeo de tiempos y llamadas comerciales (I-1312)
-56,sin_regla,,supletoriedad
+56,sin_regla,,las prácticas prohibidas del Capítulo IX se aplican solo en lo que no prevean las normas especiales de cada bien o servicio; qué norma es especial lo decide el juez
 57,sin_regla,,advertencias sin contenido fijo en la ley
 58,sin_regla,,deber de retirar productos riesgosos; la multa está en el Art. 74
 59,sin_regla,,retiro de productos por la autoridad
@@ -102,4 +102,4 @@ innumerado-tras-59-8,derogado,,"Agregado por la Ley 54 (R.O. 356, 14-IX-2006), q
 92,sin_regla,,centros de acopio
 93,formalizado,LeyesEcuador/DefensaConsumidor/ConsumidorServiciosPublicos.lean,interés por el tiempo efectivo de mora (I-1310)
 94,derogado,,"Derogado por la Disposición Derogatoria Tercera de la ley del R.O.-S. 481, 6-V-2019"
-95,sin_regla,,supletoriedad
+95,sin_regla,,remite al Código de Procedimiento Civil para lo no previsto en el juzgamiento de infracciones; ese código lo derogó el COGEP en 2015
