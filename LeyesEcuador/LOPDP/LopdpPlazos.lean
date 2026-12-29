@@ -49,6 +49,12 @@ theorem mismo_plazo (d : Derecho) : plazoDelDerecho d = 15 := by cases d <;> rfl
 def atendidoATiempo (d : Derecho) (solicitud respuesta : Nat) : Bool :=
   enPlazo (plazoDelDerecho d) solicitud respuesta
 
+/-- A tiempo es desde el día de la solicitud hasta quince días después. -/
+theorem atendidoATiempo_iff (d : Derecho) (s r : Nat) :
+    atendidoATiempo d s r = true ↔ s ≤ r ∧ r ≤ s + 15 := by
+  simp only [atendidoATiempo, enPlazo, mismo_plazo, Bool.and_eq_true, decide_eq_true_eq]
+  omega
+
 example : atendidoATiempo .eliminacion 0 15 = true := rfl
 example : atendidoATiempo .eliminacion 0 16 = false := rfl
 
@@ -121,6 +127,12 @@ def terminoDelAviso : Aviso → Nat
 /-- El aviso del día `aviso` por una vulneración conocida el día `conocimiento` llega a tiempo. -/
 def avisoATiempo (cal : Calendario) (a : Aviso) (conocimiento aviso : Nat) : Bool :=
   enTermino cal (terminoDelAviso a) conocimiento aviso
+
+/-- Avisar el mismo día en que se conoce la vulneración siempre es a tiempo, también si ese día no es
+hábil. -/
+theorem aviso_el_mismo_dia (cal : Calendario) (a : Aviso) (d : Nat) :
+    avisoATiempo cal a d d = true := by
+  simp [avisoATiempo, enTermino]
 
 /-- Los días hábiles de dos tramos seguidos se suman. -/
 theorem habiles_en_dos_tramos (cal : Calendario) (d m n : Nat) :

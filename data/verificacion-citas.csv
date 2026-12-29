@@ -8617,19 +8617,19 @@ LopdpPlazos.lean,37,lopdp,10,sí,,1.0,13 14 15 16,13,sí,deberá ser atendido de
 LopdpPlazos.lean,38,lopdp,15,sí,,1.0,13 14 15 16,14,sí,el responsable de tratamiento deberá atender el requerimiento en un plazo de quince 15 días
 LopdpPlazos.lean,39,lopdp,20,sí,,1.0,13 14 15 16,15,sí,esta obligación la deberá cumplir en el plazo de quince 15 días de recibida la solicitud por parte del titular
 LopdpPlazos.lean,40,lopdp,12,sí,,1.0,13 14 15 16,16,sí,esta solicitud deberá ser atendida dentro del plazo de quince 15 días
-LopdpPlazos.lean,67,lopdp,51,sí,,1.0,12,12,sí,cuando los datos personales no se obtuvieren de forma directa del titular o fueren obtenidos de una fuente accesible al
-LopdpPlazos.lean,112,lopdp,18,sí,,1.0,43 46,43,sí,a más tardar en el término de cinco 5 días después de que haya tenido constancia de ella
-LopdpPlazos.lean,113,lopdp,20,sí,,1.0,43 46,43,sí,dentro del término de dos 2 días contados a partir de la fecha en la que tenga conocimiento de ella
-LopdpPlazos.lean,114,lopdp,19,sí,,1.0,43 46,46,sí,dentro del término de tres días contados a partir de la fecha en la que tuvo conocimiento del riesgo
-LopdpPlazos.lean,185,lopdp,31,sí,,1.0,43,43,sí,si la notificación a la autoridad de protección de datos no tiene lugar en el término de cinco 5 días deberá ir acompaña
-LopdpPlazos.lean,198,lopdp,21,sí,,1.0,43,43,sí,sea improbable que dicha violación de la seguridad constituya un riesgo para los derechos y las libertades de las person
-LopdpPlazos.lean,201,lopdp,10,sí,,1.0,46,46,sí,conlleve un riesgo a sus derechos fundamentales y libertades individuales
-LopdpPlazos.lean,203,lopdp,7,sí,,1.0,46,46,sí,que se pueda demostrar que son efectivas
-LopdpPlazos.lean,206,lopdp,17,sí,,1.0,46,46,sí,que garanticen que el riesgo para los derechos fundamentales y las libertades individuales del titular no ocurrirá
-LopdpPlazos.lean,209,lopdp,10,sí,,1.0,46,46,sí,deberá ser calificada por la autoridad de protección de datos
-LopdpPlazos.lean,212,lopdp,8,sí,,1.0,46,46,sí,cuando se requiera un esfuerzo desproporcionado para hacerlo
-LopdpPlazos.lean,222,lopdp,17,sí,,1.0,43 46,46,sí,no se deberá notificar la vulneración de seguridad de datos personales al titular en los siguientes casos
-LopdpPlazos.lean,232,lopdp,10,sí,,1.0,46,46,sí,deberá realizar una comunicación pública a través de cualquier medio
+LopdpPlazos.lean,73,lopdp,51,sí,,1.0,12,12,sí,cuando los datos personales no se obtuvieren de forma directa del titular o fueren obtenidos de una fuente accesible al
+LopdpPlazos.lean,118,lopdp,18,sí,,1.0,43 46,43,sí,a más tardar en el término de cinco 5 días después de que haya tenido constancia de ella
+LopdpPlazos.lean,119,lopdp,20,sí,,1.0,43 46,43,sí,dentro del término de dos 2 días contados a partir de la fecha en la que tenga conocimiento de ella
+LopdpPlazos.lean,120,lopdp,19,sí,,1.0,43 46,46,sí,dentro del término de tres días contados a partir de la fecha en la que tuvo conocimiento del riesgo
+LopdpPlazos.lean,197,lopdp,31,sí,,1.0,43,43,sí,si la notificación a la autoridad de protección de datos no tiene lugar en el término de cinco 5 días deberá ir acompaña
+LopdpPlazos.lean,210,lopdp,21,sí,,1.0,43,43,sí,sea improbable que dicha violación de la seguridad constituya un riesgo para los derechos y las libertades de las person
+LopdpPlazos.lean,213,lopdp,10,sí,,1.0,46,46,sí,conlleve un riesgo a sus derechos fundamentales y libertades individuales
+LopdpPlazos.lean,215,lopdp,7,sí,,1.0,46,46,sí,que se pueda demostrar que son efectivas
+LopdpPlazos.lean,218,lopdp,17,sí,,1.0,46,46,sí,que garanticen que el riesgo para los derechos fundamentales y las libertades individuales del titular no ocurrirá
+LopdpPlazos.lean,221,lopdp,10,sí,,1.0,46,46,sí,deberá ser calificada por la autoridad de protección de datos
+LopdpPlazos.lean,224,lopdp,8,sí,,1.0,46,46,sí,cuando se requiera un esfuerzo desproporcionado para hacerlo
+LopdpPlazos.lean,234,lopdp,17,sí,,1.0,43 46,46,sí,no se deberá notificar la vulneración de seguridad de datos personales al titular en los siguientes casos
+LopdpPlazos.lean,244,lopdp,10,sí,,1.0,46,46,sí,deberá realizar una comunicación pública a través de cualquier medio
 LopdpSanciones.lean,37,lopdp,30,sí,,1.0,10,10,sí,siempre que el responsable del tratamiento haya adoptado todas las medidas razonables para que se supriman o rectifiquen
 LopdpSanciones.lean,39,lopdp,9,sí,,1.0,10,10,sí,hubiesen sido obtenidos por el responsable directamente del titular
 LopdpSanciones.lean,40,lopdp,26,sí,,1.0,10,10,sí,en caso de que las normas aplicables al sector de actividad al que pertenezca el responsable del tratamiento establecier
