@@ -553,3 +553,6 @@ import LeyesEcuador.Educacion.LoeiNiveles
 import LeyesEcuador.Educacion.LoeiProteccion
 import LeyesEcuador.Educacion.LoeiSanciones
 import LeyesEcuador.Educacion.LoeiTraslados
+import LeyesEcuador.LOTAIP.LotaipTransparenciaActiva
+import LeyesEcuador.LOTAIP.LotaipSolicitudes
+import LeyesEcuador.LOTAIP.LotaipGestionOficiosa
