@@ -397,12 +397,12 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 357,formalizado,LeyesEcuador/CodigoTrabajo/ResponsabilidadRiesgosTrabajo.lean,
 358,sin_regla,,Los daños no comprendidos quedan sujetos al derecho común
 359,formalizado,LeyesEcuador/CodigoTrabajo/ResponsabilidadRiesgosTrabajo.lean,
-360,sin_regla,,"Lista de lesiones que producen incapacidad permanente y absoluta, descriptiva"
+360,formalizado,LeyesEcuador/CodigoTrabajo/ResponsabilidadRiesgosTrabajo.lean,
 361,sin_regla,,"Remite al cuadro valorativo de disminución de capacidad, que el Código no contiene"
 362,formalizado,LeyesEcuador/CodigoTrabajo/ResponsabilidadRiesgosTrabajo.lean,
 363,sin_regla,,Catálogo de enfermedades profesionales y de los oficios que las causan
 364,sin_regla,,La Comisión Calificadora de Riesgos determina otras enfermedades; sus informes no tienen recurso
-365,sin_regla,,"Asistencia médica, quirúrgica y farmacéutica sin reembolso, hasta el alta; deber sin cifra"
+365,formalizado,LeyesEcuador/CodigoTrabajo/ResponsabilidadRiesgosTrabajo.lean,
 366,sin_regla,,Provisión y renovación de prótesis y aparatos de ortopedia; deber sin cifra
 367,sin_regla,,Remite a las normas del IESS para calcular las indemnizaciones de los no afiliados
 368,sin_regla,,"Presunción de que el trayecto del domicilio al trabajo es lugar de trabajo, según reglamento"
@@ -414,9 +414,9 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 374,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
 375,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
 376,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
-377,sin_regla,,Los herederos del Código Civil tienen derecho a la indemnización
+377,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
 378,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
-379,sin_regla,,"A falta de herederos, quien dependía económicamente del trabajador, a criterio de la autoridad"
+379,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
 380,sin_regla,,Libre apreciación de las pruebas del estado civil
 381,sin_regla,,Capacidad de los padres menores de edad; el segundo inciso remite a una atribución que el Art. 380 no señala
 382,formalizado,LeyesEcuador/CodigoTrabajo/IndemnizacionAccidente.lean,
@@ -570,11 +570,11 @@ innumerado-tras-346-3,sin_regla,,Remite a las normas y procedimientos generales 
 530,sin_regla,,procedimiento en rebeldía
 531,formalizado,LeyesEcuador/CodigoTrabajo/Paro.lean,causas en las que el empleador puede declarar el paro; I-225
 532,sin_regla,,la duración la fija el tribunal
-533,sin_regla,,suspensión de contratos durante el paro autorizado
-534,sin_regla,,paro ilegal: remuneraciones e indemnizaciones; efectos sin cifra
+533,formalizado,LeyesEcuador/CodigoTrabajo/Paro.lean,
+534,formalizado,LeyesEcuador/CodigoTrabajo/Paro.lean,
 535,formalizado,LeyesEcuador/CodigoTrabajo/Paro.lean,reanudación parcial: aviso de ocho días y tres días para presentarse; I-225
 536,sin_regla,,sanciones penales por paro decretado con falsedades
-537,sin_regla,,obligaciones del empleador tras la sanción penal
+537,formalizado,LeyesEcuador/CodigoTrabajo/Paro.lean,
 538,sin_regla,,enumeración de autoridades y organismos
 539,formalizado,LeyesEcuador/CodigoTrabajo/AutoridadesTrabajo.lean,jurisdicción de las cuatro direcciones regionales; faltan Santa Elena y Santo Domingo (I-226)
 540,sin_regla,,dependencia de las direcciones regionales

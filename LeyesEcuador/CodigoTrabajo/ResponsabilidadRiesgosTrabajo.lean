@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Responsabilidad del empleador por riesgos del trabajo (Código del Trabajo, Arts. 351 a 357, 359 y 362)
+# Responsabilidad del empleador por riesgos del trabajo (Código del Trabajo, Arts. 351 a 357, 359, 360, 362 y 365)
 
 Autor: Daniel Sánchez
 
@@ -19,8 +19,7 @@ Quedan sin regla que se pueda calcular:
 * Art. 350: el derecho a la indemnización es de toda clase de trabajadores; la
   excepción está en el Art. 353, que sí se formaliza.
 * Art. 358: los daños no comprendidos quedan sujetos al derecho común.
-* Arts. 360 y 361: la lista de lesiones que producen incapacidad permanente y
-  absoluta, y la remisión al "cuadro valorativo de disminución de capacidad
+* Art. 361: la remisión al "cuadro valorativo de disminución de capacidad
   para el trabajo", que no consta en el texto.
 * Arts. 363 y 364: el catálogo de enfermedades profesionales y la facultad de la
   Comisión Calificadora de Riesgos de agregar otras.
@@ -30,7 +29,7 @@ Defecto del texto vigente: el Art. 361 remite a un cuadro valorativo y el Art.
 Sin cuadro no se puede decidir el mínimo y el máximo del Art. 371; el modelo
 los recibe como datos.
 
-Las lecturas que el texto no fija son I-164, I-178, I-179 e I-180 en
+Las lecturas que el texto no fija son I-164, I-178, I-179, I-180 e I-3410 en
 `docs/interpretaciones.md`.
 -/
 
@@ -200,13 +199,13 @@ example : empleadorPuedeActuarContraElTercero 31 true = false := by decide
 /-- Art. 359: "Para el efecto del pago de indemnizaciones se distinguen las
 siguientes consecuencias del accidente de trabajo". -/
 inductive ConsecuenciaDelAccidente where
-  /-- Numeral 1: "Muerte" -/
+  /-- Art. 359, numeral 1: "Muerte" -/
   | muerte
-  /-- Numeral 2: "Incapacidad permanente y absoluta para todo trabajo" -/
+  /-- Art. 359, numeral 2: "Incapacidad permanente y absoluta para todo trabajo" -/
   | incapacidadPermanenteYAbsoluta
-  /-- Numeral 3: "Disminución permanente de la capacidad para el trabajo" -/
+  /-- Art. 359, numeral 3: "Disminución permanente de la capacidad para el trabajo" -/
   | disminucionPermanente
-  /-- Numeral 4: "Incapacidad temporal" -/
+  /-- Art. 359, numeral 4: "Incapacidad temporal" -/
   | incapacidadTemporal
   deriving DecidableEq, Repr
 
@@ -226,5 +225,67 @@ def esIncapacidadTemporal (diasHastaLaCuracion : Nat) (capacitadoParaSuTrabajoHa
 example : esIncapacidadTemporal 365 true = true := by decide
 example : esIncapacidadTemporal 366 true = false := by decide
 example : esIncapacidadTemporal 30 false = false := by decide
+
+/-! ## Art. 360: incapacidad permanente y absoluta -/
+
+/-- Las lesiones del Art. 360. La visión va en porcentajes: la agudeza del ojo que queda y la disminución de cada ojo, ambas después de corrección por lentes. -/
+structure Lesiones where
+  /-- Numeral 1, la pérdida de extremidades o de sus partes esenciales. -/
+  perdidaDeExtremidades : Bool
+  /-- Numeral 2, la pérdida de movimiento equivalente. -/
+  perdidaDeMovimiento : Bool
+  cegueraDeAmbosOjos : Bool
+  perdioUnOjo : Bool
+  agudezaDelOtroOjo : Nat
+  disminucionOjoIzquierdo : Nat
+  disminucionOjoDerecho : Nat
+  enajenacionMentalIncurable : Bool
+  /-- Numeral 7, lesiones incurables que impiden todo trabajo. -/
+  lesionOrganicaIncurableQueImpideTodoTrabajo : Bool
+  /-- Numeral 8, epilepsia traumática que impide todo trabajo. -/
+  epilepsiaQueImpideTodoTrabajo : Bool
+
+/-- Art. 360, numeral 4: "La pérdida de un ojo, siempre que el otro no tenga acuidad visual mayor del cincuenta por ciento después de corrección por lentes". -/
+def perdidaDeUnOjoIncapacita (l : Lesiones) : Bool :=
+  l.perdioUnOjo && decide (l.agudezaDelOtroOjo ≤ 50)
+
+/-- Art. 360, numeral 5: "La disminución de la visión en un setenta y cinco por ciento de lo normal en ambos ojos, después de corrección por lentes". La cifra se lee como un mínimo en cada ojo (I-3410). -/
+def disminucionDeAmbosOjosIncapacita (l : Lesiones) : Bool :=
+  decide (75 ≤ l.disminucionOjoIzquierdo) && decide (75 ≤ l.disminucionOjoDerecho)
+
+/-- Art. 360: "Producen incapacidad permanente y absoluta para todo trabajo las lesiones siguientes:" -/
+def incapacidadPermanenteYAbsoluta (l : Lesiones) : Bool :=
+  l.perdidaDeExtremidades || l.perdidaDeMovimiento || l.cegueraDeAmbosOjos
+    || perdidaDeUnOjoIncapacita l || disminucionDeAmbosOjosIncapacita l
+    || l.enajenacionMentalIncurable || l.lesionOrganicaIncurableQueImpideTodoTrabajo
+    || l.epilepsiaQueImpideTodoTrabajo
+
+/-- Ninguna de las lesiones del Art. 360. -/
+def sinLesiones : Lesiones :=
+  { perdidaDeExtremidades := false, perdidaDeMovimiento := false, cegueraDeAmbosOjos := false
+    perdioUnOjo := false, agudezaDelOtroOjo := 100, disminucionOjoIzquierdo := 0
+    disminucionOjoDerecho := 0, enajenacionMentalIncurable := false
+    lesionOrganicaIncurableQueImpideTodoTrabajo := false
+    epilepsiaQueImpideTodoTrabajo := false }
+
+/-- Art. 360, numeral 4: con la mitad de la visión en el otro ojo hay incapacidad absoluta; con un punto más, no. -/
+example :
+    incapacidadPermanenteYAbsoluta { sinLesiones with perdioUnOjo := true, agudezaDelOtroOjo := 50 } = true ∧
+      incapacidadPermanenteYAbsoluta { sinLesiones with perdioUnOjo := true, agudezaDelOtroOjo := 51 } = false := by
+  decide
+
+/-- Art. 360, numeral 5: la disminución de un solo ojo no basta. -/
+example :
+    incapacidadPermanenteYAbsoluta { sinLesiones with disminucionOjoIzquierdo := 100 } = false := by
+  decide
+
+/-! ## Art. 365: asistencia en caso de accidente -/
+
+/-- Art. 365: el empleador presta asistencia al trabajador "hasta que, según el dictamen médico, esté en condiciones de volver al trabajo o se le declare comprendido en alguno de los casos de incapacidad permanente y no requiera ya de asistencia médica." -/
+def debeAsistencia (puedeVolver declaradoIncapazPermanente requiereAsistencia : Bool) : Bool :=
+  !puedeVolver && !(declaradoIncapazPermanente && !requiereAsistencia)
+
+/-- Art. 365: la declaración de incapacidad permanente no termina la asistencia mientras se la necesite. -/
+theorem incapaz_que_requiere_sigue_asistido : debeAsistencia false true true = true := rfl
 
 end LeyesEcuador.CodigoTrabajo

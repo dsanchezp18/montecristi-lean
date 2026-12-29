@@ -1,7 +1,7 @@
-import LeyesEcuador.Basico
+import LeyesEcuador.CodigoTrabajo.Terminacion
 
 /-!
-# Paro (Código del Trabajo, Arts. 527, 528, 531 y 535)
+# Paro (Código del Trabajo, Arts. 527, 528, 531, 533, 534, 535 y 537)
 
 Autor: Daniel Sánchez
 
@@ -10,7 +10,8 @@ quedan sus plazos (Arts. 527 y 528), las únicas causas por las que puede
 declararlo (Art. 531) y el aviso y el plazo de presentación al reanudar
 parcialmente el trabajo (Art. 535).
 
-Los plazos se cuentan como dice I-95, y las horas, como horas transcurridas.
+Los plazos se cuentan como dice I-95, y las horas, como horas transcurridas. Las lecturas sobre el pago en un paro ilegal son
+I-3412 e I-3413.
 -/
 
 namespace LeyesEcuador.CodigoTrabajo
@@ -75,5 +76,39 @@ theorem presentado_no_se_sustituye (causaJusta : Bool) :
 /-- Art. 535: el aviso de ocho días basta; uno de siete no. -/
 example : avisoParaReanudarSuficiente 8 = true := by decide
 example : avisoParaReanudarSuficiente 7 = false := by decide
+
+/-! ## Arts. 533, 534 y 537: efectos del paro -/
+
+/-- Art. 533: "Durante el tiempo del paro, debidamente autorizado por el tribunal, quedarán suspensos los contratos de trabajo, y los trabajadores no tendrán derecho a remuneración." Art. 534: "El paro producido sin autorización legal o el autorizado que se prolongue por más tiempo que el fijado por el tribunal, dará derecho a los trabajadores para cobrar sus remuneraciones". Con autorización se pagan solo los días que pasan del plazo (I-3412). -/
+def diasDeParoQueSePagan (autorizado : Bool) (diasDeParo diasAutorizados : Nat) : Nat :=
+  if autorizado then diasDeParo - diasAutorizados else diasDeParo
+
+/-- Art. 534: el paro es ilegal si no se autorizó o si se prolonga más de lo fijado. -/
+def paroIlegal (autorizado : Bool) (diasDeParo diasAutorizados : Nat) : Bool :=
+  !autorizado || decide (diasAutorizados < diasDeParo)
+
+/-- Art. 534: las remuneraciones y, "considerándose el caso como despido intempestivo", la indemnización. La indemnización es la del Art. 188 y la cobra quien da por terminado el contrato, como dice el Art. 537, numeral 3 (I-3413). -/
+def pagoPorParo (autorizado : Bool) (diasDeParo diasAutorizados : Nat)
+    (remuneracionDiaria remuneracionMensual : Centavos) (diasDeServicio : Nat)
+    (daPorTerminado : Bool) : Centavos :=
+  diasDeParoQueSePagan autorizado diasDeParo diasAutorizados * remuneracionDiaria
+    + (if paroIlegal autorizado diasDeParo diasAutorizados && daPorTerminado then
+        indemnizacionDespido remuneracionMensual diasDeServicio else 0)
+
+/-- Art. 533: un paro autorizado que no pasa del plazo no genera ningún pago. -/
+theorem paro_legal_no_paga {d a : Nat} (h : d ≤ a) (rd rm : Centavos) (s : Nat) (t : Bool) :
+    pagoPorParo true d a rd rm s t = 0 := by
+  have h1 : d - a = 0 := Nat.sub_eq_zero_of_le h
+  have h2 : ¬ a < d := by omega
+  simp [pagoPorParo, diasDeParoQueSePagan, paroIlegal, h1, h2]
+
+/-- Art. 537: la sanción penal no exime de "La obligación que tienen de reanudar las labores indebidamente suspendidas" ni de pagar. El numeral 2 cubre "lo que debieron haber percibido durante el tiempo de la suspensión". -/
+def sancionPenalEximeDePagar : Bool := false
+
+/-- Arts. 534 y 537: en un paro sin autorización, quien se queda cobra los días y quien se va cobra además la indemnización. -/
+example :
+    pagoPorParo false 10 0 (usd 16) (usd 482) 365 false = usd 160 ∧
+      usd 160 < pagoPorParo false 10 0 (usd 16) (usd 482) 365 true := by
+  decide
 
 end LeyesEcuador.CodigoTrabajo

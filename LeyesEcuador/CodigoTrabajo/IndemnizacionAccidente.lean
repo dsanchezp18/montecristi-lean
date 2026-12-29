@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Indemnizaciones por accidente y enfermedad profesional (Código del Trabajo, Arts. 369 a 376, 378 y 382 a 385)
+# Indemnizaciones por accidente y enfermedad profesional (Código del Trabajo, Arts. 369 a 379 y 382 a 385)
 
 Autor: Daniel Sánchez
 
@@ -486,5 +486,36 @@ def deudosPuedenReclamarPorLaMuerte (yaIndemnizadoPorIncapacidadAbsoluta : Bool)
 
 theorem indemnizado_por_incapacidad_no_se_paga_dos_veces :
     deudosPuedenReclamarPorLaMuerte true = false := rfl
+
+/-! ## Arts. 377 y 379: quién recibe la indemnización por muerte -/
+
+/-- Art. 377: "tendrán derecho a las indemnizaciones los herederos del fallecido en el orden, proporción y límites fijados en las normas civiles que reglan la sucesión intestada, salvo lo prescrito en el artículo siguiente." El modelo recibe los herederos que el Código Civil llama y quita los que excluye el Art. 378. -/
+def herederosConDerecho (herederos : List Aspirante) : List Aspirante :=
+  herederos.filter fun a => !sinDerechoALaIndemnizacion a
+
+/-- Art. 379: "A falta de herederos o si ninguno tuviere derecho, la indemnización corresponderá a las personas que comprueben haber dependido económicamente del trabajador fallecido". -/
+def correspondeADependientes (herederos : List Aspirante) : Bool :=
+  (herederosConDerecho herederos).isEmpty
+
+/-- Art. 379: "y en la proporción en que dependían del mismo". Cada peso mide cuánto dependía cada persona; lo fija la autoridad y cada parte se redondea hacia abajo (I-3411). -/
+def repartoEntreDependientes (indemnizacion : Centavos) (herederos : List Aspirante)
+    (dependencia : List Nat) : List Centavos :=
+  if correspondeADependientes herederos then repartir indemnizacion dependencia else []
+
+/-- Art. 379: el reparto entre dependientes nunca pasa de la indemnización. -/
+theorem reparto_dependientes_le (i : Centavos) (h : List Aspirante) (d : List Nat) :
+    (repartoEntreDependientes i h d).sum ≤ i := by
+  unfold repartoEntreDependientes
+  split
+  · exact repartir_sum_le i d
+  · simp
+
+/-- Art. 379: si todos los herederos están excluidos, pasan los dependientes. -/
+example : correspondeADependientes [descendienteDeVeinte true] = true := by decide
+
+/-- Art. 377: basta un heredero con derecho para que no pasen. -/
+example :
+    correspondeADependientes [descendienteDeVeinte true, descendienteDeVeinte false] = false := by
+  decide
 
 end LeyesEcuador.CodigoTrabajo

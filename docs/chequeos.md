@@ -18,7 +18,7 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 12.581 citas: 511 de la Constitución, 793 del Código
+El informe contiene 12.593 citas: 511 de la Constitución, 805 del Código
 del Trabajo y 11.277 de las otras 33 leyes (el detalle por ley está en la
 cobertura del README). Los controles de cobertura de las 35 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros

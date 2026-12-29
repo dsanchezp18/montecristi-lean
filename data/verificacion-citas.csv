@@ -898,6 +898,9 @@ IndemnizacionAccidente.lean,448,codigo-trabajo,16,sí,,1.0,382,382,sí,tales pen
 IndemnizacionAccidente.lean,453,codigo-trabajo,27,sí,,1.0,382,382,sí,estas pensiones cesarán respecto de las beneficiarias que contrajeren matrimonio y de los beneficiarios que llegaren a l
 IndemnizacionAccidente.lean,470,codigo-trabajo,37,sí,,1.0,383,383,sí,serán cubiertas íntegramente sin deducción de las remuneraciones o gastos de curación que haya pagado el empleador duran
 IndemnizacionAccidente.lean,480,codigo-trabajo,35,sí,,1.0,384,384,sí,si el trabajador a quien se indemnizó por incapacidad absoluta fallece a consecuencia del accidente o enfermedad profesi
+IndemnizacionAccidente.lean,492,codigo-trabajo,32,sí,,1.0,377 378,377,sí,tendrán derecho a las indemnizaciones los herederos del fallecido en el orden proporción y límites fijados en las normas
+IndemnizacionAccidente.lean,496,codigo-trabajo,23,sí,,1.0,379,379,sí,a falta de herederos o si ninguno tuviere derecho la indemnización corresponderá a las personas que comprueben haber dep
+IndemnizacionAccidente.lean,500,codigo-trabajo,9,sí,,1.0,379,379,sí,y en la proporción en que dependían del mismo
 IndemnizacionRiesgos.lean,34,codigo-trabajo,22,sí,,1.0,401,401,sí,lo que se deba por concepto de indemnizaciones según este título se tendrá como crédito privilegiado con preferencia aun
 IndemnizacionRiesgos.lean,57,codigo-trabajo,20,sí,,1.0,402,402,sí,dentro del plazo que se le conceda el que no podrá exceder de sesenta días ni ser menor de treinta
 IndemnizacionRiesgos.lean,67,codigo-trabajo,9,sí,,1.0,402,402,sí,se recargarán las indemnizaciones en un cincuenta por ciento
@@ -1020,13 +1023,18 @@ ObligacionesEmpleador.lean,333,codigo-trabajo,12,sí,,1.0,43,43,sí,durante el p
 ObligacionesEmpleador.lean,334,codigo-trabajo,12,sí,,1.0,43,43,sí,durante el segundo mes de ausencia al trabajo el cincuenta por ciento
 ObligacionesEmpleador.lean,335,codigo-trabajo,12,sí,,1.0,43,43,sí,durante el tercer mes de ausencia al trabajo el veinticinco por ciento
 ObligacionesEmpleador.lean,347,codigo-trabajo,33,sí,,1.0,43,43,sí,a recibir al trabajador en el mismo cargo u ocupación que tenía al momento de ser llamado al servicio siempre que se pre
-Paro.lean,20,codigo-trabajo,41,sí,,1.0,527,527,sí,dentro de veinte y cuatro horas de recibida la comunicación el inspector del trabajo se dirigirá a los trabajadores y le
-Paro.lean,29,codigo-trabajo,8,sí,,1.0,528,528,sí,notificados los trabajadores tendrán tres días para contestar
-Paro.lean,37,codigo-trabajo,12,sí,,1.0,531,531,sí,el empleador no podrá declarar el paro sino en los casos siguientes
-Paro.lean,39,codigo-trabajo,40,sí,,1.0,531,531,sí,cuando a consecuencia de una crisis económica general o por causas especiales que afecten directamente a una empresa o g
-Paro.lean,41,codigo-trabajo,33,sí,,1.0,531,531,sí,por falta de materia prima si la industria o empresa necesita proveerse de ella fuera del país y si la falta se debe a c
-Paro.lean,60,codigo-trabajo,29,sí,,1.0,535,535,sí,por medio de tres publicaciones en un periódico o por carteles con ocho días por lo menos de anticipación para que se pr
-Paro.lean,66,codigo-trabajo,27,sí,,1.0,535,535,sí,si no se presentaren durante los tres primeros días de trabajo el empleador quedará en libertad de sustituirlos salvo qu
+Paro.lean,21,codigo-trabajo,41,sí,,1.0,527,527,sí,dentro de veinte y cuatro horas de recibida la comunicación el inspector del trabajo se dirigirá a los trabajadores y le
+Paro.lean,30,codigo-trabajo,8,sí,,1.0,528,528,sí,notificados los trabajadores tendrán tres días para contestar
+Paro.lean,38,codigo-trabajo,12,sí,,1.0,531,531,sí,el empleador no podrá declarar el paro sino en los casos siguientes
+Paro.lean,40,codigo-trabajo,40,sí,,1.0,531,531,sí,cuando a consecuencia de una crisis económica general o por causas especiales que afecten directamente a una empresa o g
+Paro.lean,42,codigo-trabajo,33,sí,,1.0,531,531,sí,por falta de materia prima si la industria o empresa necesita proveerse de ella fuera del país y si la falta se debe a c
+Paro.lean,61,codigo-trabajo,29,sí,,1.0,535,535,sí,por medio de tres publicaciones en un periódico o por carteles con ocho días por lo menos de anticipación para que se pr
+Paro.lean,67,codigo-trabajo,27,sí,,1.0,535,535,sí,si no se presentaren durante los tres primeros días de trabajo el empleador quedará en libertad de sustituirlos salvo qu
+Paro.lean,82,codigo-trabajo,24,sí,,1.0,533 534,533,sí,durante el tiempo del paro debidamente autorizado por el tribunal quedarán suspensos los contratos de trabajo y los trab
+Paro.lean,82,codigo-trabajo,30,sí,,1.0,533 534,534,sí,el paro producido sin autorización legal o el autorizado que se prolongue por más tiempo que el fijado por el tribunal d
+Paro.lean,90,codigo-trabajo,6,sí,,1.0,188 534 537,534,sí,considerándose el caso como despido intempestivo
+Paro.lean,105,codigo-trabajo,10,sí,,1.0,537,537,sí,la obligación que tienen de reanudar las labores indebidamente suspendidas
+Paro.lean,105,codigo-trabajo,11,sí,,1.0,537,537,sí,lo que debieron haber percibido durante el tiempo de la suspensión
 PoliticaSalarial.lean,26,codigo-trabajo,30,sí,,1.0,81,81,sí,los sueldos y salarios se estipularán libremente pero en ningún caso podrán ser inferiores a los mínimos legales de conf
 PoliticaSalarial.lean,64,codigo-trabajo,87,sí,,1.0,81,81,sí,se entiende por salario básico la retribución económica mínima que debe recibir una persona por su trabajo de parte de s
 PoliticaSalarial.lean,105,codigo-trabajo,85,sí,,1.0,118,118,sí,respecto de la fijación de remuneraciones si el consejo nacional del trabajo y salarios no adoptare una resolución por c
@@ -1122,28 +1130,32 @@ Remuneraciones.lean,85,constitucion-2008,16,sí,sí,1.0,328,328,sí,en las empre
 Remuneraciones.lean,93,codigo-trabajo,27,sí,,1.0,111,111,sí,los trabajadores tienen derecho a que sus empleadores les paguen mensualmente la parte proporcional a la doceava parte d
 Remuneraciones.lean,99,codigo-trabajo,26,sí,,1.0,111,111,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el veinte y cuatr
 Remuneraciones.lean,114,codigo-trabajo,19,sí,,1.0,113,113,sí,una bonificación mensual equivalente a la doceava parte de la remuneración básica mínima unificada para los trabajadores
-ResponsabilidadRiesgosTrabajo.lean,23,codigo-trabajo,9,sí,,1.0,347 348 349 350 351 353 358 360 361 363 364 371,361 371 372 409,sí,cuadro valorativo de disminución de capacidad para el trabajo
-ResponsabilidadRiesgosTrabajo.lean,41,codigo-trabajo,35,sí,,1.0,351,351,sí,el estado los consejos provinciales las municipalidades y demás instituciones de derecho público están obligados a indem
-ResponsabilidadRiesgosTrabajo.lean,44,codigo-trabajo,20,sí,,1.0,351,351,sí,tienen el mismo deber cuando el accidente fuere consecuencia directa del cumplimiento de comisiones de servicio legalmen
-ResponsabilidadRiesgosTrabajo.lean,46,codigo-trabajo,17,sí,,1.0,351,351,sí,se exceptúan de esta disposición los individuos del ejército y en general los que ejerzan funciones militares
-ResponsabilidadRiesgosTrabajo.lean,62,codigo-trabajo,58,sí,,1.0,352,352,sí,reconócese el derecho que tienen los deudos de los médicos especialistas estudiantes de medicina enfermeras y empleados
-ResponsabilidadRiesgosTrabajo.lean,79,codigo-trabajo,15,sí,,1.0,354,354,sí,provocado intencionalmente por la víctima o se produjere exclusivamente por culpa grave de la misma
-ResponsabilidadRiesgosTrabajo.lean,82,codigo-trabajo,26,sí,,1.0,354,354,sí,fuerza mayor extraña al trabajo entendiéndose por tal la que no guarda ninguna relación con el ejercicio de la profesión
-ResponsabilidadRiesgosTrabajo.lean,86,codigo-trabajo,16,sí,,1.0,355,355,sí,o sea la que es consecuencia de la confianza que inspira el ejercicio habitual del trabajo
-ResponsabilidadRiesgosTrabajo.lean,89,codigo-trabajo,12,sí,,1.0,354,354,sí,la prueba de las excepciones señaladas en este artículo corresponde al empleador
-ResponsabilidadRiesgosTrabajo.lean,93,codigo-trabajo,12,sí,,1.0,354 355,354,sí,el empleador quedará exento de toda responsabilidad por los accidentes del trabajo
-ResponsabilidadRiesgosTrabajo.lean,95,codigo-trabajo,6,sí,,1.0,354 355,355,sí,no exime al empleador de responsabilidad
-ResponsabilidadRiesgosTrabajo.lean,111,codigo-trabajo,48,sí,,1.0,353 354,353,sí,el empleador está obligado a cubrir las indemnizaciones y prestaciones establecidas en este título en todo caso de accid
-ResponsabilidadRiesgosTrabajo.lean,125,codigo-trabajo,27,sí,,1.0,354,354,sí,respecto de los derechohabientes de la víctima que hayan provocado voluntariamente el accidente u ocasionándolo por su c
-ResponsabilidadRiesgosTrabajo.lean,128,codigo-trabajo,12,sí,,1.0,354,354,sí,la prueba de las excepciones señaladas en este artículo corresponde al empleador
-ResponsabilidadRiesgosTrabajo.lean,143,codigo-trabajo,41,sí,,1.0,356,356,sí,podrá contratar un seguro facultativo a su cargo constituido a favor de sus trabajadores en la propia institución o en u
-ResponsabilidadRiesgosTrabajo.lean,151,codigo-trabajo,19,sí,,1.0,356,356,sí,si no surtiere efecto tal seguro subsistirá el derecho de los trabajadores o de sus derechohabientes contra el empleador
-ResponsabilidadRiesgosTrabajo.lean,170,codigo-trabajo,26,sí,,1.0,357,357,sí,la indemnización que se reciba de terceros libera al empleador de su responsabilidad en la parte que el tercero causante
-ResponsabilidadRiesgosTrabajo.lean,181,codigo-trabajo,47,sí,,1.0,357,357,sí,la acción contra terceros puede ser ejercida por el empleador a su costa y a nombre de la víctima o al de los que tienen
-ResponsabilidadRiesgosTrabajo.lean,200,codigo-trabajo,16,sí,,1.0,359,359,sí,para el efecto del pago de indemnizaciones se distinguen las siguientes consecuencias del accidente de trabajo
-ResponsabilidadRiesgosTrabajo.lean,205,codigo-trabajo,7,sí,,1.0,347 348 349 350 351 353 358 360 361 363 364 371,359 360,sí,incapacidad permanente y absoluta para todo trabajo
-ResponsabilidadRiesgosTrabajo.lean,207,codigo-trabajo,8,sí,,1.0,347 348 349 350 351 353 358 360 361 363 364 371,359 361 371,sí,disminución permanente de la capacidad para el trabajo
-ResponsabilidadRiesgosTrabajo.lean,219,codigo-trabajo,24,sí,,1.0,362,362,sí,ocasiona incapacidad temporal toda lesión curada dentro del plazo de un año de producida y que deja al trabajador capaci
+ResponsabilidadRiesgosTrabajo.lean,22,codigo-trabajo,9,sí,,1.0,347 348 349 350 351 353 358 361 363 364 371,361 371 372 409,sí,cuadro valorativo de disminución de capacidad para el trabajo
+ResponsabilidadRiesgosTrabajo.lean,40,codigo-trabajo,35,sí,,1.0,351,351,sí,el estado los consejos provinciales las municipalidades y demás instituciones de derecho público están obligados a indem
+ResponsabilidadRiesgosTrabajo.lean,43,codigo-trabajo,20,sí,,1.0,351,351,sí,tienen el mismo deber cuando el accidente fuere consecuencia directa del cumplimiento de comisiones de servicio legalmen
+ResponsabilidadRiesgosTrabajo.lean,45,codigo-trabajo,17,sí,,1.0,351,351,sí,se exceptúan de esta disposición los individuos del ejército y en general los que ejerzan funciones militares
+ResponsabilidadRiesgosTrabajo.lean,61,codigo-trabajo,58,sí,,1.0,352,352,sí,reconócese el derecho que tienen los deudos de los médicos especialistas estudiantes de medicina enfermeras y empleados
+ResponsabilidadRiesgosTrabajo.lean,78,codigo-trabajo,15,sí,,1.0,354,354,sí,provocado intencionalmente por la víctima o se produjere exclusivamente por culpa grave de la misma
+ResponsabilidadRiesgosTrabajo.lean,81,codigo-trabajo,26,sí,,1.0,354,354,sí,fuerza mayor extraña al trabajo entendiéndose por tal la que no guarda ninguna relación con el ejercicio de la profesión
+ResponsabilidadRiesgosTrabajo.lean,85,codigo-trabajo,16,sí,,1.0,355,355,sí,o sea la que es consecuencia de la confianza que inspira el ejercicio habitual del trabajo
+ResponsabilidadRiesgosTrabajo.lean,88,codigo-trabajo,12,sí,,1.0,354,354,sí,la prueba de las excepciones señaladas en este artículo corresponde al empleador
+ResponsabilidadRiesgosTrabajo.lean,92,codigo-trabajo,12,sí,,1.0,354 355,354,sí,el empleador quedará exento de toda responsabilidad por los accidentes del trabajo
+ResponsabilidadRiesgosTrabajo.lean,94,codigo-trabajo,6,sí,,1.0,354 355,355,sí,no exime al empleador de responsabilidad
+ResponsabilidadRiesgosTrabajo.lean,110,codigo-trabajo,48,sí,,1.0,353 354,353,sí,el empleador está obligado a cubrir las indemnizaciones y prestaciones establecidas en este título en todo caso de accid
+ResponsabilidadRiesgosTrabajo.lean,124,codigo-trabajo,27,sí,,1.0,354,354,sí,respecto de los derechohabientes de la víctima que hayan provocado voluntariamente el accidente u ocasionándolo por su c
+ResponsabilidadRiesgosTrabajo.lean,127,codigo-trabajo,12,sí,,1.0,354,354,sí,la prueba de las excepciones señaladas en este artículo corresponde al empleador
+ResponsabilidadRiesgosTrabajo.lean,142,codigo-trabajo,41,sí,,1.0,356,356,sí,podrá contratar un seguro facultativo a su cargo constituido a favor de sus trabajadores en la propia institución o en u
+ResponsabilidadRiesgosTrabajo.lean,150,codigo-trabajo,19,sí,,1.0,356,356,sí,si no surtiere efecto tal seguro subsistirá el derecho de los trabajadores o de sus derechohabientes contra el empleador
+ResponsabilidadRiesgosTrabajo.lean,169,codigo-trabajo,26,sí,,1.0,357,357,sí,la indemnización que se reciba de terceros libera al empleador de su responsabilidad en la parte que el tercero causante
+ResponsabilidadRiesgosTrabajo.lean,180,codigo-trabajo,47,sí,,1.0,357,357,sí,la acción contra terceros puede ser ejercida por el empleador a su costa y a nombre de la víctima o al de los que tienen
+ResponsabilidadRiesgosTrabajo.lean,199,codigo-trabajo,16,sí,,1.0,359,359,sí,para el efecto del pago de indemnizaciones se distinguen las siguientes consecuencias del accidente de trabajo
+ResponsabilidadRiesgosTrabajo.lean,204,codigo-trabajo,7,sí,,1.0,359,359 360,sí,incapacidad permanente y absoluta para todo trabajo
+ResponsabilidadRiesgosTrabajo.lean,206,codigo-trabajo,8,sí,,1.0,359,359 361 371,sí,disminución permanente de la capacidad para el trabajo
+ResponsabilidadRiesgosTrabajo.lean,218,codigo-trabajo,24,sí,,1.0,362,362,sí,ocasiona incapacidad temporal toda lesión curada dentro del plazo de un año de producida y que deja al trabajador capaci
+ResponsabilidadRiesgosTrabajo.lean,248,codigo-trabajo,23,sí,,1.0,360,360,sí,la pérdida de un ojo siempre que el otro no tenga acuidad visual mayor del cincuenta por ciento después de corrección po
+ResponsabilidadRiesgosTrabajo.lean,252,codigo-trabajo,23,sí,,1.0,360,360,sí,la disminución de la visión en un setenta y cinco por ciento de lo normal en ambos ojos después de corrección por lentes
+ResponsabilidadRiesgosTrabajo.lean,256,codigo-trabajo,11,sí,,1.0,360,360,sí,producen incapacidad permanente y absoluta para todo trabajo las lesiones siguientes
+ResponsabilidadRiesgosTrabajo.lean,284,codigo-trabajo,33,sí,,1.0,365,365,sí,hasta que según el dictamen médico esté en condiciones de volver al trabajo o se le declare comprendido en alguno de los
 Salarios.lean,23,codigo-trabajo,9,sí,,1.0,79 82 95,79,sí,la naturaleza de las funciones o tareas efectivamente encomendadas
 Salarios.lean,25,codigo-trabajo,10,sí,,1.0,79 82 95,79,sí,las condiciones profesionales o de formación exigidas para su ejercicio
 Salarios.lean,28,codigo-trabajo,7,sí,,1.0,79 82 95,79,sí,los factores estrictamente relacionados con su desempeño
