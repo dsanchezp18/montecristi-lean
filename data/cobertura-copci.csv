@@ -1,0 +1,300 @@
+articulo,estado,archivo,nota
+1,sin_regla,,"ámbito, declarativo"
+2,sin_regla,,definición
+3,sin_regla,,objeto
+4,sin_regla,,fines
+5,sin_regla,,rol del Estado
+6,sin_regla,,"órgano, remite al reglamento"
+7,sin_regla,,"consejo consultivo, remite al reglamento"
+8,formalizado,LeyesEcuador/COPCI/ProduccionSalarioDigno.lean,salario digno = canasta / perceptores
+9,formalizado,LeyesEcuador/COPCI/ProduccionSalarioDigno.lean,componentes del salario digno
+10,formalizado,LeyesEcuador/COPCI/ProduccionSalarioDigno.lean,compensación económica y reparto
+11,sin_regla,,"plan y sistema, sin regla calculable"
+12,sin_regla,,"fondos de capital de riesgo, remite a decreto"
+13,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,"inversión nacional, extranjera y nueva"
+14,sin_regla,,remite a ley y reglamento
+15,sin_regla,,competencias del CEPAI
+15.1,sin_regla,,facultad de crear entidad
+16,sin_regla,,remite al reglamento
+16.1,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,plazo de la estabilidad jurídica
+16.2,sin_regla,,mandato de fomento
+innumerado-tras-16.2-1,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,arbitraje obligatorio
+innumerado-tras-16.2-2,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,arbitraje en derecho sobre 10 millones
+17,sin_regla,,"no discriminación, declarativo"
+18,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,requisitos de expropiación
+19,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,remisión de utilidades y liquidación
+20,sin_regla,,"mismo régimen, remite"
+21,sin_regla,,obligación genérica de cumplir leyes
+22,sin_regla,,políticas de fomento
+23,sin_regla,,remite a normas tributarias
+24,derogado,,derogado 2021
+25,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,términos y tope de beneficios del contrato
+26,formalizado,LeyesEcuador/COPCI/InversionContratos.lean,vigencia y renovación
+innumerado-tras-26-1,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,quién puede tener estabilidad
+innumerado-tras-26-2,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,tarifa con estabilidad
+innumerado-tras-26-3,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,alcance por impuesto
+innumerado-tras-26-4,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,vigencia máxima
+innumerado-tras-26-5,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,pérdida del incentivo
+27,derogado,,derogado 2018
+28,sin_regla,,coordinación
+29,sin_regla,,"monitoreo, remite al reglamento"
+30,formalizado,LeyesEcuador/COPCI/InversionSanciones.lean,inhabilidades
+31,formalizado,LeyesEcuador/COPCI/InversionSanciones.lean,causales de infracción
+32,formalizado,LeyesEcuador/COPCI/InversionSanciones.lean,revocatoria
+33,formalizado,LeyesEcuador/COPCI/InversionSanciones.lean,reembolso y reforma de cronograma
+34,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,instalación exclusiva en la zona
+35,sin_regla,,objetivos
+36,sin_regla,,definición del único tipo
+37,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,clases de actividad
+38,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,requisitos del operador
+39,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,requisitos del usuario
+40,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,apoyo sin régimen especial
+41,sin_regla,,funciones del CEPAI
+42,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,declaratoria
+43,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,constitución del operador
+44,sin_regla,,facultades del operador
+45,sin_regla,,informe anual sin plazo
+46,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,plazos y autorización
+47,sin_regla,,notificación al CEPAI sin plazo
+48,sin_regla,,remite a Ley de Compañías
+49,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,actividades permitidas
+50,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,actividades prohibidas
+50.1,sin_regla,,"no exige monto mínimo, sin cálculo"
+50.2,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,objeto exclusivo
+50.3,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,tarifas de renta y exoneraciones
+50.4,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,devolución de IVA
+50.5,sin_regla,,remite a la LRTI
+50.6,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,dividendos exentos
+50.7,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,financieras sin régimen especial
+50.8,sin_regla,,remite a otras leyes
+50.9,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,80% de mano de obra ecuatoriana
+50.10,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,mercancías prohibidas
+50.11,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,ingreso de mercancías
+50.12,sin_regla,,traspaso sujeto a tránsito aduanero
+50.13,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,responsabilidad solidaria
+50.14,sin_regla,,facultad de verificación
+50.15,sin_regla,,monto en el reglamento
+50.16,sin_regla,,garantía según reglamento
+50.17,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,exportación a la zona
+50.18,sin_regla,,"control aduanero, declarativo"
+50.19,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,venta al país hasta 20%
+50.20,sin_regla,,origen remite a acuerdos
+50.21,sin_regla,,"autorización, remite al régimen"
+50.22,sin_regla,,facultad del ministerio
+50.23,sin_regla,,encabezado de infracciones
+50.24,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasSanciones.lean,infracciones leves
+50.25,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasSanciones.lean,infracciones graves
+50.26,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasSanciones.lean,sanciones leves
+50.27,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasSanciones.lean,sanciones graves
+50.28,sin_regla,,remite a normativa ambiental
+innumerado-tras-50.28-1,sin_regla,,definición
+innumerado-tras-50.28-2,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,"conglomerados, no en Galápagos"
+innumerado-tras-50.28-3,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,contenido del proyecto de polo
+innumerado-tras-50.28-4,sin_regla,,"definición, remite al reglamento"
+innumerado-tras-50.28-5,sin_regla,,definición
+innumerado-tras-50.28-6,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,incentivos en el proyecto
+53,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,prevalecen las ventas
+54,sin_regla,,"declarativo o remite, sin regla calculable"
+55,sin_regla,,"declarativo o remite, sin regla calculable"
+innumerado-tras-55-1,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,exoneración turística de 20 años
+innumerado-tras-55-2,sin_regla,,remite al reglamento
+56,sin_regla,,"declarativo o remite, sin regla calculable"
+57,sin_regla,,"declarativo o remite, sin regla calculable"
+58,sin_regla,,"declarativo o remite, sin regla calculable"
+59,sin_regla,,"declarativo o remite, sin regla calculable"
+60,sin_regla,,"declarativo o remite, sin regla calculable"
+61,sin_regla,,"declarativo o remite, sin regla calculable"
+62,derogado,,derogado 2014
+63,sin_regla,,"declarativo o remite, sin regla calculable"
+64,sin_regla,,"declarativo o remite, sin regla calculable"
+65,derogado,,derogado 2014
+66,sin_regla,,"declarativo o remite, sin regla calculable"
+67,sin_regla,,"declarativo o remite, sin regla calculable"
+68,sin_regla,,"declarativo o remite, sin regla calculable"
+69,sin_regla,,"declarativo o remite, sin regla calculable"
+70,sin_regla,,"declarativo o remite, sin regla calculable"
+71,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,voto dirimente
+72,sin_regla,,"declarativo o remite, sin regla calculable"
+innumerado-tras-72-1,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,prohibición de tóxicos
+innumerado-tras-72-2,formalizado,LeyesEcuador/COPCI/ProduccionPolosYComex.lean,exoneración del 50% de tasa
+73,sin_regla,,"declarativo o remite, sin regla calculable"
+74,sin_regla,,"declarativo o remite, sin regla calculable"
+75,sin_regla,,"declarativo o remite, sin regla calculable"
+76,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,formas de arancel
+77,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,contingente arancelario
+78,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,motivos de medidas no arancelarias
+79,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,motivos solo de exportación
+79.1,sin_regla,,"declarativo o remite, sin regla calculable"
+80,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,exigibilidad de tasas
+81,sin_regla,,"declarativo o remite, sin regla calculable"
+82,sin_regla,,"declarativo o remite, sin regla calculable"
+83,sin_regla,,"declarativo o remite, sin regla calculable"
+84,sin_regla,,"declarativo o remite, sin regla calculable"
+85,sin_regla,,"declarativo o remite, sin regla calculable"
+86,sin_regla,,"declarativo o remite, sin regla calculable"
+87,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,garantía por origen
+88,sin_regla,,"declarativo o remite, sin regla calculable"
+89,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,plazos antidumping y salvaguardia
+90,formalizado,LeyesEcuador/COPCI/ProduccionMedidasDeComercio.lean,devolución de provisionales
+91,sin_regla,,"declarativo o remite, sin regla calculable"
+92,sin_regla,,"declarativo o remite, sin regla calculable"
+93,sin_regla,,"declarativo o remite, sin regla calculable"
+94,sin_regla,,"declarativo o remite, sin regla calculable"
+95,sin_regla,,"declarativo o remite, sin regla calculable"
+innumerado-tras-95-1,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,lista de industrias básicas
+103,sin_regla,,"declarativo o remite, sin regla calculable"
+104,sin_regla,,"declarativo o remite, sin regla calculable"
+105,sin_regla,,"declarativo o remite, sin regla calculable"
+106,sin_regla,,"declarativo o remite, sin regla calculable"
+107,sin_regla,,"declarativo o remite, sin regla calculable"
+108,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,tributos al comercio exterior
+109,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,nacimiento de la obligación
+110,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,base imponible
+111,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,contribuyente
+112,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,fecha de la norma y tributos
+113,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,exigibilidad
+114,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,saldo tras extinción
+115,sin_regla,,"declarativo o remite, sin regla calculable"
+116,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,plazos de pago e intereses
+117,sin_regla,,"declarativo o remite, sin regla calculable"
+118,sin_regla,,"declarativo o remite, sin regla calculable"
+119,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,compensación
+120,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,prescripción
+121,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,abandono expreso
+122,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,pérdida o destrucción
+123,formalizado,LeyesEcuador/COPCI/ProduccionAduanaExenciones.lean,decomiso
+124,formalizado,LeyesEcuador/COPCI/ProduccionAduanaExenciones.lean,reclamos y recursos
+125,formalizado,LeyesEcuador/COPCI/ProduccionAduanaExenciones.lean,exenciones
+125.1,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancasTributos.lean,importaciones exentas de zonas francas
+126,formalizado,LeyesEcuador/COPCI/ProduccionAduanaExenciones.lean,reimportación
+127,formalizado,LeyesEcuador/COPCI/ProduccionAduanaExenciones.lean,transferencia de dominio
+128,sin_regla,,"declarativo o remite, sin regla calculable"
+129,sin_regla,,"declarativo o remite, sin regla calculable"
+130,sin_regla,,"declarativo o remite, sin regla calculable"
+131,sin_regla,,"declarativo o remite, sin regla calculable"
+132,formalizado,LeyesEcuador/COPCI/ProduccionAduanaObligacion.lean,unidades de carga
+133,sin_regla,,"declarativo o remite, sin regla calculable"
+134,sin_regla,,"declarativo o remite, sin regla calculable"
+135,formalizado,LeyesEcuador/COPCI/ProduccionAduanaExenciones.lean,responsabilidades en depósito
+136,sin_regla,,"declarativo o remite, sin regla calculable"
+137,sin_regla,,"declarativo o remite, sin regla calculable"
+138,sin_regla,,"declarativo o remite, sin regla calculable"
+139,sin_regla,,"declarativo o remite, sin regla calculable"
+140,sin_regla,,"declarativo o remite, sin regla calculable"
+141,sin_regla,,"declarativo o remite, sin regla calculable"
+142,formalizado,LeyesEcuador/COPCI/ProduccionAduanaAbandono.lean,abandono tácito
+143,formalizado,LeyesEcuador/COPCI/ProduccionAduanaAbandono.lean,abandono definitivo
+144,formalizado,LeyesEcuador/COPCI/ProduccionAduanaAbandono.lean,correcciones y liquidaciones
+144.1,formalizado,LeyesEcuador/COPCI/AduanaControl.lean,"inspección no intrusiva de lo riesgoso, al ingreso y salida"
+145,formalizado,LeyesEcuador/COPCI/AduanaControl.lean,"control posterior, sustitutiva y auditoría a cinco años"
+146,sin_regla,,definición de perfiles de riesgo
+innumerado-tras-146-1,formalizado,LeyesEcuador/COPCI/AduanaControl.lean,motivos para iniciar procedimientos
+147,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,importación al consumo: paga tributos
+148,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,admisión temporal: suspensión y reexportación sin modificar
+149,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,perfeccionamiento activo: tributa el componente importado
+150,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,reposición: exoneración salvo tasas
+151,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,transformación: tributa el producto terminado
+152,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,depósito sin pago
+153,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,reimportación exonerada con condiciones
+154,sin_regla,,definición de exportación definitiva
+155,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,reimportación sin modificación en plazo
+156,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,compensadores exentos
+157,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,devolución condicionada
+157.1,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,"devolución simplificada, no acumulable"
+158,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,almacenes libres
+159,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,repuestos libres de tributos
+160,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,ferias: suspensión o exoneración
+161,sin_regla,,definición de tránsito
+162,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,"reembarque: procedencia, prohibición y obligación"
+163,sin_regla,,"definición de transbordo, remite al reglamento"
+164,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,límite de tráfico postal
+165,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,courier: límite y reglamento
+166,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,tráfico fronterizo libre
+167,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,vehículo de turista libre en plazo
+168,sin_regla,,remite al reglamento
+169,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,cambio de régimen
+170,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,tributos a la fecha de la declaración a consumo
+171,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,tasas no se liberan
+172,formalizado,LeyesEcuador/COPCI/AduanaRegimenes.lean,transferencia con autorización
+173,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,prenda aduanera preferente
+174,formalizado,LeyesEcuador/COPCI/AduanaEnviosYGarantias.lean,clases y requisitos de garantías
+175,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,destrucción de mercancía no apta y su costo
+176,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,medidas preventivas de tres días
+177,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+178,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+179,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+180,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+181,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+182,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+183,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+184,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+185,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+186,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+187,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+188,sin_regla,,"deber de apoyo de la fuerza pública, sin regla calculable"
+189,sin_regla,,"no injerencia judicial, sin regla calculable"
+190,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,contravenciones; frontera con los delitos del COIP
+191,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,multas y clausura
+192,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,clausura por no entregar información
+193,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,faltas reglamentarias
+194,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,multas por faltas
+195,sin_regla,,remite al reglamento
+196,sin_regla,,competencia general de la Dirección General
+197,sin_regla,,remite al COA y al reglamento
+198,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,suspensión hasta 60 días
+199,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,cancelación
+200,formalizado,LeyesEcuador/COPCI/AduanaInfracciones.lean,prescripción de cinco años
+201,derogado,,"derogado por el COIP (R.O.-S. 180, 10-II-2014)"
+202,formalizado,LeyesEcuador/COPCI/AduanaMercancias.lean,subasta: requisitos e inhabilidades
+203,formalizado,LeyesEcuador/COPCI/AduanaMercancias.lean,adjudicación gratuita
+204,formalizado,LeyesEcuador/COPCI/AduanaMercancias.lean,destrucción
+204.1,formalizado,LeyesEcuador/COPCI/AduanaMercancias.lean,adjudicación o subasta de excepción
+205,sin_regla,,naturaleza y fines de la aduana
+206,sin_regla,,política aduanera
+207,sin_regla,,definición de potestad aduanera
+208,sin_regla,,sujeción a la potestad; presunción de origen de perecibles
+209,sin_regla,,alcance de la sujeción
+210,sin_regla,,servicios aduaneros por contrato
+211,sin_regla,,lista de atribuciones
+212,sin_regla,,naturaleza del SENAE
+213,sin_regla,,administración del SENAE
+214,sin_regla,,participación en consejos de política
+215,formalizado,LeyesEcuador/COPCI/AduanaAdministracion.lean,requisitos de la Dirección General
+216,formalizado,LeyesEcuador/COPCI/AduanaAdministracion.lean,atribuciones delegables salvo la l)
+217,sin_regla,,creación de distritos por resolución
+218,formalizado,LeyesEcuador/COPCI/AduanaAdministracion.lean,suspensión por propiedad intelectual de hasta cinco días
+219,sin_regla,,eficacia de notificaciones electrónicas
+220,sin_regla,,"régimen laboral, remite a la LOSEP"
+221,formalizado,LeyesEcuador/COPCI/AduanaAdministracion.lean,"restitución, repetición y fuero"
+222,sin_regla,,unidad de vigilancia aduanera
+223,sin_regla,,estructura orgánica
+224,formalizado,LeyesEcuador/COPCI/AduanaAdministracion.lean,término de requerimiento de hasta quince días
+225,formalizado,LeyesEcuador/COPCI/AduanaAdministracion.lean,destitución por no entregar información
+226,sin_regla,,fuentes de financiamiento
+227,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,licencia y responsabilidad del agente
+228,sin_regla,,derechos y deberes genéricos
+229,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,suspensión y cancelación del agente
+230,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,auxiliares del agente
+231,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,Operador Económico Autorizado
+innumerado-tras-231-1,formalizado,LeyesEcuador/COPCI/AduanaOperadores.lean,Comité de Facilitación del Comercio
+232,sin_regla,,definición de producción eficiente
+233,sin_regla,,declaración de desarrollo sustentable
+234,sin_regla,,lineamientos de producción limpia
+235,sin_regla,,"incentivos, remite al reglamento"
+236,sin_regla,,deber genérico de adaptación
+237,formalizado,LeyesEcuador/COPCI/AduanaBuenasPracticas.lean,obligación de buenas prácticas
+238,formalizado,LeyesEcuador/COPCI/AduanaBuenasPracticas.lean,definiciones que fijan el ámbito
+239,sin_regla,,órgano central de coordinación
+240,sin_regla,,"procesos internos, sin regla calculable"
+241,formalizado,LeyesEcuador/COPCI/AduanaBuenasPracticas.lean,identificar información salvo reservada
+242,formalizado,LeyesEcuador/COPCI/AduanaBuenasPracticas.lean,agenda anual
+243,sin_regla,,sistema de información
+244,sin_regla,,lenguaje sencillo
+245,sin_regla,,"asesoría de expertos, facultativa"
+246,formalizado,LeyesEcuador/COPCI/AduanaBuenasPracticas.lean,análisis de impacto si hay costos
+247,sin_regla,,criterios de revisión
+248,sin_regla,,"solicitudes de revisión, remite al procedimiento"
+249,sin_regla,,publicación de información
+250,sin_regla,,compatibilidad con otras normas
+251,sin_regla,,convergencia regulatoria
+252,sin_regla,,observatorio

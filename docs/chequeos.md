@@ -18,14 +18,19 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 13.024 citas: 536 de la Constitución, 861 del Código
-del Trabajo y 11.627 de las otras 34 leyes (el detalle por ley está en la
-cobertura del README). Los controles de cobertura de las 36 normas
+El informe contiene 14.755 citas: 536 de la Constitución, 861 del Código
+del Trabajo y 13.358 de las otras 37 leyes (el detalle por ley está en la
+cobertura del README). Los controles de cobertura de las 39 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros
 120 caracteres normalizados de la cita actual. La integración continua
 usa el CSV del repositorio y textos ficticios. Para verificar el texto
 completo hay que regenerar el CSV con los PDF al cambiar las citas o las
 fuentes.
+
+Las 1.731 citas del COPCI, el Código de Comercio y el Código del Ambiente se
+compararon el 29-XII-2026 solo contra el texto vigente, no contra el original
+del Registro Oficial. El comparador se corrió limitado a esas tres normas y sus
+filas se agregaron al informe, porque no estaban los PDF de las demás.
 
 El script también comprueba que cada cita esté dentro del artículo que
 nombra su comentario (o, si el comentario no nombra ninguno, alguno de los

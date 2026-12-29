@@ -6,11 +6,11 @@ Formalización de normas ecuatorianas en [Lean 4](https://lean-lang.org/).
 Página del proyecto: <https://danielstats.io/montecristi/>. La Constitución se redactó en
 Montecristi y es la base de todo el ordenamiento; por eso el proyecto empieza por ella y lleva su nombre.
 
-Cubre la Constitución de 2008, el Código del Trabajo y otras treinta y cuatro leyes; el avance de
+Cubre la Constitución de 2008, el Código del Trabajo y otras treinta y siete leyes; el avance de
 cada una está en `data/cobertura-<norma>.csv`.
 
 *English summary: a Lean 4 formalization of Ecuadorian law, starting with the
-2008 Constitution, the Labour Code and thirty-four other laws. Each article becomes a definition that
+2008 Constitution, the Labour Code and thirty-seven other laws. Each article becomes a definition that
 computes what the law says, plus theorems that Lean checks: bounds,
 monotonicity, and conformity of the Labour Code with the Constitution.*
 
@@ -118,6 +118,9 @@ LeyesEcuador/
 │   ├── SistemasPublicos.lean       Arts. 211, 360, 384, 386
 │   └── Trabajo.lean                Arts. 33, 46.2, 326.2, 326.3, 327, 328, 332
 ├── COGEP/                          COGEP: 11 módulos
+├── COPCI/                          Producción, Comercio e Inversiones: 20 módulos
+├── CodigoComercio/                 Código de Comercio: 57 módulos
+├── CodigoAmbiente/                 Código Orgánico del Ambiente: 13 módulos
 ├── COIP/                           COIP: 41 módulos
 ├── COOTAD/                         COOTAD: 23 módulos
 ├── CodigoCivil/                    Código Civil: 52 módulos
@@ -252,9 +255,12 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Ley de Tránsito | 286 | 96 | 155 | 35 | 0 | 213 |
 | Movilidad Humana | 211 | 96 | 99 | 16 | 0 | 274 |
 | Educación Intercultural | 233 | 120 | 113 | 0 | 0 | 284 |
+| COPCI | 299 | 143 | 140 | 16 | 0 | 265 |
+| Código de Comercio | 1.357 | 954 | 403 | 0 | 0 | 1.276 |
+| Código del Ambiente | 367 | 128 | 238 | 1 | 0 | 190 |
 
-Suman 11.275 artículos: 5.450 formalizados, 5.195 sin regla, 607 derogados y 23
-pendientes, con 11.627 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
+Suman 13.298 artículos: 6.675 formalizados, 5.976 sin regla, 624 derogados y 23
+pendientes, con 13.358 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
 
 ## Cómo agregar un artículo
 

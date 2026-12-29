@@ -1,0 +1,368 @@
+articulo,estado,archivo,nota
+1,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+2,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+3,sin_regla,,enumera fines
+4,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+5,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+6,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+7,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+8,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+9,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPrincipios.lean,"precaución, prevención, subsidiariedad, in dubio"
+10,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+11,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPrincipios.lean,responsabilidad objetiva
+12,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+13,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+14,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+15,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+16,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+17,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+18,sin_regla,,enumera mecanismos de participación
+19,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+20,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+21,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+22,sin_regla,,enumera fuentes de financiamiento
+23,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+24,sin_regla,,enumera atribuciones de la autoridad
+25,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+26,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,facultades provinciales en área rural
+27,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,facultades cantonales y prohibición de descargas
+28,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+29,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+30,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+31,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+32,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+33,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+34,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+35,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+36,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+37,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,derechos del propietario y no fraccionamiento
+38,sin_regla,,enumera objetivos
+39,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+40,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+41,sin_regla,,enumera categorías de manejo
+42,sin_regla,,enumera herramientas de gestión
+43,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+44,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,administración del subsistema autónomo
+45,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,administración comunitaria
+46,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,administración privada
+47,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+48,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,aprovechamiento comunitario
+49,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,prohibición de invasiones
+50,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,legalización de tierras
+51,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+52,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+53,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,obras excepcionales
+54,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,prohibición extractiva
+55,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,traslape de áreas
+56,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+57,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+58,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+59,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+60,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+61,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,servidumbres ecológicas
+62,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63A,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63B,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63C,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63D,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63E,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63F,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,integración del órgano de geoparques
+63G,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63H,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAreasProtegidas.lean,requisitos de geoparque
+63I,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63J,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63K,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63L,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63M,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63N,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+63O,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+64,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+65,sin_regla,,enumera especies ex situ
+66,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalBiodiversidad.lean,regulador de cada medio ex situ
+67,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalBiodiversidad.lean,introducción de fauna exótica
+68,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+69,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalBiodiversidad.lean,exóticas en áreas protegidas
+70,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalBiodiversidad.lean,cacería
+71,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+72,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+73,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+74,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+75,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+76,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+77,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+78,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+79,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+80,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+81,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+82,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+83,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+84,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+85,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+86,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+87,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+88,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+89,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,composición del patrimonio forestal
+90,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+91,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+92,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+93,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+94,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,prohibición de conversión
+95,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+96,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+97,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+98,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+99,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,"páramos, moretales y manglar"
+100,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+101,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalCompetencias.lean,quién hace el plan del páramo
+102,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+103,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,manglar
+104,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,actividades en manglar
+105,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+106,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+107,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+108,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,no abandono
+109,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,exención de instrumento de manejo
+110,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+111,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,título habilitante y conversión
+112,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+113,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,tasa forestal
+114,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,registro forestal
+115,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,inafectabilidad
+116,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,productos no maderables
+117,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+118,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+119,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,plantaciones de conservación
+120,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+121,derogado,,"inconstitucional (Res. CC 22, R.O.-C. 252, 13-XII-2021)"
+122,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,prohibiciones de plantaciones
+123,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,guía de circulación
+124,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,sin plan de manejo en agroforestería
+125,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+126,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+127,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+128,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+129,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+130,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+131,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+132,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+133,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+134,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+135,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalPatrimonioForestal.lean,exportación de troza
+136,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+137,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+138,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+139,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+140,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+141,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+142,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+143,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+144,sin_regla,,enumera atribuciones municipales
+145,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,necesidades básicas
+145A,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+145B,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+145C,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,caza o pesca cruel
+145D,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+145E,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,vivisección y experimentación
+145F,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,venta de perros y gatos
+146,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,actos prohibidos
+147,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,prohibiciones específicas
+148,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,corridas de toros
+149,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,control de población
+150,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalAnimales.lean,eutanasia como último recurso
+151,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+152,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+153,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+154,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+155,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalArbolado.lean,remoción justificada
+156,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+157,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+157A,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+157B,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+157C,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+157D,sin_regla,,"declarativo, atributivo o remite a norma secundaria"
+157E,formalizado,LeyesEcuador/CodigoAmbiente/AmbientalArbolado.lean,plan maestro
+158,sin_regla,,"declarativo, programático o remisivo"
+159,sin_regla,,"declarativo, programático o remisivo"
+160,sin_regla,,"declarativo, programático o remisivo"
+161,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,normas locales más rigurosas
+162,sin_regla,,"declarativo, programático o remisivo"
+163,sin_regla,,"declarativo, programático o remisivo"
+164,sin_regla,,"declarativo, programático o remisivo"
+165,sin_regla,,"declarativo, programático o remisivo"
+166,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,competencia exclusiva nacional
+167,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,competencia según promotor
+168,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,competencia según territorio
+169,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,conflictos de competencia
+170,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,requisitos de acreditación
+171,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,suspensión de la acreditación
+172,sin_regla,,"declarativo, programático o remisivo"
+173,sin_regla,,"declarativo, programático o remisivo"
+174,sin_regla,,"declarativo, programático o remisivo"
+175,sin_regla,,"declarativo, programático o remisivo"
+176,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,modificación del proyecto
+177,sin_regla,,"declarativo, programático o remisivo"
+178,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,instrumento según impacto
+179,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,estudio de impacto
+180,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,consultores habilitados
+181,sin_regla,,"declarativo, programático o remisivo"
+182,sin_regla,,"declarativo, programático o remisivo"
+183,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,póliza o garantía
+184,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,oposición mayoritaria y consulta previa
+185,sin_regla,,"declarativo, programático o remisivo"
+186,sin_regla,,"declarativo, programático o remisivo"
+187,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,suspensión provisional
+188,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,revocatoria
+189,formalizado,LeyesEcuador/CodigoAmbiente/GestionRegularizacion.lean,efecto de la revocatoria
+190,sin_regla,,"declarativo, programático o remisivo"
+191,sin_regla,,"declarativo, programático o remisivo"
+192,sin_regla,,"declarativo, programático o remisivo"
+193,sin_regla,,"declarativo, programático o remisivo"
+194,sin_regla,,"declarativo, programático o remisivo"
+195,sin_regla,,"declarativo, programático o remisivo"
+196,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,reúso de aguas residuales
+197,sin_regla,,"declarativo, programático o remisivo"
+198,sin_regla,,"declarativo, programático o remisivo"
+199,sin_regla,,"declarativo, programático o remisivo"
+200,sin_regla,,"declarativo, programático o remisivo"
+201,sin_regla,,"declarativo, programático o remisivo"
+202,sin_regla,,"declarativo, programático o remisivo"
+203,sin_regla,,"declarativo, programático o remisivo"
+204,sin_regla,,"declarativo, programático o remisivo"
+205,sin_regla,,"declarativo, programático o remisivo"
+206,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,consultor de auditoría
+207,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,aprobación por silencio
+208,sin_regla,,"declarativo, programático o remisivo"
+209,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,laboratorios
+210,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,toma de muestras
+211,sin_regla,,"declarativo, programático o remisivo"
+212,sin_regla,,"declarativo, programático o remisivo"
+213,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,control aduanero
+214,sin_regla,,"declarativo, programático o remisivo"
+215,sin_regla,,"declarativo, programático o remisivo"
+216,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,solidaridad en sustancias
+217,sin_regla,,"declarativo, programático o remisivo"
+218,sin_regla,,"declarativo, programático o remisivo"
+219,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,sustancias peligrosas
+220,sin_regla,,"declarativo, programático o remisivo"
+221,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,distribución
+222,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,importación prohibida
+223,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,tráfico ilícito de sustancias
+224,sin_regla,,"declarativo, programático o remisivo"
+225,sin_regla,,"declarativo, programático o remisivo"
+226,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,jerarquía y disposición final
+227,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,importación de residuos
+228,sin_regla,,"declarativo, programático o remisivo"
+229,sin_regla,,"declarativo, programático o remisivo"
+230,sin_regla,,"declarativo, programático o remisivo"
+231,sin_regla,,"declarativo, programático o remisivo"
+232,sin_regla,,"declarativo, programático o remisivo"
+233,sin_regla,,"declarativo, programático o remisivo"
+234,sin_regla,,"declarativo, programático o remisivo"
+235,sin_regla,,"declarativo, programático o remisivo"
+236,sin_regla,,"declarativo, programático o remisivo"
+237,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,autorización de generador y gestor
+238,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,responsabilidad del generador
+239,sin_regla,,"declarativo, programático o remisivo"
+240,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,importación de especiales
+241,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,movimiento transfronterizo ilícito
+242,formalizado,LeyesEcuador/CodigoAmbiente/GestionControlYSustancias.lean,devolución del cargamento
+243,sin_regla,,"declarativo, programático o remisivo"
+244,sin_regla,,"declarativo, programático o remisivo"
+245,sin_regla,,"declarativo, programático o remisivo"
+246,sin_regla,,"declarativo, programático o remisivo"
+247,sin_regla,,objeto; sustituido 2026
+248,sin_regla,,fines; reformado 2026
+249,sin_regla,,"declarativo, programático o remisivo"
+250,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,actualización de instrumentos; sustituido 2026
+251,sin_regla,,coordinación; sustituido 2026
+251.1,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,integrantes y voto del Comité (agregado 2026)
+251.2,sin_regla,,atribuciones del Comité (agregado 2026)
+252,sin_regla,,"declarativo, programático o remisivo"
+253,sin_regla,,financiamiento; sustituido 2026
+253.1,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,enfoques de cooperación (agregado 2026)
+253.2,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,salvaguardas y consulta (agregado 2026)
+253.3,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,certificado privado no basta (agregado 2026)
+254,sin_regla,,registro nacional; sustituido 2026
+254.1,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,registro no es autorización (agregado 2026)
+254.2,formalizado,LeyesEcuador/CodigoAmbiente/GestionCambioClimatico.lean,titularidad registral (agregado 2026)
+255,sin_regla,,"declarativo, programático o remisivo"
+255.1,sin_regla,,agenda de investigación (agregado 2026)
+256,sin_regla,,"declarativo, programático o remisivo"
+257,sin_regla,,enfoques; sustituido 2026
+258,sin_regla,,"declarativo, programático o remisivo"
+259,sin_regla,,"declarativo, programático o remisivo"
+259.1,sin_regla,,criterios de pérdidas y daños (agregado 2026)
+260,sin_regla,,esquemas de compensación; sustituido 2026
+261,sin_regla,,medidas mínimas; sustituido 2026
+262,sin_regla,,"declarativo, programático o remisivo"
+263,sin_regla,,"declarativo, programático o remisivo"
+264,sin_regla,,"declarativo, programático o remisivo"
+265,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,playa de mar
+266,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,concesiones en la franja
+267,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,propiedad privada en la costa
+268,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,terrenos ganados al mar
+269,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,prohibiciones en playa
+270,sin_regla,,"declarativo, programático o remisivo"
+271,sin_regla,,"declarativo, programático o remisivo"
+272,sin_regla,,"declarativo, programático o remisivo"
+273,sin_regla,,"declarativo, programático o remisivo"
+274,sin_regla,,"declarativo, programático o remisivo"
+275,sin_regla,,"declarativo, programático o remisivo"
+276,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,extracción de coral
+277,sin_regla,,"declarativo, programático o remisivo"
+278,sin_regla,,"declarativo, programático o remisivo"
+279,sin_regla,,"declarativo, programático o remisivo"
+280,sin_regla,,"declarativo, programático o remisivo"
+281,sin_regla,,"declarativo, programático o remisivo"
+282,sin_regla,,"declarativo, programático o remisivo"
+283,sin_regla,,"declarativo, programático o remisivo"
+284,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,incentivo de conservación
+285,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,exclusiones del incentivo forestal
+286,sin_regla,,"declarativo, programático o remisivo"
+287,sin_regla,,"declarativo, programático o remisivo"
+288,sin_regla,,"declarativo, programático o remisivo"
+289,sin_regla,,"declarativo, programático o remisivo"
+290,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,atribución de responsabilidad
+291,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,aviso en 24 horas
+292,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,orden de medidas; incluye el 292.A
+293,sin_regla,,"declarativo, programático o remisivo"
+294,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,actuación subsidiaria
+295,sin_regla,,"declarativo, programático o remisivo"
+296,formalizado,LeyesEcuador/CodigoAmbiente/GestionCostasIncentivosYReparacion.lean,nulidad de la aprobación
+297,sin_regla,,"declarativo, programático o remisivo"
+298,sin_regla,,"declarativo, programático o remisivo"
+299,sin_regla,,"declarativo, programático o remisivo"
+300,sin_regla,,"declarativo, programático o remisivo"
+301,sin_regla,,"declarativo, programático o remisivo"
+302,sin_regla,,"declarativo, programático o remisivo"
+303,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,facilidades de pago
+304,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,condena de 10 a 50 salarios
+305,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,imprescriptibilidad
+306,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,la autorización no exonera
+307,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,fuerza mayor
+308,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,hecho de tercero
+309,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,medidas provisionales
+310,sin_regla,,"declarativo, programático o remisivo"
+311,sin_regla,,"declarativo, programático o remisivo"
+312,sin_regla,,"declarativo, programático o remisivo"
+313,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,carga de la prueba
+314,sin_regla,,"declarativo, programático o remisivo"
+315,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,subsistencia
+316,formalizado,LeyesEcuador/CodigoAmbiente/GestionInfracciones.lean,infracciones leves
+317,formalizado,LeyesEcuador/CodigoAmbiente/GestionInfracciones.lean,infracciones graves
+318,formalizado,LeyesEcuador/CodigoAmbiente/GestionInfracciones.lean,infracciones muy graves
+319,sin_regla,,"declarativo, programático o remisivo"
+320,formalizado,LeyesEcuador/CodigoAmbiente/GestionInfracciones.lean,sanciones y clausura
+321,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,servicio comunitario
+322,sin_regla,,"declarativo, programático o remisivo"
+323,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,grupos de capacidad económica
+324,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,multa leve
+325,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,multa grave
+326,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,multa muy grave
+327,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,atenuantes y agravantes
+328,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,pronto pago
+329,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,atenuantes
+330,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,agravantes
+331,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,reincidencia
+332,formalizado,LeyesEcuador/CodigoAmbiente/GestionProcedimientoYMultas.lean,decomiso
