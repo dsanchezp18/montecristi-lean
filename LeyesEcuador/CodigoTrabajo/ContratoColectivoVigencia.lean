@@ -2,7 +2,7 @@ import LeyesEcuador.CodigoTrabajo.ContratoColectivo
 import LeyesEcuador.CodigoTrabajo.CausasTerminacion
 
 /-!
-# Contrato colectivo: duración, revisión, terminación y contrato obligatorio (Código del Trabajo, Arts. 239, 248 a 261)
+# Contrato colectivo: duración, revisión, terminación y contrato obligatorio (Código del Trabajo, Arts. 239, 248 a 261, con el 251 y el 256)
 
 Autor: Daniel Sánchez
 
@@ -16,9 +16,7 @@ plazos "de N días" van hasta el día N inclusive (I-95). Las lecturas que el
 texto no fija son I-142, I-146, I-147 y I-148 en `docs/interpretaciones.md`.
 
 Sin regla que se pueda calcular: el Art. 249 (el empleador que no acepta la
-reforma se separa y contrata con sus trabajadores), el Art. 251 (efectos del
-incumplimiento, que remiten a lo convenido), el Art. 256 (trámite de la
-oposición) y el Art. 261 (acción de daños y perjuicios).
+reforma se separa y contrata con sus trabajadores), y el Art. 261 (acción de daños y perjuicios).
 -/
 
 namespace LeyesEcuador.CodigoTrabajo
@@ -264,5 +262,28 @@ def revisionDelObligatorioProcede (hayCondicionesEconomicas : Bool)
 /-- Art. 260: "La falta de nuevo acuerdo de esa mayoría pone fin a la vigencia
 del contrato colectivo obligatorio". -/
 def terminaElObligatorio (hayNuevoAcuerdoDeLaMayoria : Bool) : Bool := !hayNuevoAcuerdoDeLaMayoria
+
+/-! ## Art. 251: efectos del incumplimiento -/
+
+/-- Lo que puede hacer la parte cumplida cuando la otra incumple. -/
+inductive RemedioColectivo where
+  | loConvenido
+  | terminarConPerjuicios
+  | exigirCumplimientoConPerjuicios
+  deriving DecidableEq, Repr
+
+/-- Art. 251: "En caso de incumplimiento de alguna o algunas de las condiciones del contrato colectivo por una de las partes, se estará a lo expresamente convenido." Y: "la parte que no hubiere dado motivo al incumplimiento podrá optar entre dar por terminado el contrato o exigir su cumplimiento con indemnización". -/
+def remediosDelContratoColectivo (hayPacto : Bool) : List RemedioColectivo :=
+  if hayPacto then [.loConvenido]
+  else [.terminarConPerjuicios, .exigirCumplimientoConPerjuicios]
+
+/-- Art. 251: sin pacto, la parte cumplida tiene dos caminos. -/
+example : (remediosDelContratoColectivo false).length = 2 := by decide
+
+/-! ## Art. 256: oposición a la declaratoria de obligatoriedad -/
+
+/-- Art. 256: "Si la oposición resultare desprovista de fundamento, el Presidente de la República expedirá el correspondiente decreto declarando obligatorio el contrato colectivo." Si tiene fundamento el texto no dice qué pasa, y el modelo no responde (I-148). -/
+def seDeclaraObligatorioTrasOposicion (sinFundamento : Bool) : Option Bool :=
+  if sinFundamento then some true else none
 
 end LeyesEcuador.CodigoTrabajo

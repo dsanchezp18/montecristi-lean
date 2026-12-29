@@ -3,7 +3,7 @@ import LeyesEcuador.Constitucion.Asamblea
 import LeyesEcuador.CodigoTrabajo.Capacidad
 
 /-!
-# Asociaciones de trabajadores y comité de empresa (Código del Trabajo, Arts. 440, 443, 444, 447, 452 a 455, 459, 464 y 465)
+# Asociaciones de trabajadores y comité de empresa (Código del Trabajo, Arts. 440, 443, 444, 447, 448, 449, 452 a 455, 459 y 464 a 466)
 
 Autor: Daniel Sánchez
 
@@ -14,8 +14,8 @@ y los números del comité de empresa: la junta constituyente, quién puede
 dirigirlo y cuándo se disuelve. La mayoría absoluta es la de
 `Constitucion.mayoriaAbsoluta`; los días se cuentan sobre números de día.
 
-Quedan sin regla que se pueda calcular los Arts. 441, 442, 445, 446, 448, 449,
-450, 451, 456 a 458, 460 a 463 y 466: declaran derechos, fines, funciones y
+Quedan sin regla que se pueda calcular los Arts. 441, 442, 445, 446, 450,
+451, 456 a 458 y 460 a 463: declaran derechos, fines, funciones y
 trámites sin cifra ni condición que se pueda decidir con números. El Art. 464
 y el 465 se formalizan juntos (disolución del comité).
 
@@ -287,5 +287,24 @@ theorem menos_de_la_mitad_no_disuelve (m t : Nat) (h : t ≤ m * 4) (_h2 : m * 2
 /-- Con veintinueve miembros sobre cien trabajadores el comité subsiste; con
 veinticuatro, se disuelve. -/
 example : comiteDisuelto 29 100 = false ∧ comiteDisuelto 24 100 = true := by decide
+
+/-! ## Arts. 448, 449 y 466: afiliación, directivas y permanencia del comité -/
+
+/-- Art. 448: "Para pertenecer a cualquier asociación legalmente constituida es indispensable que conste por escrito la declaración expresa de que se quiere integrar a tal asociación." Un sistema que presume la voluntad no vale. -/
+def afiliacionValida (declaracionExpresaEscrita : Bool) : Bool := declaracionExpresaEscrita
+
+/-- Art. 449: las directivas "deberán estar integradas únicamente por trabajadores propios de la empresa a la cual pertenezcan". La lista dice, por cada directivo, si es trabajador de la empresa. -/
+def directivaValida (esTrabajadorDeLaEmpresa : List Bool) : Bool :=
+  esTrabajadorDeLaEmpresa.all id
+
+/-- Art. 449: basta un directivo de fuera para que la directiva no valga. -/
+theorem directivo_externo_invalida (l : List Bool) : directivaValida (false :: l) = false := by
+  simp [directivaValida]
+
+/-- Art. 466: "Los actos o contratos del empleador que fraccionen la empresa o negocio no acarrearán la desaparición del comité, aunque a consecuencia del acto o contrato los trabajadores tengan que dividirse en grupos cuyo número sea inferior a treinta." -/
+def comiteDesapareceTrasFraccionamiento (_trabajadoresPorGrupo : List Nat) : Bool := false
+
+/-- Art. 466: ni con grupos de menos de treinta desaparece el comité. -/
+example : comiteDesapareceTrasFraccionamiento [10, 12] = false := rfl
 
 end LeyesEcuador.CodigoTrabajo

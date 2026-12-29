@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Responsabilidad del empleador por riesgos del trabajo (Código del Trabajo, Arts. 351 a 357, 359, 360, 362 y 365)
+# Responsabilidad del empleador por riesgos del trabajo (Código del Trabajo, Arts. 351 a 357, 359, 360, 362, 365, 368, 387 y 405)
 
 Autor: Daniel Sánchez
 
@@ -287,5 +287,33 @@ def debeAsistencia (puedeVolver declaradoIncapazPermanente requiereAsistencia : 
 
 /-- Art. 365: la declaración de incapacidad permanente no termina la asistencia mientras se la necesite. -/
 theorem incapaz_que_requiere_sigue_asistido : debeAsistencia false true true = true := rfl
+
+/-! ## Arts. 368, 387 y 405: trayecto, denuncia e informes -/
+
+/-- Art. 368: para quien no está afiliado, el accidente se considera ocurrido en el lugar de trabajo "desde el momento en que el trabajador sale de su domicilio con dirección a su lugar de trabajo y viceversa, esto último según reglamentación." -/
+def cuentaComoLugarDeTrabajo (enElLugarDeTrabajo enElTrayecto : Bool) : Bool :=
+  enElLugarDeTrabajo || enElTrayecto
+
+/-- Lo que el Art. 387 pide a la denuncia. -/
+structure DenunciaDeAccidente where
+  causasYCircunstancias : Bool
+  victimasYLugar : Bool
+  naturalezaDeLasLesiones : Bool
+  personasConDerecho : Bool
+  remuneracionDeLaVictima : Bool
+  empleadorYDomicilio : Bool
+
+/-- Art. 387: "En la denuncia se hará constar:" -/
+def denunciaCompleta (d : DenunciaDeAccidente) : Bool :=
+  d.causasYCircunstancias && d.victimasYLugar && d.naturalezaDeLasLesiones
+    && d.personasConDerecho && d.remuneracionDeLaVictima && d.empleadorYDomicilio
+
+/-- Art. 405: "En caso de muerte bastará el informe del médico que atendió al paciente, informe que podrá ser revisado por la Comisión Calificadora si el juez lo creyere necesario." -/
+def informeSuficiente (muerte informeDelMedicoTratante informeDeLaComision : Bool) : Bool :=
+  informeDeLaComision || (muerte && informeDelMedicoTratante)
+
+/-- Art. 405: sin muerte, el informe del médico tratante no basta. -/
+theorem sin_muerte_decide_la_comision (m : Bool) : informeSuficiente false m false = false := by
+  simp [informeSuficiente]
 
 end LeyesEcuador.CodigoTrabajo

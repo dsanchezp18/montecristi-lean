@@ -2,7 +2,7 @@ import LeyesEcuador.Basico
 import LeyesEcuador.Constitucion.Asamblea
 
 /-!
-# Huelga (Código del Trabajo, Arts. 503 a 507, 509, 513 a 515)
+# Huelga (Código del Trabajo, Arts. 501, 503 a 507, 509 y 513 a 516)
 
 Autor: Daniel Sánchez
 
@@ -160,5 +160,20 @@ def serviciosMinimosCumplidos (plantel permanecen : Nat) : Bool :=
 example : serviciosMinimosCumplidos 7 1 = false := by decide
 example : serviciosMinimosCumplidos 7 2 = true := by decide
 example : serviciosMinimosCumplidos 10 2 = true := by decide
+
+/-! ## Arts. 501 y 516: sustitutos durante la huelga -/
+
+/-- Art. 501: "Durante la huelga, el trabajo no podrá reanudarse por medio de trabajadores sustitutos." Art. 516: si no se cumple lo que mandan los dos artículos anteriores, la autoridad puede ordenar reiniciar actividades, "de ser necesario con personal sustituto." -/
+def puedeUsarSustitutos (incumplenServicioMinimoOPlazos autoridadLoOrdena : Bool) : Bool :=
+  incumplenServicioMinimoOPlazos && autoridadLoOrdena
+
+/-- Art. 501: si los huelguistas cumplen, no hay sustitutos. -/
+theorem huelga_cumplida_sin_sustitutos (o : Bool) : puedeUsarSustitutos false o = false := by
+  simp [puedeUsarSustitutos]
+
+/-- Art. 516: "Los trabajadores que se negaren a prestar sus servicios, no percibirán sus remuneraciones por los días no laborados". -/
+def remuneracionPerdidaPorNegarse (diasNoLaborados : Nat) (remuneracionDiaria : Centavos) :
+    Centavos :=
+  diasNoLaborados * remuneracionDiaria
 
 end LeyesEcuador.CodigoTrabajo

@@ -9,8 +9,7 @@ Duración, remuneración, jornada, separación y cupo de aprendices. Un mes de
 duración es un mes calendario y los porcentajes de cupo se comparan sin
 redondear (cada comparación es una desigualdad entre enteros).
 
-Quedan sin regla que se pueda calcular el Art. 158 (contenido del contrato),
-los Arts. 160 a 162 (obligaciones), el 163 (causales de despido, que son
+Quedan sin regla que se pueda calcular los Arts. 160 a 162 (obligaciones), el 163 (causales de despido, que son
 juicios sobre faltas graves e incapacidad), el 166 (maestro) y el 167
 (promoción por examen).
 
@@ -183,5 +182,24 @@ example : cupoArt165 25 2 = true := by decide
 example : cupoArt165 25 3 = true := by decide
 
 example : cupoArt165 25 4 = false := by decide
+
+/-! ## Art. 158: contenido del contrato -/
+
+/-- Lo que el Art. 158 pide al contrato de aprendizaje. -/
+structure ContratoDeAprendizaje where
+  oficioYTransferencia : Bool
+  duracion : Bool
+  salario : Bool
+  /-- Si la manutención o el alojamiento corren a cargo del empleador. -/
+  hayManutencionACargo : Bool
+  condicionesDeManutencionYAsistencia : Bool
+  aprendizAdolescente : Bool
+  declaracionDeEdad : Bool
+
+/-- Art. 158: "El contrato de aprendizaje deberá contener:" Las condiciones de manutención entran "cuando sean de cargo del empleador" y la declaración de edad, "en el caso de adolescentes". -/
+def contratoDeAprendizajeCompleto (c : ContratoDeAprendizaje) : Bool :=
+  c.oficioYTransferencia && c.duracion && c.salario
+    && (!c.hayManutencionACargo || c.condicionesDeManutencionYAsistencia)
+    && (!c.aprendizAdolescente || c.declaracionDeEdad)
 
 end LeyesEcuador.CodigoTrabajo

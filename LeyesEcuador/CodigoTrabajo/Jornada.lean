@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Jornada y horas suplementarias (Código del Trabajo, Arts. 47 y 55)
+# Jornada y horas suplementarias (Código del Trabajo, Arts. 47, 55, 61 y 63)
 
 Autor: Daniel Sánchez
 
@@ -135,5 +135,16 @@ example : suplementariasValidas [4, 4, 4, 1, 0] = false := by decide
 las 24H00 de US$ 3,00. -/
 example : pagoHoraSuplementaria (valorHoraDiurna (usd 482)) .hasta24 = 300 := by
   decide
+
+/-! ## Arts. 61 y 63: trabajo efectivo y horas de espera -/
+
+/-- Art. 61: es tiempo de trabajo efectivo "aquel en que el trabajador se halle a disposición de sus superiores o del empleador, cumpliendo órdenes suyas." -/
+def esTrabajoEfectivo (aDisposicion cumpliendoOrdenes : Bool) : Bool :=
+  aDisposicion && cumpliendoOrdenes
+
+/-- Art. 63: en servicios por reemplazos, el trabajador puede "exigir remuneración por las horas de espera, en caso de omitirse dichos avisos." La hora de espera se paga como la ordinaria, sin recargo (I-3415). -/
+def pagoPorHorasDeEspera (seAvisoLaVispera : Bool) (horas : Nat) (valorHora : Centavos) :
+    Centavos :=
+  if seAvisoLaVispera then 0 else horas * valorHora
 
 end LeyesEcuador.CodigoTrabajo

@@ -12,9 +12,7 @@ cómo decide la comisión que fija los sueldos, el pago íntegro del sueldo fija
 y cuándo el inspector debe visitar los locales.
 
 Las lecturas que el texto no fija son I-154 y I-155 en
-`docs/interpretaciones.md`. Sin regla que se pueda calcular: el Art. 275
-(registro de trabajadores) y el Art. 276 (libreta de trabajo), que listan
-datos que deben constar; el Art. 277 (derogado en 2015); el Art. 280 (factores
+`docs/interpretaciones.md`. Sin regla que se pueda calcular: el Art. 277 (derogado en 2015); el Art. 280 (factores
 para fijar los sueldos), el Art. 282 (publicación de las decisiones) y el
 Art. 284 (aviso de enfermedad contagiosa).
 -/
@@ -135,5 +133,34 @@ def inspeccionPeriodicaObligatoria (obrerosQueLaboranJuntos : Nat) : Bool :=
 example : inspeccionPeriodicaObligatoria 5 = false := by decide
 
 example : inspeccionPeriodicaObligatoria 6 = true := by decide
+
+/-! ## Arts. 275 y 276: registro y libreta -/
+
+/-- Lo que el Art. 275 manda anotar de cada trabajador. -/
+structure RegistroADomicilio where
+  nombreYApellido : Bool
+  domicilio : Bool
+  calidadYNaturalezaDeLaObra : Bool
+  remuneracion : Bool
+
+/-- Art. 275: el empleador lleva un registro "en el que anotará el nombre y apellido de los trabajadores, su domicilio, la calidad y naturaleza de la obra encomendada y la remuneración que han de percibir." -/
+def registroADomicilioCompleto (r : RegistroADomicilio) : Bool :=
+  r.nombreYApellido && r.domicilio && r.calidadYNaturalezaDeLaObra && r.remuneracion
+
+/-- Lo que el Art. 276 manda anotar en la libreta al entregar el material. -/
+structure LibretaDeTrabajo where
+  generoYCalidad : Bool
+  fechaDeEntrega : Bool
+  plazo : Bool
+  precio : Bool
+  valorDeLoEntregado : Bool
+  condicionesPorPerdida : Bool
+  hayFiador : Bool
+  datosDelFiador : Bool
+
+/-- Art. 276: es obligación del empleador entregar "una libreta en que conste el género y calidad de la obra, la fecha de entrega, el plazo para la confección, el precio estipulado y el valor de las cosas entregadas." El fiador se anota "si lo hubiere". -/
+def libretaADomicilioCompleta (l : LibretaDeTrabajo) : Bool :=
+  l.generoYCalidad && l.fechaDeEntrega && l.plazo && l.precio && l.valorDeLoEntregado
+    && l.condicionesPorPerdida && (!l.hayFiador || l.datosDelFiador)
 
 end LeyesEcuador.CodigoTrabajo

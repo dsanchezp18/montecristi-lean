@@ -13,7 +13,7 @@ trabajadores en el remate y las siete causales para declarar la huelga con su
 mayoría. Los plazos son números de horas o de días (I-209); la mayoría absoluta
 es la de `Constitucion.mayoriaAbsoluta`.
 
-Quedan sin regla que se pueda calcular los Arts. 467, 473, 476, 477, 482, 484,
+Quedan sin regla que se pueda calcular los Arts. 467, 473, 476, 477, 484,
 489 a 494, 499 y 500: definen la huelga,
 mandan a la autoridad designar o ejecutar, o describen trámites sin cifra. Los
 Arts. 469 y 470 se formalizan en la contestación y la mediación; el 472, el 475,
@@ -450,5 +450,13 @@ theorem provincias_sin_tribunal_superior :
     todasLasProvincias.filter (fun p => (sedeDelTribunalSuperior p).isNone) =
       [.santoDomingoDeLosTsachilas, .santaElena] := by
   decide
+
+/-! ## Art. 482: trámite del recurso -/
+
+/-- Art. 482: la autoridad "lo concederá y elevará el proceso al Director Regional del Trabajo, sin más trámite, dentro de dos días." -/
+def elevacionDelRecursoEnPlazo (dias : Nat) : Bool := decide (dias ≤ 2)
+
+/-- Art. 482: el segundo día está en plazo y el tercero no (I-95). -/
+example : elevacionDelRecursoEnPlazo 2 = true ∧ elevacionDelRecursoEnPlazo 3 = false := by decide
 
 end LeyesEcuador.CodigoTrabajo

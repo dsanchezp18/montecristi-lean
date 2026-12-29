@@ -21,8 +21,7 @@ La revisión, la terminación y el contrato obligatorio (Arts. 248 a 261) están
 en `ContratoColectivoVigencia.lean`.
 
 Sin regla que se pueda calcular: el Art. 222 (cómo se justifica la capacidad
-para contratar), el Art. 226 y el Art. 228 (contenido de la reclamación y de la
-contestación), el Art. 229 (el presidente convoca a firmar), el Art. 232
+para contratar), el Art. 229 (el presidente convoca a firmar), el Art. 232
 (equivalencia de efectos), el Art. 241 (suspensión por pacto), el Art. 242
 (acciones de las asociaciones) y el Art. 243 (disolución de la asociación).
 -/
@@ -414,5 +413,43 @@ example : negociacionColectivaPublicaAplica 20151220 false = true := by decide
 example : negociacionColectivaPublicaAplica 20151221 false = false := by decide
 
 example : negociacionColectivaPublicaAplica 20100101 true = false := by decide
+
+/-! ## Arts. 226 y 228: contenido de la reclamación y de la contestación -/
+
+/-- Lo que el Art. 226 pide a la reclamación. -/
+structure Reclamacion where
+  autoridad : Bool
+  reclamantesConCredenciales : Bool
+  requeridoYLugarDeNotificacion : Bool
+  fundamentosDeHechoYDeDerecho : Bool
+  vocalesDesignadosYAceptados : Bool
+  domicilioLegal : Bool
+  /-- Si tienen pruebas instrumentales. -/
+  dispongoDePruebas : Bool
+  pruebasAcompanadas : Bool
+
+/-- Art. 226: "La reclamación contendrá los siguientes puntos:" Y: "Con el libelo se acompañarán las pruebas instrumentales de que dispongan." -/
+def reclamacionCompleta (r : Reclamacion) : Bool :=
+  r.autoridad && r.reclamantesConCredenciales && r.requeridoYLugarDeNotificacion
+    && r.fundamentosDeHechoYDeDerecho && r.vocalesDesignadosYAceptados && r.domicilioLegal
+    && (!r.dispongoDePruebas || r.pruebasAcompanadas)
+
+/-- Lo que el Art. 228 pide a la contestación. -/
+structure ContestacionColectiva where
+  autoridad : Bool
+  pronunciamientoExpreso : Bool
+  excepciones : Bool
+  vocalesDesignadosYAceptados : Bool
+  domicilioLegal : Bool
+
+/-- Art. 228: "La contestación a la reclamación contendrá lo siguiente:" -/
+def contestacionCompleta (c : ContestacionColectiva) : Bool :=
+  c.autoridad && c.pronunciamientoExpreso && c.excepciones
+    && c.vocalesDesignadosYAceptados && c.domicilioLegal
+
+/-- Art. 228: sin pronunciamiento sobre las pretensiones, la contestación no está completa. -/
+theorem sin_pronunciamiento_incompleta (c : ContestacionColectiva)
+    (h : c.pronunciamientoExpreso = false) : contestacionCompleta c = false := by
+  simp [contestacionCompleta, h]
 
 end LeyesEcuador.CodigoTrabajo

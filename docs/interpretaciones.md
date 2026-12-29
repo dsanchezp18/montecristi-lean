@@ -1210,3 +1210,5 @@ diciembre pidió decidir las 23 que abrió la segunda revisión del código. Los
 | I-3411 | CT 379 | La proporción de dependencia se recibe como un peso por persona y cada parte se redondea hacia abajo (I-01). | Abierta |
 | I-3412 | CT 534 | En un paro autorizado que se prolonga se pagan solo los días que pasan del plazo. Alternativa: todo el paro. El Art. 533 niega la remuneración "durante el tiempo del paro, debidamente autorizado". | Abierta |
 | I-3413 | CT 534, 537 | La indemnización por despido intempestivo en un paro ilegal la cobra quien da por terminado el contrato. Alternativa: todos los trabajadores, aunque sigan. El Art. 537, numeral 3, la limita a quienes "dieren por terminado el contrato". | Abierta |
+| I-3414 | CT 632 | La multa por reincidencia sube sobre la anterior sin pasar del máximo del artículo que la fija, salvo que se imponga el máximo. El artículo no fija cuánto es el "tanto por ciento prudencial". | Abierta |
+| I-3415 | CT 63 | La hora de espera se paga como hora ordinaria, sin recargo. Alternativa: tratarla como hora suplementaria. El artículo dice "remuneración" y no nombra ningún recargo. | Abierta |

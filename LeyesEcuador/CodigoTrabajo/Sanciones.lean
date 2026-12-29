@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Multas y sanciones (Código del Trabajo, Arts. 520, 547, 588 y 628)
+# Multas y sanciones (Código del Trabajo, Arts. 520, 547, 588, 628, 629 y 632)
 
 Autor: Daniel Sánchez
 
@@ -97,5 +97,23 @@ example : multaTemeridadValida (usd 482) (usd 2409) = false := by decide
 /-- Art. 588: "Las costas judiciales y los honorarios de la defensa del trabajador, serán de cuenta del empleador demandado, siempre y cuando la sentencia favorezca total o parcialmente al trabajador." -/
 def costasAlEmpleador (sentenciaFavorableAlTrabajador : Bool) : Bool :=
   sentenciaFavorableAlTrabajador
+
+/-! ## Art. 629: recurso contra la multa -/
+
+/-- Art. 629: "Cuando la multa haya sido impuesta por la Dirección Regional del Trabajo, el infractor no podrá interponer recurso alguno; mas, si hubiere sido impuesta por otra autoridad, se podrá apelar ante el Director Regional del Trabajo." -/
+def multaApelable (impuestaPorDireccionRegional : Bool) : Bool := !impuestaPorDireccionRegional
+
+/-! ## Art. 632: reincidencia -/
+
+/-- Art. 632: "En caso de reincidencia en una misma infracción, la multa será aumentada en un tanto por ciento prudencial, o se impondrá el máximo." El máximo lo recibe como dato (I-3414). -/
+def multaValidaEnReincidencia (anterior nueva maximo : Centavos) : Bool :=
+  decide (nueva ≤ maximo) && (decide (anterior < nueva) || decide (nueva = maximo))
+
+/-- Art. 632: el máximo siempre es una respuesta válida. -/
+theorem maximo_es_valido (a m : Centavos) : multaValidaEnReincidencia a m m = true := by
+  simp [multaValidaEnReincidencia]
+
+/-- Art. 632: repetir la misma multa por debajo del máximo no vale. -/
+example : multaValidaEnReincidencia (usd 100) (usd 100) (usd 200) = false := by decide
 
 end LeyesEcuador.CodigoTrabajo

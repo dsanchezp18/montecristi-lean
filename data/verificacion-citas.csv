@@ -505,16 +505,19 @@ Trabajo.lean,96,constitucion-2008,16,sí,sí,1.0,328,328,sí,en las empresas en 
 Trabajo.lean,105,constitucion-2008,25,sí,sí,1.0,332,332,sí,se prohíbe el despido de la mujer trabajadora asociado a su condición de gestación y maternidad así como la discriminaci
 Trabajo.lean,124,constitucion-2008,12,sí,sí,1.0,327,327,sí,la relación laboral entre personas trabajadoras y empleadoras será bilateral y directa
 Trabajo.lean,125,constitucion-2008,41,sí,sí,1.0,327,327,sí,se prohíbe toda forma de precarización como la intermediación laboral y la tercerización en las actividades propias y ha
-Aprendices.lean,29,codigo-trabajo,11,sí,,1.0,157 168,157,sí,por tiempo determinado el que no podrá exceder de un año
-Aprendices.lean,31,codigo-trabajo,31,sí,,1.0,157 168,157,sí,el contrato de aprendizaje de los adolescentes no durará más de dos años en el caso del trabajo artesanal y seis meses e
-Aprendices.lean,35,codigo-trabajo,25,sí,,1.0,157 168,168,sí,tendrán una duración máxima de dos años en caso de trabajo artesanal y de seis meses en el trabajo industrial u otro tip
-Aprendices.lean,62,codigo-trabajo,19,sí,,1.0,157 168,168,sí,no será inferior al ochenta por ciento de la que corresponda para el tipo de trabajo arte u oficio
-Aprendices.lean,76,codigo-trabajo,26,sí,,1.0,168,168,sí,si al vencimiento del plazo de seis meses o dos años según el caso se mantuviere la relación laboral se convertirá en co
-Aprendices.lean,89,codigo-trabajo,21,sí,,1.0,47 136 159,159,sí,la jornada del aprendiz se sujetará a las disposiciones relativas al trabajo en general y al de menores en su caso
-Aprendices.lean,104,codigo-trabajo,32,sí,,1.0,161 164,164,sí,el aprendiz puede justificadamente separarse del trabajo 1 por incumplimiento por parte del empleador de las obligacione
-Aprendices.lean,118,codigo-trabajo,18,sí,,1.0,164,164,sí,en ambos casos el aprendiz tendrá derecho a que se le abone un mes de salario como indemnización
-Aprendices.lean,125,codigo-trabajo,46,sí,,1.0,165,165,sí,en toda empresa industrial manufacturera fabril o textil deberá admitirse por lo menos el cinco por ciento de aprendices
-Aprendices.lean,135,codigo-trabajo,14,sí,,1.0,168,168,sí,no podrán exceder del diez por ciento del número de trabajadores de la empresa
+Aprendices.lean,28,codigo-trabajo,11,sí,,1.0,157 168,157,sí,por tiempo determinado el que no podrá exceder de un año
+Aprendices.lean,30,codigo-trabajo,31,sí,,1.0,157 168,157,sí,el contrato de aprendizaje de los adolescentes no durará más de dos años en el caso del trabajo artesanal y seis meses e
+Aprendices.lean,34,codigo-trabajo,25,sí,,1.0,157 168,168,sí,tendrán una duración máxima de dos años en caso de trabajo artesanal y de seis meses en el trabajo industrial u otro tip
+Aprendices.lean,61,codigo-trabajo,19,sí,,1.0,157 168,168,sí,no será inferior al ochenta por ciento de la que corresponda para el tipo de trabajo arte u oficio
+Aprendices.lean,75,codigo-trabajo,26,sí,,1.0,168,168,sí,si al vencimiento del plazo de seis meses o dos años según el caso se mantuviere la relación laboral se convertirá en co
+Aprendices.lean,88,codigo-trabajo,21,sí,,1.0,47 136 159,159,sí,la jornada del aprendiz se sujetará a las disposiciones relativas al trabajo en general y al de menores en su caso
+Aprendices.lean,103,codigo-trabajo,32,sí,,1.0,161 164,164,sí,el aprendiz puede justificadamente separarse del trabajo 1 por incumplimiento por parte del empleador de las obligacione
+Aprendices.lean,117,codigo-trabajo,18,sí,,1.0,164,164,sí,en ambos casos el aprendiz tendrá derecho a que se le abone un mes de salario como indemnización
+Aprendices.lean,124,codigo-trabajo,46,sí,,1.0,165,165,sí,en toda empresa industrial manufacturera fabril o textil deberá admitirse por lo menos el cinco por ciento de aprendices
+Aprendices.lean,134,codigo-trabajo,14,sí,,1.0,168,168,sí,no podrán exceder del diez por ciento del número de trabajadores de la empresa
+Aprendices.lean,199,codigo-trabajo,6,sí,,1.0,158,158,sí,el contrato de aprendizaje deberá contener
+Aprendices.lean,199,codigo-trabajo,6,sí,,1.0,158,158,sí,cuando sean de cargo del empleador
+Aprendices.lean,199,codigo-trabajo,5,sí,,1.0,158,158,sí,en el caso de adolescentes
 Artesanos.lean,29,codigo-trabajo,50,sí,,1.0,285,285,sí,se considera artesano al trabajador manual maestro de taller o artesano autónomo que hubiere invertido en su taller en i
 Artesanos.lean,39,codigo-trabajo,23,sí,,1.0,285,285,sí,igualmente se considera como artesano al trabajador manual aun cuando no hubiere invertido cantidad alguna en implemento
 Artesanos.lean,64,codigo-trabajo,7,sí,,1.0,286,286,sí,para ser maestro de taller se requiere
@@ -568,6 +571,11 @@ AutoridadesTrabajo.lean,63,codigo-trabajo,20,sí,,1.0,539,539,sí,la dirección 
 AutoridadesTrabajo.lean,65,codigo-trabajo,22,sí,,1.0,539,539,sí,la dirección regional del trabajo de guayaquil tendrá jurisdicción en las provincias de esmeraldas manabí los ríos guaya
 AutoridadesTrabajo.lean,67,codigo-trabajo,21,sí,,1.0,539,539,sí,la dirección regional del trabajo de cuenca tendrá jurisdicción en las provincias del cañar azuay loja morona santiago y
 AutoridadesTrabajo.lean,69,codigo-trabajo,20,sí,,1.0,539,539,sí,y la dirección regional del trabajo de ambato tendrá jurisdicción en las provincias de cotopaxi tungurahua chimborazo bo
+AutoridadesTrabajo.lean,103,codigo-trabajo,24,sí,,1.0,64,64,sí,sin tal aprobación los reglamentos no surtirán efecto en todo lo que perjudiquen a los trabajadores especialmente en lo
+AutoridadesTrabajo.lean,110,codigo-trabajo,14,sí,,1.0,64,64,sí,lo soliciten más del cincuenta por ciento de los trabajadores de la misma empresa
+AutoridadesTrabajo.lean,120,codigo-trabajo,17,sí,,1.0,595,595,sí,podrá ser impugnado por éste si la liquidación no hubiere sido practicada ante el inspector del trabajo
+AutoridadesTrabajo.lean,127,codigo-trabajo,12,sí,,1.0,615,615,sí,no se admitirán a trámite las demandas cuya cuantía no estuviere determinada
+AutoridadesTrabajo.lean,130,codigo-trabajo,15,sí,,1.0,625,625,sí,en los lugares donde no hubiere inspectores provinciales harán sus veces los jueces de trabajo
 Capacidad.lean,22,codigo-trabajo,18,sí,,1.0,23,23,sí,de existir contratos colectivos los individuales no podrán realizarse sino en la forma y condiciones fijadas en aquellos
 Capacidad.lean,49,codigo-trabajo,42,sí,,1.0,35,35,sí,son hábiles para celebrar contratos de trabajo todos los que la ley reconoce con capacidad civil para obligarse sin emba
 Capacidad.lean,85,codigo-trabajo,14,sí,,1.0,36,36,sí,el empleador y sus representantes serán solidariamente responsables en sus relaciones con el trabajador
@@ -701,58 +709,65 @@ ConflictoColectivo.lean,362,codigo-trabajo,30,sí,,1.0,495,495,sí,si el avalúo
 ConflictoColectivo.lean,396,codigo-trabajo,20,sí,,1.0,496,496,sí,en ningún caso se suspenderá la ejecución de una sentencia o acta transaccional que ponga fin a un conflicto colectivo
 ConflictoColectivo.lean,397,codigo-trabajo,18,sí,,1.0,496,496,sí,salvo el caso en que aquél o aquellos efectúen el pago en dinero en efectivo o cheque certificado
 ConflictoColectivo.lean,424,codigo-trabajo,67,sí,,1.0,486,486,sí,el de quito tendrá jurisdicción en las provincias de carchi imbabura pichincha sucumbíos napo y orellana el de guayaquil
-ContratoColectivo.lean,36,codigo-trabajo,22,sí,,1.0,220 247,220,sí,el contrato colectivo ampara a todos los trabajadores de una entidad o empresa sin ningún tipo de discriminación sean o
-ContratoColectivo.lean,38,codigo-trabajo,42,sí,,1.0,220 247,247,sí,los contratos colectivos de trabajo no amparan a los representantes y funcionarios con nivel directivo o administrativo
-ContratoColectivo.lean,60,codigo-trabajo,46,sí,,1.0,221,221,sí,en el sector privado el contrato colectivo de trabajo deberá celebrarse con el comité de empresa de no existir éste con
-ContratoColectivo.lean,77,codigo-trabajo,5,sí,,1.0,221,221,sí,mayor número de trabajadores afiliados
-ContratoColectivo.lean,85,codigo-trabajo,35,sí,,1.0,221,221,sí,el contrato colectivo se suscribirá con un comité central único conformado por más del cincuenta por ciento de dichos tr
-ContratoColectivo.lean,102,codigo-trabajo,20,sí,,1.0,223,223,sí,dispondrá se notifique con el mismo al empleador o a su representante en el término de cuarenta y ocho horas
-ContratoColectivo.lean,107,codigo-trabajo,17,sí,,1.0,224,224,sí,transcurrido el plazo de quince días a partir de dicha notificación las partes deberán iniciar la negociación
-ContratoColectivo.lean,112,codigo-trabajo,30,sí,,1.0,224,224,sí,concluirá en el plazo máximo de treinta días salvo que éstas de común acuerdo comuniquen al inspector del trabajo la nec
-ContratoColectivo.lean,130,codigo-trabajo,37,sí,,1.0,225,225,sí,si transcurridos los plazos previstos en el artículo anterior las partes no se pusieren de acuerdo sobre la totalidad de
-ContratoColectivo.lean,137,codigo-trabajo,16,sí,,1.0,227,227,sí,dentro de las siguientes veinticuatro horas dispondrá se notifique al requerido concediéndole tres días para contestar
-ContratoColectivo.lean,146,codigo-trabajo,14,sí,,1.0,230,230,sí,deberá llevarse a cabo dentro del término de las cuarenta y ocho horas subsiguientes
-ContratoColectivo.lean,151,codigo-trabajo,15,sí,,1.0,231,231,sí,el tribunal de conciliación y arbitraje concederá un término de seis días para las indagaciones
-ContratoColectivo.lean,156,codigo-trabajo,16,sí,,1.0,231,231,sí,concluido dicho término resolverá el asunto materia de la controversia dentro del término de tres días
-ContratoColectivo.lean,160,codigo-trabajo,18,sí,,1.0,231,231,sí,podrá pedirse aclaración o ampliación dentro de dos días disponiendo de otros dos días el tribunal para resolver
-ContratoColectivo.lean,205,codigo-trabajo,20,sí,,1.0,65 224,224,sí,se prohíbe toda negociación o cláusula que contenga privilegios y beneficios desmedidos y exagerados que atentan contra
-ContratoColectivo.lean,250,codigo-trabajo,11,sí,,1.0,233,233,sí,no podrá despedir a ninguno de sus trabajadores estables o permanentes
-ContratoColectivo.lean,251,codigo-trabajo,19,sí,,1.0,233,233,sí,si lo hiciere indemnizará a los trabajadores afectados con una suma equivalente al sueldo o salario de doce meses
-ContratoColectivo.lean,257,codigo-trabajo,14,sí,,1.0,188 233,233,sí,sin perjuicio de las demás indemnizaciones previstas en este código o en otro instrumento
-ContratoColectivo.lean,270,codigo-trabajo,30,sí,,1.0,233,233,sí,mientras transcurra el tiempo de la negociación o tramitación obligatoria del contrato colectivo no podrá presentarse pl
-ContratoColectivo.lean,276,codigo-trabajo,35,sí,,1.0,234,234,sí,si en el tiempo de duración del contrato colectivo se presentaren uno o varios pliegos de peticiones que contuvieren tem
-ContratoColectivo.lean,283,codigo-trabajo,19,sí,,1.0,235,235,sí,los trabajadores podrán declarar la huelga si notificado el empleador con el proyecto despidiere a uno o más trabajadore
-ContratoColectivo.lean,296,codigo-trabajo,31,sí,,1.0,236,236,sí,el contrato colectivo deberá celebrarse por escrito ante el director regional del trabajo y a falta de éste ante un insp
-ContratoColectivo.lean,314,codigo-trabajo,5,sí,,1.0,237,237,sí,el monto de las remuneraciones
-ContratoColectivo.lean,316,codigo-trabajo,6,sí,,1.0,237,237,sí,la intensidad y calidad del trabajo
-ContratoColectivo.lean,322,codigo-trabajo,18,sí,,1.0,238,238,sí,la empresa o empresas establecimientos o dependencias que comprenda y la circunscripción territorial en que haya de apli
-ContratoColectivo.lean,325,codigo-trabajo,14,sí,,1.0,240,240,sí,el número de trabajadores miembros del comité de empresa o de la asociación contratante
-ContratoColectivo.lean,328,codigo-trabajo,17,sí,,1.0,240,240,sí,el número total de los que presten sus servicios al empleador al momento de celebrarse el contrato
-ContratoColectivo.lean,353,codigo-trabajo,26,sí,,1.0,244,244,sí,si las estipulaciones de dichos contratos individuales contravinieren las bases fijadas en el colectivo regirán estas úl
-ContratoColectivo.lean,378,codigo-trabajo,15,sí,,1.0,245,245,sí,sólo podrán intervenir como representantes de las asociaciones de trabajadores personas mayores de dieciocho años
-ContratoColectivo.lean,383,codigo-trabajo,23,sí,,1.0,246,246,sí,la nulidad de los contratos colectivos de trabajo surtirá los mismos efectos señalados por el artículo 40 de este código
-ContratoColectivo.lean,399,codigo-trabajo,64,sí,,1.0,innumerado-tras-247-1,innumerado-tras-247-1,sí,la negociación y contratación colectiva en el sector público prevista en el presente título se aplica únicamente respect
-ContratoColectivoVigencia.lean,30,codigo-trabajo,5,sí,,1.0,239,239,sí,el contrato colectivo puede celebrarse
-ContratoColectivoVigencia.lean,31,codigo-trabajo,13,sí,,1.0,239,239,sí,por el tiempo de duración de una empresa o de una obra determinada
-ContratoColectivoVigencia.lean,48,codigo-trabajo,22,sí,,1.0,248,248,sí,todo contrato colectivo es revisable total o parcialmente al finalizar el plazo convenido y en caso de no haberlo cada d
-ContratoColectivoVigencia.lean,61,codigo-trabajo,61,sí,,1.0,248,248,sí,pedida por la asociación de trabajadores la revisión se hará siempre que ella represente más del cincuenta por ciento de
-ContratoColectivoVigencia.lean,71,codigo-trabajo,25,sí,,1.0,248,248,sí,la solicitud de revisión se presentará por escrito ante la autoridad que legalizó el contrato sesenta días por lo menos
-ContratoColectivoVigencia.lean,83,codigo-trabajo,15,sí,,1.0,248,248,sí,hasta que se resuelva lo conveniente quedará en vigor el contrato cuya revisión se pida
-ContratoColectivoVigencia.lean,87,codigo-trabajo,33,sí,,1.0,233 248,248,sí,no siendo aplicable lo señalado en el artículo 233 de este código en la parte relativa a las indemnizaciones siempre y c
-ContratoColectivoVigencia.lean,120,codigo-trabajo,25,sí,,1.0,169 250,250,sí,los contratos o pactos colectivos terminan por las causas fijadas en los numerales 1 2 3 4 y 6 del artículo 169 de este
-ContratoColectivoVigencia.lean,143,codigo-trabajo,26,sí,,1.0,250,250,sí,también terminan por disolución o extinción de la asociación contratante cuando no se constituyese otra que tome a su ca
-ContratoColectivoVigencia.lean,156,codigo-trabajo,49,sí,,1.0,252,252,sí,celebrado por las dos terceras partes tanto de empleadores como de trabajadores organizados dentro de una misma rama de
-ContratoColectivoVigencia.lean,167,codigo-trabajo,23,sí,,1.0,252 253,253,sí,los empleadores o los trabajadores cuando se hallaren en el caso del artículo anterior podrán pedir que un contrato cole
-ContratoColectivoVigencia.lean,178,codigo-trabajo,6,sí,,1.0,253,253,sí,por carteles fijados durante tres días
-ContratoColectivoVigencia.lean,182,codigo-trabajo,38,sí,,1.0,254,254,sí,dentro de los quince días siguientes a la publicación de la solicitud cualquier empresario trabajador o grupo de empresa
-ContratoColectivoVigencia.lean,188,codigo-trabajo,19,sí,,1.0,255,255,sí,transcurrido el término de quince días sin haberse presentado oposición el contrato colectivo mediante decreto ejecutivo
-ContratoColectivoVigencia.lean,210,codigo-trabajo,33,sí,,1.0,4 257,257,sí,se aplicará no obstante cualquier estipulación en contrario contenida en los contratos individuales o colectivos que la
-ContratoColectivoVigencia.lean,228,codigo-trabajo,19,sí,,1.0,258,258,sí,el presidente de la república fijará el plazo de vigencia del contrato obligatorio que no excederá de dos años
-ContratoColectivoVigencia.lean,232,codigo-trabajo,39,sí,,1.0,258,258,sí,el plazo así señalado se entenderá prorrogado por igual tiempo si antes de tres meses de su expiración la mayoría de emp
-ContratoColectivoVigencia.lean,235,codigo-trabajo,5,sí,,1.0,258,258,sí,computada según el artículo 252
-ContratoColectivoVigencia.lean,253,codigo-trabajo,8,sí,,1.0,259,259,sí,siempre que existan condiciones económicas que lo justifiquen
-ContratoColectivoVigencia.lean,254,codigo-trabajo,23,sí,,1.0,259,259,sí,a solicitud de empleadores y trabajadores que representen las dos terceras partes a las que se refiere el artículo 252 d
-ContratoColectivoVigencia.lean,264,codigo-trabajo,17,sí,,1.0,260,260,sí,la falta de nuevo acuerdo de esa mayoría pone fin a la vigencia del contrato colectivo obligatorio
+ConflictoColectivo.lean,456,codigo-trabajo,18,sí,,1.0,482,482,sí,lo concederá y elevará el proceso al director regional del trabajo sin más trámite dentro de dos días
+ContratoColectivo.lean,35,codigo-trabajo,22,sí,,1.0,220 247,220,sí,el contrato colectivo ampara a todos los trabajadores de una entidad o empresa sin ningún tipo de discriminación sean o
+ContratoColectivo.lean,37,codigo-trabajo,42,sí,,1.0,220 247,247,sí,los contratos colectivos de trabajo no amparan a los representantes y funcionarios con nivel directivo o administrativo
+ContratoColectivo.lean,59,codigo-trabajo,46,sí,,1.0,221,221,sí,en el sector privado el contrato colectivo de trabajo deberá celebrarse con el comité de empresa de no existir éste con
+ContratoColectivo.lean,76,codigo-trabajo,5,sí,,1.0,221,221,sí,mayor número de trabajadores afiliados
+ContratoColectivo.lean,84,codigo-trabajo,35,sí,,1.0,221,221,sí,el contrato colectivo se suscribirá con un comité central único conformado por más del cincuenta por ciento de dichos tr
+ContratoColectivo.lean,101,codigo-trabajo,20,sí,,1.0,223,223,sí,dispondrá se notifique con el mismo al empleador o a su representante en el término de cuarenta y ocho horas
+ContratoColectivo.lean,106,codigo-trabajo,17,sí,,1.0,224,224,sí,transcurrido el plazo de quince días a partir de dicha notificación las partes deberán iniciar la negociación
+ContratoColectivo.lean,111,codigo-trabajo,30,sí,,1.0,224,224,sí,concluirá en el plazo máximo de treinta días salvo que éstas de común acuerdo comuniquen al inspector del trabajo la nec
+ContratoColectivo.lean,129,codigo-trabajo,37,sí,,1.0,225,225,sí,si transcurridos los plazos previstos en el artículo anterior las partes no se pusieren de acuerdo sobre la totalidad de
+ContratoColectivo.lean,136,codigo-trabajo,16,sí,,1.0,227,227,sí,dentro de las siguientes veinticuatro horas dispondrá se notifique al requerido concediéndole tres días para contestar
+ContratoColectivo.lean,145,codigo-trabajo,14,sí,,1.0,230,230,sí,deberá llevarse a cabo dentro del término de las cuarenta y ocho horas subsiguientes
+ContratoColectivo.lean,150,codigo-trabajo,15,sí,,1.0,231,231,sí,el tribunal de conciliación y arbitraje concederá un término de seis días para las indagaciones
+ContratoColectivo.lean,155,codigo-trabajo,16,sí,,1.0,231,231,sí,concluido dicho término resolverá el asunto materia de la controversia dentro del término de tres días
+ContratoColectivo.lean,159,codigo-trabajo,18,sí,,1.0,231,231,sí,podrá pedirse aclaración o ampliación dentro de dos días disponiendo de otros dos días el tribunal para resolver
+ContratoColectivo.lean,204,codigo-trabajo,20,sí,,1.0,65 224,224,sí,se prohíbe toda negociación o cláusula que contenga privilegios y beneficios desmedidos y exagerados que atentan contra
+ContratoColectivo.lean,249,codigo-trabajo,11,sí,,1.0,233,233,sí,no podrá despedir a ninguno de sus trabajadores estables o permanentes
+ContratoColectivo.lean,250,codigo-trabajo,19,sí,,1.0,233,233,sí,si lo hiciere indemnizará a los trabajadores afectados con una suma equivalente al sueldo o salario de doce meses
+ContratoColectivo.lean,256,codigo-trabajo,14,sí,,1.0,188 233,233,sí,sin perjuicio de las demás indemnizaciones previstas en este código o en otro instrumento
+ContratoColectivo.lean,269,codigo-trabajo,30,sí,,1.0,233,233,sí,mientras transcurra el tiempo de la negociación o tramitación obligatoria del contrato colectivo no podrá presentarse pl
+ContratoColectivo.lean,275,codigo-trabajo,35,sí,,1.0,234,234,sí,si en el tiempo de duración del contrato colectivo se presentaren uno o varios pliegos de peticiones que contuvieren tem
+ContratoColectivo.lean,282,codigo-trabajo,19,sí,,1.0,235,235,sí,los trabajadores podrán declarar la huelga si notificado el empleador con el proyecto despidiere a uno o más trabajadore
+ContratoColectivo.lean,295,codigo-trabajo,31,sí,,1.0,236,236,sí,el contrato colectivo deberá celebrarse por escrito ante el director regional del trabajo y a falta de éste ante un insp
+ContratoColectivo.lean,313,codigo-trabajo,5,sí,,1.0,237,237,sí,el monto de las remuneraciones
+ContratoColectivo.lean,315,codigo-trabajo,6,sí,,1.0,237,237,sí,la intensidad y calidad del trabajo
+ContratoColectivo.lean,321,codigo-trabajo,18,sí,,1.0,238,238,sí,la empresa o empresas establecimientos o dependencias que comprenda y la circunscripción territorial en que haya de apli
+ContratoColectivo.lean,324,codigo-trabajo,14,sí,,1.0,240,240,sí,el número de trabajadores miembros del comité de empresa o de la asociación contratante
+ContratoColectivo.lean,327,codigo-trabajo,17,sí,,1.0,240,240,sí,el número total de los que presten sus servicios al empleador al momento de celebrarse el contrato
+ContratoColectivo.lean,352,codigo-trabajo,26,sí,,1.0,244,244,sí,si las estipulaciones de dichos contratos individuales contravinieren las bases fijadas en el colectivo regirán estas úl
+ContratoColectivo.lean,377,codigo-trabajo,15,sí,,1.0,245,245,sí,sólo podrán intervenir como representantes de las asociaciones de trabajadores personas mayores de dieciocho años
+ContratoColectivo.lean,382,codigo-trabajo,23,sí,,1.0,246,246,sí,la nulidad de los contratos colectivos de trabajo surtirá los mismos efectos señalados por el artículo 40 de este código
+ContratoColectivo.lean,398,codigo-trabajo,64,sí,,1.0,innumerado-tras-247-1,innumerado-tras-247-1,sí,la negociación y contratación colectiva en el sector público prevista en el presente título se aplica únicamente respect
+ContratoColectivo.lean,431,codigo-trabajo,6,sí,,1.0,226,226,sí,la reclamación contendrá los siguientes puntos
+ContratoColectivo.lean,431,codigo-trabajo,11,sí,,1.0,226,226,sí,con el libelo se acompañarán las pruebas instrumentales de que dispongan
+ContratoColectivo.lean,445,codigo-trabajo,8,sí,,1.0,228,228,sí,la contestación a la reclamación contendrá lo siguiente
+ContratoColectivoVigencia.lean,28,codigo-trabajo,5,sí,,1.0,239,239,sí,el contrato colectivo puede celebrarse
+ContratoColectivoVigencia.lean,29,codigo-trabajo,13,sí,,1.0,239,239,sí,por el tiempo de duración de una empresa o de una obra determinada
+ContratoColectivoVigencia.lean,46,codigo-trabajo,22,sí,,1.0,248,248,sí,todo contrato colectivo es revisable total o parcialmente al finalizar el plazo convenido y en caso de no haberlo cada d
+ContratoColectivoVigencia.lean,59,codigo-trabajo,61,sí,,1.0,248,248,sí,pedida por la asociación de trabajadores la revisión se hará siempre que ella represente más del cincuenta por ciento de
+ContratoColectivoVigencia.lean,69,codigo-trabajo,25,sí,,1.0,248,248,sí,la solicitud de revisión se presentará por escrito ante la autoridad que legalizó el contrato sesenta días por lo menos
+ContratoColectivoVigencia.lean,81,codigo-trabajo,15,sí,,1.0,248,248,sí,hasta que se resuelva lo conveniente quedará en vigor el contrato cuya revisión se pida
+ContratoColectivoVigencia.lean,85,codigo-trabajo,33,sí,,1.0,233 248,248,sí,no siendo aplicable lo señalado en el artículo 233 de este código en la parte relativa a las indemnizaciones siempre y c
+ContratoColectivoVigencia.lean,118,codigo-trabajo,25,sí,,1.0,169 250,250,sí,los contratos o pactos colectivos terminan por las causas fijadas en los numerales 1 2 3 4 y 6 del artículo 169 de este
+ContratoColectivoVigencia.lean,141,codigo-trabajo,26,sí,,1.0,250,250,sí,también terminan por disolución o extinción de la asociación contratante cuando no se constituyese otra que tome a su ca
+ContratoColectivoVigencia.lean,154,codigo-trabajo,49,sí,,1.0,252,252,sí,celebrado por las dos terceras partes tanto de empleadores como de trabajadores organizados dentro de una misma rama de
+ContratoColectivoVigencia.lean,165,codigo-trabajo,23,sí,,1.0,252 253,253,sí,los empleadores o los trabajadores cuando se hallaren en el caso del artículo anterior podrán pedir que un contrato cole
+ContratoColectivoVigencia.lean,176,codigo-trabajo,6,sí,,1.0,253,253,sí,por carteles fijados durante tres días
+ContratoColectivoVigencia.lean,180,codigo-trabajo,38,sí,,1.0,254,254,sí,dentro de los quince días siguientes a la publicación de la solicitud cualquier empresario trabajador o grupo de empresa
+ContratoColectivoVigencia.lean,186,codigo-trabajo,19,sí,,1.0,255,255,sí,transcurrido el término de quince días sin haberse presentado oposición el contrato colectivo mediante decreto ejecutivo
+ContratoColectivoVigencia.lean,208,codigo-trabajo,33,sí,,1.0,4 257,257,sí,se aplicará no obstante cualquier estipulación en contrario contenida en los contratos individuales o colectivos que la
+ContratoColectivoVigencia.lean,226,codigo-trabajo,19,sí,,1.0,258,258,sí,el presidente de la república fijará el plazo de vigencia del contrato obligatorio que no excederá de dos años
+ContratoColectivoVigencia.lean,230,codigo-trabajo,39,sí,,1.0,258,258,sí,el plazo así señalado se entenderá prorrogado por igual tiempo si antes de tres meses de su expiración la mayoría de emp
+ContratoColectivoVigencia.lean,233,codigo-trabajo,5,sí,,1.0,258,258,sí,computada según el artículo 252
+ContratoColectivoVigencia.lean,251,codigo-trabajo,8,sí,,1.0,259,259,sí,siempre que existan condiciones económicas que lo justifiquen
+ContratoColectivoVigencia.lean,252,codigo-trabajo,23,sí,,1.0,259,259,sí,a solicitud de empleadores y trabajadores que representen las dos terceras partes a las que se refiere el artículo 252 d
+ContratoColectivoVigencia.lean,262,codigo-trabajo,17,sí,,1.0,260,260,sí,la falta de nuevo acuerdo de esa mayoría pone fin a la vigencia del contrato colectivo obligatorio
+ContratoColectivoVigencia.lean,275,codigo-trabajo,25,sí,,1.0,251,251,sí,en caso de incumplimiento de alguna o algunas de las condiciones del contrato colectivo por una de las partes se estará
+ContratoColectivoVigencia.lean,275,codigo-trabajo,23,sí,,1.0,251,251,sí,la parte que no hubiere dado motivo al incumplimiento podrá optar entre dar por terminado el contrato o exigir su cumpli
+ContratoColectivoVigencia.lean,285,codigo-trabajo,21,sí,,1.0,256,256,sí,si la oposición resultare desprovista de fundamento el presidente de la república expedirá el correspondiente decreto de
 ContratoGrupo.lean,20,codigo-trabajo,30,sí,,1.0,31,31,sí,si se fijare una remuneración única para el grupo los individuos tendrán derecho a sus remuneraciones según lo pactado a
 ContratoGrupo.lean,35,codigo-trabajo,29,sí,,1.0,31,31,sí,si un individuo se separare del grupo antes de la terminación del trabajo tendrá derecho a la parte proporcional de la r
 ContratoGrupo.lean,62,codigo-trabajo,38,sí,,1.0,32,32,sí,el empleador no podrá despedir a uno o más trabajadores del equipo y en caso de hacerlo se considerará como despido de t
@@ -858,6 +873,9 @@ Huelga.lean,121,codigo-trabajo,15,sí,,1.0,513,513,sí,si la huelga fuere declar
 Huelga.lean,133,codigo-trabajo,12,sí,,1.0,514,514,sí,sólo podrán suspender las labores veinte días después de declarada la huelga
 Huelga.lean,136,codigo-trabajo,22,sí,,1.0,514,514,sí,el plazo de veinte días empezará a contarse a partir de la fecha de notificación al empleador con la declaratoria de hue
 Huelga.lean,148,codigo-trabajo,58,sí,,1.0,515,515,sí,dentro de las cuarenta y ocho horas de recibida por el empleador la notificación a que alude el artículo anterior las pa
+Huelga.lean,166,codigo-trabajo,13,sí,,1.0,501 516,501,sí,durante la huelga el trabajo no podrá reanudarse por medio de trabajadores sustitutos
+Huelga.lean,166,codigo-trabajo,6,sí,,1.0,501 516,516,sí,de ser necesario con personal sustituto
+Huelga.lean,174,codigo-trabajo,18,sí,,1.0,516,516,sí,los trabajadores que se negaren a prestar sus servicios no percibirán sus remuneraciones por los días no laborados
 IndemnizacionAccidente.lean,29,codigo-trabajo,6,sí,,1.0,365 366 367 368 369 371 372 374 377 378 379 380 381 382 385 386 387 388 390 398,369,sí,después de los ciento ochenta días
 IndemnizacionAccidente.lean,30,codigo-trabajo,13,sí,,1.0,365 366 367 368 369 371 372 374 377 378 379 380 381 382 385 386 387 388 390 398,369,sí,después de los trescientos sesenta y cinco días pero antes de dos años
 IndemnizacionAccidente.lean,43,codigo-trabajo,5,sí,,1.0,365 366 367 368 369 371 372 374 377 378 379 380 381 382 385 386 387 388 390 398,381,sí,padres menores de quince años
@@ -926,13 +944,15 @@ Indemnizaciones.lean,239,codigo-trabajo,40,sí,,1.0,195,195,sí,podrá ser compe
 Jornada.lean,13,codigo-trabajo,26,sí,,1.0,47,47,sí,la jornada máxima de trabajo será de ocho horas diarias de manera que no exceda de cuarenta horas semanales salvo dispos
 Jornada.lean,19,codigo-trabajo,38,sí,,1.0,47,47,sí,el tiempo máximo de trabajo efectivo en el subsuelo será de seis horas diarias y solamente por concepto de horas supleme
 Jornada.lean,43,codigo-trabajo,17,sí,,1.0,55,55,sí,las horas suplementarias no podrán exceder de cuatro en un día ni de doce en la semana
-Jornada.lean,60,codigo-trabajo,7,sí,,1.0,47 55,55,sí,durante el día o hasta las 24h00
-Jornada.lean,62,codigo-trabajo,6,sí,,1.0,47 55,55,sí,entre las 24h00 y las 06h00
+Jornada.lean,60,codigo-trabajo,7,sí,,1.0,47 55 61 63,55,sí,durante el día o hasta las 24h00
+Jornada.lean,62,codigo-trabajo,6,sí,,1.0,47 55 61 63,55,sí,entre las 24h00 y las 06h00
 Jornada.lean,72,codigo-trabajo,20,sí,,1.0,55,55,sí,el trabajo que se ejecutare el sábado o el domingo deberá ser pagado con el ciento por ciento de recargo
-Jornada.lean,77,codigo-trabajo,10,sí,,1.0,47 55,55,sí,la remuneración que corresponda a la hora de trabajo diurno
+Jornada.lean,77,codigo-trabajo,10,sí,,1.0,47 55 61 63,55,sí,la remuneración que corresponda a la hora de trabajo diurno
 Jornada.lean,98,codigo-trabajo,28,sí,,1.0,55,55,sí,en el trabajo a destajo se tomarán en cuenta para el recargo de la remuneración las unidades de obra ejecutadas durante
 Jornada.lean,100,codigo-trabajo,26,sí,,1.0,55,55,sí,se aumentará la remuneración correspondiente a cada unidad en un cincuenta por ciento o en un ciento por ciento respecti
 Jornada.lean,103,codigo-trabajo,17,sí,,1.0,55,55,sí,se tomará como base el valor de la unidad de la obra realizada durante el trabajo diurno
+Jornada.lean,141,codigo-trabajo,18,sí,,1.0,61,61,sí,aquel en que el trabajador se halle a disposición de sus superiores o del empleador cumpliendo órdenes suyas
+Jornada.lean,145,codigo-trabajo,13,sí,,1.0,63,63,sí,exigir remuneración por las horas de espera en caso de omitirse dichos avisos
 JornadaEspecial.lean,29,codigo-trabajo,8,sí,,1.0,47.1 47.2 48 49 56,47.1,sí,previo acuerdo entre empleador y trabajador o trabajadores
 JornadaEspecial.lean,31,codigo-trabajo,7,sí,,1.0,47.1 47.2 48 49 56,47.1,sí,previa autorización del ministerio rector del trabajo
 JornadaEspecial.lean,35,codigo-trabajo,57,sí,,1.0,47 47.1,47.1,sí,en casos excepcionales previo acuerdo entre empleador y trabajador o trabajadores y por un período no mayor a seis meses
@@ -1156,6 +1176,9 @@ ResponsabilidadRiesgosTrabajo.lean,248,codigo-trabajo,23,sí,,1.0,360,360,sí,la
 ResponsabilidadRiesgosTrabajo.lean,252,codigo-trabajo,23,sí,,1.0,360,360,sí,la disminución de la visión en un setenta y cinco por ciento de lo normal en ambos ojos después de corrección por lentes
 ResponsabilidadRiesgosTrabajo.lean,256,codigo-trabajo,11,sí,,1.0,360,360,sí,producen incapacidad permanente y absoluta para todo trabajo las lesiones siguientes
 ResponsabilidadRiesgosTrabajo.lean,284,codigo-trabajo,33,sí,,1.0,365,365,sí,hasta que según el dictamen médico esté en condiciones de volver al trabajo o se le declare comprendido en alguno de los
+ResponsabilidadRiesgosTrabajo.lean,293,codigo-trabajo,24,sí,,1.0,368,368,sí,desde el momento en que el trabajador sale de su domicilio con dirección a su lugar de trabajo y viceversa esto último s
+ResponsabilidadRiesgosTrabajo.lean,306,codigo-trabajo,6,sí,,1.0,387,387,sí,en la denuncia se hará constar
+ResponsabilidadRiesgosTrabajo.lean,311,codigo-trabajo,28,sí,,1.0,405,405,sí,en caso de muerte bastará el informe del médico que atendió al paciente informe que podrá ser revisado por la comisión c
 Salarios.lean,23,codigo-trabajo,9,sí,,1.0,79 82 95,79,sí,la naturaleza de las funciones o tareas efectivamente encomendadas
 Salarios.lean,25,codigo-trabajo,10,sí,,1.0,79 82 95,79,sí,las condiciones profesionales o de formación exigidas para su ejercicio
 Salarios.lean,28,codigo-trabajo,7,sí,,1.0,79 82 95,79,sí,los factores estrictamente relacionados con su desempeño
@@ -1195,6 +1218,8 @@ Sanciones.lean,69,codigo-trabajo,47,sí,,1.0,520 628,520,sí,pudiendo éstos imp
 Sanciones.lean,79,codigo-trabajo,30,sí,,1.0,547,547,sí,serán sancionados por el director regional del trabajo con multa de cuatro dólares de los estados unidos de américa y ad
 Sanciones.lean,87,codigo-trabajo,18,sí,,1.0,588,588,sí,la o las sancionará con multa de cinco a veinte remuneraciones básicas mínimas unificadas del trabajador en general
 Sanciones.lean,97,codigo-trabajo,28,sí,,1.0,588,588,sí,las costas judiciales y los honorarios de la defensa del trabajador serán de cuenta del empleador demandado siempre y cu
+Sanciones.lean,103,codigo-trabajo,36,sí,,1.0,629,629,sí,cuando la multa haya sido impuesta por la dirección regional del trabajo el infractor no podrá interponer recurso alguno
+Sanciones.lean,108,codigo-trabajo,23,sí,,1.0,632,632,sí,en caso de reincidencia en una misma infracción la multa será aumentada en un tanto por ciento prudencial o se impondrá
 Sindicatos.lean,32,codigo-trabajo,16,sí,,1.0,440,440,sí,todo trabajador mayor de catorce años puede pertenecer a una asociación profesional o a un sindicato
 Sindicatos.lean,56,codigo-trabajo,17,sí,,1.0,440 443,443,sí,en número no menor de treinta al tratarse de trabajadores o de tres al tratarse de empleadores
 Sindicatos.lean,59,codigo-trabajo,23,sí,,1.0,440 443,440,sí,los requisitos de número y los demás que exija la ley se establecerán en relación con cada una de tales agencias o sucur
@@ -1215,19 +1240,24 @@ Sindicatos.lean,250,codigo-trabajo,23,sí,,1.0,459,459,sí,los miembros de la di
 Sindicatos.lean,258,codigo-trabajo,12,sí,,1.0,464 465,464,sí,a ser inferior al fijado en el primer inciso del artículo 459
 Sindicatos.lean,260,codigo-trabajo,14,sí,,1.0,464 465,465,sí,reducidos a menos del cincuenta por ciento del total de trabajadores de la empresa
 Sindicatos.lean,261,codigo-trabajo,14,sí,,1.0,464 465,465,sí,salvo que su número llegue a ser inferior al veinticinco por ciento del total
+Sindicatos.lean,293,codigo-trabajo,24,sí,,1.0,448,448,sí,para pertenecer a cualquier asociación legalmente constituida es indispensable que conste por escrito la declaración exp
+Sindicatos.lean,296,codigo-trabajo,14,sí,,1.0,449,449,sí,deberán estar integradas únicamente por trabajadores propios de la empresa a la cual pertenezcan
+Sindicatos.lean,304,codigo-trabajo,38,sí,,1.0,466,466,sí,los actos o contratos del empleador que fraccionen la empresa o negocio no acarrearán la desaparición del comité aunque
 Terminacion.lean,17,codigo-trabajo,10,sí,,1.0,188,188,sí,la fracción de un año se considerará como año completo
 Terminacion.lean,23,codigo-trabajo,49,sí,,1.0,188,188,sí,hasta tres años de servicio con el valor correspondiente a tres meses de remuneración y de más de tres años con el valor
 Terminacion.lean,31,codigo-trabajo,22,sí,,1.0,188,188,sí,el cálculo de estas indemnizaciones se hará en base de la remuneración que hubiere estado percibiendo el trabajador al m
 Terminacion.lean,65,codigo-trabajo,32,sí,,1.0,185,185,sí,el empleador bonificará al trabajador con el veinticinco por ciento del equivalente a la última remuneración mensual por
 Terminacion.lean,95,codigo-trabajo,17,sí,,1.0,188,188,sí,sin perjuicio de pagar las bonificaciones a las que se alude en el caso del artículo 185
-TrabajoADomicilio.lean,28,codigo-trabajo,32,sí,,1.0,273,273,sí,entiéndese por trabajo familiar el que se realiza por persona de una familia bajo la dirección de uno de sus miembros si
-TrabajoADomicilio.lean,35,codigo-trabajo,25,sí,,1.0,271 272,271,sí,trabajo a domicilio es el que se ejecuta habitual o profesionalmente por cuenta de establecimientos o empresas comercial
-TrabajoADomicilio.lean,38,codigo-trabajo,17,sí,,1.0,271 272,272,sí,no estando comprendidas en esta clasificación las que se dedican al servicio doméstico y al trabajo familiar
-TrabajoADomicilio.lean,57,codigo-trabajo,23,sí,,1.0,274,274,sí,es indiferente que suministren o no los materiales y útiles o que fijen el salario a destajo por obra o en otra forma
-TrabajoADomicilio.lean,70,codigo-trabajo,14,sí,,1.0,278,278,sí,ninguna multa será mayor a la sexta parte de la remuneración pagada por ella
-TrabajoADomicilio.lean,100,codigo-trabajo,23,sí,,1.0,279,279,sí,las decisiones se tomarán por mayoría de votos de los miembros presentes de la comisión y en caso de empate decidirá el
-TrabajoADomicilio.lean,118,codigo-trabajo,19,sí,,1.0,281,281,sí,fijados por la comisión deberán ser pagados íntegramente al trabajador sin ninguna deducción para retribución del empres
-TrabajoADomicilio.lean,129,codigo-trabajo,23,sí,,1.0,283,283,sí,practicar inspecciones periódicas a los locales en donde se realice el trabajo a domicilio cuando aparezca que laboran j
+TrabajoADomicilio.lean,26,codigo-trabajo,32,sí,,1.0,273,273,sí,entiéndese por trabajo familiar el que se realiza por persona de una familia bajo la dirección de uno de sus miembros si
+TrabajoADomicilio.lean,33,codigo-trabajo,25,sí,,1.0,271 272,271,sí,trabajo a domicilio es el que se ejecuta habitual o profesionalmente por cuenta de establecimientos o empresas comercial
+TrabajoADomicilio.lean,36,codigo-trabajo,17,sí,,1.0,271 272,272,sí,no estando comprendidas en esta clasificación las que se dedican al servicio doméstico y al trabajo familiar
+TrabajoADomicilio.lean,55,codigo-trabajo,23,sí,,1.0,274,274,sí,es indiferente que suministren o no los materiales y útiles o que fijen el salario a destajo por obra o en otra forma
+TrabajoADomicilio.lean,68,codigo-trabajo,14,sí,,1.0,278,278,sí,ninguna multa será mayor a la sexta parte de la remuneración pagada por ella
+TrabajoADomicilio.lean,98,codigo-trabajo,23,sí,,1.0,279,279,sí,las decisiones se tomarán por mayoría de votos de los miembros presentes de la comisión y en caso de empate decidirá el
+TrabajoADomicilio.lean,116,codigo-trabajo,19,sí,,1.0,281,281,sí,fijados por la comisión deberán ser pagados íntegramente al trabajador sin ninguna deducción para retribución del empres
+TrabajoADomicilio.lean,127,codigo-trabajo,23,sí,,1.0,283,283,sí,practicar inspecciones periódicas a los locales en donde se realice el trabajo a domicilio cuando aparezca que laboran j
+TrabajoADomicilio.lean,146,codigo-trabajo,28,sí,,1.0,275,275,sí,en el que anotará el nombre y apellido de los trabajadores su domicilio la calidad y naturaleza de la obra encomendada y
+TrabajoADomicilio.lean,161,codigo-trabajo,31,sí,,1.0,276,276,sí,una libreta en que conste el género y calidad de la obra la fecha de entrega el plazo para la confección el precio estip
 TrabajoDelHogar.lean,31,codigo-trabajo,31,sí,,1.0,262,262,sí,el trabajo remunerado del hogar es aquel que una persona natural realiza para una persona natural en relación de depende
 TrabajoDelHogar.lean,39,codigo-trabajo,15,sí,,1.0,262,262,sí,los y las trabajadoras del hogar deben ser afiliadas al instituto ecuatoriano de seguridad social
 TrabajoDelHogar.lean,44,codigo-trabajo,25,sí,,1.0,262,262,sí,se prohíbe el trabajo para el hogar doméstico a los niños niñas y adolescentes menores de dieciocho años excepto adolesc

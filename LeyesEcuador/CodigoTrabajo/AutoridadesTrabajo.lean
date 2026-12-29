@@ -1,7 +1,7 @@
 import LeyesEcuador.Basico
 
 /-!
-# Autoridades del trabajo (Código del Trabajo, Arts. 518, 522 y 539)
+# Autoridades del trabajo (Código del Trabajo, Arts. 64, 518, 522, 539, 595, 615 y 625)
 
 Autor: Daniel Sánchez
 
@@ -97,5 +97,37 @@ theorem santo_domingo_sin_direccion :
 /-- Art. 539: Pichincha es de Quito y Guayas es de Guayaquil. -/
 example : direccionDeProvincia "Pichincha" = some .quito := by decide
 example : direccionDeProvincia "Guayas" = some .guayaquil := by decide
+
+/-! ## Art. 64: reglamento interno -/
+
+/-- Art. 64: "Sin tal aprobación, los reglamentos no surtirán efecto en todo lo que perjudiquen a los trabajadores, especialmente en lo que se refiere a sanciones." -/
+def reglamentoSurteEfecto (aprobado perjudicaAlTrabajador : Bool) : Bool :=
+  aprobado || !perjudicaAlTrabajador
+
+/-- Art. 64: una sanción de un reglamento sin aprobar no vale. -/
+example : reglamentoSurteEfecto false true = false := by decide
+
+/-- Art. 64: la revisión procede por causas motivadas cuando "lo soliciten más del cincuenta por ciento de los trabajadores de la misma empresa." -/
+def respaldoParaRevisarReglamento (solicitantes trabajadores : Nat) : Bool :=
+  decide (trabajadores < 2 * solicitantes)
+
+/-- Art. 64: la mitad justa no basta. -/
+example : respaldoParaRevisarReglamento 10 20 = false ∧ respaldoParaRevisarReglamento 11 20 = true := by
+  decide
+
+/-! ## Arts. 595, 615 y 625 -/
+
+/-- Art. 595: el finiquito "podrá ser impugnado por éste, si la liquidación no hubiere sido practicada ante el inspector del trabajo". -/
+def trabajadorPuedeImpugnarFiniquito (anteElInspector : Bool) : Bool := !anteElInspector
+
+/-- Art. 595: el precedente obligatorio que Lexis anota (R.O.-S. 685, 18-XI-2024) obliga a los jueces a revisar el acta cuando la demanda cuestiona su contenido, sin impugnación expresa. El precedente no menciona al inspector, por eso va aparte del texto. -/
+def juezDebeRevisarFiniquito (demandaCuestionaElContenido : Bool) : Bool :=
+  demandaCuestionaElContenido
+
+/-- Art. 615: "No se admitirán a trámite las demandas cuya cuantía no estuviere determinada." -/
+def demandaAdmisible (cuantia : Option Centavos) : Bool := cuantia.isSome
+
+/-- Art. 625: "En los lugares donde no hubiere inspectores provinciales, harán sus veces los jueces de trabajo." -/
+def haceDeInspectorUnJuez (hayInspectorProvincial : Bool) : Bool := !hayInspectorProvincial
 
 end LeyesEcuador.CodigoTrabajo
