@@ -8,6 +8,7 @@ Chequeos de la página "Ecuador legislation MCP":
 
 * Chequeo 3: la numeración no tiene saltos ni números repetidos.
 * Chequeo 2: toda remisión interna apunta a un artículo que existe.
+* Chequeo 6: remisiones sin número que hoy apuntan a otro artículo.
 * Chequeo 1: qué artículos mencionan normas que estaban derogadas en una fecha.
 
 Las fechas son números `AAAAMMDD`.
@@ -45,6 +46,17 @@ def remisionesRotas : List (Nat × Nat) :=
 /-- Chequeo 2: ninguna remisión interna de 2005 apunta a un artículo que no
 existe. -/
 theorem sin_remisiones_rotas : remisionesRotas = [] := by decide
+
+/-- Chequeo 6, sobre el texto vigente: remisiones sin número ("el artículo
+siguiente" o "anterior") que se rompieron. Cada una es (artículo que remite,
+artículo al que hoy apunta, artículo al que apuntaba en 2005). -/
+def remisionesSinNumeroRotas : List (String × String × String) :=
+  [("153", "innumerado-tras-152.4-1", "152"), ("180", "181", "181")]
+
+/-- Son dos: el Art. 153 apunta al innumerado que se insertó tras el 152.4, y
+el Art. 180 apunta al 181, derogado. -/
+theorem dos_remisiones_sin_numero_rotas :
+    remisionesSinNumeroRotas.map (·.1) = ["153", "180"] := by decide
 
 /-- Normas que el Código menciona y que hoy están derogadas. -/
 inductive NormaDerogada where

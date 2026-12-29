@@ -42,7 +42,7 @@
       {
         "titulo": "Remisiones a artículos (texto de 2005)",
         "ruta": "data/remisiones/codigo-trabajo-2005.csv",
-        "nota": "Las 141 remisiones internas apuntan a artículos que existen. Lean lo prueba en Remisiones.lean (sin_remisiones_rotas)."
+        "nota": "Las 141 remisiones internas apuntan a artículos que existen. Lean lo prueba en Remisiones.lean (sin_remisiones_rotas). Dos remisiones sin número del texto vigente sí están rotas: las de los Arts. 153 y 180 (chequeo 6)."
       }
     ]
   },
