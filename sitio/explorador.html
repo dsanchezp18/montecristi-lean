@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Leyes y artículos de Montecristi.lean</title>
+<meta name="claude:search" content="Explorador de las leyes ecuatorianas formalizadas en Lean. Se busca por palabra o número de artículo, se filtra por estado y se abre cada artículo para ver su nota, sus citas y sus interpretaciones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Plan: tabla de leyes -> mosaico de artículos -> ficha al lado */
+  :root { color-scheme: light; --bg:#f6f5f1; --surface:#fff; --ink:#111; --muted:#5a5d5b; --line:#dcdbd6; --link:#34507f;
+    --formalizado:#34507f; --sin_regla:#c3c6cc; --pendiente:#c98a1b; --derogado:#e6e4de;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { color-scheme: dark; --bg:#0b1019; --surface:#121925; --ink:#e9e6df; --muted:#9aa3b2; --line:#253046; --link:#8db6ff;
+    --formalizado:#6f9bea; --sin_regla:#3b475e; --pendiente:#d9a03c; --derogado:#1b2332; } }
+  :root[data-theme="dark"] { color-scheme: dark; --bg:#0b1019; --surface:#121925; --ink:#e9e6df; --muted:#9aa3b2; --line:#253046; --link:#8db6ff;
+    --formalizado:#6f9bea; --sin_regla:#3b475e; --pendiente:#d9a03c; --derogado:#1b2332; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15.5px/1.55 var(--sans); }
+  main { max-width:1180px; margin:0 auto; padding:24px 20px 60px; }
+  h1,h2,h3 { font-family:var(--serif); line-height:1.2; margin:0 0 6px; text-wrap:balance; }
+  a { color:var(--link); }
+  .muted { color:var(--muted); }
+  input[type=search] { width:100%; max-width:520px; padding:10px 14px; font:inherit; color:inherit; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+  button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--link); outline-offset:2px; }
+  .leyenda { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .chip { display:flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:99px; padding:4px 12px; }
+  .chip[aria-pressed="false"] { opacity:.45; }
+  .punto { width:11px; height:11px; border-radius:3px; background:var(--c); }
+  .formalizado { --c:var(--formalizado); } .sin_regla { --c:var(--sin_regla); } .pendiente { --c:var(--pendiente); } .derogado { --c:var(--derogado); }
+  .fila { display:grid; grid-template-columns:minmax(180px,300px) 1fr 130px; gap:16px; align-items:center; width:100%; text-align:left; padding:10px 6px; border-bottom:1px solid var(--line); }
+  .fila:hover { background:var(--surface); }
+  .barra { display:flex; height:12px; border-radius:6px; overflow:hidden; background:var(--derogado); }
+  .barra span { background:var(--c); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .dos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:24px; align-items:start; }
+  .mosaico { display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:4px; }
+  .art { padding:6px 2px; border-radius:5px; background:var(--c); font-size:12.5px; font-variant-numeric:tabular-nums; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .art.formalizado, .art.pendiente { color:var(--bg); }
+  .art[aria-current="true"] { outline:3px solid var(--ink); }
+  .ficha { position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  blockquote { margin:8px 0; padding-left:12px; border-left:3px solid var(--formalizado); font-family:var(--serif); }
+  .resultado { display:block; width:100%; text-align:left; padding:10px 6px; border-bottom:1px solid var(--line); }
+  [hidden] { display:none !important; }
+  @media (max-width:760px) { .fila { grid-template-columns:1fr 90px; } .fila .barra { grid-column:1/-1; grid-row:2; } .dos { grid-template-columns:1fr; } .ficha { position:static; max-height:none; order:-1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Leyes y artículos</h1>
+  <p class="muted" id="totales"></p>
+  <input type="search" id="buscar" placeholder="Buscar en todas las leyes: tema, frase o número de artículo" aria-label="Buscar">
+  <div class="leyenda" id="leyenda"></div>
+  <div id="vista"></div>
+</main>
+<script id="datos" type="application/json">{{DATOS}}</script>
+<script>
+  const datos = JSON.parse(document.getElementById("datos").textContent);
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const nombres = { formalizado: "Formalizado", sin_regla: "Sin regla", pendiente: "Pendiente", derogado: "Derogado" };
+  const plano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const n = x => x.toLocaleString("es-EC");
+  const activos = new Set(Object.keys(nombres));
+  const cuenta = (arts, e) => arts.filter(a => a.e === e).length;
+  let ruta = { ley: null, art: null };
+
+  const todos = datos.normas.flatMap(l => l.articulos);
+  $("#totales").textContent = `${datos.normas.length} leyes, ${n(todos.length)} artículos, ${n(cuenta(todos, "formalizado"))} formalizados.`;
+  for (const l of datos.normas) for (const a of l.articulos)
+    a.texto = plano([a.t, ...a.c, ...a.i.map(i => i[0] + " " + i[1])].join(" "));
+
+  function leyenda() {
+    const ley = datos.normas.find(l => l.clave === ruta.ley);
+    const arts = ley ? ley.articulos : todos;
+    $("#leyenda").innerHTML = Object.entries(nombres).map(([e, t]) =>
+      `<button class="chip ${e}" data-estado="${e}" aria-pressed="${activos.has(e)}"><span class="punto"></span>${t} ${n(cuenta(arts, e))}</button>`).join("");
+  }
+  const barra = arts => `<span class="barra">${["formalizado", "sin_regla", "pendiente", "derogado"].map(e =>
+    `<span class="${e}" style="width:${100 * cuenta(arts, e) / arts.length}%" title="${nombres[e]}: ${cuenta(arts, e)}"></span>`).join("")}</span>`;
+
+  function inicio() {
+    $("#vista").innerHTML = datos.normas.map(l => {
+      const vigentes = l.articulos.length - cuenta(l.articulos, "derogado");
+      return `<button class="fila" data-ley="${l.clave}"><span>${esc(l.corto)}</span>${barra(l.articulos)}<span class="num">${n(cuenta(l.articulos, "formalizado"))} de ${n(vigentes)}</span></button>`;
+    }).join("");
+  }
+
+  function ficha(l, a) {
+    if (!a) return `<p class="muted">Elige un artículo para ver su nota, sus citas y sus interpretaciones.</p>`;
+    const modulos = a.m.map(m => `<a href="${datos.repo}/blob/main/LeyesEcuador/${l.carpeta}/${encodeURIComponent(m)}" target="_blank" rel="noopener">${esc(m)}</a>`).join(", ");
+    return `<h2>Art. ${esc(a.n)}</h2><p class="muted">${esc(l.corto)} · ${nombres[a.e]}</p>
+      ${a.t ? `<p>${esc(a.t)}</p>` : ""}${modulos ? `<p>Código: ${modulos}</p>` : ""}
+      ${a.c.length ? `<h3>Texto citado</h3>${a.c.map(c => `<blockquote>${esc(c)}</blockquote>`).join("")}` : ""}
+      ${a.i.length ? `<h3>Interpretaciones</h3>${a.i.map(i => `<p><strong>${esc(i[0])}</strong> (${esc(i[2])}). ${esc(i[1])}</p>`).join("")}` : ""}`;
+  }
+
+  function ley(l) {
+    const visibles = l.articulos.filter(a => activos.has(a.e));
+    const actual = l.articulos.find(a => a.n === ruta.art);
+    $("#vista").innerHTML = `<p><button data-volver><u>Todas las leyes</u></button></p><h2>${esc(l.nombre)}</h2><p class="muted">${esc(l.detalle)}</p>
+      <div class="dos"><div class="mosaico">${visibles.map(a =>
+        `<button class="art ${a.e}" data-art="${esc(a.n)}" title="Art. ${esc(a.n)}: ${nombres[a.e]}" aria-current="${a === actual}">${esc(a.n.replace("innumerado-tras-", "s/n "))}</button>`).join("")}</div>
+      <aside class="ficha" id="ficha">${ficha(l, actual)}</aside></div>`;
+  }
+
+  function buscar(q) {
+    const num = q.match(/^(?:art\.?\s*)?(\d+(?:\.\d+)?)$/);
+    const res = [];
+    for (const l of datos.normas) for (const a of l.articulos)
+      if (activos.has(a.e) && (num ? a.n === num[1] : a.texto.includes(q))) res.push([l, a]);
+    $("#vista").innerHTML = `<p class="muted">${n(res.length)} resultados${res.length > 200 ? ", se muestran 200" : ""}.</p>` +
+      res.slice(0, 200).map(([l, a]) => `<button class="resultado" data-ley="${l.clave}" data-art="${esc(a.n)}"><strong>${esc(l.corto)}, Art. ${esc(a.n)}</strong> <span class="muted">${nombres[a.e]}</span><br>${esc(a.t || a.c[0] || "")}</button>`).join("");
+  }
+
+  function pintar() {
+    leyenda();
+    const q = plano($("#buscar").value.trim());
+    const l = datos.normas.find(x => x.clave === ruta.ley);
+    if (q) buscar(q); else if (l) ley(l); else inicio();
+  }
+
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.estado) {
+      activos.has(b.dataset.estado) ? activos.delete(b.dataset.estado) : activos.add(b.dataset.estado);
+    } else if (b.dataset.ley) {
+      ruta = { ley: b.dataset.ley, art: b.dataset.art || null };
+      $("#buscar").value = "";
+      history.replaceState(null, "", "#" + ruta.ley);
+      scrollTo(0, 0);
+    } else if (b.dataset.art) ruta.art = b.dataset.art;
+    else if ("volver" in b.dataset) { ruta = { ley: null, art: null }; history.replaceState(null, "", "#inicio"); }
+    else return;
+    pintar();
+  });
+  $("#buscar").addEventListener("input", pintar);
+  addEventListener("hashchange", () => { ruta = { ley: location.hash.slice(1), art: null }; pintar(); });
+  ruta.ley = location.hash.slice(1) || null;
+  pintar();
+</script>
+</body>
+</html>
