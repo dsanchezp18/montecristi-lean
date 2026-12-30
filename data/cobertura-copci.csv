@@ -56,7 +56,7 @@ innumerado-tras-26-5,formalizado,LeyesEcuador/COPCI/InversionEstabilidad.lean,p�
 45,sin_regla,,informe anual sin plazo
 46,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,plazos y autorización
 47,sin_regla,,notificación al CEPAI sin plazo
-48,sin_regla,,remite a Ley de Compañías
+48,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,usuarias extranjeras
 49,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,actividades permitidas
 50,formalizado,LeyesEcuador/COPCI/ProduccionZonasFrancas.lean,actividades prohibidas
 50.1,sin_regla,,"no exige monto mínimo, sin cálculo"

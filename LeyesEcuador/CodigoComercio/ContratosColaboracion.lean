@@ -7,8 +7,8 @@ Autor: Daniel Sánchez
 
 Los montos están en centavos.
 
-Lean prueba, entre otras cosas, que en la empresa conjunta y en el consorcio cada partícipe puede
-ser demandado por el total, y que el reparto de compensaciones no pasa del monto.
+Lean prueba, entre otras cosas, que en la empresa conjunta la responsabilidad es solidaria
+si no se dio a conocer otra cosa, y que el reparto de compensaciones no pasa del monto.
 -/
 
 namespace LeyesEcuador.CodigoComercio

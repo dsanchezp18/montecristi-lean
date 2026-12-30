@@ -255,12 +255,12 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Ley de Tránsito | 286 | 96 | 155 | 35 | 0 | 213 |
 | Movilidad Humana | 211 | 96 | 99 | 16 | 0 | 274 |
 | Educación Intercultural | 233 | 120 | 113 | 0 | 0 | 284 |
-| COPCI | 299 | 143 | 140 | 16 | 0 | 265 |
-| Código de Comercio | 1.357 | 954 | 403 | 0 | 0 | 1.276 |
-| Código del Ambiente | 367 | 128 | 238 | 1 | 0 | 190 |
+| COPCI | 299 | 144 | 139 | 16 | 0 | 276 |
+| Código de Comercio | 1.357 | 955 | 402 | 0 | 0 | 1.321 |
+| Código del Ambiente | 367 | 128 | 238 | 1 | 0 | 198 |
 
-Suman 13.298 artículos: 6.675 formalizados, 5.976 sin regla, 624 derogados y 23
-pendientes, con 13.358 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
+Suman 13.298 artículos: 6.677 formalizados, 5.974 sin regla, 624 derogados y 23
+pendientes, con 13.422 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
 
 ## Cómo agregar un artículo
 

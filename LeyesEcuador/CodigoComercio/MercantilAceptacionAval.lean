@@ -1,5 +1,6 @@
 import LeyesEcuador.Basico
 import LeyesEcuador.COGEP.Terminos
+import LeyesEcuador.CodigoComercio.MercantilVencimientoPago
 
 /-!
 # Aceptación y aval de la letra de cambio (Código de Comercio, Arts. 134 a 142, 144 y 145)
@@ -51,16 +52,18 @@ def plazoDeAceptacionEnMeses (delGirador : Option Nat) (delEndosante : Option Na
   | some m => min m base
   | none => base
 
-def ultimoDiaParaAceptacion (emision : Fecha) (meses : Nat) : Fecha :=
-  ultimoDiaDelPlazo emision meses
+/-- Art. 136: el último día del plazo. Si no es hábil, se prorroga al siguiente hábil (Art. 181). -/
+def ultimoDiaParaAceptacion (habil : Fecha → Bool) (emision : Fecha) (meses : Nat) : Fecha :=
+  primeraFechaHabilDesde habil 30 (ultimoDiaDelPlazo emision meses)
 
 theorem el_endosante_no_alarga (g : Option Nat) (m : Nat) :
     plazoDeAceptacionEnMeses g (some m) ≤ plazoDeAceptacionEnMeses g none := by
   simp only [plazoDeAceptacionEnMeses]
   exact Nat.min_le_right _ _
 
-example : ultimoDiaParaAceptacion ⟨2026, 8, 31⟩ (plazoDeAceptacionEnMeses none none) =
-    ⟨2027, 2, 28⟩ := by decide
+/-- Los seis meses acaban el domingo 28 de febrero de 2027 y se prorrogan al lunes. -/
+example : ultimoDiaParaAceptacion (fun f => decide (f ≠ ⟨2027, 2, 28⟩)) ⟨2026, 8, 31⟩
+    (plazoDeAceptacionEnMeses none none) = ⟨2027, 3, 1⟩ := by decide
 
 /-- Art. 137: "El girado podrá pedir que se le haga una segunda presentación al día siguiente de la
 primera. Los interesados no podrán alegar que no se accedió a su petición, sino en el caso de que
@@ -90,8 +93,8 @@ example : conservaRecursosSinFecha true false false = false := by decide
 inductive RespuestaDelGirado where
   | pura (importe : Centavos)
   | parcial (importe : Centavos)
-  | condicionada
-  | conOtraModificacion
+  | condicionada (importe : Centavos)
+  | conOtraModificacion (importe : Centavos)
   deriving Repr, DecidableEq
 
 /-- Art. 139: "La aceptación será incondicional, pero podrá limitarse a una parte del importe de la
@@ -99,21 +102,23 @@ letra. Cualquier otra modificación que la aceptación haga a los términos de l
 equivaldrá a rehusar la aceptación. Sin embargo, el aceptante quedará obligado en los términos de
 su aceptación." -/
 def esAceptacionRehusada : RespuestaDelGirado → Bool
-  | .condicionada | .conOtraModificacion => true
+  | .condicionada _ | .conOtraModificacion _ => true
   | _ => false
 
-def importeAceptado (total : Centavos) : RespuestaDelGirado → Centavos
+/-- Art. 139: lo que obliga al aceptante, también si su aceptación equivale a rehusar. -/
+def importeQueObligaAlAceptante (total : Centavos) : RespuestaDelGirado → Centavos
   | .pura _ => total
-  | .parcial n => min n total
-  | .condicionada | .conOtraModificacion => 0
+  | .parcial n | .condicionada n | .conOtraModificacion n => min n total
+
+/-- Quien acepta todo y cambia otro término queda obligado por ese importe. -/
+example : esAceptacionRehusada (.conOtraModificacion (usd 1000)) = true ∧
+    importeQueObligaAlAceptante (usd 1000) (.conOtraModificacion (usd 1000)) = usd 1000 := by decide
 
 theorem no_se_acepta_mas_que_la_letra (t : Centavos) (r : RespuestaDelGirado) :
-    importeAceptado t r ≤ t := by
-  cases r <;> simp only [importeAceptado]
+    importeQueObligaAlAceptante t r ≤ t := by
+  cases r <;> simp only [importeQueObligaAlAceptante]
   · exact Nat.le_refl _
-  · exact Nat.min_le_right _ _
-  · exact Nat.zero_le _
-  · exact Nat.zero_le _
+  all_goals exact Nat.min_le_right _ _
 
 /-- Art. 140: con un lugar de pago distinto del domicilio del girado y sin persona designada, la
 aceptación la indica; "A falta de esta indicación, el aceptante se reputará obligado a pagar él mismo
@@ -124,11 +129,12 @@ def quienPagaEnLugarDistinto (indicadoEnLaAceptacion : Option Nat) : Nat :=
 /-- Art. 141: "Por la aceptación, el girado se obliga a pagar la letra de cambio a su vencimiento. A
 falta de pago, el portador, aun cuando él mismo sea el girador, tiene contra el aceptante una acción
 directa". -/
-def hayAccionDirectaContraElGirado (acepto pagado _portadorEsElGirador : Bool) : Bool :=
-  acepto && !pagado
+def hayAccionDirectaContraElGirado (acepto vencida pagado _portadorEsElGirador : Bool) :
+    Bool :=
+  acepto && vencida && !pagado
 
-theorem el_girador_portador_tambien_demanda (a p : Bool) :
-    hayAccionDirectaContraElGirado a p true = hayAccionDirectaContraElGirado a p false := rfl
+theorem el_girador_portador_tambien_demanda (a v p : Bool) :
+    hayAccionDirectaContraElGirado a v p true = hayAccionDirectaContraElGirado a v p false := rfl
 
 /-- Art. 142: la aceptación tachada antes de entregar el documento "se considerará rehusada. Sin
 embargo, el girado se obligará en los términos de su aceptación, si la hubiere testado después de

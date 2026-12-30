@@ -124,19 +124,21 @@ inductive Exclusion where
   deriving Repr, DecidableEq
 
 /-- Art. 10: se consideran comerciantes quienes lo son según este Código, las sociedades
-controladas, las unidades con patrimonio independiente y "Las personas naturales que se dedican a
-actividades agropecuarias, manufactureras, agroindustriales, entre otras; y que, por el volumen de
-su actividad, tienen la obligación de llevar contabilidad". La exclusión del Art. 11 prevalece
-(I-4001). -/
+controladas, las unidades con patrimonio independiente "que desarrollen actividades mercantiles" y
+"Las personas naturales que se dedican a actividades agropecuarias, manufactureras,
+agroindustriales, entre otras; y que, por el volumen de su actividad, tienen la obligación de llevar
+contabilidad". La exclusión del Art. 11 prevalece (I-4001). -/
 def quedaSujetoComoComerciante (comercianteSegunArt2 sociedadControlada
-    unidadConPatrimonioPropio agropecuarioObligadoAContabilidad : Bool)
+    unidadConPatrimonioPropio desarrollaActividadMercantil
+    agropecuarioObligadoAContabilidad : Bool)
     (exclusion : Option Exclusion) : Bool :=
   exclusion.isNone &&
-    (comercianteSegunArt2 || sociedadControlada || unidadConPatrimonioPropio ||
+    (comercianteSegunArt2 || sociedadControlada ||
+      (unidadConPatrimonioPropio && desarrollaActividadMercantil) ||
       agropecuarioObligadoAContabilidad)
 
-theorem artesano_no_es_comerciante (a b c d : Bool) :
-    quedaSujetoComoComerciante a b c d (some .artesano) = false := by
+theorem artesano_no_es_comerciante (a b c d e : Bool) :
+    quedaSujetoComoComerciante a b c d e (some .artesano) = false := by
   simp [quedaSujetoComoComerciante]
 
 /-- Art. 12: "Para todos los efectos legales se presume que una persona ejerce el comercio en

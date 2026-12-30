@@ -102,17 +102,18 @@ inductive Razon where
   | seguridadOVidaYSalud
   | patrimonio
   | propiedadIntelectualOComercial
-  | recaudacion
+  /-- Una razón que este artículo no enumera; otras normas pueden habilitar el procedimiento. -/
+  | otra
   deriving Repr, DecidableEq
 
 /-- Art. innumerado-tras-146-1: "Por razones de orden público, interés social o nacional,
 seguridad o protección de la vida y salud de las personas, plantas o animales, protección del
 patrimonio artístico, cultural, histórico o arqueológico nacional o protección de la propiedad
 intelectual y comercial, el Servicio Nacional de Aduana del Ecuador podrá iniciar los
-procedimientos administrativos". La recaudación no está en la lista: se persigue por otras
-vías. -/
+procedimientos administrativos". Dice qué razones habilita este artículo, sin excluir las de
+otras normas. -/
 def habilitaProcedimiento : Razon → Bool
-  | .recaudacion => false
+  | .otra => false
   | _ => true
 
 end LeyesEcuador.COPCI

@@ -20,13 +20,16 @@ def suspensionValida (dias : Nat) : Bool := decide (dias ≤ 60)
 /-- Art. 198, numeral 4, letras a) y b): el courier se suspende cuando "Incurran en
 fraccionamiento por 3 ocasiones" o cuando la falta reglamentaria alcance "más del 10% de la
 cantidad de declaraciones presentadas en un mismo mes". La ley no dice en qué periodo se cuentan
-las tres ocasiones (I-3709). -/
-def courierSuspendible (fraccionamientos declaracionesConFalta declaracionesDelMes : Nat) : Bool :=
-  decide (3 ≤ fraccionamientos) || decide (declaracionesDelMes * 10 < declaracionesConFalta * 100)
+las tres ocasiones (I-3709). Letras c), d) y e): también si no conserva los registros, no responde
+por los daños o no actualiza el inventario. -/
+def courierSuspendible (fraccionamientos declaracionesConFalta declaracionesDelMes : Nat)
+    (incumpleRegistrosDanosOInventario : Bool) : Bool :=
+  incumpleRegistrosDanosOInventario || decide (3 ≤ fraccionamientos) ||
+    decide (declaracionesDelMes * 10 < declaracionesConFalta * 100)
 
 /-- Diez de cien no basta; once, sí. -/
-example : courierSuspendible 0 10 100 = false ∧ courierSuspendible 0 11 100 = true ∧
-    courierSuspendible 3 0 100 = true := by decide
+example : courierSuspendible 0 10 100 false = false ∧ courierSuspendible 0 11 100 false = true ∧
+    courierSuspendible 3 0 100 false = true ∧ courierSuspendible 0 0 100 true = true := by decide
 
 structure HistorialDelOperador where
   mantieneRequisitos : Bool
@@ -54,9 +57,9 @@ example : procedeCancelacion ⟨true, true, false, 0, 2, false⟩ = false ∧
 /-! ## Art. 227: el agente de aduana -/
 
 /-- Art. 227: "Dicha licencia tendrá un plazo de duración de 5 años, la cual puede ser renovada
-por el mismo plazo." -/
+por el mismo plazo." Meses completos. -/
 def licenciaVigente (mesesDesdeOtorgamientoORenovacion : Nat) : Bool :=
-  decide (mesesDesdeOtorgamientoORenovacion ≤ 60)
+  decide (mesesDesdeOtorgamientoORenovacion < 60)
 
 /-- Art. 227: en los despachos en que interviene, el agente "es responsable solidario de la
 obligación tributaria aduanera", pero "el agente de aduanas no será responsable por la
@@ -75,14 +78,16 @@ structure HistorialDelAgente where
   /-- Contravenciones de las letras g) e i) del Art. 190, sumadas (I-3710). -/
   contravencionesEn12Meses : Nat
   incumpleObligaciones : Bool
+  elHechoEsDelitoOContravencion : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 229, numeral 1: "suspensión de su licencia hasta por sesenta (60) días calendario" por
 tres faltas reglamentarias "dentro de un período de 12 meses", tres contravenciones en ese
-período o incumplir sus obligaciones. -/
+período o incumplir sus obligaciones, "Siempre que el hecho no constituya delito o contravención",
+lo que se lee solo para la última causal (I-4619). -/
 def procedeSuspensionDeAgente (h : HistorialDelAgente) : Bool :=
   decide (3 ≤ h.faltasReglamentariasEn12Meses) || decide (3 ≤ h.contravencionesEn12Meses) ||
-    h.incumpleObligaciones
+    (h.incumpleObligaciones && !h.elHechoEsDelitoOContravencion)
 
 structure CausalesDeCancelacion where
   suspensionesEn12Meses : Nat
@@ -110,11 +115,12 @@ inductive Acto where
 
 /-- Art. 230: los auxiliares actúan en representación del agente, "excepto en la firma de la
 declaración". "La credencial del auxiliar tendrá vigencia mientras esté vigente la credencial
-del agente de aduana y preste sus servicios a éste." -/
-def auxiliarPuede (agenteVigente prestaServicios : Bool) (a : Acto) : Bool :=
-  agenteVigente && prestaServicios && a == .otroAnteLaAduana
+del agente de aduana y preste sus servicios a éste." Se cancela, entre otras causas, por
+sentencia por delitos contra la administración aduanera. -/
+def auxiliarPuede (agenteVigente prestaServicios credencialCancelada : Bool) (a : Acto) : Bool :=
+  agenteVigente && prestaServicios && !credencialCancelada && a == .otroAnteLaAduana
 
-theorem auxiliar_no_firma (v s : Bool) : auxiliarPuede v s .firmarDeclaracion = false := by
+theorem auxiliar_no_firma (v s c : Bool) : auxiliarPuede v s c .firmarDeclaracion = false := by
   simp [auxiliarPuede]
 
 /-! ## Art. 231: Operador Económico Autorizado -/

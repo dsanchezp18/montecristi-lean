@@ -22,12 +22,14 @@ def puedeEntregar (consentimientoEscrito pagadoYCancelado : Bool) : Bool :=
   consentimientoEscrito || pagadoYCancelado
 
 /-- Art. 651: hay estafa si vende "sin dar aviso al comprador de la existencia del contrato de
-prenda", o si entrega "los bienes prendados, sin haber obtenido la autorización del acreedor". -/
-def incurreEnEstafa (vendio avisoAlComprador entrego autorizado : Bool) : Bool :=
-  (vendio && !avisoAlComprador) || (entrego && !autorizado)
+prenda", o si entrega "los bienes prendados, sin haber obtenido la autorización del acreedor".
+Pagada la deuda y cancelado el contrato ya no hay bien prendado. -/
+def incurreEnEstafa (vendio avisoAlComprador entrego autorizado pagadoYCancelado : Bool) : Bool :=
+  !pagadoYCancelado && ((vendio && !avisoAlComprador) || (entrego && !autorizado))
 
 /-- Avisar al comprador no libra de la estafa si se entrega sin autorización. -/
-theorem avisar_no_autoriza_a_entregar (v a : Bool) : incurreEnEstafa v a true false = true := by
+theorem avisar_no_autoriza_a_entregar (v a : Bool) :
+    incurreEnEstafa v a true false false = true := by
   simp [incurreEnEstafa]
 
 /-- Art. 652: los objetos no se remueven sin consentimiento; se exceptúan animales, vehículos y

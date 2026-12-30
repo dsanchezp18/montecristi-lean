@@ -15,34 +15,39 @@ namespace LeyesEcuador.CodigoComercio
 /-! ## Art. 80: los requisitos y las tasas -/
 
 /-- Art. 80: un título debe mencionar el derecho que incorpora, con su objeto y valor, y llevar
-"La firma, autógrafa o electrónica, de quién lo crea." La falta de fecha de creación "no lo anulará
-y hará presumir iuris tantum que fue emitido en la misma fecha de vencimiento." -/
+"La firma, autógrafa o electrónica, de quién lo crea.", o un signo mecánico protocolizado que la
+sustituya. La falta de fecha de creación, "y si la ley no dispone otra cosa, no lo anulará
+y hará presumir iuris tantum que fue emitido en la misma fecha de vencimiento." La letra
+y el pagaré sí exigen la fecha (Arts. 114 y 187). -/
 structure RequisitosDelTitulo where
   mencionaDerechoYValor : Bool
   firmado : Bool
+  signoProtocolizado : Bool
   fechaDeCreacion : Option Nat
   fechaDeVencimiento : Nat
   deriving Repr, DecidableEq
 
 def cumpleRequisitosGenerales (t : RequisitosDelTitulo) : Bool :=
-  t.mencionaDerechoYValor && t.firmado
+  t.mencionaDerechoYValor && (t.firmado || t.signoProtocolizado)
 
 def fechaDeEmisionPresumida (t : RequisitosDelTitulo) : Nat :=
   t.fechaDeCreacion.getD t.fechaDeVencimiento
 
 theorem sin_fecha_de_creacion_vale (v : Nat) :
-    cumpleRequisitosGenerales ⟨true, true, none, v⟩ = true ∧
-      fechaDeEmisionPresumida ⟨true, true, none, v⟩ = v := ⟨rfl, rfl⟩
+    cumpleRequisitosGenerales ⟨true, true, false, none, v⟩ = true ∧
+      fechaDeEmisionPresumida ⟨true, true, false, none, v⟩ = v := ⟨rfl, rfl⟩
 
 /-- Las tasas van en milésimas de punto porcentual (10 % es 10000).
 
 Art. 80: si el título no señala tasa y la obligación se funda en un mutuo o préstamo de consumo,
-"se entenderá que la obligación devenga la tasa máxima de interés legal vigente". -/
+"se entenderá que la obligación devenga la tasa máxima de interés legal vigente". La tasa
+excesiva se trata como si no se hubiera señalado. -/
 def tasaDelTitulo (indicada : Option Nat) (fundadoEnMutuo : Bool) (maximaLegal : Nat) :
     Option Nat :=
+  let supletoria := if fundadoEnMutuo then some maximaLegal else none
   match indicada with
-  | some t => if t ≤ maximaLegal then some t else none
-  | none => if fundadoEnMutuo then some maximaLegal else none
+  | some t => if t ≤ maximaLegal then some t else supletoria
+  | none => supletoria
 
 /-- Art. 80: desde la mora, la tasa máxima de mora "corresponderá al uno punto un (1.1) veces la
 tasa legal antes indicada". -/
@@ -51,7 +56,7 @@ def tasaDeMora (tasaLegal : Nat) : Nat := tasaLegal * 11 / 10
 /-- Art. 80: la indicación de intereses no puede superar la tasa máxima, "o caso contrario dicha
 indicación se entenderá como no escrita". -/
 theorem interes_excesivo_no_escrito (t max : Nat) (mutuo : Bool) (h : max < t) :
-    tasaDelTitulo (some t) mutuo max = none := by
+    tasaDelTitulo (some t) mutuo max = tasaDelTitulo none mutuo max := by
   have : ¬ t ≤ max := by omega
   simp [tasaDelTitulo, this]
 
@@ -65,7 +70,8 @@ theorem la_tasa_nunca_supera_la_maxima (i : Option Nat) (m : Bool) (max t : Nat)
     simp only [tasaDelTitulo] at h
     split at h
     · simp only [Option.some.injEq] at h; omega
-    · cases h
+    · cases m <;> simp at h
+      omega
 
 example : tasaDeMora 10000 = 11000 := by decide
 
@@ -73,12 +79,15 @@ example : tasaDeMora 10000 = 11000 := by decide
 
 /-- Art. 81: el lugar de cumplimiento es el que señale el título; "Si no lo menciona, el lugar de
 cumplimiento o ejercicio del derecho será el del domicilio del creador del título; y si tuviere
-varios, el tenedor podrá elegir cualquiera de ellos." Los lugares son identificadores. -/
-def lugaresDeCumplimiento (señalados domiciliosDelCreador : List Nat) : List Nat :=
-  if señalados.isEmpty then domiciliosDelCreador else señalados
+varios, el tenedor podrá elegir cualquiera de ellos." Si el título representa
+mercaderías, "también podrá ejercerse la acción derivada del mismo en el lugar en que éstas deban
+ser entregadas." Los lugares son identificadores. -/
+def lugaresDeCumplimiento (señalados domiciliosDelCreador : List Nat)
+    (entregaDeMercaderias : Option Nat) : List Nat :=
+  (if señalados.isEmpty then domiciliosDelCreador else señalados) ++ entregaDeMercaderias.toList
 
-example : lugaresDeCumplimiento [] [1, 2] = [1, 2] := by decide
-example : lugaresDeCumplimiento [3] [1, 2] = [3] := by decide
+example : lugaresDeCumplimiento [] [1, 2] none = [1, 2] := by decide
+example : lugaresDeCumplimiento [3] [1, 2] (some 9) = [3, 9] := by decide
 
 /-- Art. 82: los blancos "deberán ser llenados conforme a las instrucciones que el suscriptor haya
 dejado." Sin instrucciones, el tenedor puede llenarlos "en tanto no se altere la naturaleza del
@@ -91,7 +100,8 @@ example : llenadoValido false false false = true := by decide
 
 /-- Art. 83: "La alusión a múltiples cifras en números y palabras, invalida la calidad del título de
 crédito". Con una sola cifra en palabras y otra en números "valdrá, en caso de diferencia, por la
-suma escrita en palabras." La letra de cambio tiene su propia regla (Art. 120; I-4006). -/
+suma escrita en palabras." La letra de cambio tiene su propia regla (Art. 120; I-4006). Las
+menciones repetidas invalidan aunque sean iguales (I-4621). -/
 def importeDelTitulo (enPalabras enCifras : List Centavos) : Option Centavos :=
   match enPalabras, enCifras with
   | [p], [_] => some p
@@ -156,11 +166,12 @@ example : firmaValeComoAval true false false = true := by decide
 example : firmaValeComoAval true false true = false := by decide
 example : firmaValeComoAval false true false = false := by decide
 
-/-- Art. 93: "A falta de mención de cantidad, el aval garantiza el importe total del título." -/
+/-- Art. 93: "A falta de mención de cantidad, el aval garantiza el importe total del título." Con
+mención, garantiza a lo sumo ese importe. -/
 def montoAvalado (indicado : Option Centavos) (importe : Centavos) : Centavos :=
-  indicado.getD importe
+  min (indicado.getD importe) importe
 
-theorem sin_cantidad_avala_todo (i : Centavos) : montoAvalado none i = i := rfl
+theorem sin_cantidad_avala_todo (i : Centavos) : montoAvalado none i = i := Nat.min_self i
 
 /-- Art. 94: "El avalista quedará obligado en los términos que corresponderían al avalado y su
 obligación será válida aun cuando la de este último no lo sea." -/
@@ -229,14 +240,19 @@ def alPortadorProduceEfectos (autorizadoPorLaLey : Bool) : Bool := autorizadoPor
 exija la mención del beneficiario en el texto del documento."
 
 Art. 105: los títulos a favor de determinada persona con la cláusula a la orden, de transferencia
-por endoso, de ser negociables o su denominación específica "serán títulos a la orden." -/
-def claseDeTitulo (designaPersona clausulaDeOrdenOEquivalente : Bool) : ClaseDeTitulo :=
-  if !designaPersona then .alPortador
+por endoso, de ser negociables o su denominación específica "serán títulos a la orden."
+
+Art. 110: también son al portador "los que contengan dicha mención o cláusula", aunque nombren a una
+persona. -/
+def claseDeTitulo (designaPersona clausulaAlPortador clausulaDeOrdenOEquivalente : Bool) :
+    ClaseDeTitulo :=
+  if !designaPersona || clausulaAlPortador then .alPortador
   else if clausulaDeOrdenOEquivalente then .aLaOrden
   else .nominativo
 
-example : claseDeTitulo true true = .aLaOrden := by decide
-example : claseDeTitulo false true = .alPortador := by decide
+example : claseDeTitulo true false true = .aLaOrden := by decide
+example : claseDeTitulo true true false = .alPortador := by decide
+example : claseDeTitulo false false true = .alPortador := by decide
 
 /-! ## Arts. 106 y 107: transferencia sin endoso -/
 
@@ -278,6 +294,6 @@ def validoEnFormaElectronica (clase : ClaseDeTitulo) (cumpleRequisitos : Bool) :
 
 example : validoEnFormaElectronica .aLaOrden true = true := by decide
 example : validoEnFormaElectronica .alPortador true = false := by decide
-example : modoDeCirculacion (claseDeTitulo true false) = .cesionNotificada := by decide
+example : modoDeCirculacion (claseDeTitulo true false false) = .cesionNotificada := by decide
 
 end LeyesEcuador.CodigoComercio

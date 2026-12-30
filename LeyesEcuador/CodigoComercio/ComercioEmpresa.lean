@@ -47,8 +47,8 @@ theorem sin_aviso_no_cesa (m : Nat) (p o : Bool) :
   simp [sigueRespondiendoElTransferente]
 
 /-- Art. 384: el derecho de los acreedores a oponerse y pedir garantías "sólo podrá ejercitarse
-dentro de los dos meses siguientes a la fecha del registro". -/
-def oposicionOportuna (mesesDesdeElRegistro : Nat) : Bool := decide (mesesDesdeElRegistro ≤ 2)
+dentro de los dos meses siguientes a la fecha del registro". Meses completos. -/
+def oposicionOportuna (mesesDesdeElRegistro : Nat) : Bool := decide (mesesDesdeElRegistro < 2)
 
 /-- Art. 384: sin las garantías, "serán exigibles inclusive las obligaciones a plazo." -/
 def obligacionAPlazoExigible (seOpuso garantizada vencida : Bool) : Bool :=
@@ -56,9 +56,10 @@ def obligacionAPlazoExigible (seOpuso garantizada vencida : Bool) : Bool :=
 
 /-- Art. 385: la otra parte puede dejar sin efecto el contrato comunicándolo "en el plazo de un mes
 a contar del día en que hubiera recibido noticia de la transmisión"; no hay esa facultad "en las
-transmisiones realizadas en el concurso de acreedores." -/
-def puedeSalirDelContrato (mesesDesdeLaNoticia : Nat) (enConcurso pactoEnContrario : Bool) : Bool :=
-  decide (mesesDesdeLaNoticia ≤ 1) && !enConcurso && !pactoEnContrario
+transmisiones realizadas en el concurso de acreedores." El pacto en contrario del primer inciso
+afecta a la subrogación, no a esta facultad. Meses completos. -/
+def puedeSalirDelContrato (mesesDesdeLaNoticia : Nat) (enConcurso : Bool) : Bool :=
+  decide (mesesDesdeLaNoticia < 1) && !enConcurso
 
 /-- Art. 385: quien sale mantiene la relación "por un plazo de seis meses, salvo que el plazo
 previsto de finalización del contrato sea anterior o por acuerdo de las partes." -/

@@ -1853,8 +1853,11 @@ R.O.-S. 983, 12-IV-2017.
 
 El archivo local es `data/raw/comparacion/coam-lexis-epmhvr-2021.pdf` (descargado el 29-XII-2026;
 SHA-256 empieza por `4e1e08fd7528945`). La reforma de 2026 cambia el Libro IV y agrega nueve
-artículos; está en `data/reformas/coam.txt`, leída con OCR y revisada contra la imagen solo en parte
-de las páginas. No se buscaron sentencias posteriores a 2021 que afecten al consolidado.
+artículos; está en `data/reformas/coam.txt`, leída con OCR. El 30-XII-2026 se
+cotejó con una segunda lectura independiente (OCR a 300 ppp): los 18 artículos coinciden palabra por
+palabra. El archivo es `data/raw/comparacion/coam-reforma-2026-ro-360.pdf` (SHA-256 empieza por
+`f2974ebe3867d027`). No se transcriben sus dos disposiciones transitorias ni la final.
+No se buscaron sentencias posteriores a 2021 que afecten al consolidado.
 
 ## Normas y sentencias de fuera de las leyes cubiertas
 

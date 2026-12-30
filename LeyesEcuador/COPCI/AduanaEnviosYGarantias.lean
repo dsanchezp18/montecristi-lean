@@ -21,6 +21,8 @@ structure Reembarque where
   /-- El control cambió la partida y exige documentos que no se exigían e impiden importar. -/
   cambioDePartidaQueImpide : Bool
   presuncionDeDelito : Bool
+  /-- De prohibida importación y fuera de las que se donan. -/
+  prohibidaNoDonable : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 162: pueden reembarcarse las mercancías en espera de un régimen; las ya declaradas, si
@@ -28,7 +30,7 @@ el control cambia la clasificación y ello obstaculiza la importación. "No se a
 reembarque cuando se haya configurado respecto de las mercancías presunción fundada de
 delito." -/
 def cabeReembarque (r : Reembarque) : Bool :=
-  (r.sinRegimen || r.cambioDePartidaQueImpide) && !r.presuncionDeDelito
+  (r.sinRegimen || r.cambioDePartidaQueImpide || r.prohibidaNoDonable) && !r.presuncionDeDelito
 
 theorem delito_impide_reembarque (r : Reembarque) (h : r.presuncionDeDelito = true) :
     cabeReembarque r = false := by
@@ -47,10 +49,12 @@ inductive DestinoDeLaProhibida where
   deriving Repr, DecidableEq
 
 /-- Art. 162: "El reembarque será obligatorio en el caso de mercancías de prohibida importación,
-excepto las prendas de vestir, perecibles y materiales educativos que serán donadas". -/
-def destinoDeProhibida : Prohibida → DestinoDeLaProhibida
-  | .otra => .reembarqueObligatorio
-  | _ => .donacionAPoliticaSocial
+excepto las prendas de vestir, perecibles y materiales educativos que serán donadas". Con presunción
+fundada de delito el reembarque no se autoriza, y el artículo no fija otro destino. -/
+def destinoDeProhibida (p : Prohibida) (presuncionDeDelito : Bool) : Option DestinoDeLaProhibida :=
+  match p with
+  | .otra => if presuncionDeDelito then none else some .reembarqueObligatorio
+  | _ => some .donacionAPoliticaSocial
 
 /-! ## Arts. 164 a 167: regímenes de excepción -/
 
@@ -59,22 +63,25 @@ inductive Despacho where
   | general
   deriving Repr, DecidableEq
 
+inductive TipoDeEnvio where
+  | postal
+  | courier
+  deriving Repr, DecidableEq
+
 /-- Art. 164: los paquetes postales cuyo valor en aduana "no exceda del límite que se establece
 en el reglamento se despacharán mediante formalidades simplificadas"; los que lo excedan "se
 sujetarán a las normas aduaneras generales". Art. 165: lo mismo para el courier, que además debe
 cumplir lo que pide el reglamento. -/
-def despachoDeEnvio (limite valorEnAduana : Centavos) (cumpleReglamento : Bool) : Despacho :=
-  if valorEnAduana ≤ limite ∧ cumpleReglamento then .simplificado else .general
+def despachoDeEnvio (e : TipoDeEnvio) (limite valorEnAduana : Centavos) (cumpleReglamento : Bool) :
+    Despacho :=
+  match e with
+  | .postal => if valorEnAduana ≤ limite then .simplificado else .general
+  | .courier => if valorEnAduana ≤ limite ∧ cumpleReglamento then .simplificado else .general
 
-theorem sobre_el_limite_es_general (l v : Centavos) (c : Bool) (h : l < v) :
-    despachoDeEnvio l v c = .general := by
+theorem sobre_el_limite_es_general (e : TipoDeEnvio) (l v : Centavos) (c : Bool) (h : l < v) :
+    despachoDeEnvio e l v c = .general := by
   have : ¬ v ≤ l := Nat.not_le.mpr h
-  simp [despachoDeEnvio, this]
-
-/-- Art. 165: courier es la mercancía que cumple el reglamento "y no excedan los límites
-previstos en el mismo". -/
-def puedeIrPorCourier (limite valorEnAduana : Centavos) (cumpleReglamento : Bool) : Bool :=
-  despachoDeEnvio limite valorEnAduana cumpleReglamento == .simplificado
+  cases e <;> simp [despachoDeEnvio, this]
 
 /-- Art. 166: entre poblaciones fronterizas se intercambian mercancías "destinadas al uso o
 consumo doméstico", "libre de formalidades y del pago de tributos al comercio exterior, dentro
@@ -85,8 +92,9 @@ def traficoFronterizoLibre (usoDomestico entrePoblacionesFronterizas dentroDeLim
 
 /-- Art. 167: el vehículo de uso privado del turista ingresa "libre del pago de tributos dentro
 de los plazos y condiciones previstos". -/
-def vehiculoDeTuristaLibre (usoPrivado esTurista : Bool) (dia plazo : Nat) : Bool :=
-  usoPrivado && esTurista && decide (dia ≤ plazo)
+def vehiculoDeTuristaLibre (usoPrivado esTurista cumpleCondiciones : Bool) (dia plazo : Nat) :
+    Bool :=
+  usoPrivado && esTurista && cumpleCondiciones && decide (dia ≤ plazo)
 
 /-! ## Art. 173: derecho de prenda -/
 

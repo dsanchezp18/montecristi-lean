@@ -53,6 +53,7 @@ structure HechosDeLaLetra where
   vencimiento : Nat
   protesto : Option Nat
   sinGastos : Bool
+  protestoExigido : Bool
   reembolso : Option Nat
   demanda : Option Nat
   perdidaDeLaCambiaria : Nat
@@ -62,11 +63,14 @@ structure HechosDeLaLetra where
 portador contra endosantes y girador, "a partir de la fecha del protesto levantado en tiempo útil o de
 la fecha del vencimiento en caso de la cláusula de devolución sin gastos"; las de los endosantes,
 desde que reembolsó o fue demandado, "lo que ocurra primero"; y la de enriquecimiento, "desde el día
-en que se perdió la acción cambiaria." -/
+en que se perdió la acción cambiaria." Si el protesto no se exigía ni se hizo, la del portador corre
+desde el vencimiento (I-4623). -/
 def inicioDeLaPrescripcion (a : AccionPrescriptible) (h : HechosDeLaLetra) : Option Nat :=
   match a with
   | .contraElAceptante => some h.vencimiento
-  | .portadorContraEndosantesYGirador => if h.sinGastos then some h.vencimiento else h.protesto
+  | .portadorContraEndosantesYGirador =>
+      if h.sinGastos then some h.vencimiento
+      else h.protesto.or (if h.protestoExigido then none else some h.vencimiento)
   | .entreEndosantes =>
       match h.reembolso, h.demanda with
       | some r, some d => some (min r d)
@@ -80,8 +84,8 @@ def accionCambiariaPrescrita (aniosDesdeElInicio : Nat) : Bool :=
   decide (aniosDePrescripcionCambiaria ≤ aniosDesdeElInicio)
 
 example : accionCambiariaPrescrita 4 = false ∧ accionCambiariaPrescrita 5 = true := by decide
-example : inicioDeLaPrescripcion .entreEndosantes ⟨0, none, true, some 9, some 7, 0⟩ = some 7 := by
-  decide
+example : inicioDeLaPrescripcion .entreEndosantes ⟨0, none, true, false, some 9, some 7, 0⟩ =
+    some 7 := by decide
 
 /-- Art. 180: "La interrupción de la prescripción sólo tiene efecto contra la persona con respecto a
 quien se ha efectuado la interrupción." -/
@@ -100,9 +104,10 @@ def ultimoDiaDelTerminoCambiario (cal : Calendario) (partida dias : Nat) : Nat :
   primerDiaHabilDesde cal 30 (partida + dias)
 
 /-- Art. 182: "Los plazos legales o convencionales no comprenden el día que les sirve de punto de
-partida. No se admite ningún día de gracia, legal ni judicial." -/
+partida. No se admite ningún día de gracia, legal ni judicial." Art. 181: los actos "sólo podrán
+efectuarse en días hábiles." -/
 def enPlazoCambiario (cal : Calendario) (partida dias acto : Nat) : Bool :=
-  decide (acto ≤ ultimoDiaDelTerminoCambiario cal partida dias)
+  cal acto && decide (acto ≤ ultimoDiaDelTerminoCambiario cal partida dias)
 
 /-- Partida el lunes (día 0), cinco días: vence el sábado (día 5) y se prorroga al lunes (día 7). El
 fin de semana intermedio cuenta. -/

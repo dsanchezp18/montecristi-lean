@@ -34,16 +34,17 @@ def puedeTerminarUnilateralmente (q : Quien) (casoPrevisto liquidacion porEscrit
 
 /-- Art. 718: aviso "dentro de los cinco días hábiles siguientes a la fecha en que hayan tenido
 conocimiento del mismo. Este término puede ampliarse, más no reducirse, por acuerdo de las
-partes." -/
-def diasParaAvisar (pactados : Nat) : Nat := max 5 pactados
+partes." En los seguros paramétricos, "conforme a los términos previstos en el contrato." -/
+def diasParaAvisar (parametrico : Bool) (pactados : Nat) : Nat :=
+  if parametrico then pactados else max 5 pactados
 
-theorem no_se_reduce (p : Nat) : 5 ≤ diasParaAvisar p := Nat.le_max_left _ _
+theorem no_se_reduce (p : Nat) : 5 ≤ diasParaAvisar false p := Nat.le_max_left _ _
 
 /-- Art. 718: el asegurado justifica el retraso si estuvo "imposibilitado físicamente, por caso
 fortuito o fuerza mayor". -/
-def avisoAceptable (cal : Calendario) (pactados conocimiento aviso : Nat) (imposibilitado : Bool) :
-    Bool :=
-  enTermino cal (diasParaAvisar pactados) conocimiento aviso || imposibilitado
+def avisoAceptable (cal : Calendario) (parametrico : Bool) (pactados conocimiento aviso : Nat)
+    (imposibilitado : Bool) : Bool :=
+  enTermino cal (diasParaAvisar parametrico pactados) conocimiento aviso || imposibilitado
 
 /-- Art. 718: "En caso de seguros de vida, el beneficiario tendrá hasta tres (3) años desde la
 fecha del siniestro para dar aviso al asegurador." -/
@@ -81,7 +82,9 @@ example : respondePorInicio 10 20 20 = true ∧ respondePorInicio 10 20 9 = fals
 /-! ## Arts. 723 a 727: prueba, límite, pérdida del derecho y pago -/
 
 /-- Art. 723: "Incumbe al asegurado probar que el siniestro ha ocurrido" y la cuantía; al
-asegurador, "los hechos o circunstancias excluyentes de su responsabilidad." -/
+asegurador, "los hechos o circunstancias excluyentes de su responsabilidad." En los seguros
+paramétricos la ocurrencia se prueba según el contrato, y `pruebaOcurrencia` recoge ese resultado.
+-/
 def procedeElPago (pruebaOcurrencia pruebaCuantia pruebaExclusion : Bool) : Bool :=
   pruebaOcurrencia && pruebaCuantia && !pruebaExclusion
 
@@ -93,8 +96,9 @@ def topeDeIndemnizacion (segunContrato sumaAsegurada : Centavos) : Centavos :=
 /-- Art. 725: pierde el derecho por la ausencia sobrevenida del interés, por omitir sin
 justificación la notificación, o "Por fallar injustificadamente en la obligación de impedir
 razonablemente la propagación del riesgo." -/
-def pierdeElDerecho (sinInteres noNotifico noMitigo justificado : Bool) : Bool :=
-  sinInteres || ((noNotifico || noMitigo) && !justificado)
+def pierdeElDerecho (sinInteres noNotifico notificacionJustificada noMitigo
+    mitigacionJustificada : Bool) : Bool :=
+  sinInteres || (noNotifico && !notificacionJustificada) || (noMitigo && !mitigacionJustificada)
 
 /-- Respuesta del asegurador y día en que la da. -/
 structure Respuesta where
@@ -117,8 +121,10 @@ theorem negativa_tardia_es_aceptacion (f hoy d : Nat) (h : f + 30 < d) :
   simp [resultado, this]
 
 /-- Art. 726: "El asegurador deberá proceder al pago dentro del plazo de los diez (10) días
-posteriores a la aceptación." -/
-def pagoATiempo (aceptacion pago : Nat) : Bool := decide (pago ≤ aceptacion + 10)
+posteriores a la aceptación." En los seguros paramétricos, "según los términos previstos en el
+contrato": `plazoParametrico` lleva los días pactados. -/
+def pagoATiempo (plazoParametrico : Option Nat) (aceptacion pago : Nat) : Bool :=
+  decide (pago ≤ aceptacion + plazoParametrico.getD 10)
 
 /-- Art. 727: demostrada la reticencia o falsedad, el culpable devuelve "las indemnizaciones
 cobradas al asegurador más los intereses legales correspondientes". La mala fe "solo podrá ser

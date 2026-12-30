@@ -60,19 +60,20 @@ def recursoAnticipado (s : SituacionAntesDelVencimiento) : Bool :=
     (s.giradorEnQuiebra && s.letraNoSujetaAAceptacion)
 
 /-- Art. 161: el portador puede accionar "En la fecha del vencimiento si el pago no se hubiere
-efectuado." -/
-def puedeEjercerAccion (dia vencimiento : Nat) (pagado : Bool) (s : SituacionAntesDelVencimiento) :
-    Bool :=
-  !pagado && (decide (vencimiento ≤ dia) || recursoAnticipado s)
+efectuado." Si vence en día no laborable, desde el siguiente hábil (Art. 181). -/
+def puedeEjercerAccion (cal : Calendario) (dia vencimiento : Nat) (pagado : Bool)
+    (s : SituacionAntesDelVencimiento) : Bool :=
+  !pagado && (decide (primerDiaHabilDesde cal 30 vencimiento ≤ dia) || recursoAnticipado s)
 
-example : puedeEjercerAccion 5 10 false ⟨false, false, false, false, false, false, true, false⟩ =
-    false := by decide
-example : puedeEjercerAccion 5 10 false ⟨true, false, false, false, false, false, false, false⟩ =
-    true := by decide
+example : puedeEjercerAccion (COGEP.semanaHabil []) 5 10 false
+    ⟨false, false, false, false, false, false, true, false⟩ = false := by decide
+example : puedeEjercerAccion (COGEP.semanaHabil []) 5 10 false
+    ⟨true, false, false, false, false, false, false, false⟩ = true := by decide
 
 /-- Art. 162: en quiebra, insolvencia, suspensión de pagos, embargo infructuoso o concurso del girado,
 "el portador no podrá ejercer sus recursos sino después de haber presentado la letra al girado para
-su pago y después de hecho el protesto." -/
+su pago y después de hecho el protesto." La salvedad de las acciones
+contra otros obligados se lee solo del concurso preventivo (I-4622). -/
 def recursoPorInsolvenciaDelGirado (presentadaAlPago protestada : Bool) : Bool :=
   presentadaAlPago && protestada
 
@@ -96,18 +97,18 @@ def diaDelProtestoPorFaltaDePago (cal : Calendario) (vencimiento : Nat) : Nat :=
 
 /-- Art. 162: el protesto por falta de aceptación se hace en los plazos de presentación; si la primera
 presentación fue el último día y se pide una segunda, "el protesto podrá efectuarse al día
-siguiente." -/
-def ultimoDiaDelProtestoPorAceptacion (ultimoDiaDePresentacion primera : Nat)
+siguiente." Ambos días se corren al hábil (Art. 181). -/
+def ultimoDiaDelProtestoPorAceptacion (cal : Calendario) (ultimoDiaDePresentacion primera : Nat)
     (pideSegunda : Bool) : Nat :=
-  if pideSegunda && primera == ultimoDiaDePresentacion then ultimoDiaDePresentacion + 1
-  else ultimoDiaDePresentacion
+  let ultimo := primerDiaHabilDesde cal 30 ultimoDiaDePresentacion
+  if pideSegunda && primera == ultimo then primerDiaHabilDesde cal 30 (ultimo + 1) else ultimo
 
 /-- Art. 162: "El protesto por falta de aceptación dispensa de la presentación al pago y del protesto
 por falta de pago." -/
 def exigeProtestoPorFaltaDePago (protestoPorAceptacion : Bool) : Bool := !protestoPorAceptacion
 
-example : ultimoDiaDelProtestoPorAceptacion 10 10 true = 11 := by decide
-example : ultimoDiaDelProtestoPorAceptacion 10 9 true = 10 := by decide
+example : ultimoDiaDelProtestoPorAceptacion (COGEP.semanaHabil []) 10 10 true = 11 := by decide
+example : ultimoDiaDelProtestoPorAceptacion (COGEP.semanaHabil []) 10 9 true = 10 := by decide
 
 /-- Art. 163: el portador avisa a su endosante y al girador "dentro de los cuatro días hábiles que
 siguen al del protesto o al de la presentación en el caso de la cláusula de devolución sin gastos."
@@ -199,13 +200,14 @@ example : resacaValida false true true = false := by decide
 structure CausasDeSubsistencia where
   giradorSinProvision : Bool
   seEnriquecioInjustamente : Bool
+  aceptanteRecibioProvision : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 171: pasados los plazos, "el portador perderá sus derechos contra los endosantes, contra el
 girador y contra los demás obligados, con excepción del aceptante." El avalista del aceptante sigue
 obligado como él (I-4013). "Sin embargo, en caso de caducidad o prescripción subsistirá la acción
 cambiaría contra el girador que no haya hecho provisión o contra un girador o un endosante que se
-haya enriquecido injustamente". -/
+haya enriquecido injustamente". Esta es la regla de la caducidad. -/
 def subsisteTrasCaducidad (f : Firmante) (c : CausasDeSubsistencia) : Bool :=
   match f with
   | .aceptante | .avalistaDelAceptante => true
@@ -213,8 +215,17 @@ def subsisteTrasCaducidad (f : Firmante) (c : CausasDeSubsistencia) : Bool :=
   | .endosante => c.seEnriquecioInjustamente
   | .otroAvalista => false
 
-example : subsisteTrasCaducidad .endosante ⟨true, false⟩ = false := by decide
-example : subsisteTrasCaducidad .girador ⟨true, false⟩ = true := by decide
+example : subsisteTrasCaducidad .endosante ⟨true, false, false⟩ = false := by decide
+example : subsisteTrasCaducidad .girador ⟨true, false, false⟩ = true := by decide
+
+/-- Art. 171: prescrita la acción, subsiste además "contra el aceptante que hubiere recibido
+provisión o se hubiere enriquecido injustamente". -/
+def subsisteTrasPrescripcion (f : Firmante) (c : CausasDeSubsistencia) : Bool :=
+  match f with
+  | .aceptante | .avalistaDelAceptante => c.aceptanteRecibioProvision || c.seEnriquecioInjustamente
+  | _ => subsisteTrasCaducidad f c
+
+example : subsisteTrasPrescripcion .aceptante ⟨false, false, false⟩ = false := by decide
 
 /-- Art. 171: con la estipulación de plazo de un endosante, "sólo el endosante podrá prevalecerse de
 ella." El firmante 0 es quien la puso. -/
@@ -240,9 +251,10 @@ example : recursoSinPresentacion true 100 131 = true := by decide
 
 /-- Art. 172: quien cobra una letra perdida o destruida puede tener que dar "una garantía
 satisfactoria en la forma, en el monto y en la calidad". El artículo anuncia requisitos que no
-enumera (I-4014). -/
-def puedeExigirseElPagoDeLaPerdida (obligadoPideGarantia garantiaOfrecida : Bool) : Bool :=
-  !obligadoPideGarantia || garantiaOfrecida
+enumera (I-4014). En la acción judicial la garantía se ofrece siempre. -/
+def puedeExigirseElPagoDeLaPerdida
+    (porAccionJudicial obligadoPideGarantia garantiaOfrecida : Bool) : Bool :=
+  garantiaOfrecida || (!porAccionJudicial && !obligadoPideGarantia)
 
 /-- Art. 173: "En caso de caducidad de la acción cambiaría, subsistirá la acción por enriquecimiento
 sin causa". -/

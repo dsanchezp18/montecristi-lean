@@ -36,10 +36,12 @@ theorem la_invasion_nunca (t : Bool) : permitidoEnAreaProtegida t .invadir = fal
 
 /-- Art. 48: las comunidades dentro de un área protegida "podrán aprovechar de manera
 sostenible los recursos naturales de acuerdo con sus usos tradicionales, actividades artesanales
-ancestrales y para fines de subsistencia", conforme al plan de manejo. -/
+ancestrales y para fines de subsistencia", conforme al plan de manejo, la
+categoría, la zonificación y las políticas públicas. Basta uno de los tres usos (I-4627). -/
 def aprovechamientoComunitario (usoTradicional artesanalAncestral subsistencia
-    conformeAlPlanDeManejo sostenible : Bool) : Bool :=
-  (usoTradicional || artesanalAncestral || subsistencia) && conformeAlPlanDeManejo && sostenible
+    conformeAlPlanCategoriaYZonificacion sostenible : Bool) : Bool :=
+  (usoTradicional || artesanalAncestral || subsistencia) &&
+    conformeAlPlanCategoriaYZonificacion && sostenible
 
 structure Solicitante where
   extranjero : Bool

@@ -192,17 +192,21 @@ culpa grave." -/
 def pagoAlTercero (debido limite : Nat) (dolo : Bool) : Nat :=
   if dolo then 0 else min debido limite
 
-/-- Art. 753: los gastos de defensa son del asegurador, salvo dolo o exclusión, o si el asegurado
+/-- Art. 753: "Salvo pacto en contrario", los gastos de defensa son del asegurador "dentro de los
+límites de la cobertura" (I-4609), salvo dolo o exclusión, o si el asegurado
 rechaza sus abogados; si la condena excede el límite, "éste sólo responderá por los gastos del
 proceso en proporción a la cuota que le corresponda en la indemnización." -/
-def defensaACargoDelAsegurador (gastos condena limite : Nat) (dolo excluido abogadosPropios :
-    Bool) : Nat :=
-  if dolo || excluido || abogadosPropios then 0
-  else if limite < condena then gastos * limite / condena
-  else gastos
+def defensaACargoDelAsegurador (gastos condena limite : Nat) (pactoEnContrario dolo excluido
+    abogadosPropios : Bool) : Nat :=
+  if pactoEnContrario || dolo || excluido || abogadosPropios then 0
+  else if limite < condena then min limite (gastos * limite / condena)
+  else min limite gastos
 
-example : defensaACargoDelAsegurador (usd 100) (usd 2000) (usd 1000) false false false = usd 50 ∧
-    defensaACargoDelAsegurador (usd 100) (usd 900) (usd 1000) false false false = usd 100 := by
+example : defensaACargoDelAsegurador (usd 100) (usd 2000) (usd 1000) false false false
+      false = usd 50 ∧
+    defensaACargoDelAsegurador (usd 100) (usd 900) (usd 1000) false false false
+      false = usd 100 ∧
+    defensaACargoDelAsegurador (usd 5000) 0 (usd 1000) false false false false = usd 1000 := by
   decide
 
 /-- Art. 754: nulo de nulidad relativa si al contratar "el asegurado no sea legalmente hábil para

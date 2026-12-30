@@ -101,13 +101,15 @@ theorem compensacion_hasta_el_doble (a e t : Bool) (i g : Nat) :
     · exact h2
 
 /-- Art. 1152: el derecho nace si la recompensa no es "al menos equivalente a la compensación
-especial calculable". Se paga la compensación menos la recompensa ya obtenida (I-4504). -/
-def complementoPorEncimaDeLaRecompensa (especial recompensaObtenida : Centavos) : Centavos :=
-  especial - recompensaObtenida
+especial calculable". Se paga la compensación menos la recompensa ya obtenida (I-4504). La
+compensación que abre el derecho es la de este artículo, igual a los gastos y sin el incremento del
+Art. 1153 (I-4624). -/
+def complementoPorEncimaDeLaRecompensa (gastos especial recompensaObtenida : Centavos) : Centavos :=
+  if gastos ≤ recompensaObtenida then 0 else especial - recompensaObtenida
 
 /-- Gastos de US$ 10.000, con éxito ambiental y el máximo ordinario del 30 %, y una recompensa de
 US$ 4.000: el propietario paga US$ 9.000 más. -/
-example : complementoPorEncimaDeLaRecompensa
+example : complementoPorEncimaDeLaRecompensa (usd 10000)
     (compensacionEspecial true true false 50 (usd 10000)) (usd 4000) = usd 9000 := by decide
 
 /-- Art. 1155: por negligencia "se le podrá privar total o parcialmente de cualquier compensación

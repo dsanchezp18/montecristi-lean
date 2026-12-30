@@ -38,15 +38,20 @@ inductive Dictamen where
   deriving Repr, DecidableEq
 
 /-- Art. 207: la norma secundaria fija el plazo, y "El incumplimiento de dicho plazo, por parte
-de la Autoridad Ambiental Competente, conferirá a favor del operador la aprobación inmediata." -/
-def dictamenDeAuditoria (plazo dias : Nat) (informe : Option Dictamen) : Dictamen :=
+de la Autoridad Ambiental Competente, conferirá a favor del operador la aprobación inmediata." El
+informe lleva el día en que se emitió: el que llega vencido el plazo no quita la aprobación. -/
+def dictamenDeAuditoria (plazo dias : Nat) (informe : Option (Dictamen × Nat)) : Dictamen :=
   match informe with
-  | some d => d
+  | some (d, dia) => if dia ≤ plazo then d else .aprobada
   | none => if plazo < dias then .aprobada else .pendiente
 
 theorem silencio_vencido_aprueba (plazo dias : Nat) (h : plazo < dias) :
     dictamenDeAuditoria plazo dias none = .aprobada := by
   simp [dictamenDeAuditoria, h]
+
+/-- Un rechazo del día 40, con plazo de 30, llega tarde. -/
+example : dictamenDeAuditoria 30 40 (some (.rechazada, 40)) = .aprobada ∧
+    dictamenDeAuditoria 30 40 (some (.rechazada, 30)) = .rechazada := by decide
 
 inductive Laboratorio where
   | acreditadoNacional
@@ -104,10 +109,9 @@ theorem peligrosas_amplian_la_solidaridad (a : Actor)
 
 /-- Art. 219: las peligrosas "solo podrán almacenarse, transportarse y distribuirse con la
 autorización administrativa correspondiente", y se prohíbe su contacto "con alimentos, medicina,
-vestimenta". -/
-def manejoDePeligrosaLicito (conAutorizacion enContactoConAlimentosMedicinaOVestimenta : Bool) :
-    Bool :=
-  conAutorizacion && !enContactoConAlimentosMedicinaOVestimenta
+vestimenta y otros artículos que pongan en riesgo la salud o la integridad del ambiente". -/
+def manejoDePeligrosaLicito (conAutorizacion enContactoConArticulosDeRiesgo : Bool) : Bool :=
+  conAutorizacion && !enContactoConArticulosDeRiesgo
 
 /-- Art. 221: el distribuidor no abastece "a quienes, teniendo la obligación de contar con la
 autorización administrativa, no cuenten con dicha autorización". -/
@@ -116,7 +120,8 @@ def puedeAbastecer (compradorObligado compradorAutorizado : Bool) : Bool :=
 
 /-- Art. 222: se prohíbe importar contaminantes orgánicos persistentes y sustancias agrícolas e
 industriales prohibidas por instrumentos ratificados. Los estándares analíticos quedan a "las
-condiciones para realizar análisis de laboratorio" que fije la norma secundaria. -/
+condiciones para realizar análisis de laboratorio" que fije la norma secundaria. Que esos
+estándares se puedan importar es una lectura (I-4629). -/
 def importacionDeContaminanteAdmisible (persistenteOProhibida estandarAnaliticoAutorizado : Bool) :
     Bool :=
   !persistenteOProhibida || estandarAnaliticoAutorizado

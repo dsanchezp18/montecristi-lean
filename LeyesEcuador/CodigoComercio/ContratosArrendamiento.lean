@@ -147,7 +147,8 @@ theorem sin_seguro_no_cumple (l : Leasing) (h : l.seguroContraTodoRiesgo = false
     cumpleLaLey l = false := by simp [cumpleLaLey, h]
 
 /-- Un equipo comprado en US$ 10 000, arrendado cinco años por US$ 9 000 en rentas con opción de
-US$ 1 800 (el 20 %), es leasing; con opción de US$ 1 000 ya no, porque queda bajo el 20 %. -/
+US$ 1 800 (el 20 %), es leasing; con opción de US$ 1 000 ya no, porque queda bajo el 20 %. El
+segundo equipo costó US$ 9 000, para que solo falle el 20 %. -/
 example :
     cumpleLaLey ⟨true, true, 5, false, 5, usd 9000, usd 1800, usd 10000, true, true, true⟩ = true ∧
     cumpleLaLey ⟨true, true, 5, false, 5, usd 9000, usd 1000, usd 9000, true, true, true⟩
@@ -156,9 +157,10 @@ example :
 /-! ## Arts. 429 a 431: amortización, impuestos e importación -/
 
 /-- Art. 429: "Las utilidades originadas en esos bienes con posterioridad a su amortización, se
-considerarán ganancias ocasionales de capital." -/
-def gananciaOcasional (anioDeLaUtilidad plazoForzosoAnios utilidad : Nat) : Nat :=
-  if plazoForzosoAnios < anioDeLaUtilidad then utilidad else 0
+considerarán ganancias ocasionales de capital." Los años de amortización son los del plazo forzoso
+solo si el propietario los prefirió "a las normas generales". -/
+def gananciaOcasional (anioDeLaUtilidad aniosDeAmortizacion utilidad : Nat) : Nat :=
+  if aniosDeAmortizacion < anioDeLaUtilidad then utilidad else 0
 
 example : gananciaOcasional 4 5 100 = 0 ∧ gananciaOcasional 6 5 100 = 100 := by decide
 

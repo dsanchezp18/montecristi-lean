@@ -99,21 +99,23 @@ def cesionSurteEfecto (notificadoJudicialmente porNotario : Bool) : Bool :=
 
 /-- Art. 368: las acciones "prescribirán en el plazo de tres años contados a partir de la fecha del
 vencimiento del pago del precio"; "La prescripción se interrumpirá con la presentación de la
-demanda." -/
+demanda." Meses completos. -/
 def prescrita (mesesDesdeElVencimiento : Nat) (demandaEnMes : Option Nat) : Bool :=
-  decide (36 < mesesDesdeElVencimiento) && demandaEnMes.all (fun d => decide (36 < d))
+  decide (36 ≤ mesesDesdeElVencimiento) && demandaEnMes.all (fun d => decide (36 ≤ d))
 
 example : prescrita 48 (some 30) = false ∧ prescrita 48 none = true := by decide
 
 /-! ## Arts. 370 y 371: bienes raíces -/
 
 /-- Art. 370: la venta es acto comercial si la hacen corredores o sociedades cuyo objeto es la
-compraventa de inmuebles. Art. 370: no lo son las de "no comerciantes, que no reúnan los
+compraventa de inmuebles, y "En esta calidad actúan los promotores, sean constructores o no", con
+giro habitual. Art. 370: no lo son las de "no comerciantes, que no reúnan los
 elementos para constituir actividad mercantil, aun cuando se realicen con la intermediación de
 corredores de bienes raíces". -/
-def ventaEsComercial (vendedorEsCorredorOSociedadDelRamo soloIntermedia noComerciante : Bool) :
-    Bool :=
-  vendedorEsCorredorOSociedadDelRamo && !(soloIntermedia && noComerciante)
+def ventaEsComercial (vendedorEsCorredorOSociedadDelRamo vendedorEsPromotorHabitual soloIntermedia
+    noComerciante : Bool) : Bool :=
+  (vendedorEsCorredorOSociedadDelRamo || vendedorEsPromotorHabitual) &&
+    !(soloIntermedia && noComerciante)
 
 /-- Art. 371, letra d): la propiedad se transfiere "libre de todo gravamen en caso de pago o
 solución total"; a plazos, "sin más gravámenes que los expresamente acordados." -/

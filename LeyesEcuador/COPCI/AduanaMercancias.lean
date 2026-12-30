@@ -25,7 +25,7 @@ def cabeSubasta (ultimaInstancia masBeneficiosa vulneraPropiedadIntelectual info
 inductive Condicion where
   | infractorAduaneroODePropiedadIntelectual
   | servidorAduanero
-  | juezOFiscalDeDelitosAduaneros
+  | servidorJudicialPenalOFiscalDelRamo
   | fuerzaPublica
   | ninguna
   deriving Repr, DecidableEq
@@ -48,7 +48,8 @@ def vinculoAlcanzado : Vinculo → Bool
   | .ajeno => false
 
 /-- Art. 202: no participan los autores y cómplices de infracciones, los servidores aduaneros, los
-jueces penales, los fiscales del ramo y la fuerza pública, ni sus allegados. Para los tres
+servidores judiciales en materia penal, los fiscales de delitos aduaneros o de propiedad intelectual
+y la fuerza pública, ni sus allegados. Para los tres
 últimos grupos el texto limita la prohibición a bienes objeto de delitos o infracciones
 (I-3711). -/
 def puedeParticipar (c : Condicion) (v : Vinculo) (bienDeInfraccion : Bool) : Bool :=
@@ -90,7 +91,8 @@ inductive Beneficiario where
 humano así como prendas de vestir y calzado, al Ministerio de Inclusión Económica y Social",
 medicamentos al de Salud, lo agropecuario al de Agricultura, lo educativo al de Educación, los
 medios de transporte al de Transporte y los combustibles a las entidades de represión del delito
-aduanero o la fuerza pública. -/
+aduanero o la fuerza pública. Devuelve el primer beneficiario que nombra cada letra; las
+letras b) y f) admiten otros. -/
 def destinoDirecto : Bien → Beneficiario
   | .alimentosPrendasOCalzado => .inclusionEconomicaYSocial
   | .medicamentosOEquipoMedico => .salud
@@ -109,12 +111,13 @@ inductive Receptor where
 /-- Art. 203: se prioriza al sector público; "Las mercancías de prohibida importación solo podrán
 donarse a instituciones públicas, siempre que sirvan específicamente para las actividades
 institucionales, o deberán destruirse." Las demás pueden ir además a instituciones sin fines de
-lucro. Lo perjudicial para la salud se destruye "sin excepción alguna". -/
+lucro "que las requieran para el cumplimiento de sus fines". Lo perjudicial para la salud se
+destruye "sin excepción alguna". -/
 def puedeAdjudicarse (r : Receptor) (prohibida sirveALaInstitucion perjudicial : Bool) : Bool :=
   !perjudicial &&
     match r with
     | .institucionPublica => !prohibida || sirveALaInstitucion
-    | .socialSinFinesDeLucro => !prohibida
+    | .socialSinFinesDeLucro => !prohibida && sirveALaInstitucion
     | .privado => false
 
 theorem perjudicial_no_se_adjudica (r : Receptor) (p s : Bool) :
@@ -156,7 +159,8 @@ def destruccionOportuna (diasDesdeElDecomiso : Nat) : Bool := decide (diasDesdeE
 /-! ## Art. 204.1: excepción para lo almacenado más de un año -/
 
 /-- Art. 204.1: entran los bienes "almacenados por más de un año bajo custodia de la
-administración aduanera", tras inventario, avalúo y "tres publicaciones en días distintos". -/
+administración aduanera", tras inventario, avalúo y "tres publicaciones en días distintos". El año
+se cuenta como 365 días (I-4620). -/
 def listoParaElTermino (diasEnCustodia : Nat) (publicaciones : List Nat) : Bool :=
   decide (365 < diasEnCustodia) && decide (publicaciones.length = 3) && decide publicaciones.Nodup
 

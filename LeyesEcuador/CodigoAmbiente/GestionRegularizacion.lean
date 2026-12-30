@@ -30,13 +30,13 @@ structure NormaLocal where
 Nacional", pueden "dictar normas técnicas más rigurosas que las normas nacionales". Un límite
 máximo más bajo es más riguroso. -/
 def normaLocalAdmisible (n : NormaLocal) : Bool :=
-  n.aprobadaPorLaAutoridadNacional && decide (n.limiteLocal ≤ n.limiteNacional)
+  n.aprobadaPorLaAutoridadNacional && decide (n.limiteLocal < n.limiteNacional)
 
 /-- Ninguna norma local admisible permite contaminar más que la nacional. -/
 theorem norma_local_no_relaja (n : NormaLocal) (h : normaLocalAdmisible n = true) :
     n.limiteLocal ≤ n.limiteNacional := by
   simp [normaLocalAdmisible] at h
-  exact h.2
+  exact Nat.le_of_lt h.2
 
 /-! ## Arts. 166 a 168: qué autoridad autoriza -/
 
@@ -83,7 +83,8 @@ structure Acreditacion where
 
 /-- Art. 166: "La Autoridad Ambiental Nacional tendrá competencia exclusiva" en los proyectos de
 los numerales 1 a 4; del numeral 2 salen "las áreas de plantaciones forestales y sistemas
-agroforestales de producción". El numeral 5 está en `autoridadCompetente`. -/
+agroforestales de producción", se lee que también en las áreas
+protegidas (I-4630). El numeral 5 está en `autoridadCompetente`. -/
 def exclusivaNacional (p : Proyecto) : Bool :=
   p.interesNacionalOAltoRiesgo ||
     (p.enAreaProtegidaIntangibleOPatrimonioForestal &&

@@ -17,15 +17,15 @@ structure Candidatura where
   ecuatoriano : Bool
   derechosPoliticos : Bool
   tituloDeTercerNivel : Bool
-  experienciaEnComercioExteriorOAdministracion : Bool
+  preparacionYExperienciaEnElArea : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 215: "Ser ecuatoriano y estar en goce de los derechos políticos", "Haber obtenido título
 profesional de tercer nivel" y "Poseer alta preparación profesional y experiencia en comercio
-exterior, administración". -/
+exterior, administración, o aéreas relacionadas". -/
 def puedeDirigirLaAduana (c : Candidatura) : Bool :=
   c.ecuatoriano && c.derechosPoliticos && c.tituloDeTercerNivel &&
-    c.experienciaEnComercioExteriorOAdministracion
+    c.preparacionYExperienciaEnElArea
 
 /-- Las atribuciones del Art. 216, de la letra a) a la m). -/
 inductive Atribucion where
@@ -43,9 +43,10 @@ theorem solo_l_no_se_delega (x : Atribucion) : esDelegable x = false ↔ x = .l 
 
 /-- Art. 218, letra r): la dirección distrital suspende "por un máximo de 5 días" importaciones o
 exportaciones con indicios de violar la propiedad intelectual, "informando de inmediato a la
-autoridad competente". -/
-def suspensionPorPropiedadIntelectualValida (indicios informa : Bool) (dias : Nat) : Bool :=
-  indicios && informa && decide (dias ≤ 5)
+autoridad competente" y también a los titulares de los derechos. -/
+def suspensionPorPropiedadIntelectualValida
+    (indicios informaALaAutoridad informaALosTitulares : Bool) (dias : Nat) : Bool :=
+  indicios && informaALaAutoridad && informaALosTitulares && decide (dias ≤ 5)
 
 /-- Art. 221: en demoras injustificadas imputables a la aduana, "los gastos de almacenaje y/o
 demoraje serán restituidos por la institución". -/

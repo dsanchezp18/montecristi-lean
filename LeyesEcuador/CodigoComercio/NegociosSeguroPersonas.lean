@@ -86,17 +86,21 @@ def oponibleAlAsegurador (esCesion nominativo aceptada notificadaPorEscrito : Bo
 /-! ## Arts. 779 a 788: vida y asistencia médica -/
 
 /-- Art. 779: "la falta de pago de la prima por más de treinta días, producirá la caducidad del
-contrato, a menos que sea procedente la aplicación del artículo que sigue." -/
+contrato, a menos que sea procedente la aplicación del artículo que sigue." Vale para el seguro de
+vida: en la asistencia médica, por el Art. 780, el plazo "se sujetará a lo previsto en la ley de la
+materia." -/
 def caducaPorMora (diasDeMora : Nat) (rigeElArt780 : Bool) : Bool :=
   !rigeElArt780 && decide (30 < diasDeMora)
 
-/-- Art. 780: pagadas "las primas correspondientes a los dos primeros años", hay "hasta por el
-plazo de tres meses contados desde el último pago realizado". Se exceptúan los temporales por
-muerte y los autorizados. -/
-def rigeGraciaDeTresMeses (aniosPagados : Nat) (temporalOAutorizado : Bool) : Bool :=
-  decide (2 ≤ aniosPagados) && !temporalOAutorizado
+/-- Art. 780: "por falta del pago de la prima mensual", pagadas "las primas correspondientes a los
+dos primeros años", hay "hasta por el plazo de tres meses contados desde el último pago realizado".
+Se exceptúan los temporales por muerte y los autorizados. -/
+def rigeGraciaDeTresMeses (primaMensual : Bool) (aniosPagados : Nat) (temporalOAutorizado : Bool) :
+    Bool :=
+  primaMensual && decide (2 ≤ aniosPagados) && !temporalOAutorizado
 
-def caducaTrasDosAnios (mesesDesdeElUltimoPago : Nat) : Bool := decide (3 < mesesDesdeElUltimoPago)
+def caducaTrasDosAnios (hayPrimaImpaga : Bool) (mesesDesdeElUltimoPago : Nat) : Bool :=
+  hayPrimaImpaga && decide (3 < mesesDesdeElUltimoPago)
 
 /-- Art. 780: con plan de ahorro, caduca cuando las primas atrasadas o "el de los préstamos
 efectuados con sus intereses excedan el valor de rescate de la póliza." -/
@@ -152,7 +156,8 @@ example : valorAjustado (usd 1000) 80 100 = usd 800 ∧ valorAjustado (usd 1000)
 /-! ## Arts. 790 a 792: reaseguro -/
 
 /-- Art. 790: el reasegurador sigue la suerte del cedente, "salvo que se compruebe la mala fe del
-asegurador, en cuyo caso el contrato de reaseguro no surtirá efecto alguno." -/
+asegurador, en cuyo caso el contrato de reaseguro no surtirá efecto alguno." Se modela la cesión por
+porcentaje; en otros reaseguros el cargo es "sujeto a los términos del contrato de reaseguro". -/
 def cargoDelReasegurador (debidoPorElCedente porcentajeCedido : Nat) (malaFe : Bool) : Nat :=
   if malaFe then 0 else porcentaje porcentajeCedido debidoPorElCedente
 

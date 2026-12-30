@@ -46,8 +46,7 @@ def exoneradoDelPasajero (enfermedadDelPasajero soloTerceros medidasOImposibilid
   enfermedadDelPasajero || (soloTerceros && medidasOImposibilidad)
 
 /-- Art. 1304: en cosas y equipajes, no responde en el caso de la letra b) ni "si el daño es
-consecuencia de la naturaleza o vicios propios de los objetos transportados". En el retardo basta
-probar las medidas o que fue imposible tomarlas. -/
+consecuencia de la naturaleza o vicios propios de los objetos transportados". -/
 def exoneradoDeLaCosa (vicioPropio soloTerceros medidasOImposibilidad : Bool) : Bool :=
   vicioPropio || (soloTerceros && medidasOImposibilidad)
 
@@ -84,9 +83,11 @@ theorem el_pacto_no_reduce (r e : Centavos) :
   ⟨max r e, rfl, Nat.le_max_left _ _⟩
 
 /-- Art. 1302: "El transportador responderá del daño resultante del retardo en el transporte de
-pasajeros, equipos, cosas o mercancías, salvo casos fortuitos o de fuerza mayor". -/
-def respondeDelRetardo (retardo fuerzaMayorComprobada : Bool) : Bool :=
-  retardo && !fuerzaMayorComprobada
+pasajeros, equipos, cosas o mercancías, salvo casos fortuitos o de fuerza mayor".
+Art. 1304: tampoco responde si prueba "haber tomado todas las medidas necesarias" o que fue
+imposible tomarlas. -/
+def respondeDelRetardo (retardo fuerzaMayorComprobada medidasOImposibilidad : Bool) : Bool :=
+  retardo && !fuerzaMayorComprobada && !medidasOImposibilidad
 
 /-! ## Arts. 1307 a 1312: protestas y quién responde -/
 
@@ -165,9 +166,12 @@ def obligado (privadoPorAutoridad apoderamientoIlicito : Bool) : Bool :=
 
 /-- Art. 1318: los daños a personas se indemnizan "con preferencia hasta cubrir la mitad del total
 de las indemnizaciones a distribuirse"; el remanente "se prorrateará entre las indemnizaciones
-relativas a daños sufridos por los bienes". Total para personas y total para bienes. -/
+relativas a daños sufridos por los bienes". La mitad
+rige "En los casos de concurrencia de daños a personas y bienes". Total para personas y total para
+bienes. -/
 def distribuir (fondo personas bienes : Centavos) : Centavos × Centavos :=
   if personas + bienes ≤ fondo then (personas, bienes)
+  else if bienes = 0 then (min personas fondo, 0)
   else
     let aPersonas := min personas (fondo / 2)
     (aPersonas, min bienes (fondo - aPersonas))
@@ -177,6 +181,8 @@ theorem no_se_reparte_mas_que_el_fondo (f p b : Centavos) :
   unfold distribuir
   split
   · assumption
+  split
+  · exact Nat.min_le_right _ _
   · exact Nat.le_trans
       (Nat.add_le_add_left (Nat.min_le_right _ _) _)
       (Nat.le_of_eq (Nat.add_sub_cancel' (Nat.le_trans (Nat.min_le_right _ _)
@@ -219,8 +225,9 @@ def repeticion (pagado cuotaPropia : Centavos) : Centavos := pagado - cuotaPropi
 theorem el_inocente_repite_todo (p : Centavos) : repeticion p 0 = p := Nat.sub_zero p
 
 /-- Art. 1324: en daños en la superficie por abordaje, los explotadores "responderán solidariamente
-a las víctimas", en los límites de la autoridad. -/
-def cobroDeLaVictima (dano limite : Centavos) : Centavos := min dano limite
+a las víctimas", en los límites de la autoridad, que se pierden con dolo o temeridad (Art. 1328). -/
+def cobroDeLaVictima (dano limite : Centavos) (pierdeLimites : Bool) : Centavos :=
+  if pierdeLimites then dano else min dano limite
 
 /-- Art. 1327: las responsabilidades son del explotador; si no inscribió su nombre, se extienden
 "al propietario las referidas responsabilidades como codeudor solidario". -/

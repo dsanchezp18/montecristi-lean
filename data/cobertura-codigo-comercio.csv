@@ -900,7 +900,7 @@ innumerado-tras-189-1,sin_regla,,equivalencia de la firma electrónica
 890,sin_regla,,lista facultativa
 891,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,notificación por el agente
 892,sin_regla,,facultad
-893,sin_regla,,responsabilidad declarativa por tasas
+893,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,responsabilidad del agente ante la autoridad
 894,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
 895,sin_regla,,definiciones
 896,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval

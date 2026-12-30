@@ -84,8 +84,10 @@ def viaDeCorreccion (diferenciaAFavorDelEstado yaPagado : Bool) : Via :=
 
 theorem pagado_va_a_control_posterior : viaDeCorreccion true true = .controlPosterior := rfl
 
-/-- Art. 144: se admiten correcciones "siempre que no exista presunción fundada de delito". -/
-def admiteCorreccion (presuncionDeDelito exceptuadaPorNorma : Bool) : Bool :=
-  !presuncionDeDelito && !exceptuadaPorNorma
+/-- Art. 144: se admiten correcciones "En las mismas condiciones, y siempre que no exista presunción
+fundada de delito". Las mismas condiciones son las de la liquidación complementaria: antes del pago
+(I-4605). -/
+def admiteCorreccion (yaPagado presuncionDeDelito exceptuadaPorNorma : Bool) : Bool :=
+  !yaPagado && !presuncionDeDelito && !exceptuadaPorNorma
 
 end LeyesEcuador.COPCI

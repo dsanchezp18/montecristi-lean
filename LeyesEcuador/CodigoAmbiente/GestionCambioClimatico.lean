@@ -67,19 +67,20 @@ inductive Cooperacion where
 
 /-- Art. 253.1, numeral 4: los enfoques de no mercado operan "sin la generación o transferencia de
 unidades de carbono". -/
-def generaUnidades (c : Cooperacion) : Bool := c != .enfoqueDeNoMercado
+def puedeGenerarUnidades (c : Cooperacion) : Bool := c != .enfoqueDeNoMercado
 
 /-! ## Art. 253.2: salvaguardas y consulta -/
 
 /-- Art. 253.2: los instrumentos "deberán observar salvaguardas ambientales y sociales", y "La
 aplicación de salvaguardas ambientales y sociales no sustituirá ni limitará los procesos de
 consulta, consentimiento, participación o autorización". -/
-def instrumentoClimaticoAdmisible (observaSalvaguardas exigeConsulta consultaCumplida : Bool) :
-    Bool :=
-  observaSalvaguardas && (!exigeConsulta || consultaCumplida)
+def instrumentoClimaticoAdmisible (observaSalvaguardas exigeConsulta consultaCumplida
+    exigeConsentimiento consentimientoObtenido : Bool) : Bool :=
+  observaSalvaguardas && (!exigeConsulta || consultaCumplida) &&
+    (!exigeConsentimiento || consentimientoObtenido)
 
-theorem salvaguardas_no_suplen_la_consulta (s : Bool) :
-    instrumentoClimaticoAdmisible s true false = false := by
+theorem salvaguardas_no_suplen_la_consulta (s e c : Bool) :
+    instrumentoClimaticoAdmisible s true false e c = false := by
   simp [instrumentoClimaticoAdmisible]
 
 /-! ## Arts. 253.3, 254.1 y 254.2: registro, autorización y titularidad -/

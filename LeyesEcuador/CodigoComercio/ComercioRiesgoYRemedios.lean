@@ -22,6 +22,8 @@ inductive Modo where
   | porteadorEnLugar
   /-- Vendida en tránsito. -/
   | enTransito
+  /-- El comprador retira en un lugar distinto de un establecimiento del vendedor. -/
+  | retiroEnOtroLugar
   /-- Los demás casos. -/
   | otros
   deriving Repr, DecidableEq
@@ -34,18 +36,25 @@ structure Hechos where
   compradorSeHizoCargo : Bool
   aDisposicionConAviso : Bool
   rehusaEnIncumplimiento : Bool
+  debeEfectuarseLaEntrega : Bool
+  vendedorCalloLaPerdida : Bool
   deriving Repr, DecidableEq
 
 /-- Arts. 341 a 343: Art. 341: el riesgo pasa cuando las mercaderías "se pongan en poder del primer
 transportista o porteador" y nunca antes de estar identificadas. Art. 342: en tránsito pasa
-"desde el momento de la celebración del contrato." Art. 343: en los demás casos, cuando el
-comprador se hace cargo o, "si no lo hace a su debido tiempo", cuando están a su disposición e
-incumple al rehusarlas. Prevalecen sobre la regla general del Art. 340 (I-4109). -/
+"desde el momento de la celebración del contrato.", salvo que el vendedor callara la pérdida que
+conocía; no se modela que "así resultare de las circunstancias" un momento anterior. Art. 343: en
+los demás casos, cuando el comprador se hace cargo o, "si no lo hace a su debido tiempo", cuando
+están a su disposición e incumple al rehusarlas; si retira en otro lugar, "cuando deba efectuarse la
+entrega" y sepa que están a su disposición. Prevalecen sobre la regla general del Art. 340 (I-4109).
+-/
 def riesgoDelComprador (m : Modo) (h : Hechos) : Bool :=
   match m with
   | .primerPorteador => h.enPoderDelPorteador && h.identificadas
   | .porteadorEnLugar => h.enPoderDelPorteador && h.enElLugarDeterminado && h.identificadas
-  | .enTransito => h.celebrado
+  | .enTransito => h.celebrado && !h.vendedorCalloLaPerdida
+  | .retiroEnOtroLugar => h.identificadas &&
+      (h.compradorSeHizoCargo || (h.debeEfectuarseLaEntrega && h.aDisposicionConAviso))
   | .otros => h.identificadas &&
       (h.compradorSeHizoCargo || (h.aDisposicionConAviso && h.rehusaEnIncumplimiento))
 
@@ -79,11 +88,13 @@ def exonerado (fuerzaMayorPropia porTercero terceroExonerado : Bool) : Bool :=
 inductive Clausula where
   | solucionDeControversias
   | efectosDeLaTerminacion
+  | indemnizacionDebida
   | otraObligacion
   deriving Repr, DecidableEq
 
 /-- Art. 351: la terminación libera a las partes, pero no afecta a las estipulaciones "relativas a
-la solución de controversias" ni a las que regulan sus efectos. -/
+la solución de controversias" ni a las que regulan sus efectos, y queda a
+salvo "la indemnización de daños y perjuicios que pueda ser debida." -/
 def sobreviveALaTerminacion : Clausula → Bool
   | .otraObligacion => false
   | _ => true

@@ -14,6 +14,7 @@ namespace LeyesEcuador.CodigoAmbiente
 
 inductive Cobertura where
   | bosqueNatural
+  | tierraDeAptitudForestal
   | vegetacionNoArborea
   | bosqueProtector
   | bosqueIntervenidoOSecundario
@@ -21,14 +22,17 @@ inductive Cobertura where
   | plantacionForestal
   | agroforesteria
   | arbolFueraDelBosque
+  | secundarioEnTierraAgropecuaria (asignadoPorElTitular : Bool)
   deriving Repr, DecidableEq
 
 /-- Art. 89: el Patrimonio Forestal Nacional tiene cinco clases, y además, "Para efectos de las
 medidas de conservación, promoción y fomento, se considerarán parte del Patrimonio Forestal
 Nacional las plantaciones forestales y los sistemas agroforestales de producción, los árboles
-fuera del bosque". Los bosques secundarios en tierras agropecuarias están en la cuarta clase. -/
+fuera del bosque". Los bosques secundarios en tierras agropecuarias entran solo para fomento y si
+sus titulares los asignan (I-4628). -/
 def esPatrimonioForestal (paraFomento : Bool) : Cobertura → Bool
   | .plantacionForestal | .agroforesteria | .arbolFueraDelBosque => paraFomento
+  | .secundarioEnTierraAgropecuaria asignado => paraFomento && asignado
   | _ => true
 
 theorem la_plantacion_solo_para_fomento :
@@ -80,7 +84,7 @@ theorem el_manglar_no_se_compra : permiteAprovecharManglar .compraventa = false 
     permiteAprovecharManglar .prescripcion = false := ⟨rfl, rfl⟩
 
 inductive ActividadEnManglar where
-  | controlFitosanitario
+  | controlFitosanitario (conformeAlPlan : Bool)
   | fomentoDeVidaSilvestre
   | turismoNoDestructivo
   | tradicionalNoDestructiva
@@ -90,18 +94,22 @@ inductive ActividadEnManglar where
   | camaronera
   deriving Repr, DecidableEq
 
-/-- Art. 104, numeral 7: "Otras actividades productivas de subsistencia y de infraestructura
-pública que cuenten con la autorización expresa de la Autoridad Ambiental Nacional y que
-ofrezcan programas de reforestación y recuperación del ecosistema." La Corte Constitucional
-declaró inconstitucional la frase "otras actividades productivas" de la redacción anterior
-(I-3809). -/
+/-- Art. 104, numeral 1: "Control fitosanitario conforme lo establezca el plan de manejo u otros
+instrumentos de conservación". Art. 104, numeral 7: "Otras actividades productivas de subsistencia y
+de infraestructura pública que cuenten con la autorización expresa de la Autoridad Ambiental
+Nacional y que ofrezcan programas de reforestación y recuperación del ecosistema." La Corte
+Constitucional declaró inconstitucional la frase "otras actividades productivas" de la redacción
+anterior (I-3809). -/
 def permitidaEnManglar : ActividadEnManglar → Bool
+  | .controlFitosanitario conforme => conforme
   | .subsistenciaEInfraestructuraPublica autorizada reforesta => autorizada && reforesta
   | .camaronera => false
   | _ => true
 
 /-- Art. 108: las tierras con cobertura boscosa o vegetal nativa "en ningún caso podrán ser
-consideradas como ociosas o abandonadas en razón de conservar su cobertura". -/
+consideradas como ociosas o abandonadas en razón de conservar su cobertura", que "constituye un
+hecho positivo de posesión y trabajo eficiente de la tierra": con ella no hay abandono por ninguna
+causa (I-4631). -/
 def abandonada (conCoberturaNativa abandonoPorOtraCausa : Bool) : Bool :=
   !conCoberturaNativa && abandonoPorOtraCausa
 
@@ -152,9 +160,11 @@ def afectablePorReformaAgraria (inscritoOConTitulo finExpropiatorio : Bool) : Bo
 
 /-- Art. 116: las actividades de "aprovechamiento comercial, movilización, acopio,
 transformación, exportación y comercialización requerirán de una autorización administrativa"
-para los productos no maderables. -/
-def productoNoMaderableLicito (autorizacion predioRegistrado : Bool) : Bool :=
-  autorizacion && predioRegistrado
+para los productos no maderables. En las exportaciones "adicionalmente se deberá cumplir con lo
+estipulado en los instrumentos internacionales". -/
+def productoNoMaderableLicito (autorizacion predioRegistrado esExportacion
+    cumpleInstrumentosInternacionales : Bool) : Bool :=
+  autorizacion && predioRegistrado && (!esExportacion || cumpleInstrumentosInternacionales)
 
 /-- Art. 119: "Solo procederán las plantaciones forestales con fines de conservación que se
 ejecuten con una combinación de especies nativas o con fines de enriquecimiento y aceleración de
@@ -180,7 +190,7 @@ def plantacionPermitida (p : Plantacion) : Bool :=
 theorem nunca_sobre_bosque_natural (a : Bool) : plantacionPermitida ⟨true, a⟩ = false := rfl
 
 inductive Vuelo where
-  | plantacionProductiva
+  | arbolDeRegeneracionNatural
   | sistemaAgroforestal
   | bosqueNatural
   deriving Repr, DecidableEq

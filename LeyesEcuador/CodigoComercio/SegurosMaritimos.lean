@@ -151,10 +151,12 @@ inductive Perdida where
 dañado, que pierda definitivamente la aptitud para el fin a que está destinado" o el asegurado "sea
 irremediablemente privado de él". Art. 1196, letra b): constructiva si el costo de reparar "exceda
 al valor de esa nave, una vez reparada". Art. 1193: "Cualquier pérdida no comprendida en los
-conceptos de pérdida total" es parcial. -/
-def clasificar (destruidoOPrivado : Bool) (costoDeReparar valorReparada : Centavos) : Perdida :=
+conceptos de pérdida total" es parcial. Art. 1196: también es constructiva cuando el objeto es
+"razonablemente abandonado", como en la privación de recuperación improbable de la letra a). -/
+def clasificar (destruidoOPrivado abandonoRazonable : Bool)
+    (costoDeReparar valorReparada : Centavos) : Perdida :=
   if destruidoOPrivado then .totalReal
-  else if valorReparada < costoDeReparar then .totalConstructiva
+  else if abandonoRazonable || decide (valorReparada < costoDeReparar) then .totalConstructiva
   else .parcial
 
 /-- Art. 1196, letra b): al estimar el costo "no se hará deducción alguna por contribuciones de
@@ -171,13 +173,13 @@ def cargaEnPerdidaConstructiva (reparar reexpedir valorAlArribo : Centavos) : Bo
 
 /-- Reparar por US$ 90.000 con un salvamento futuro de US$ 20.000 una nave que valdrá
 US$ 100.000 es pérdida total constructiva. -/
-example : clasificar false (costoEstimadoDeReparacion (usd 90000) (usd 20000) 0) (usd 100000) =
-    .totalConstructiva := by decide
+example : clasificar false false (costoEstimadoDeReparacion (usd 90000) (usd 20000) 0)
+    (usd 100000) = .totalConstructiva := by decide
 
 /-- Art. 1195: sin noticias pasado el plazo razonable estipulado, "se presumirá su pérdida total
-efectiva y la de su cargamento". -/
+efectiva y la de su cargamento". Meses completos. -/
 def sePresumePerdida (mesesSinNoticias plazoEstipulado : Nat) : Bool :=
-  decide (plazoEstipulado < mesesSinNoticias)
+  decide (plazoEstipulado ≤ mesesSinNoticias)
 
 /-- Art. 1197: "Salvo estipulación en contrario, el seguro contra pérdida total cubre tanto la
 pérdida total constructiva, como la real o efectiva." -/
@@ -190,14 +192,17 @@ def cubreSeguroDePerdidaTotal (p : Perdida) (soloReal : Bool) : Bool :=
 /-- Art. 1198: responde "por todos los siniestros" del período "hasta el monto del valor
 asegurado". El tope se aplica al total del período (I-4506). Si una pérdida total sigue a un daño
 parcial no reparado, "el asegurado sólo podrá exigir la indemnización de la pérdida total". -/
-def pagoDelPeriodo (suma parcialNoReparado : Centavos) (total : Option Centavos) : Centavos :=
-  min suma (total.getD parcialNoReparado)
+def pagoDelPeriodo (suma yaPagado parcialNoReparado : Centavos) (total : Option Centavos) :
+    Centavos :=
+  min (suma - yaPagado) (total.getD parcialNoReparado)
 
-theorem no_pasa_de_la_suma (s p : Centavos) (t : Option Centavos) :
-    pagoDelPeriodo s p t ≤ s := Nat.min_le_left _ _
+theorem no_pasa_de_la_suma (s y p : Centavos) (t : Option Centavos) (h : y ≤ s) :
+    y + pagoDelPeriodo s y p t ≤ s :=
+  Nat.le_trans (Nat.add_le_add_left (Nat.min_le_left _ _) y)
+    (Nat.le_of_eq (Nat.add_sub_cancel' h))
 
-theorem la_total_absorbe_la_parcial (s p q t : Centavos) :
-    pagoDelPeriodo s p (some t) = pagoDelPeriodo s q (some t) := rfl
+theorem la_total_absorbe_la_parcial (s y p q t : Centavos) :
+    pagoDelPeriodo s y p (some t) = pagoDelPeriodo s y q (some t) := rfl
 
 /-! ## Arts. 1199 a 1206: el abandono -/
 
@@ -221,7 +226,8 @@ def mesesDePrescripcion (corridos : Nat) (dioAviso : Bool) (desdeElAviso : Nat) 
 
 /-- Art. 1203: los efectos de la aceptación "se retrotraen a la fecha de recepción del aviso de
 abandono o de la notificación de la demanda". -/
-def efectosDesde (aceptacion : Nat) (aviso : Option Nat) : Nat := aviso.getD aceptacion
+def efectosDesde (aceptacion : Nat) (aviso notificacionDeLaDemanda : Option Nat) : Nat :=
+  (aviso.or notificacionDeLaDemanda).getD aceptacion
 
 /-- Art. 1205: el abandono aceptado o declarado válido "transfiere al asegurador todos los derechos
 y obligaciones"; antes, puede pagar la pérdida total "y rechazar la transferencia de la propiedad".
@@ -246,20 +252,22 @@ theorem el_asegurado_va_antes_que_otros : rango .asegurado < rango .otroPrivileg
 
 /-! ## Arts. 1207 a 1209: seguro de responsabilidad -/
 
-/-- Art. 1207: el asegurado solo tiene reembolso "cuando ya hubiere pagado la indemnización por
+/-- Art. 1207: el asegurado solo tiene derecho al reembolso "de la indemnización y gastos en que
+incurriere" "cuando ya hubiere pagado la indemnización por
 perjuicios a terceros", hasta la suma cubierta, que el Art. 1209 fija "por evento". -/
-def reembolso (pagadoAlTercero sumaPorEvento : Centavos) : Centavos :=
-  min pagadoAlTercero sumaPorEvento
+def reembolso (pagadoAlTercero gastos sumaPorEvento : Centavos) : Centavos :=
+  if pagadoAlTercero = 0 then 0 else min (pagadoAlTercero + gastos) sumaPorEvento
 
-theorem sin_pago_no_hay_reembolso (s : Centavos) : reembolso 0 s = 0 := Nat.zero_min _
+theorem sin_pago_no_hay_reembolso (g s : Centavos) : reembolso 0 g s = 0 := rfl
 
 /-- Art. 1209: cada evento tiene su propio límite, "Sea cual fuere el número de acontecimientos
-ocurridos durante la vigencia". -/
-def reembolsoDeVarios (eventos : List Centavos) (sumaPorEvento : Centavos) : Centavos :=
-  (eventos.map (reembolso · sumaPorEvento)).sum
+ocurridos durante la vigencia". Cada evento es el pago al tercero y los gastos. -/
+def reembolsoDeVarios (eventos : List (Centavos × Centavos)) (sumaPorEvento : Centavos) :
+    Centavos :=
+  (eventos.map (fun e => reembolso e.1 e.2 sumaPorEvento)).sum
 
 /-- Dos abordajes de US$ 80 con límite de US$ 100 por evento: se pagan US$ 160. -/
-example : reembolsoDeVarios [usd 80, usd 80] (usd 100) = usd 160 := by decide
+example : reembolsoDeVarios [(usd 80, 0), (usd 80, 0)] (usd 100) = usd 160 := by decide
 
 /-- Art. 1208: el tercero demanda directamente al asegurador solo si este dio garantía; no rige si
 el asegurado puede limitar su responsabilidad "y el asegurador hubiere constituido el fondo

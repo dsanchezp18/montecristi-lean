@@ -15,19 +15,23 @@ structure SolicitanteDeIncentivos where
   altoCargoODelEnteRector : Bool
   porInterpuestaPersona : Bool
   intervinoEnElProcedimiento : Bool
+  /-- Por sus funciones se presume que cuenta con información privilegiada. -/
+  presumeInformacionPrivilegiada : Bool
   conyugeDeLosAnteriores : Bool
   alDiaEnObligaciones : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 30: no pueden serlo esos cargos "ni directamente ni por interpuesta persona", quienes
-intervinieron en el procedimiento, sus cónyuges, "y, quienes no se encuentren al día en el
+intervinieron en el procedimiento si "se podría presumir razonadamente que cuentan con información
+privilegiada de estos procesos", sus cónyuges, "y, quienes no se encuentren al día en el
 cumplimiento de sus obligaciones tributarias, laborales, ambientales y de seguridad social". La
 lista no nombra a la pareja en unión de hecho (I-3607). -/
 def inhabilitado (s : SolicitanteDeIncentivos) : Bool :=
-  s.altoCargoODelEnteRector || s.porInterpuestaPersona || s.intervinoEnElProcedimiento
+  s.altoCargoODelEnteRector || s.porInterpuestaPersona
+    || (s.intervinoEnElProcedimiento && s.presumeInformacionPrivilegiada)
     || s.conyugeDeLosAnteriores || !s.alDiaEnObligaciones
 
-theorem moroso_inhabilitado (a b c d : Bool) : inhabilitado ⟨a, b, c, d, false⟩ = true := by
+theorem moroso_inhabilitado (a b c d e : Bool) : inhabilitado ⟨a, b, c, d, e, false⟩ = true := by
   simp [inhabilitado]
 
 /-! ## Arts. 31 y 32: causales y revocatoria -/

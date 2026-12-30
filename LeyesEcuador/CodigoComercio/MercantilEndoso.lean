@@ -73,7 +73,8 @@ example : endosanteGarantiza false true false = true := by decide
 
 /-- Art. 129: el poseedor es portador legítimo "si justifica su derecho por una serie no
 interrumpida de endosos, aun cuando el último de ellos sea en blanco." Cada endoso no testado es un
-par de endosante y endosatario; `none` es el endoso en blanco, que habilita al firmante siguiente. -/
+par de endosante y endosatario; `none` es el endoso en blanco, que habilita al firmante siguiente.
+Solo comprueba que la serie encadena; que el poseedor sea el último endosatario se mira aparte. -/
 def serieNoInterrumpida (actual : Nat) : List (Nat × Option Nat) → Bool
   | [] => true
   | (endosante, endosatario) :: resto =>

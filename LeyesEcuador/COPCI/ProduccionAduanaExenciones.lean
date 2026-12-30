@@ -70,16 +70,21 @@ aduaneros". Lo que se paga. -/
 def pagoConExencion (_tributos tasas : Nat) : Nat := tasas
 
 /-- Art. 125, letra o): el incentivo de los contratos de inversión "aplica únicamente para los
-tributos establecidos en el literal a) del artículo 108 de este Código", los arancelarios, hasta el
-monto pactado. -/
-def exencionPorContrato (arancel cupoDisponible : Nat) : Nat := min arancel cupoDisponible
+tributos establecidos en el literal a) del artículo 108 de este Código", los arancelarios, "hasta
+por los montos y plazos establecidos" en el contrato y "siempre que dichas adquisiciones sean
+necesarias para el desarrollo del proyecto." -/
+def exencionPorContrato (enPlazoDelContrato necesaria : Bool) (arancel cupoDisponible : Nat) :
+    Nat :=
+  if enPlazoDelContrato && necesaria then min arancel cupoDisponible else 0
 
 /-- Art. 125, letra d): el sector público y las sociedades cuyo capital sea público "al menos en el
-50%" están exentos; las de economía mixta, "en el porcentaje que corresponda a la participación del
-sector público". Las dos reglas se cruzan para las mixtas (I-3622): aquí la mixta se exonera en
-proporción. -/
-def porcientoExento (economiaMixta : Bool) (participacionPublica : Nat) : Nat :=
-  if economiaMixta then participacionPublica
+50%" están exentos, igual que "la Junta de Beneficencia de Guayaquil y la Sociedad de Lucha Contra
+el Cáncer (SOLCA)", sin mirar su capital; las de economía mixta, "en el porcentaje que corresponda a
+la participación del sector público". Las dos reglas se cruzan para las mixtas (I-3622): aquí la
+mixta se exonera en proporción. -/
+def porcientoExento (nombradaPorLaLey economiaMixta : Bool) (participacionPublica : Nat) : Nat :=
+  if nombradaPorLaLey then 100
+  else if economiaMixta then participacionPublica
   else if 50 ≤ participacionPublica then 100 else 0
 
 /-- Art. 125, letra e): "No habrá exención de impuestos en las donaciones de vehículos, excepto

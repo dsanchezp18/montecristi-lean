@@ -86,7 +86,8 @@ inductive QuienElaboraElPlan where
 /-- Art. 101: "Si son páramos intervenidos donde existen y se realizan actividades agrarias"
 hace el instrumento la Autoridad de Agricultura, con los lineamientos ambientales; "Si son
 páramos no intervenidos le corresponde a la Autoridad Ambiental Nacional en coordinación con los
-Gobiernos Autónomos Descentralizados". El numeral 3 no es un tercer caso (I-3801). -/
+Gobiernos Autónomos Descentralizados". El numeral 3 no es un tercer caso, y el páramo
+intervenido sin actividad agraria, que el artículo no prevé, sigue la segunda regla (I-3801). -/
 def planDelParamo (intervenidoConActividadAgraria : Bool) : QuienElaboraElPlan :=
   if intervenidoConActividadAgraria then .autoridadDeAgricultura
   else .autoridadAmbientalConLosGad

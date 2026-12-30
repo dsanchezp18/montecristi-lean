@@ -107,7 +107,8 @@ inductive Imputado where
 /-- Art. 290: responde quien controla la actividad; la matriz del grupo que decide sobre las
 demás o en fraude; los administradores son "responsables solidarios de obligaciones pendientes
 establecidas por daños ambientales generados durante su gestión"; herederos y socios asumen lo
-pecuniario "de conformidad con la ley". -/
+pecuniario "de conformidad con la ley". Para la matriz, `true` significa que la responsabilidad
+"podrá extenderse" a ella. -/
 def respondeDelDano : Imputado → Bool
   | .controlDeLaActividad => true
   | .matrizDelGrupo decide_ fraude => decide_ || fraude
@@ -152,10 +153,12 @@ def lugarDeRestauracion (permanenteOIrreversible : Bool) : Lugar :=
   if permanenteOIrreversible then .contiguoAdyacenteOCercano else .enElSitio
 
 /-- Art. 294: el Estado actúa subsidiariamente en cualquiera de los cinco casos, entre ellos
-"Cuando no se haya podido identificar al operador responsable". -/
-def intervieneElEstado (noReparado sinResponsable incumpleElPlan urgente
-    peligroDeNuevosDanos : Bool) : Bool :=
-  noReparado || sinResponsable || incumpleElPlan || urgente || peligroDeNuevosDanos
+"Cuando no se haya podido identificar al operador responsable". El peligro de nuevos daños cuenta
+cuando además "el operador responsable no pueda o no los asuma". -/
+def intervieneElEstado (noReparado sinResponsable incumpleElPlan urgente peligroDeNuevosDanos
+    operadorNoPuedeONoAsume : Bool) : Bool :=
+  noReparado || sinResponsable || incumpleElPlan || urgente ||
+    (peligroDeNuevosDanos && operadorNoPuedeONoAsume)
 
 /-- Art. 296: "La aprobación de las medidas ejecutadas que no hayan reparado integralmente los
 daños ambientales será nula de pleno derecho." -/

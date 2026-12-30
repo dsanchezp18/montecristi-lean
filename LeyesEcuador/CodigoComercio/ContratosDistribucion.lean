@@ -60,9 +60,10 @@ def propiedadIntelectualDelPrincipal (pactoEnContrario : Bool) : Bool := !pactoE
 
 /-- Art. 536: "El proveedor no podrá obligar a la compra de lotes o series de suministro con
 productos no requeridos por el distribuidor, o a volúmenes de compra que desborden la demanda
-real del distribuidor". -/
-def compraExigible (productoRequerido : Bool) (volumen demandaReal : Nat) : Bool :=
-  productoRequerido && decide (volumen ≤ demandaReal)
+real del distribuidor o las posibilidades de oferta de éste". -/
+def compraExigible (productoRequerido : Bool) (volumen demandaReal posibilidadesDeOferta : Nat) :
+    Bool :=
+  productoRequerido && decide (volumen ≤ demandaReal) && decide (volumen ≤ posibilidadesDeOferta)
 
 /-- Art. 538: "El proveedor se encontrará facultado para ejercer su derecho a la venta directa,
 salvo pacto en contrario." -/
@@ -85,8 +86,9 @@ def alFaltarLaRemuneracion (ventasConcretadas porcentajeDeMercado : Nat) : Centa
   porcentaje porcentajeDeMercado ventasConcretadas
 
 /-- Art. 543: los descuentos se fijan "de manera previa a su aplicación" y "se harán constar en
-factura". -/
-def descuentoValido (previo enFactura : Bool) : Bool := previo && enFactura
+factura siempre y cuando se respeten las disposiciones" sobre control del poder de mercado. -/
+def descuentoValido (previo enFactura respetaPoderDeMercado : Bool) : Bool :=
+  previo && enFactura && respetaPoderDeMercado
 
 /-- Art. 544: "La cesión total o parcial del contrato de distribución requerirá el consentimiento
 del proveedor y del distribuidor." Art. 545: "La cesión podrá ser prohibida por el
@@ -193,9 +195,10 @@ def utilidadDelAnio (antesDeImpuestos participacion : Nat) : Nat := antesDeImpue
 utilidades antes de impuestos del distribuidor más el quince por ciento que corresponde a los
 trabajadores". Se promedia "a los últimos cinco años, o, en caso de ser inferior, al tiempo de
 duración de la relación comercial, multiplicando la utilidad por el tiempo de duración de ésta"
-(I-4223). `utilidades` va de la más reciente a la más antigua, una por año. -/
+(I-4223). `utilidades` va de la más reciente a la más antigua, una por año, solo de la línea o
+producto y ya sumadas con `utilidadDelAnio`. -/
 def tope (utilidades : List Nat) : Nat :=
-  (utilidades.take 5).sum / (utilidades.take 5).length * utilidades.length
+  (utilidades.take 5).sum * utilidades.length / (utilidades.take 5).length
 
 /-- Diez años con US$ 100 en los últimos cinco y US$ 500 antes: cuentan solo los últimos. -/
 example : tope (List.replicate 5 100 ++ List.replicate 5 500) = 1000 := by decide

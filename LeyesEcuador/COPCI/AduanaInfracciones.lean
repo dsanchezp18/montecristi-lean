@@ -109,6 +109,7 @@ def esContravencionP (precio impuestosYAranceles : Centavos)
 structure Datos where
   sbu : Nat
   valorEnAduana : Nat
+  /-- Días de retraso hasta el abandono definitivo, si lo hubo. -/
   diasDeRetraso : Nat
   /-- Para n) y o): la multa que fija el tipo penal para el caso. -/
   multaPenal : Nat
@@ -171,16 +172,17 @@ example : clausura .o true 1 = some (.temporal 8) ∧ clausura .n true 2 = some 
 
 inductive EstadoDeLaInformacion where
   | clausurado
-  | pedirAlJuez
+  | clausuradoYPedirAlJuez
   | levantada
   deriving Repr, DecidableEq
 
 /-- Art. 192: se clausura el establecimiento hasta que entregue; sancionado, si no entrega "en un
-plazo de treinta días", la aduana pide al Juez de Garantías Penales que ordene la entrega. -/
+plazo de treinta días", la aduana pide al Juez de Garantías Penales que ordene la entrega. Los
+treinta días se leen como plazo del sancionado (I-4618). -/
 def estadoInformacion (entrego : Bool) (diasDesdeLaSancion : Nat) : EstadoDeLaInformacion :=
   if entrego then .levantada
   else if diasDesdeLaSancion ≤ 30 then .clausurado
-  else .pedirAlJuez
+  else .clausuradoYPedirAlJuez
 
 /-- Art. 192: "el Juez, en el plazo de 48 horas ordenará la entrega". -/
 def horasParaOrdenar : Nat := 48
@@ -199,11 +201,14 @@ inductive Falta where
 /-- Art. 193, letras a) y c): el error en el manifiesto o en la declaración es falta si no es de
 los que "se pueden corregir conforme las disposiciones del reglamento". Letra d): el
 incumplimiento de reglamentos publicados, "siempre que no constituya una infracción de mayor
-gravedad". -/
-def esFaltaReglamentaria (f : Falta) (corregible infraccionMasGrave : Bool) : Bool :=
+gravedad". Art. 193, letra b): el manifiesto tardío no es falta si se debe al "envío tardío por
+parte del transportista efectivo". -/
+def esFaltaReglamentaria (f : Falta)
+    (corregible infraccionMasGrave retrasoDelTransportista : Bool) : Bool :=
   match f with
   | .errorEnManifiesto | .errorEnDeclaracion => !corregible
   | .incumplimientoDeReglamento => !infraccionMasGrave
+  | .manifiestoTardio => !retrasoDelTransportista
   | _ => true
 
 inductive Declaracion where
@@ -222,7 +227,7 @@ def multaPorFalta (sbu : Nat) (f : Falta) (decl : Declaracion) : Nat :=
     | _ => porcentaje 10 sbu
   else porcentaje 50 sbu
 
-/-- Una falta reglamentaria nunca cuesta más que la contravención más leve. -/
+/-- Una falta reglamentaria nunca cuesta más que la contravención de la letra a). -/
 theorem falta_menor_que_contravencion (sbu : Nat) (f : Falta) (decl : Declaracion)
     (d : Datos) (h : d.sbu = sbu) : multaPorFalta sbu f decl ≤ multa d .a := by
   subst h
