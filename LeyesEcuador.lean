@@ -207,6 +207,7 @@ import LeyesEcuador.CodigoDemocracia.GastoElectoral
 import LeyesEcuador.CodigoDemocracia.ConsultasYRevocatoria
 import LeyesEcuador.CodigoDemocracia.InfraccionesElectorales
 import LeyesEcuador.CodigoDemocracia.OrganosElectorales
+import LeyesEcuador.CodigoDemocracia.PosesionLocal
 import LeyesEcuador.CodigoDemocracia.SufragioYPosesion
 import LeyesEcuador.CodigoDemocracia.RecursosYQuejas
 import LeyesEcuador.RegimenTributario.Iva
@@ -254,6 +255,7 @@ import LeyesEcuador.LOPDP.LopdpDerechos
 import LeyesEcuador.LOPDP.LopdpInfracciones
 import LeyesEcuador.LOPDP.LopdpLegitimidad
 import LeyesEcuador.LOPDP.LopdpTransferencias
+import LeyesEcuador.LeySeguridadSocial.DecimosCompatibilidad
 import LeyesEcuador.LeySeguridadSocial.LssMoraYCertificados
 import LeyesEcuador.LeySeguridadSocial.LssPrestacionesYTransicion
 import LeyesEcuador.CodigoDemocracia.CdJuntasYEscrutinio

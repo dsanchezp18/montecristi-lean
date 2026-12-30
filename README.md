@@ -131,7 +131,7 @@ LeyesEcuador/
 ├── COIP/                           COIP: 41 módulos
 ├── COOTAD/                         COOTAD: 23 módulos
 ├── CodigoCivil/                    Código Civil: 52 módulos
-├── CodigoDemocracia/               Código de la Democracia: 16 módulos
+├── CodigoDemocracia/               Código de la Democracia: 17 módulos
 ├── CodigoMonetario/                Código Monetario: 22 módulos
 ├── CodigoTributario/               Código Tributario: 18 módulos
 ├── Coplafip/                       COPLAFIP: 14 módulos
@@ -159,11 +159,12 @@ LeyesEcuador/
 ├── Contraloria/                    Contraloría General del Estado: 11 módulos
 ├── ContratacionPublica/            Contratación Pública: 12 módulos
 ├── LeyCompanias/                   Ley de Compañías: 25 módulos
-├── LeySeguridadSocial/             Ley de Seguridad Social: 11 módulos
+├── LeySeguridadSocial/             Ley de Seguridad Social: 12 módulos
 ├── RegimenTributario/              LRTI: 13 módulos
 ├── Acuerdos/
 │   └── SalarioBasico.lean          salario básico 2024-2026
 └── CodigoTrabajo/                  Código del Trabajo: 54 módulos
+analisis/                           estimaciones con datos de las proyecciones, en R
 scripts/
 ├── descargar_registro_oficial.py   baja las ediciones de data/ediciones.csv
 ├── extraer_texto.py                PDF a texto, columna por columna
