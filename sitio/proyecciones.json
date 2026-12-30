@@ -3,13 +3,25 @@
     "clave": "rimpe-enero-2027",
     "fecha": "2026-12-30",
     "titulo": "Unas 7.900 sociedades salen del RIMPE en enero de 2027",
-    "bajada": "Son las que abrieron en 2024 y completan tres años. Las que abrieron antes ya casi no están en el régimen.",
+    "bajada": "Son las que abrieron en 2024 y completan tres años. También cambian los negocios populares que crecieron, y ahí las reglas del SRI no coinciden.",
     "estado": "Regla vigente, estimación con el catastro del RUC",
     "articulos": "LRTI, Arts. 97.1 a 97.10",
     "fuentes": [
       {
-        "texto": "Anuncio del SRI, en Primicias",
-        "url": "https://www.primicias.ec/economia/sri-cambio-contribuyentes-rimpe-ecuador-impuestos-enero-140468/"
+        "texto": "Boletín 066 del SRI",
+        "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c2e6fe9d-4049-4359-989e-836362296620/BOLET%c3%8dN%20066%20-%20SRI%20ACTUALIZAR%c3%81%20LAS%20CATEGOR%c3%8dAS%20DE%20LOS%20CONTRIBUYENTES%20RIMPE%20DESDE%20ENERO%20DE%202027.pdf"
+      },
+      {
+        "texto": "Resolución NAC-DGERCGC24-00000027",
+        "url": "https://lexadvisorecuador.com/wp-content/uploads/2024/08/SRI-RIMPE-SRO612-31072024.pdf"
+      },
+      {
+        "texto": "Reglamento de la LRTI, SRI",
+        "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/fe699a5c-a49a-42e1-a71f-61d66e752ed8/Reglamento%20para%20la%20Aplicaci%C3%B3n%20de%20la%20Ley%20de%20R%C3%A9gimen%20Tributario%20Interno.pdf"
+      },
+      {
+        "texto": "Sentencia 110-21-IN/22, Corte Constitucional",
+        "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/e2NhcnBldGE6J3RyYW1pdGUnLCB1dWlkOic5NzZjOWYxNy1jN2M4LTQzODctOTBhZi1iN2FjNGUzYmExZWIucGRmJ30="
       },
       {
         "texto": "Salidas de enero de 2026, en Vistazo",
