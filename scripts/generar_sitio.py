@@ -1,25 +1,28 @@
 # ============================================================
-# Página web del proyecto
+# Páginas web del proyecto
 # Author: Daniel Sanchez
-# Purpose: Llenar la plantilla de la página con todo el avance del proyecto:
+# Purpose: Llenar las páginas del sitio con todo el avance del proyecto:
 #          cada norma de sitio/normas.json con sus módulos, definiciones y
 #          teoremas; el estado de cada artículo cuando la norma tiene ledger;
 #          las citas verificadas; las interpretaciones; los hallazgos de
 #          sitio/hallazgos.json con el enunciado de su teorema leído del
 #          código; las referencias de cada norma a otras normas y artículos;
 #          el código de las declaraciones que pide sitio/extractos.json; y la
-#          evolución por commit (necesita el historial de git).
+#          evolución por commit (necesita el historial de git). Cada entrada
+#          de sitio/proyecciones.json sale en su propia página.
 #          Para sumar una norma basta agregarla a sitio/normas.json.
-# Inputs:  sitio/plantilla.html, sitio/normas.json, sitio/hallazgos.json,
+# Inputs:  sitio/partes/*.html, sitio/entradas/*.html, sitio/normas.json,
+#          sitio/hallazgos.json, sitio/proyecciones.json,
 #          sitio/extractos.json, LeyesEcuador/<carpeta>/*.lean
 #          data/cobertura-*.csv (ledgers), data/verificacion-citas.csv
 #          data/remisiones/*.csv, data/fallas/*.csv
 #          docs/interpretaciones.md, historial de git
-# Outputs: sitio/index.html
+# Outputs: sitio/<página>.html, sitio/proyecciones/<entrada>.html
 # ============================================================
 
 # %% 0. Setup
 import csv
+import html
 import json
 import logging
 import re
@@ -36,6 +39,85 @@ lean_dir = project_root / "LeyesEcuador"
 citas_path = project_root / "data" / "verificacion-citas.csv"
 interpretations_path = project_root / "docs" / "interpretaciones.md"
 repo_url = "https://github.com/dsanchezp18/montecristi-lean"
+
+# Cada página: su título, su descripción y los datos que usa sitio/sitio.js.
+pages = {
+    "index": (
+        "Montecristi.lean · Las leyes del Ecuador, verificadas en Lean 4",
+        (
+            "La Constitución del Ecuador de 2008, y después el resto de la legislación, "
+            "escrita como código que Lean 4 comprueba."
+        ),
+        [],
+    ),
+    "como-funciona": (
+        "Cómo funciona · Montecristi.lean",
+        (
+            "Cómo se escribe un artículo de la ley en Lean 4 y qué comprueba Lean, "
+            "con la regla del voto como ejemplo."
+        ),
+        ["extractos"],
+    ),
+    "proyecciones": (
+        "Proyecciones · Montecristi.lean",
+        (
+            "Qué pasa cuando llega una fecha o cambia una cifra de la ley ecuatoriana, "
+            "calculado con las reglas publicadas."
+        ),
+        [],
+    ),
+    "hallazgos": (
+        "Hallazgos · Montecristi.lean",
+        (
+            "Lo que el texto de las leyes ecuatorianas deja abierto y lo que Lean "
+            "demuestra sobre ellas."
+        ),
+        ["normas", "hallazgos"],
+    ),
+    "normas": (
+        "Normas y teoremas · Montecristi.lean",
+        (
+            "Cada ley formalizada, con sus módulos, sus artículos y el enunciado de "
+            "cada teorema."
+        ),
+        ["normas", "modulos", "articulos", "referencias"],
+    ),
+    "interpretaciones": (
+        "Interpretaciones · Montecristi.lean",
+        (
+            "Las lecturas que eligió el proyecto cuando el texto de la ley deja algo "
+            "abierto."
+        ),
+        ["normas", "interpretaciones"],
+    ),
+    "avance": (
+        "Avance · Montecristi.lean",
+        "Artículos formalizados y teoremas del proyecto, commit por commit.",
+        ["historial"],
+    ),
+    "metodo": (
+        "Cómo se verifica · Montecristi.lean",
+        (
+            "Cómo se comprueban las citas, las referencias y las demostraciones del "
+            "proyecto."
+        ),
+        [],
+    ),
+}
+months = [
+    "ene",
+    "feb",
+    "mar",
+    "abr",
+    "may",
+    "jun",
+    "jul",
+    "ago",
+    "sep",
+    "oct",
+    "nov",
+    "dic",
+]
 
 # Un teorema o una definición empieza al inicio de la línea; su docstring, si
 # lo tiene, es el bloque /-- ... -/ que lo precede inmediatamente.
@@ -61,7 +143,11 @@ def statement(body: str) -> str:
 
 
 # %% 1. Read inputs
-template = (site_dir / "plantilla.html").read_text(encoding="utf-8")
+parts = {
+    path.stem: path.read_text(encoding="utf-8")
+    for path in (site_dir / "partes").glob("*.html")
+}
+entries = json.loads((site_dir / "proyecciones.json").read_text(encoding="utf-8"))
 laws = json.loads((site_dir / "normas.json").read_text(encoding="utf-8"))
 findings = json.loads((site_dir / "hallazgos.json").read_text(encoding="utf-8"))
 excerpt_names = json.loads((site_dir / "extractos.json").read_text(encoding="utf-8"))
@@ -277,38 +363,133 @@ summary = {
     "articulos_constitucion": laws[0]["total_articulos"],
 }
 
-# %% 7. Fill the template
-data_json = json.dumps(
-    {
-        "repo": repo_url,
-        "resumen": summary,
-        "normas": laws,
-        "modulos": modules,
-        "articulos": articles,
-        "interpretaciones": interpretations,
-        "referencias": references,
-        "extractos": excerpts,
-        "hallazgos": findings,
-        "historial": history,
-    },
-    ensure_ascii=False,
-)
-page = template.replace("{{DATOS}}", data_json.replace("</", "<\\/"))
-for key, value in summary.items():
-    page = page.replace("{{" + key + "}}", f"{value:,}".replace(",", "."))
+# %% 7. Write the projection entries
+data = {
+    "repo": repo_url,
+    "normas": laws,
+    "modulos": modules,
+    "articulos": articles,
+    "interpretaciones": interpretations,
+    "referencias": references,
+    "extractos": excerpts,
+    "hallazgos": findings,
+    "historial": history,
+}
 
-# %% 8. Write outputs
-output = site_dir / "index.html"
-pending = site_dir / "index.html.tmp"
-content = page.encode("utf-8")
-try:
-    if not output.exists() or output.read_bytes() != content:
-        pending.write_bytes(content)
-        pending.replace(output)
-finally:
-    pending.unlink(missing_ok=True)
+
+def long_date(iso: str) -> str:
+    year, month, day = iso.split("-")
+    return f"{int(day)} {months[int(month) - 1]} {year}"
+
+
+def theorem_block(match: re.Match[str]) -> str:
+    """El enunciado se lee del código; si el teorema no existe, falla."""
+    text = html.escape(statements[match[1]], quote=False)
+    return (
+        "<pre>"
+        + text.replace("theorem", '<span class="k">theorem</span>', 1)
+        + "</pre>"
+    )
+
+
+def entry_row(entry: dict, level: str) -> str:
+    return f"""
+      <article class="entrada">
+        <time datetime="{entry["fecha"]}">{long_date(entry["fecha"])}</time>
+        <div>
+          <{level}><a href="proyecciones/{entry["clave"]}.html">{entry["titulo"]}</a></{level}>
+          <p>{entry["bajada"]}</p>
+          <p class="estado">{entry["estado"]}</p>
+        </div>
+      </article>"""
+
+
+def entry_page(entry: dict) -> str:
+    source = site_dir / "entradas" / f"{entry['clave']}.html"
+    body = re.sub(
+        r"\{\{teorema:(\w+)\}\}", theorem_block, source.read_text(encoding="utf-8")
+    )
+    links = "".join(
+        f'<li><a href="{link["url"]}">{link["texto"]}</a></li>'
+        for link in entry["fuentes"]
+    )
+    sources = f"<h2>Fuentes</h2><ul>{links}</ul>" if links else ""
+    return f"""<section>
+  <div class="ancho">
+    <article class="articulo">
+      <p><a href="../proyecciones.html">Todas las proyecciones</a></p>
+      <h1>{entry["titulo"]}</h1>
+      <p class="bajada">{entry["bajada"]}</p>
+      <p class="meta"><time datetime="{entry["fecha"]}">{long_date(entry["fecha"])}</time> · {entry["estado"]}<br>{entry["articulos"]}</p>
+{body}{sources}
+    </article>
+  </div>
+</section>
+"""
+
+
+# %% 8. Fill the pages
+parts["index"] = parts["index"].replace(
+    "{{ultimas_entradas}}", "".join(entry_row(entry, "h3") for entry in entries[:3])
+)
+parts["proyecciones"] = parts["proyecciones"].replace(
+    "{{entradas}}", "".join(entry_row(entry, "h2") for entry in entries)
+)
+
+
+def fill(
+    route: str, menu_key: str, title: str, description: str, body: str, keys: list[str]
+) -> str:
+    """Una página completa: base, cabecera con la página actual marcada y datos."""
+    header = parts["cabecera"].replace(
+        f'data-pagina="{menu_key}"', 'aria-current="page"'
+    )
+    page = parts["base"].replace("{{cabecera}}", header).replace("{{contenido}}", body)
+    fields = {
+        "titulo": html.escape(title),
+        "descripcion": html.escape(description),
+        "ruta": "" if route == "index.html" else route,
+        "raiz": "../" * route.count("/"),
+        **{key: f"{value:,}".replace(",", ".") for key, value in summary.items()},
+    }
+    for key, value in fields.items():
+        page = page.replace("{{" + key + "}}", value)
+    page_data = json.dumps(
+        {"repo": repo_url, **{key: data[key] for key in keys}}, ensure_ascii=False
+    )
+    return page.replace("{{datos}}", page_data.replace("</", "<\\/"))
+
+
+outputs = {
+    f"{key}.html": fill(f"{key}.html", key, title, description, parts[key], keys)
+    for key, (title, description, keys) in pages.items()
+}
+for entry in entries:
+    route = f"proyecciones/{entry['clave']}.html"
+    outputs[route] = fill(
+        route,
+        "proyecciones",
+        f"{entry['titulo']} · Montecristi.lean",
+        entry["bajada"],
+        entry_page(entry),
+        [],
+    )
+
+# %% 9. Write outputs
+for route, page in outputs.items():
+    output = site_dir / route
+    output.parent.mkdir(exist_ok=True)
+    pending = output.with_name(output.name + ".tmp")
+    content = page.encode("utf-8")
+    try:
+        if not output.exists() or output.read_bytes() != content:
+            pending.write_bytes(content)
+            pending.replace(output)
+    finally:
+        pending.unlink(missing_ok=True)
 logger.info(
-    "sitio/index.html: %d normas, %d módulos, %d teoremas, %d commits",
+    "sitio: %d páginas, %d normas, %d módulos, %d teoremas, %d commits",
+    len(outputs),
     summary["normas"],
     summary["modulos"],
     summary["teoremas"],

@@ -1,0 +1,56 @@
+[
+  {
+    "clave": "rimpe-enero-2027",
+    "fecha": "2026-12-30",
+    "titulo": "Quién sale del RIMPE en enero de 2027",
+    "bajada": "Un emprendedor puede salir sin vender más: basta que cumpla tres años en el régimen.",
+    "estado": "Regla vigente",
+    "articulos": "LRTI, Arts. 97.1 a 97.10",
+    "fuentes": [
+      {"texto": "Anuncio del SRI, en Primicias", "url": "https://www.primicias.ec/economia/sri-cambio-contribuyentes-rimpe-ecuador-impuestos-enero-140468/"},
+      {"texto": "Sexta revisión del programa con el FMI", "url": "https://www.imf.org/en/publications/cr/issues/2026/12/03/ecuador-sixth-review-under-the-extended-arrangement-under-the-extended-fund-facility-581477"}
+    ]
+  },
+  {
+    "clave": "salir-del-rimpe",
+    "fecha": "2026-12-30",
+    "titulo": "Salir del RIMPE no siempre cuesta más",
+    "bajada": "Depende de cuánto gana el negocio y de si es una persona o una sociedad.",
+    "estado": "Cálculo con la tabla de 2027",
+    "articulos": "LRTI, Arts. 36 y 97.6",
+    "fuentes": []
+  },
+  {
+    "clave": "salario-basico-500",
+    "fecha": "2026-12-30",
+    "titulo": "Qué se mueve si el salario básico sube a 500 dólares",
+    "bajada": "Multas de tránsito, décimo cuarto y otras cantidades suben con él, sin tocar cada ley.",
+    "estado": "Dispuesto por decreto, falta el acuerdo ministerial",
+    "articulos": "Código del Trabajo, Arts. 113 y 118; COIP, Arts. 388 a 392",
+    "fuentes": [
+      {"texto": "Estado del Decreto 538, en transparencia.ec", "url": "https://transparencia.ec/leyes/salario-basico-2027-decreto-538"}
+    ]
+  },
+  {
+    "clave": "decimos-aportan-iess",
+    "fecha": "2026-12-30",
+    "titulo": "Los décimos empiezan a aportar al IESS",
+    "bajada": "Con un sueldo de 500 dólares, el trabajador aporta 94,50 más al año y el empleador 111,50.",
+    "estado": "Ya es ley, desde el 1 de enero de 2027",
+    "articulos": "Ley de Seguridad Social, Arts. 11 y 236; Código del Trabajo, Art. 112",
+    "fuentes": [
+      {"texto": "Registro Oficial 439, séptimo suplemento", "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzc4MTRlMWQtMzI4MS00YmQ5LWI2YTItZGE4Njg3MDQyNDdkLnBkZiJ9"}
+    ]
+  },
+  {
+    "clave": "plazos-municipios-2027",
+    "fecha": "2026-12-30",
+    "titulo": "Los municipios tienen hasta el 7 de junio para adecuar sus ordenanzas",
+    "bajada": "Serían 24 días desde la posesión de los nuevos alcaldes. Otros cinco plazos llegan entre marzo de 2027 y junio de 2028.",
+    "estado": "Regla vigente, fecha de posesión por confirmar",
+    "articulos": "COOTAD, disposiciones de la reforma de 2026",
+    "fuentes": [
+      {"texto": "Fecha de posesión, en Teleamazonas", "url": "https://www.teleamazonas.com/actualidad/noticias/politica/elecciones-seccionales-cpccs-2027-autoridades-calendario-ecuador-122272/"}
+    ]
+  }
+]

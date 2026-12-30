@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descripcion}}">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://danielstats.io/montecristi/{{ruta}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:url" content="https://danielstats.io/montecristi/{{ruta}}">
+<meta property="og:image" content="https://dsanchezp18.github.io/montecristi-lean/tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dsanchezp18.github.io/montecristi-lean/tarjeta.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23FFFFFF' stroke='%2324344F' stroke-width='8'/%3E%3Cg transform='translate%28100 104%29 scale%280.86%29 translate%28-100 -100%29'%3E%3Cpath d='M100 22V30' transform='rotate%280 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%2830 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%2860 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%2890 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28120 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28150 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28180 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28210 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28240 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28270 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28300 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M100 22V30' transform='rotate%28330 100 44%29' stroke='%2324344F' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='100' cy='44' r='11' stroke='%2324344F' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28 80H172' stroke='%2324344F' fill='none' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='100' cy='80' r='4' fill='%2324344F'/%3E%3Cpath d='M40 80L24 130M40 80L56 130M160 80L144 130M160 80L176 130' stroke='%2324344F' stroke-width='2' fill='none'/%3E%3Cpath d='M20 130Q40 152 60 130Z M140 130Q160 152 180 130Z' stroke='%2324344F'  stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='%2324344F'/%3E%3Cpath d='M100 86L152 170H48Z' stroke='%2324344F'  stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='%2324344F'/%3E%3Cpath d='M100 86L113 107L106 104L100 110L94 104L87 107Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+  // El tema guardado (o el del sistema) se aplica antes de pintar la página.
+  (function () {
+    try {
+      const guardado = localStorage.getItem("tema");
+      if (guardado) document.documentElement.dataset.theme = guardado;
+    } catch (error) {}
+  })();
+</script>
+<link rel="stylesheet" href="{{raiz}}estilo.css">
+<link rel="stylesheet" href="{{raiz}}menu.css">
+<script data-goatcounter="https://dsanchezp18.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+{{cabecera}}
+<main>
+{{contenido}}
+</main>
+<footer>
+  <div class="ancho">
+    <svg aria-hidden="true"><use href="#emblema"/></svg>
+    <div>Montecristi.lean, un proyecto de Daniel Sánchez Pazmiño. Código abierto en <a href="https://github.com/dsanchezp18/montecristi-lean">github.com/dsanchezp18/montecristi-lean</a>. No es asesoría legal ni financiera: las interpretaciones del proyecto no tienen respaldo de ningún tribunal.</div>
+  </div>
+</footer>
+
+<script id="datos" type="application/json">{{datos}}</script>
+<script src="{{raiz}}menu.js"></script>
+<script src="{{raiz}}sitio.js"></script>
+</body>
+</html>
