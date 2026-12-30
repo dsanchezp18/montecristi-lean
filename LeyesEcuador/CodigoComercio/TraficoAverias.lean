@@ -86,10 +86,11 @@ def reconocimientoOportuno (aLaVista antesDeEntregar : Bool) (horasDesdeLaDescar
 
 /-- Art. 1126: quien no impugnó puede hacerse parte "siempre que lo hagan antes de la audiencia de
 contestación establecida en el procedimiento sumario", y "La sentencia dictada en el juicio de
-impugnación, sólo afectará a quienes hayan sido partes en él." -/
-def leAfectaLaSentencia (impugnoEnTiempo : Bool) (seAdhirio : Option Nat)
+impugnación, sólo afectará a quienes hayan sido partes en él." Art. 1125: son partes además "el
+armador de la nave afectada y quien hubiere solicitado la declaración de avería gruesa o común." -/
+def leAfectaLaSentencia (esArmadorOSolicitante impugnoEnTiempo : Bool) (seAdhirio : Option Nat)
     (audiencia : Nat) : Bool :=
-  impugnoEnTiempo || seAdhirio.any (fun d => decide (d < audiencia))
+  esArmadorOSolicitante || impugnoEnTiempo || seAdhirio.any (fun d => decide (d < audiencia))
 
 /-! ## Arts. 1128 y 1130: el valor de las cosas y el reparto -/
 
@@ -154,7 +155,8 @@ gruesa". -/
 def hayContribucion (perdidaEnElMismoRiesgo _perdidaDespuesPorOtro : Bool) : Bool :=
   !perdidaEnElMismoRiesgo
 
-/-- La pérdida posterior por otro accidente no quita la contribución. -/
+/-- La pérdida posterior por otro accidente no quita la contribución. Vale por construcción: la
+definición no usa ese dato. -/
 theorem el_segundo_accidente_no_libera (a b : Bool) :
     hayContribucion a b = hayContribucion a false := rfl
 

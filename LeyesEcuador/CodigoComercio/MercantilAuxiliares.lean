@@ -70,10 +70,11 @@ inductive Obligado where
 
 /-- Art. 56: el apoderado general que actúa dentro del poder obliga al comerciante, y los terceros
 "sólo tendrán acción contra el empresario." Si es notoriamente de la empresa y el acto es del giro,
-obliga al empresario "aun cuando aquel no lo haya expresado al tiempo de realizarlos." -/
+obliga al empresario "aun cuando aquel no lo haya expresado al tiempo de realizarlos." Este caso no
+pide que esté dentro del poder. -/
 def obligadoPorElApoderadoGeneral (dentroDelPoder actuaEnNombreAjeno notorioYDelGiro : Bool) :
     Obligado :=
-  if dentroDelPoder && (actuaEnNombreAjeno || notorioYDelGiro) then .elEmpresario else .quienActuo
+  if (dentroDelPoder && actuaEnNombreAjeno) || notorioYDelGiro then .elEmpresario else .quienActuo
 
 example : obligadoPorElApoderadoGeneral true false true = .elEmpresario := by decide
 
@@ -123,19 +124,24 @@ a sus principales de la obligación de llevar a ejecución los contratos celebra
 def principalCumple (contratoLoObliga _violoInstrucciones : Bool) : Bool := contratoLoObliga
 
 /-- Art. 64: los contratos que celebre el dependiente con quienes el principal lo dio a conocer como
-autorizado "obligan al principal." -/
-def dependienteObliga (acto : ActoDelDependiente) (dadoAConocer conEscritura violo : Bool) : Bool :=
-  principalCumple (if autorizacionExigeEscritura acto then conEscritura else dadoAConocer) violo
+autorizado "obligan al principal." Art. 63: también obligan los que por sus labores alternan con
+terceros "cuando ejecutan las operaciones concernientes al giro". -/
+def dependienteObliga (acto : ActoDelDependiente)
+    (dadoAConocer alternaConTercerosYEsDelGiro conEscritura violo : Bool) : Bool :=
+  principalCumple
+    (if autorizacionExigeEscritura acto then conEscritura
+      else dadoAConocer || alternaConTercerosYEsDelGiro) violo
 
-theorem sin_escritura_no_gira_letras (d v : Bool) :
-    dependienteObliga .girarAceptarOEndosarLetras d false v = false := rfl
+theorem sin_escritura_no_gira_letras (d t v : Bool) :
+    dependienteObliga .girarAceptarOEndosarLetras d t false v = false := rfl
 
-theorem el_abuso_no_exonera (a : ActoDelDependiente) (d e : Bool) :
-    dependienteObliga a d e true = dependienteObliga a d e false := rfl
+theorem el_abuso_no_exonera (a : ActoDelDependiente) (d t e : Bool) :
+    dependienteObliga a d t e true = dependienteObliga a d t e false := rfl
 
 /-- Art. 65: los dependientes que venden al por menor pueden cobrar; los que venden al por mayor,
 "siempre que las ventas se hagan al contado y que el pago se verifique en el mismo almacén en que
-sirvan." -/
+sirvan." La exigencia de autorización para el crédito y el pago fuera del almacén se lee solo para
+las ventas al por mayor (I-4615). -/
 def dependientePuedeCobrar (porMayor alContado enElAlmacen autorizadoACobrar : Bool) : Bool :=
   autorizadoACobrar || !porMayor || (alContado && enElAlmacen)
 

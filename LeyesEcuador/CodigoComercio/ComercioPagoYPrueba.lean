@@ -21,8 +21,8 @@ def monedaDePago (estipulada : Option Moneda) : Moneda := estipulada.getD .dolar
 distinto de donde se contrajo "y por ello resultare más oneroso su cumplimiento, el deudor podrá
 hacer el pago en su propio domicilio". Art. 250: "sin perjuicio de lo convenido entre las
 partes." -/
-def puedePagarEnSuDomicilio (lugarDistinto masOneroso : Bool) : Bool :=
-  lugarDistinto && masOneroso
+def puedePagarEnSuDomicilio (pactoDeLugar lugarDistinto masOneroso : Bool) : Bool :=
+  !pactoDeLugar && lugarDistinto && masOneroso
 
 /-- Art. 252: la ejecución de contratos celebrados fuera y exigibles en el Ecuador se arregla a
 las leyes de la República, "a menos que los contratantes hubieren acordado otra cosa." -/
@@ -38,8 +38,7 @@ def debeRecibir (antesDelVencimiento leyLoPermite parcial : Bool) : Bool :=
 theorem el_parcial_se_puede_rechazar (a l : Bool) : debeRecibir a l true = false := by
   simp [debeRecibir]
 
-/-- Art. 258: "El finiquito de una deuda corriente hace presumir el de las anteriores, cuando el
-comerciante que lo ha dado arregla sus cuentas por períodos fijos." Art. 260: "El finiquito de
+/-- Art. 260: "El finiquito de
 una cuota hará presumir el pago de las cuotas anteriores de la misma carta." Cuotas que se
 presumen pagadas con el finiquito de la cuota `n`. -/
 def cuotasPresumidasPagadas (n : Nat) : List Nat := List.range' 1 (n - 1)
@@ -48,6 +47,11 @@ theorem presume_todas_las_anteriores (n k : Nat) (h : 1 ≤ k) (hk : k < n) :
     k ∈ cuotasPresumidasPagadas n := by
   simp only [cuotasPresumidasPagadas, List.mem_range'_1]
   omega
+
+/-- Art. 258: "El finiquito de una deuda corriente hace presumir el de las anteriores, cuando el
+comerciante que lo ha dado arregla sus cuentas por períodos fijos." -/
+def cuentasPresumidasPagadas (periodosFijos : Bool) (n : Nat) : List Nat :=
+  if periodosFijos then cuotasPresumidasPagadas n else []
 
 /-- Art. 259: "Las cuentas que, sin objetar, hubiere retenido más de seis meses la persona a quien
 se pasaren, se reputarán aprobadas." -/
@@ -80,12 +84,14 @@ def versionPreferida (prevalente : Option Nat) (original : Nat) : Nat := prevale
 
 /-- Art. 269: cuando la ley exige que el contrato conste por escrito como requisito de forma,
 "ninguna otra prueba es admisible; y a falta de este requisito, el contrato se tiene como no
-celebrado." Art. 268: la prueba de testigos es admisible "cualquiera que sea el importe". -/
-def admiteTestigos (formaEscrita : Bool) (_importe : Nat) : Bool := !formaEscrita
+celebrado." Art. 268: la prueba de testigos es admisible "cualquiera que sea el importe",
+"salvo los casos en que la Ley disponga expresamente lo contrario." -/
+def admiteTestigos (formaEscrita leyLosExcluye : Bool) (_importe : Nat) : Bool :=
+  !formaEscrita && !leyLosExcluye
 
 def seTieneComoCelebrado (formaEscrita consta : Bool) : Bool := !formaEscrita || consta
 
-theorem el_importe_no_excluye_testigos (a b : Nat) (f : Bool) :
-    admiteTestigos f a = admiteTestigos f b := rfl
+theorem el_importe_no_excluye_testigos (a b : Nat) (f l : Bool) :
+    admiteTestigos f l a = admiteTestigos f l b := rfl
 
 end LeyesEcuador.CodigoComercio.PagoYPrueba

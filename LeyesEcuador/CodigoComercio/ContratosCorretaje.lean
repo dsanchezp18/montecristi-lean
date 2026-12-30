@@ -86,15 +86,15 @@ theorem solidaria_no_se_divide (d : Centavos) (m n : Nat) :
     exigibleACadaUno d m = exigibleACadaUno d n := rfl
 
 /-- Art. 508: prohibiciones. Literal b: vender o prometer "sin las correspondientes garantías
-económicas"; literal c: en planos, "sin un fideicomiso que garantice su terminación o la
-devolución de los dineros". -/
+económicas de su terminación", lo que se lee solo para bienes por terminar (I-4613); literal c: en
+planos, "sin un fideicomiso que garantice su terminación o la devolución de los dineros". -/
 def ventaPermitida (competenciaExclusivaAjena permitidoPorLey bienRaizEnPlanos fideicomiso
-    garantiaEconomica : Bool) : Bool :=
+    porTerminar garantiaEconomica : Bool) : Bool :=
   (!competenciaExclusivaAjena || permitidoPorLey) &&
-    (if bienRaizEnPlanos then fideicomiso else garantiaEconomica)
+    (if bienRaizEnPlanos then fideicomiso else !porTerminar || garantiaEconomica)
 
-theorem en_planos_sin_fideicomiso_prohibido (a p g : Bool) :
-    ventaPermitida a p true false g = false := by cases a <;> cases p <;> rfl
+theorem en_planos_sin_fideicomiso_prohibido (a p t g : Bool) :
+    ventaPermitida a p true false t g = false := by cases a <;> cases p <;> rfl
 
 /-- Art. 510: "el corredor tendrá derecho a que se le abonen las expensas que haya hecho por
 causa de la gestión encomendada o aceptada, aunque el negocio no se haya celebrado", salvo
@@ -135,13 +135,14 @@ def liberaAlPagar (endosadoConValorRecibidoAlContado : Bool) : Bool :=
   endosadoConValorRecibidoAlContado
 
 /-- Art. 520: las acciones "prescriben en un año, contado desde la fecha en que se concluyó la
-operación"; en inmuebles la operación concluye "con la inscripción del contrato". Mes en que
-empieza a correr y si ya prescribió. -/
-def inicioDelPlazo (inmueble : Bool) (mesDeConclusion mesDeInscripcion : Nat) : Nat :=
-  if inmueble then mesDeInscripcion else mesDeConclusion
+operación"; en "bienes inmuebles o derechos reales" la operación concluye "con la inscripción del
+contrato". Mes en que empieza a correr y si ya prescribió. -/
+def inicioDelPlazo (inmuebleODerechoReal : Bool) (mesDeConclusion mesDeInscripcion : Nat) : Nat :=
+  if inmuebleODerechoReal then mesDeInscripcion else mesDeConclusion
 
-def prescrita (inmueble : Bool) (mesDeConclusion mesDeInscripcion mesActual : Nat) : Bool :=
-  decide (inicioDelPlazo inmueble mesDeConclusion mesDeInscripcion + 12 ≤ mesActual)
+def prescrita (inmuebleODerechoReal : Bool) (mesDeConclusion mesDeInscripcion mesActual : Nat) :
+    Bool :=
+  decide (inicioDelPlazo inmuebleODerechoReal mesDeConclusion mesDeInscripcion + 12 ≤ mesActual)
 
 example : prescrita false 0 6 12 = true ∧ prescrita true 0 6 12 = false := by decide
 

@@ -31,9 +31,11 @@ def ecuador : Nat := 0
 
 /-- Art. 1222: es interno el transporte en que partida y destino "estén situados dentro del
 territorio nacional", y no lo pierde porque un caso fortuito obligue a un "aterrizaje imprevisto en
-territorio extranjero". -/
+territorio extranjero". Con escala prevista en otro Estado es internacional por el Art.
+1223, letra b) (I-4625). -/
 def esInterno (r : Ruta) : Bool :=
-  r.estadoDePartida == ecuador && r.estadoDeDestino == ecuador
+  r.estadoDePartida == ecuador && r.estadoDeDestino == ecuador &&
+    !r.aterrizajePrevistoEnOtroEstado
 
 /-- Art. 1223: es internacional si "El lugar de partida y el de destino estén situados en
 territorio de dos estados diferentes", si hay aterrizajes previstos en otro Estado, o si "La
@@ -73,15 +75,23 @@ def boletoCompleto (b : Boleto) : Bool :=
   b.numeroLugarYFecha && b.nombres && b.puntosYEscalas && b.tarifaEImpuestos &&
     b.fechaYHoraDelViaje && b.equipajePermitido
 
+inductive DocumentoAereo where
+  | boleto
+  | talonDeEquipaje
+  | cartaDePorte
+  deriving Repr, DecidableEq
+
 /-- Art. 1228: si no hay contrato expreso, boleto o prueba, se considera que hay contrato "sin que
 el transportador pueda ampararse en las disposiciones que excluyan o limiten su responsabilidad".
 Art. 1238: lo mismo si acepta equipaje sin talón o con uno incompleto. Art. 1241: lo mismo si la
 carta de porte omite indicaciones.
 Art. 1238: "se admitirá la existencia del contrato con todas las responsabilidades y obligaciones
 a cargo del transportador". Art. 1241: "sin que éste pueda ampararse en las estipulaciones que
-excluyan o limiten su responsabilidad". -/
-def puedeLimitarSuResponsabilidad (documentoEmitido documentoCompleto : Bool) : Bool :=
-  documentoEmitido && documentoCompleto
+excluyan o limiten su responsabilidad". El boleto incompleto no quita el límite. -/
+def puedeLimitarSuResponsabilidad (d : DocumentoAereo) (emitido completo : Bool) : Bool :=
+  match d with
+  | .boleto => emitido
+  | _ => emitido && completo
 
 /-- Art. 1229: suspendido o retardado el viaje por fuerza mayor, queda liberado "devolviendo el
 precio que el pasajero pagó por el boleto". Si se interrumpe ya iniciado, debe completar el
@@ -158,9 +168,10 @@ def cartaCompleta (c : CartaDePorte) : Bool :=
 /-- Art. 1246: no hay responsabilidad por la suspensión o el retraso por "casos fortuitos o de
 fuerza mayor debidamente comprobados o a razones meteorológicas que afecten la seguridad del
 vuelo". Art. 1302: responde del retardo "salvo casos fortuitos o de fuerza mayor, debidamente
-comprobado". -/
-def respondePorRetraso (retraso fuerzaMayorComprobada meteorologiaDeSeguridad : Bool) : Bool :=
-  retraso && !fuerzaMayorComprobada && !meteorologiaDeSeguridad
+comprobado". Art. 1304: también se exonera si tomó todas las medidas o le fue imposible tomarlas. -/
+def respondePorRetraso (retraso fuerzaMayorComprobada meteorologiaDeSeguridad
+    medidasOImposibilidad : Bool) : Bool :=
+  retraso && !fuerzaMayorComprobada && !meteorologiaDeSeguridad && !medidasOImposibilidad
 
 /-- Art. 1247: las cosas se consideran perdidas "cuando transcurra el tiempo que la autoridad
 rectora en materia aeronáutica lo establezca, sin que se hubiere efectuado la entrega". -/
@@ -183,8 +194,12 @@ def sobranteDeSubasta (producto gastos : Centavos) : Centavos := producto - gast
 
 /-- Art. 1251: ante la protesta, la reclamación se formaliza "en el plazo de ocho días", o "quedará
 extinguida la responsabilidad del transportador". El Art. 1308 da siete, catorce y veintiún días
-(I-4512). -/
+(I-4512). La falta de protesta la resuelve el Art. 1307. -/
 def subsisteLaResponsabilidad (protesto : Bool) (diasHastaLaReclamacion : Nat) : Bool :=
-  protesto && decide (diasHastaLaReclamacion ≤ 8)
+  !protesto || decide (diasHastaLaReclamacion ≤ 8)
+
+/-- Art. 1251: recibir sin protesto "constituirá presunción de que éstas han sido entregadas en buen
+estado". -/
+def presumeBuenEstado (protesto : Bool) : Bool := !protesto
 
 end LeyesEcuador.CodigoComercio.Aereo

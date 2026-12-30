@@ -31,6 +31,7 @@ structure ContratoDeFletamento where
   capacidad : Bool
   cargaYDescarga : Bool
   precio : Bool
+  /-- Verdadero también si no se pactó indemnización por demora (I-4602). -/
   demora : Bool
   deriving Repr, DecidableEq
 

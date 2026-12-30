@@ -54,7 +54,8 @@ def tributosDe : RegimenDeImportacion → Tributos
   | .feriaExhibicion => .suspendidos
   | .feriaDegustacion => .exonerados
 
-/-- Solo el consumo paga al entrar. -/
+/-- Solo el consumo paga todo al entrar. La suspensión parcial del Art. 148 se mide en
+`pagoAlIngresar`. -/
 theorem solo_consumo_paga (r : RegimenDeImportacion) :
     tributosDe r = .sePagan ↔ r = .paraElConsumo := by
   cases r <;> simp [tributosDe]
@@ -196,21 +197,25 @@ def tributosAlCambiarAConsumo (tarifaDelDia : Nat → Nat) (aceptacionAConsumo :
   porcentaje (tarifaDelDia aceptacionAConsumo) valorEnAduana
 
 /-- Art. 171: "Ninguno de los regímenes especiales libera, compensa ni suspende el pago de las
-tasas por servicios, asimismo tampoco permite su devolución." Lo que se paga al entrar, según el
-régimen. -/
-def pagoAlIngresar (r : RegimenDeImportacion) (tributos tasas : Nat) : Nat :=
-  match tributosDe r with
-  | .sePagan => tributos + tasas
+tasas por servicios, asimismo tampoco permite su devolución." Art. 148: en la
+admisión temporal en el mismo estado la suspensión puede ser parcial, y se paga lo no suspendido. Lo
+que se paga al entrar, según el régimen. -/
+def pagoAlIngresar (r : RegimenDeImportacion) (tributos noSuspendido tasas : Nat) : Nat :=
+  match r with
+  | .paraElConsumo => tributos + tasas
+  | .admisionTemporalMismoEstado => min noSuspendido tributos + tasas
   | _ => tasas
 
-theorem tasas_siempre (r : RegimenDeImportacion) (t s : Nat) : s ≤ pagoAlIngresar r t s := by
+theorem tasas_siempre (r : RegimenDeImportacion) (t n s : Nat) :
+    s ≤ pagoAlIngresar r t n s := by
   unfold pagoAlIngresar
   split <;> omega
 
-/-- Art. 172: solo las mercancías en admisión temporal para perfeccionamiento activo "pueden ser
+/-- Art. 147: lo importado para el consumo circula libremente; si entró con exención, rige además el
+Art. 127. Art. 172: las mercancías en admisión temporal para perfeccionamiento activo "pueden ser
 objeto de transferencia de dominio a favor de terceros, con autorización previa de la
 administración aduanera". -/
 def puedeTransferirse (r : RegimenDeImportacion) (autorizacionPrevia : Bool) : Bool :=
-  r == .perfeccionamientoActivo && autorizacionPrevia
+  r == .paraElConsumo || (r == .perfeccionamientoActivo && autorizacionPrevia)
 
 end LeyesEcuador.COPCI

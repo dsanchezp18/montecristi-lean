@@ -7,8 +7,8 @@ Autor: Daniel Sánchez
 
 Los montos están en centavos. La duración de la relación se cuenta en meses completos (I-4212).
 
-Lean prueba, entre otras cosas, que sin justa causa la indemnización crece con la duración y que la
-competencia desleal del agente le quita todo derecho a indemnización.
+Lean prueba, entre otras cosas, que sin justa causa la indemnización crece con la duración y que,
+si el principal prueba la justa causa, el agente no la tiene.
 -/
 
 namespace LeyesEcuador.CodigoComercio
@@ -45,7 +45,8 @@ principal" (I-4208). -/
 def subagenteValido (autorizacionExpresa : Bool) : Bool := autorizacionExpresa
 
 /-- Art. 485: en la zona exclusiva, "se podrá acordar la obligación del principal de pagar una
-comisión al agente; ante la falta de acuerdo, no habrá obligación alguna respecto del agente". -/
+comisión al agente; ante la falta de acuerdo, no habrá obligación alguna respecto del agente". El
+Art. 493 da la mitad por los actos sin su intervención (I-4611). -/
 def comisionPorNegocioDirecto (acordada : Option Centavos) : Centavos := acordada.getD 0
 
 /-- Art. 485: "el principal podrá servirse de uno o varios agentes en una misma zona y para el
@@ -89,7 +90,8 @@ def retribucion (pactada delUso : Option Centavos) (razonable : Centavos) : Cent
 /-- Art. 492: tiene derecho "cuando el acto u operación de comercio haya concluido como
 consecuencia de su intervención profesional"; se entiende concluido cuando se puso en
 consideración del principal (I-4210). Art. 493: sin su intervención, con exclusividad,
-"a un cincuenta por ciento de la retribución". -/
+"a un cincuenta por ciento de la retribución"; los negocios que concierta el propio principal van
+por el Art. 485 (I-4611). -/
 def derechoDelAgente (retribucionPactada : Centavos) (puestaEnConsideracion conSuIntervencion
     tieneExclusividad : Bool) : Centavos :=
   if conSuIntervencion then (if puestaEnConsideracion then retribucionPactada else 0)
@@ -157,18 +159,21 @@ theorem indemnizacion_crece_con_la_duracion (p a b : Nat) (h : a ≤ b) :
 /-- Quién termina y si prueba la justa causa. Art. 498: si el principal no demuestra la justa
 causa, paga; si el agente termina sin ella, el principal tiene "los mismos derechos"; si la justa
 causa es imputable al agente, "no tendrá el agente derecho a indemnización o pago alguno".
-Lo que recibe el agente y lo que recibe el principal. -/
-def alTerminar (terminaElPrincipal justaCausaProbada : Bool) (promedioAnual meses : Nat) :
-    Nat × Nat :=
+Art. 498: a la indemnización se suma "el resarcimiento de otros perjuicios". La justa causa
+imputable al principal no la regula este artículo. Lo que recibe el agente y lo que recibe el
+principal. -/
+def alTerminar (terminaElPrincipal justaCausaProbada : Bool)
+    (promedioAnual meses otrosPerjuicios : Nat) : Nat × Nat :=
   if justaCausaProbada then (0, 0)
-  else if terminaElPrincipal then (indemnizacion promedioAnual meses, 0)
-  else (0, indemnizacion promedioAnual meses)
+  else if terminaElPrincipal then (indemnizacion promedioAnual meses + otrosPerjuicios, 0)
+  else (0, indemnizacion promedioAnual meses + otrosPerjuicios)
 
-theorem justa_causa_sin_indemnizacion (t : Bool) (p m : Nat) : alTerminar t true p m = (0, 0) := rfl
+theorem justa_causa_sin_indemnizacion (p m o : Nat) :
+    alTerminar true true p m o = (0, 0) := rfl
 
 /-- Art. 499: al terminar, el agente cobra "cualquier valor que estuviere pendiente de pagarse",
 contando los contratos perfeccionados por su gestión "aun cuando ya no le corresponda
-concluirlo". -/
+concluirlo". Se paga también si terminó por justa causa imputable al agente (I-4612). -/
 def pendienteAlTerminar (yaPendiente porContratosPerfeccionados : Centavos) : Centavos :=
   yaPendiente + porContratosPerfeccionados
 

@@ -14,6 +14,7 @@ namespace LeyesEcuador.CodigoComercio
 structure PagareEscrito where
   denominacion : Bool
   aLaOrdenExpresa : Bool
+  /-- Promesa incondicional de pagar una suma determinada. -/
   promesaIncondicional : Bool
   vencimientoIndicado : Bool
   lugarDePago : Option Nat

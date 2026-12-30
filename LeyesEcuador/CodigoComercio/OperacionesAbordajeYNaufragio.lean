@@ -97,9 +97,13 @@ def ventaDeSalvados (precio gastosDeSalvamento : Nat) : Nat × Nat :=
 def puedeEntregarse (pagadoElSalvamento : Bool) : Bool := pagadoElSalvamento
 
 /-- Art. 1117: naufragada una nave del convoy, la carga salvada se reparte "en proporción a lo que
-cada uno pueda recibir para transportar en forma segura." -/
+cada uno pueda recibir para transportar en forma segura." Lo que no cabe en ninguna queda fuera del
+reparto: "se salvará con preferencia los objetos de más valor y menos volumen". -/
 def repartirCargaSalvada (carga : Nat) (capacidadesSeguras : List Nat) : List Nat :=
-  repartir carga capacidadesSeguras
+  repartir (min carga capacidadesSeguras.sum) capacidadesSeguras
+
+example : repartirCargaSalvada 100 [10, 10] = [10, 10] ∧
+    repartirCargaSalvada 8 [10, 30] = [2, 6] := by decide
 
 /-- Art. 1117: el capitán náufrago ratifica la protesta "dentro de las veinticuatro horas de la
 llegada al primer puerto." -/

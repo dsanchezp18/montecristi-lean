@@ -49,6 +49,7 @@ structure Instrumento where
   partes : Bool
   identificacionDeLaNave : Bool
   arqueoYCaracteristicas : Bool
+  /-- Verdadero también si no hubo pacto sobre la extensión (I-4601). -/
   extensionDeLaGarantia : Bool
   fechaYNaturaleza : Bool
   montoPlazoYPago : Bool
@@ -84,7 +85,8 @@ example : cubreLaHipoteca true false (.materialAcopiado true) = true ∧
     cubreLaHipoteca false false (.materialAcopiado true) = false := by decide
 
 /-- Art. 901: la nave en construcción exige "el hecho de haberse invertido al menos la tercera
-parte de su valor presupuestado y el número de construcción asignado." -/
+parte de su valor presupuestado y el número de construcción asignado." Solo mira los
+datos que sustituyen a los de la nave; los demás requisitos del Art. 899 siguen rigiendo. -/
 def construccionHipotecable (invertido presupuesto : Nat) (astilleroYFechas numero : Bool) : Bool :=
   decide (presupuesto ≤ 3 * invertido) && astilleroYFechas && numero
 
@@ -199,9 +201,11 @@ example : montoAConsignar true (usd 1000) (usd 100) = usd 900 ∧
 
 /-- Art. 913: el reconocimiento exige "Que hayan sido constituidos e inscritos en un registro
 público, de conformidad con la legislación del país", que el registro "sea de libre consulta por el
-público" y que especifique los datos de la letra c). -/
+público", que "se pueda solicitar y obtener del registrador extractos y copias de sus asientos" y
+que especifique los datos de la letra c). -/
 def seReconoceHipotecaExtranjera (inscritaConformeASuLey registroDeLibreConsulta
-    registroConLosDatosMinimos : Bool) : Bool :=
-  inscritaConformeASuLey && registroDeLibreConsulta && registroConLosDatosMinimos
+    daExtractosYCopias registroConLosDatosMinimos : Bool) : Bool :=
+  inscritaConformeASuLey && registroDeLibreConsulta && daExtractosYCopias &&
+    registroConLosDatosMinimos
 
 end LeyesEcuador.CodigoComercio.Operaciones

@@ -7,7 +7,8 @@ Autor: Daniel Sánchez
 
 Los montos están en centavos y los plazos en días.
 
-Lean prueba que desistir del contrato de servicios no ahorra nada del precio pactado.
+Lean prueba que, para el solicitante, desistir del contrato de servicios no ahorra nada del precio
+pactado.
 -/
 
 namespace LeyesEcuador.CodigoComercio.Factoring
@@ -75,9 +76,9 @@ def terminaPorPreaviso (periodoPactado suelePactarse duracionDeducible : Bool)
   !periodoPactado && suelePactarse && !duracionDeducible && decide (2 ≤ mesesPrestados) &&
     decide (notificacion + 10 ≤ terminacion)
 
-/-- Art. 679: quien desiste debe "resarcir a su contraparte de todos los gastos en que hubiera
-incurrido, así como pagar el precio de los servicios ya realizados más el precio de los servicios
-pactados y que ya no llegarán a realizarse." -/
+/-- Art. 679: el solicitante que desiste debe "resarcir a su contraparte de todos los gastos en que
+hubiera incurrido, así como pagar el precio de los servicios ya realizados más el precio de los
+servicios pactados y que ya no llegarán a realizarse." -/
 def pagoPorDesistir (gastos realizado pendiente : Centavos) : Centavos :=
   gastos + realizado + pendiente
 

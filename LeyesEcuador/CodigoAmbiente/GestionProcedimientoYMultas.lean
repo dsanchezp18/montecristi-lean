@@ -72,11 +72,13 @@ theorem autorizacion_no_exonera (d : Defensa) (x : Bool) :
 
 /-- Art. 309: el procedimiento debe iniciarse "dentro del término de diez días siguientes a su
 adopción, quedando de plano sin efecto, si vencido dicho término no se dio inicio al
-procedimiento, o si el auto inicial no contiene un pronunciamiento expreso al respecto". -/
+procedimiento, o si el auto inicial no contiene un pronunciamiento expreso al respecto". El auto
+puede extinguirlas, y "se extinguirán con la eficacia de la resolución administrativa que ponga fin
+al procedimiento". -/
 def medidaSigueVigente (cal : Calendario) (adopcion hoy : Nat) (inicio : Option Nat)
-    (autoSePronuncia : Bool) : Bool :=
+    (autoLaConfirmaOModifica resolucionEficaz : Bool) : Bool :=
   match inicio with
-  | some i => enTermino cal 10 adopcion i && autoSePronuncia
+  | some i => !resolucionEficaz && enTermino cal 10 adopcion i && autoLaConfirmaOModifica
   | none => enTermino cal 10 adopcion hoy
 
 /-- Art. 313: la prueba sobre el daño "recaerá sobre el operador", y "Para determinar la
@@ -100,17 +102,16 @@ def horasValidas (horas : Nat) : Bool := decide (200 ≤ horas) && decide (horas
 inductive DestinoDelDecomiso where
   | reintroducirACostaDelInfractor
   | donar
-  | conservar
+  | sinDestinoFijado
   deriving Repr, DecidableEq
 
-/-- Art. 332: "Las especies de la vida silvestre cuando sean decomisadas y siempre que sea posible".
-Art. 332: las especies silvestres decomisadas se reintroducen "siempre que sea posible"; los
-productos maderables y no maderables, con resolución ejecutoriada, se donan "de forma
-inmediata". -/
+/-- Art. 332: las especies silvestres decomisadas, si es posible, "serán reintroducidas en su hábitat a
+costa del infractor"; los productos maderables y no maderables, con resolución ejecutoriada, se donan
+"de forma inmediata". El artículo no dice qué pasa en los demás casos. -/
 def destinoDelDecomiso (especieViva reintroducible ejecutoriada : Bool) : DestinoDelDecomiso :=
   if especieViva then
-    if reintroducible then .reintroducirACostaDelInfractor else .conservar
-  else if ejecutoriada then .donar else .conservar
+    if reintroducible then .reintroducirACostaDelInfractor else .sinDestinoFijado
+  else if ejecutoriada then .donar else .sinDestinoFijado
 
 /-! ## Arts. 323 a 326: capacidad económica y base de la multa -/
 

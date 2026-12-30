@@ -3,7 +3,7 @@
 
 Autor: Daniel Sánchez
 
-Los plazos están en meses. El día desde el que corren es dato.
+Los plazos están en meses completos. El día desde el que corren es dato.
 -/
 
 namespace LeyesEcuador.CodigoComercio.PrescripcionMaritima
@@ -36,7 +36,7 @@ def plazoEnMeses : Accion → Nat
   | .abordaje naveSeFue => if naveSeFue then 36 else 24
   | .otra => 24
 
-def prescrita (a : Accion) (mesesCorridos : Nat) : Bool := decide (plazoEnMeses a < mesesCorridos)
+def prescrita (a : Accion) (mesesCorridos : Nat) : Bool := decide (plazoEnMeses a ≤ mesesCorridos)
 
 /-- Ningún plazo del capítulo pasa de tres años. -/
 theorem hasta_tres_anos (a : Accion) : plazoEnMeses a ≤ 36 := by
@@ -70,6 +70,10 @@ inductive Contrato where
   | pasajeMuerteEnElViaje
   | auxilio
   | repeticionDeAuxilios
+  | repeticionDelDeclaradoResponsable
+  | pasajeMuertePosterior
+  | resolucionDelPasaje
+  | abordaje
   deriving Repr, DecidableEq
 
 inductive DesdeCuando where
@@ -80,12 +84,15 @@ inductive DesdeCuando where
   | debidoDesembarco
   | finDeLasOperaciones
   | condenaOPagoVoluntario
+  | fallecimiento
+  | cancelacionOHechoImpeditivo
+  | accidente
   deriving Repr, DecidableEq
 
 /-- Art. 1214: en transporte, "desde el día en que termina la entrega de las mercancías"; en
 auxilios, "desde el día en que las operaciones respectivas quedaron terminadas"; la repetición del
 armador, "desde que hubieren sido condenados a pagar por sentencia firme o hayan pagado
-voluntariamente". -/
+voluntariamente". "En caso de abordaje, el plazo se contará desde la fecha del accidente." -/
 def computo : Contrato → DesdeCuando
   | .fletamentoACascoOTiempo => .vencimientoOInterrupcion
   | .fletamentoPorViaje => .terminoPrevistoOResolucion
@@ -94,6 +101,10 @@ def computo : Contrato → DesdeCuando
   | .pasajeMuerteEnElViaje => .debidoDesembarco
   | .auxilio => .finDeLasOperaciones
   | .repeticionDeAuxilios => .condenaOPagoVoluntario
+  | .repeticionDelDeclaradoResponsable => .condenaOPagoVoluntario
+  | .pasajeMuertePosterior => .fallecimiento
+  | .resolucionDelPasaje => .cancelacionOHechoImpeditivo
+  | .abordaje => .accidente
 
 /-- Art. 1215: el plazo puede suspenderse "mediante declaración escrita de la persona a cuyo favor
 corra, y continuará corriendo por el lapso que corresponda a contar de la fecha de la última

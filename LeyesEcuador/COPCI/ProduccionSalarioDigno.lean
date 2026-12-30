@@ -32,7 +32,7 @@ theorem salarioDigno_le_canasta (canasta p : Nat) (h : 100 ≤ p) :
 /-! ## Art. 9: qué se suma para saber si se lo recibe -/
 
 /-- Lo que recibió un trabajador. El sueldo, las comisiones y los beneficios son mensuales; las
-décimas, las utilidades y los fondos de reserva son anuales. -/
+décimas, las utilidades y los fondos de reserva son los del año. `mesesTrabajados` va de 1 a 12. -/
 structure Ingresos where
   sueldoMensual : Nat
   decimoTercero : Nat
@@ -41,15 +41,19 @@ structure Ingresos where
   utilidades : Nat
   beneficiosAdicionales : Nat
   fondosDeReserva : Nat
+  mesesTrabajados : Nat
   deriving Repr, DecidableEq
 
 /-- Art. 9: se suman "El sueldo o salario mensual", "La decimotercera remuneración dividida para
 doce", "La decimocuarta remuneración dividida para doce", las comisiones, las utilidades
 "divididas para doce", los beneficios adicionales y "Los fondos de reserva". La letra g) no dice
-que se dividan para doce; se dividen, como los demás valores anuales (I-3601). -/
+que se dividan para doce; se dividen, como los demás valores anuales (I-3601). Con menos de un año,
+"el cálculo será proporcional al tiempo de trabajo": se divide para los meses trabajados (I-4603).
+-/
 def componentesMensuales (i : Ingresos) : Nat :=
-  i.sueldoMensual + i.decimoTercero / 12 + i.decimoCuarto / 12 + i.comisiones + i.utilidades / 12
-    + i.beneficiosAdicionales + i.fondosDeReserva / 12
+  i.sueldoMensual + i.decimoTercero / i.mesesTrabajados + i.decimoCuarto / i.mesesTrabajados
+    + i.comisiones + i.utilidades / i.mesesTrabajados + i.beneficiosAdicionales
+    + i.fondosDeReserva / i.mesesTrabajados
 
 /-- Art. 9: se cumple si la suma alcanza el salario digno del Art. 8. -/
 def recibeSalarioDigno (digno : Nat) (i : Ingresos) : Bool := decide (digno ≤ componentesMensuales i)
@@ -59,10 +63,11 @@ theorem sueldo_basta (digno : Nat) (i : Ingresos) (h : digno ≤ i.sueldoMensual
     recibeSalarioDigno digno i = true := by
   refine decide_eq_true ?_
   unfold componentesMensuales
-  omega
+  simp only [Nat.add_assoc]
+  exact Nat.le_trans h (Nat.le_add_right _ _)
 
 example : recibeSalarioDigno (usd 500)
-    ⟨usd 470, usd 470, usd 470, 0, 0, 0, 0⟩ = true := by decide
+    ⟨usd 470, usd 470, usd 470, 0, 0, 0, 0, 12⟩ = true := by decide
 
 /-! ## Art. 10: la compensación económica -/
 
@@ -80,9 +85,12 @@ def obligadoACompensar (e : Empleador) : Bool :=
   e.esSociedadOContabilidad && decide (0 < e.utilidadDelEjercicio)
     && decide (e.anticipoDeRenta < e.utilidadDelEjercicio)
 
-/-- Lo que le falta a cada trabajador para llegar al salario digno en el año. Los que ya lo
-reciben tienen déficit cero. -/
-def deficitAnual (digno : Nat) (i : Ingresos) : Nat := (digno - componentesMensuales i) * 12
+/-- Lo que le falta a cada trabajador para llegar al salario digno en los meses que trabajó en el
+año. Los que ya lo reciben tienen déficit cero. -/
+def deficitAnual (digno : Nat) (i : Ingresos) : Nat :=
+  (digno - componentesMensuales i) * i.mesesTrabajados
+
+example : deficitAnual (usd 500) ⟨usd 400, 0, 0, 0, 0, 0, 0, 6⟩ = usd 600 := by decide
 
 /-- Art. 10: el empleador destina "un porcentaje equivalente de hasta el 100% de las utilidades
 del ejercicio, de ser necesario"; si no alcanza, "esta se repartirá entre dichos trabajadores, de
@@ -109,7 +117,7 @@ theorem compensacion_no_pasa_de_utilidades (e : Empleador) (d : List Nat) :
 
 /-- Art. 10: "se podrá distribuir hasta el mes de marzo del año siguiente". -/
 def compensacionOportuna (ejercicio anioDePago mesDePago : Nat) : Bool :=
-  decide (anioDePago ≤ ejercicio) || (decide (anioDePago = ejercicio + 1) && decide (mesDePago ≤ 3))
+  decide (anioDePago = ejercicio) || (decide (anioDePago = ejercicio + 1) && decide (mesDePago ≤ 3))
 
 /-- Dos trabajadores a los que les faltan US$ 600 y US$ 1.200 al año, y utilidades de
 US$ 900: reciben US$ 300 y US$ 600. -/

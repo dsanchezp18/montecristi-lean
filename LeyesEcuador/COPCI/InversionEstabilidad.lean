@@ -76,14 +76,15 @@ inductive Extension where
 
 /-- Art. innumerado-tras-26-3: en renta cubre "todas las normas que permiten determinar la base
 imponible y la cuantía del tributo a pagar"; en salida de divisas y otros directos nacionales, si
-se pacta, solo tarifas y exenciones; el IVA, solo para la minería cuya producción "se destine a la
-exportación". -/
+se pacta, solo tarifas y exenciones; el IVA, si también se pacta (I-4606), solo para la minería cuya
+producción "se destine a la exportación". -/
 def alcanceDeEstabilidad (s : Sector) (exporta seExtiende : Bool) : Impuesto → Extension
   | .renta => .baseYCuantia
   | .salidaDeDivisas | .otroDirectoNacional =>
     if seExtiende then .tarifasYExenciones else .ninguna
   | .valorAgregado =>
-    if s == .mineriaMetalicaMedianaOGran && exporta then .tarifasYExenciones else .ninguna
+    if s == .mineriaMetalicaMedianaOGran && exporta && seExtiende then .tarifasYExenciones
+    else .ninguna
   | .otro => .ninguna
 
 /-- Art. innumerado-tras-26-3, letra a): no se estabilizan las "normas referentes a facultades,
@@ -120,7 +121,8 @@ theorem renunciar_no_termina (r : Bool) : terminaLaEstabilidad r false = false :
 
 /-- Art. innumerado-tras-55-1: los emprendimientos turísticos de micro, pequeñas y medianas
 empresas, comunitarios o asociativos, "tendrán una exoneración de impuesto a la renta por 20
-años." El artículo no pide monto mínimo; choca con las reglas de turismo de la LRTI (I-3606). -/
+años." El artículo no pide monto mínimo; choca con las reglas de turismo de la LRTI (I-3606).
+Tampoco se exige inversión nueva, que solo está en el epígrafe (I-4607). -/
 def aniosDeExoneracionTuristica (turistico mipymeComunitarioOAsociativo : Bool) : Nat :=
   if turistico && mipymeComunitarioOAsociativo then 20 else 0
 

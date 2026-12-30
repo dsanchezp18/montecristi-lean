@@ -52,9 +52,12 @@ theorem incendio_invierte_la_prueba :
 
 /-- Art. 1002: en animales vivos se presume el riesgo especial si prueba que cumplió las
 instrucciones, pero no "cuando existan pruebas que la totalidad o parte de estos hechos; han tenido
-su origen en la culpa o negligencia del transportador". -/
-def seExoneraPorAnimales (cumplioInstrucciones atribuibleAlRiesgo pruebaDeCulpa : Bool) : Bool :=
-  cumplioInstrucciones && atribuibleAlRiesgo && !pruebaDeCulpa
+su origen en la culpa o negligencia del transportador". Sin la presunción, también se exonera si
+prueba directamente que el daño es "resultante de los riesgos especiales inherentes a este tipo de
+transporte." -/
+def seExoneraPorAnimales (pruebaDirectaDelRiesgo cumplioInstrucciones atribuibleAlRiesgo
+    pruebaDeCulpa : Bool) : Bool :=
+  pruebaDirectaDelRiesgo || (cumplioInstrucciones && atribuibleAlRiesgo && !pruebaDeCulpa)
 
 /-- Art. 1003: "no será responsable salvo por avería" gruesa del daño por salvar vidas o por medidas
 razonables para salvar bienes. -/
@@ -163,13 +166,15 @@ def cargadorPorPeligrosas (marcadas informado invocanteSabia : Bool) : Bool :=
 
 /-- Art. 1021: descargarlas o destruirlas no da indemnización si hubo la omisión; aun informado, si
 son un peligro real, "salvo cuando exista la obligación de contribuir a la avería gruesa o cuando el
-transportador sea responsable". -/
-def indemnizaLaDestruccion (marcadasEInformadas peligroReal hayContribucionPorAveria
+transportador sea responsable". La omisión no la invoca quien recibió la mercancía "a sabiendas de
+su carácter peligroso." -/
+def indemnizaLaDestruccion (marcadasEInformadas invocanteSabia peligroReal hayContribucionPorAveria
     transportadorResponsable : Bool) : Bool :=
-  marcadasEInformadas && (!peligroReal || hayContribucionPorAveria || transportadorResponsable)
+  (marcadasEInformadas || invocanteSabia) &&
+    (!peligroReal || hayContribucionPorAveria || transportadorResponsable)
 
 theorem sin_aviso_no_hay_indemnizacion (p a t : Bool) :
-    indemnizaLaDestruccion false p a t = false := by
+    indemnizaLaDestruccion false false p a t = false := by
   simp [indemnizaLaDestruccion]
 
 end LeyesEcuador.CodigoComercio.Operaciones

@@ -47,9 +47,12 @@ def viviseccionDidacticaPermitida (_n : Nivel) : Bool := false
 /-- Art. 147: "La experimentación con animales vivos en universidades, laboratorios o centros de
 educación se permitirá únicamente en los casos en donde no se pueda aplicar otros procedimientos
 o alternativas." Art. 145E: "La experimentación animal que implique un sufrimiento físico o
-psicológico es incompatible con los derechos del animal" (I-3811). -/
-def experimentacionPermitida (causaSufrimiento hayAlternativa : Bool) : Bool :=
-  !causaSufrimiento && !hayAlternativa
+psicológico es incompatible con los derechos del animal" (I-3811). Art. 147, numerales 3 y 8: los
+animales vienen "de criaderos especializados autorizados" y se prohíbe su uso "con fines
+industriales y experimentales cosmetológicos". -/
+def experimentacionPermitida (causaSufrimiento hayAlternativa finCosmetologico
+    deCriaderoAutorizado : Bool) : Bool :=
+  !causaSufrimiento && !hayAlternativa && !finCosmetologico && deCriaderoAutorizado
 
 /-- Art. 145F: "Se prohíbe la venta de animales domésticos de compañía, perros y gatos, con fines
 de reproducción para su comercialización." (I-3812). -/
@@ -65,10 +68,11 @@ inductive Destino where
 
 /-- Art. 146, numeral 1: queda prohibido "Provocar muerte a animales", salvo los destinados al
 consumo, los que representen riesgo para la salud pública, animal y ambiental y la eutanasia
-hecha por profesionales autorizados. -/
-def muertePermitida : Destino → Bool
-  | .otro => false
-  | _ => true
+hecha por profesionales autorizados. `exceptuado` es el inciso final del artículo: procedimientos
+científicos autorizados, tratamientos veterinarios y prácticas culturales reconocidas (I-3813). -/
+def muertePermitida (d : Destino) (exceptuado : Bool) : Bool := exceptuado || d != .otro
+
+example : muertePermitida .otro false = false ∧ muertePermitida .otro true = true := by decide
 
 inductive Acto where
   | bestialismo

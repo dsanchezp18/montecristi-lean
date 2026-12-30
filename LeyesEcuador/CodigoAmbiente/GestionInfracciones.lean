@@ -1,4 +1,5 @@
 import LeyesEcuador.CodigoAmbiente.GestionProcedimientoYMultas
+import LeyesEcuador.CodigoAmbiente.GestionRegularizacion
 
 /-!
 # Infracciones y sanciones ambientales (COAM, Arts. 316 a 320)
@@ -64,9 +65,18 @@ theorem remisiones_dentro_del_320 (g : Gravedad) :
 /-- Art. 316, numeral 1: "El inicio de un proyecto, obra o actividad categorizada como de bajo
 impacto sin la autorización administrativa" es leve. Art. 317, numeral 13: "El inicio de un proyecto,
 obra o actividad categorizada como de mediano impacto sin la autorización administrativa". Art.
-318, numeral 12: alto impacto, muy grave. -/
-def inicioSinAutorizacion (impactoMediano impactoAlto : Bool) : Gravedad :=
-  if impactoAlto then .muyGrave else if impactoMediano then .grave else .leve
+318, numeral 12: alto impacto, muy grave. Las de impacto no significativo no tienen que
+regularizarse (Art. 178) y no hay infracción. -/
+def inicioSinAutorizacion : Impacto → Option Gravedad
+  | .noSignificativo => none
+  | .bajo => some .leve
+  | .mediano => some .grave
+  | .alto => some .muyGrave
+
+/-- Hay infracción exactamente cuando la actividad debía regularizarse. -/
+theorem infraccion_solo_si_debe_regularizarse (i : Impacto) :
+    (inicioSinAutorizacion i).isSome = debeRegularizarse i := by
+  cases i <;> decide
 
 /-! ## Art. 320: clausura definitiva -/
 

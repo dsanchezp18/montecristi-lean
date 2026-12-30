@@ -58,7 +58,8 @@ inductive BaseDeDecision where
 diferencias "con otro comerciante, por hechos mercantiles, serán decididas por los libros de éste,
 siempre y cuando estuvieren a lo dispuesto en la ley. En caso de que ningún comerciante mantenga
 sus registros contables conforme a derecho, los jueces y árbitros decidirán según el mérito que
-suministren las demás pruebas." -/
+suministren las demás pruebas." El caso de los dos conformes no está en el artículo; aquí se atiende
+a ambos libros (I-4616). -/
 def decidePor (dueñoConforme contraparteConforme : Bool) : BaseDeDecision :=
   match dueñoConforme, contraparteConforme with
   | true, true => .ambosLibros

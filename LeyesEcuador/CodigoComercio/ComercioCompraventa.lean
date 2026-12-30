@@ -78,17 +78,18 @@ por los documentos, "el vendedor deberá enviar al comprador un aviso de expedic
 def debeAvisarExpedicion (identificadas identificablesPorDocumentos : Bool) : Bool :=
   !identificadas && !identificablesPorDocumentos
 
-/-- Art. 309: con fecha, "en esa fecha"; con plazo, "en cualquier momento dentro de ese plazo";
+/-- Art. 309: con fecha, "en esa fecha"; con plazo, "en cualquier momento dentro de ese plazo,
+a menos que resulte que corresponde al comprador elegir la fecha";
 "En cualquier otro caso, se entenderá que la obligación de entrega es inmediata." -/
 inductive PactoDeEntrega where
   | fecha (dia : Nat)
-  | plazo (desde hasta : Nat)
+  | plazo (desde hasta : Nat) (elegidaPorElComprador : Option Nat)
   | ninguno
   deriving Repr, DecidableEq
 
 def entregaATiempo (celebracion : Nat) : PactoDeEntrega → Nat → Bool
   | .fecha d, dia => dia == d
-  | .plazo a b, dia => decide (a ≤ dia ∧ dia ≤ b)
+  | .plazo a b e, dia => decide (a ≤ dia ∧ dia ≤ b) && e.all (· == dia)
   | .ninguno, dia => dia == celebracion
 
 /-- Art. 310: si entregó documentos antes, el vendedor puede "hasta el momento fijado para la
@@ -98,9 +99,9 @@ def puedeSubsanarDocumentos (hoy fijado : Nat) (causaInconvenientes : Bool) : Bo
   decide (hoy ≤ fijado) && !causaInconvenientes
 
 /-- Art. 312: "El vendedor deberá entregar mercaderías cuya cantidad, calidad y tipo correspondan a
-los estipulados en el contrato". Art. 313: ser apta para el uso ordinario y el especial hecho saber,
-tener las cualidades de la muestra y estar envasada "en la forma habitual para tales
-mercaderías". -/
+los estipulados en el contrato". Art. 313: "Salvo que las partes hayan pactado otra cosa", ser apta
+para el uso ordinario y el especial hecho saber, tener las cualidades de la muestra y estar envasada
+"en la forma habitual para tales mercaderías". -/
 structure Mercaderia where
   cantidadCalidadYTipo : Bool
   envasePactado : Bool
@@ -108,11 +109,14 @@ structure Mercaderia where
   usoEspecialAvisado : Bool
   comoLaMuestra : Bool
   envaseAdecuado : Bool
+  /-- Las partes se apartaron de los literales del Art. 313. -/
+  pactoDistinto : Bool
   deriving Repr, DecidableEq
 
 def conforme (m : Mercaderia) : Bool :=
-  m.cantidadCalidadYTipo && m.envasePactado && m.usoOrdinario && m.usoEspecialAvisado &&
-    m.comoLaMuestra && m.envaseAdecuado
+  m.cantidadCalidadYTipo && m.envasePactado &&
+    (m.pactoDistinto ||
+      (m.usoOrdinario && m.usoEspecialAvisado && m.comoLaMuestra && m.envaseAdecuado))
 
 /-- Art. 314: el vendedor no responde de la falta de conformidad "que el comprador conociera o no
 hubiera podido ignorar en el momento de la celebración del contrato." Art. 315: responde de la
@@ -149,12 +153,13 @@ def puedeExigirCumplimiento (ejercioIncompatible : Bool) : Bool := !ejercioIncom
 
 /-- Art. 324: el plazo adicional que pide el vendedor "no podrá ser mayor al originalmente
 establecido"; si el comprador no responde "dentro del plazo de 72 horas, su petición se entenderá
-rechazada." -/
-def plazoAdicionalConcedido (pedido original horasHastaRespuesta : Nat) (acepta : Bool) : Bool :=
-  acepta && decide (horasHastaRespuesta ≤ 72) && decide (pedido ≤ original)
+rechazada." El plazo "podrá ampliarse por acuerdo entre las partes." -/
+def plazoAdicionalConcedido (pedido original ampliacion horasHastaRespuesta : Nat)
+    (acepta : Bool) : Bool :=
+  acepta && decide (horasHastaRespuesta ≤ 72 + ampliacion) && decide (pedido ≤ original)
 
-theorem sin_respuesta_se_rechaza (p o h : Nat) : plazoAdicionalConcedido p o h false = false :=
-  rfl
+theorem sin_respuesta_se_rechaza (p o a h : Nat) :
+    plazoAdicionalConcedido p o a h false = false := rfl
 
 /-- Art. 325: entregadas las mercaderías, el comprador pierde el derecho a terminar si no lo hace,
 en la entrega tardía, "dentro del plazo previsto en el artículo anterior", que son las 72 horas
@@ -192,10 +197,14 @@ def lugarDePago (hayLugarPactado contraEntrega : Bool) : LugarDePago :=
   else if contraEntrega then .entrega
   else .establecimientoDelVendedor
 
-/-- Art. 332: "El comprador no estará obligado a pagar el precio mientras no haya tenido la
+/-- Art. 332: si no debía pagar "en otro momento determinado", paga cuando ponen las mercaderías a
+su disposición. "El comprador no estará obligado a pagar el precio mientras no haya tenido la
 posibilidad de examinar las mercaderías", salvo estipulación o modalidades incompatibles. -/
-def debePagarYa (puestasADisposicion pudoExaminar pactoOModalidadIncompatible : Bool) : Bool :=
-  puestasADisposicion && (pudoExaminar || pactoOModalidadIncompatible)
+def debePagarYa (fechaPactada : Option Nat) (hoy : Nat)
+    (puestasADisposicion pudoExaminar pactoOModalidadIncompatible : Bool) : Bool :=
+  (match fechaPactada with
+    | some f => decide (f ≤ hoy)
+    | none => puestasADisposicion) && (pudoExaminar || pactoOModalidadIncompatible)
 
 /-- Art. 337: fijado un plazo suplementario, el vendedor no puede accionar durante él, "a menos que
 haya recibido notificación del comprador de que no cumplirá". -/

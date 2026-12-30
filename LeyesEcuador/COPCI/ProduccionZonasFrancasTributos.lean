@@ -29,12 +29,13 @@ inductive Tributo where
   | valorAgregado
   | salidaDeDivisas
   | comercioExterior
+  | creadoDespues
   | provincialOMunicipal
   deriving Repr, DecidableEq
 
 /-- Art. 50.3: "se exonera del impuesto al valor agregado, impuesto a salida de divisas, todos los
-tributos al comercio exterior"; los provinciales y municipales pueden "ser exonerado por sus
-autoridades competentes". -/
+tributos al comercio exterior y cualquier otro que se creare, así requiera de exoneración expresa.";
+los provinciales y municipales pueden "ser exonerado por sus autoridades competentes". -/
 def exonerado : Tributo → Bool → Bool
   | .provincialOMunicipal, decisionLocal => decisionLocal
   | _, _ => true

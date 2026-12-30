@@ -77,6 +77,8 @@ correspondiente guía de remisión o carta de porte." -/
 def perfeccionadoSinEscrito (conGuia : Bool) : Bool := conGuia
 
 structure Guia where
+  fechadaYFirmada : Bool
+  porDuplicado : Bool
   partes : Bool
   descripcionYPeso : Bool
   origenYEntrega : Bool
@@ -84,10 +86,12 @@ structure Guia where
   valorDeclarado : Bool
   deriving Repr, DecidableEq
 
-/-- Art. 811: la guía lleva partes, descripción, lugares y flete, y la "Declaración del valor de
-las mercancías o bienes, de ser el caso." -/
+/-- Art. 811: la guía "deberá estar fechada y firmada, será expedida por duplicado"; lleva partes,
+descripción, lugares y flete, y la "Declaración del valor de las mercancías o bienes, de ser el
+caso." -/
 def guiaCompleta (g : Guia) (hayQueDeclararValor : Bool) : Bool :=
-  g.partes && g.descripcionYPeso && g.origenYEntrega && g.flete &&
+  g.fechadaYFirmada && g.porDuplicado &&
+    g.partes && g.descripcionYPeso && g.origenYEntrega && g.flete &&
     (!hayQueDeclararValor || g.valorDeclarado)
 
 /-- Art. 812: la carga va embalada, con los documentos, y el generador garantiza que "no supere
@@ -220,12 +224,19 @@ theorem multa_y_perjuicios_se_acumulan (m p : Centavos) : m ≤ totalPorRetardo 
 /-- Art. 838: el privilegio cesa si las mercaderías pasaron a tercero "después de transcurridos
 veinte días desde la entrega" o si "dentro de los sesenta días siguientes a la entrega, el
 porteador no hiciere uso de su derecho". La letra a se lee como traspaso tras el día veinte
-(I-4312). -/
-def privilegioSubsiste (dias : Nat) (pasoATercero ejercido : Bool) : Bool :=
-  !(pasoATercero && decide (20 < dias)) && (ejercido || decide (dias ≤ 60))
+(I-4312). Los días se cuentan desde la entrega. -/
+def privilegioSubsiste (diaDelTraspaso diaDelEjercicio : Option Nat) (hoy : Nat) : Bool :=
+  !(diaDelTraspaso.any (20 < ·)) &&
+    match diaDelEjercicio with
+    | some d => decide (d ≤ 60)
+    | none => decide (hoy ≤ 60)
 
-theorem sin_ejercer_no_pasa_de_sesenta (d : Nat) (t : Bool)
-    (h : privilegioSubsiste d t false = true) : d ≤ 60 := by
+example : privilegioSubsiste (some 5) none 30 = true ∧
+    privilegioSubsiste (some 21) none 30 = false ∧
+    privilegioSubsiste none (some 100) 100 = false := by decide
+
+theorem sin_ejercer_no_pasa_de_sesenta (hoy : Nat) (t : Option Nat)
+    (h : privilegioSubsiste t none hoy = true) : hoy ≤ 60 := by
   simp [privilegioSubsiste] at h
   exact h.2
 

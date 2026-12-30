@@ -19,8 +19,8 @@ namespace CuentaCorriente
 
 /-- Art. 610: en el crédito revolvente, al vencimiento anticipado las partes pueden exigirse
 "exclusivamente el saldo neto del producto de la liquidación". Art. 611: en la cuenta corriente
-es "exigible únicamente el saldo que por compensación presente aquella". Lo que debe la parte A a
-la B, y lo que debe B a A, después de compensar. -/
+es "exigible únicamente el saldo que por compensación presente aquella". Lo que cobra la parte A
+de la B, y lo que cobra B de A, después de compensar. -/
 def saldoNeto (aFavorDeA aFavorDeB : Nat) : Nat × Nat :=
   (aFavorDeA - aFavorDeB, aFavorDeB - aFavorDeA)
 
@@ -69,7 +69,8 @@ theorem la_muerte_sola_no_termina (p : Bool) : poneFin p (.muerteOIncapacidad fa
 
 /-- Art. 618: el balance "final, ha de realizarse necesariamente cada año, aunque no se haya
 estipulado". Art. 620: "A falta de pacto, el cierre de la cuenta se producirá anualmente."
-Meses entre cierres (un pacto de balances parciales no quita el anual). -/
+Meses entre cierres (un pacto de balances parciales no quita el anual, y uno a
+más de un año se recorta: I-4610). -/
 def mesesEntreCierres (pactado : Option Nat) : Nat := min (pactado.getD 12) 12
 
 theorem cierre_al_menos_anual (p : Option Nat) : mesesEntreCierres p ≤ 12 := Nat.min_le_right _ _
@@ -93,9 +94,9 @@ def tasaDelSaldo (pactada : Option Nat) (legal : Nat) (llevadoAlSiguientePeriodo
 
 /-- Art. 619: el saldo es exigible por vía ejecutiva si consta "en certificación debidamente
 expedida por un contador público autorizado y pagadas las especies fiscales". Las certificaciones
-de sobregiros y de líneas de tarjeta también son título ejecutivo. -/
-def tituloEjecutivo (certificaContador especiesPagadas : Bool) : Bool :=
-  certificaContador && especiesPagadas
+de sobregiros y de líneas de tarjeta también son título ejecutivo, y para ellas no pide especies. -/
+def tituloEjecutivo (esSobregiroOTarjeta certificaContador especiesPagadas : Bool) : Bool :=
+  certificaContador && (esSobregiroOTarjeta || especiesPagadas)
 
 /-! ## Art. 622: aprobación del saldo -/
 
@@ -104,16 +105,18 @@ de la cuenta". -/
 def envioOportuno (diaDelCierre diaDeEnvio : Nat) : Bool := decide (diaDeEnvio ≤ diaDelCierre + 15)
 
 /-- Art. 622: "Si la otra parte no se opone en un plazo de diez días desde la recepción fehaciente
-del envío, se entenderá aprobado el saldo." -/
-def aprobadoTacitamente (diaDeRecepcion hoy : Nat) (seOpuso : Bool) : Bool :=
-  !seOpuso && decide (diaDeRecepcion + 10 < hoy)
+del envío, se entenderá aprobado el saldo." La oposición tardía no lo impide. -/
+def aprobadoTacitamente (diaDeRecepcion hoy : Nat) (diaDeOposicion : Option Nat) : Bool :=
+  decide (diaDeRecepcion + 10 < hoy) &&
+    diaDeOposicion.all (fun d => decide (diaDeRecepcion + 10 < d))
 
 /-- Art. 622: la aprobación "no impide demandar la corrección de errores en el plazo de caducidad
-de un año". Meses desde la aprobación (I-4233). -/
+de un año". Meses completos desde la aprobación (I-4233). -/
 def puedeCorregirErrores (mesesDesdeLaAprobacion : Nat) : Bool :=
-  decide (mesesDesdeLaAprobacion ≤ 12)
+  decide (mesesDesdeLaAprobacion < 12)
 
-example : aprobadoTacitamente 5 15 false = false ∧ aprobadoTacitamente 5 16 false = true := by
+example : aprobadoTacitamente 5 15 none = false ∧ aprobadoTacitamente 5 16 none = true ∧
+    aprobadoTacitamente 5 31 (some 30) = true := by
   decide
 
 end CuentaCorriente

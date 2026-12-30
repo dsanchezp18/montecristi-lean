@@ -67,9 +67,10 @@ example : totalPorFlete .averiaGruesa (usd 100) (usd 10) true = usd 110 ∧
 hábiles siguientes" o, si el daño no es detectable, "en el plazo de ocho días consecutivos". Los
 días se dan ya contados: hábiles en el primer caso, corridos en el segundo. No hace falta aviso de lo
 comprobado en inspección conjunta. -/
-def sePresumeEntregaConforme (avisoEnDia : Option Nat) (detectable inspeccionConjunta : Bool) :
-    Bool :=
-  !inspeccionConjunta && avisoEnDia.all (fun d => decide (if detectable then 3 < d else 8 < d))
+def sePresumeEntregaConforme (avisoEnDia : Option Nat) (detectable
+    comprobadoEnInspeccionConjunta : Bool) : Bool :=
+  !comprobadoEnInspeccionConjunta &&
+    avisoEnDia.all (fun d => decide (if detectable then 3 < d else 8 < d))
 
 example : sePresumeEntregaConforme (some 3) true false = false ∧
     sePresumeEntregaConforme (some 4) true false = true ∧

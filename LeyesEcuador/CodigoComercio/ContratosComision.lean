@@ -104,18 +104,23 @@ def obligadoAEjecutar (requiereProvision : Bool) (necesario provisto : Centavos)
 example : obligadoAEjecutar true 1000 500 = false := by decide
 
 /-- Art. 451: debe comunicar las diferencias "en el plazo no mayor a ocho días contados a partir
-de la fecha del acta de entrega - recepción". -/
-def comunicacionOportuna (diaDelActa diaDeAviso : Nat) : Bool :=
-  decide (diaDeAviso ≤ diaDelActa + 8)
+de la fecha del acta de entrega - recepción". En los daños posteriores, el día inicial es aquel en
+que se advierten (I-4204). -/
+def comunicacionOportuna (diaInicial diaDeAviso : Nat) : Bool :=
+  decide (diaDeAviso ≤ diaInicial + 8)
 
 /-- Art. 451: "Si no lo hiciere, se presume que las mercaderías o los efectos estaban conformes
-con lo expresado en la factura o en la carta de porte o conocimiento." -/
-def presumeConformidad (diaDelActa : Nat) (diaDeAviso : Option Nat) : Bool :=
+con lo expresado en la factura o en la carta de porte o conocimiento." Hacen falta las dos cosas:
+"dejar constancia legal, en el acto," y comunicarlo a tiempo. -/
+def presumeConformidad (dejoConstancia : Bool) (diaInicial : Nat) (diaDeAviso : Option Nat) :
+    Bool :=
+  !dejoConstancia ||
   match diaDeAviso with
-  | some d => !comunicacionOportuna diaDelActa d
+  | some d => !comunicacionOportuna diaInicial d
   | none => true
 
-example : presumeConformidad 10 (some 18) = false ∧ presumeConformidad 10 (some 19) = true := by
+example : presumeConformidad true 10 (some 18) = false ∧
+    presumeConformidad true 10 (some 19) = true ∧ presumeConformidad false 10 (some 12) = true := by
   decide
 
 /-- Art. 452: responde del deterioro o pérdida "que no provenga de caso fortuito ni de vicio
@@ -183,12 +188,11 @@ def indemnizacionAlComisionista (culpaDelComisionista : Bool) (danios : Centavos
   if culpaDelComisionista then 0 else danios
 
 /-- Art. 461: "Todas las economías y ventajas que consigna el comisionista en los negocios que
-haga por cuenta ajena, las abonará al comitente." Venta sobre el precio encargado. -/
-def alComitentePorVenta (precioEncargado precioLogrado : Centavos) : Centavos :=
-  max precioEncargado precioLogrado
+haga por cuenta ajena, las abonará al comitente." Abona lo que logró; si vendió por menos de lo
+encargado, la diferencia va por los daños y perjuicios. -/
+def alComitentePorVenta (_precioEncargado precioLogrado : Centavos) : Centavos := precioLogrado
 
-theorem la_ventaja_es_del_comitente (e l : Nat) (h : e ≤ l) : alComitentePorVenta e l = l := by
-  exact Nat.max_eq_right h
+theorem la_ventaja_es_del_comitente (e l : Nat) : alComitentePorVenta e l = l := rfl
 
 /-- Art. 462, literal c: paga el saldo "empleando el medio que le hubiere designado; y a falta de
 designación, del modo que fuere de uso en la plaza". -/
@@ -275,7 +279,8 @@ def debeAlVencimiento (cobraGarantia : Bool) (sumaDebida cobrado : Centavos) : C
 
 /-! ## Art. 476: imputación de pagos -/
 
-/-- Art. 476, literales a y b: a prorrata de los créditos. Art. 476, literal c: primero los
+/-- Art. 476: "Si no se hubiere hecho la anotación" de la operación por la que se paga. Art. 476,
+literales a y b: a prorrata de los créditos. Art. 476, literal c: primero los
 vencidos y "el exceso, si hubiere, se distribuirá proporcionalmente entre los no vencidos". -/
 def imputar (pago : Centavos) (vencidos noVencidos : List Centavos) :
     List Centavos × List Centavos :=

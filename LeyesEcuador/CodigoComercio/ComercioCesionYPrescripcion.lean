@@ -52,7 +52,8 @@ def puedeCompensarConElNuevo (notificacion : Option Nat) (hoy : Nat) : Bool :=
 
 /-- Art. 277: "La cesión de contrato siempre requerirá el consentimiento de la contraparte
 contractual o del resto de los contratantes." -/
-def cesionDeContratoValida (consienten : List Bool) : Bool := consienten.all (· == true)
+def cesionDeContratoValida (consienten : List Bool) : Bool :=
+  !consienten.isEmpty && consienten.all (· == true)
 
 /-- Art. 279: la sustitución cabe "si la ejecución no está concluida y si la contraparte consiente
 en ello." Con consentimiento previo, "la sustitución será eficaz desde el momento en que haya sido

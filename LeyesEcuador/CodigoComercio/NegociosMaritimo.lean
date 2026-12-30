@@ -120,17 +120,19 @@ def bitacoraHaceFePublica (firmaDelOficial autenticaElCapitan blancos enmiendas 
 
 /-- Art. 884: el agente no responde por los actos del mandante, las operaciones de la nave,
 accidentes, ni "por las pérdidas o mermas que sufran las mercancías cuando estén bajo la custodia
-de la nave." -/
+de la nave." Art. 893: sí responde ante la autoridad por su representado "en todo lo relacionado con
+el pago de tasas e impuestos portuarios." -/
 inductive Hecho where
   | actoDelMandante
   | operacionDeLaNave
   | accidenteOAbordaje
   | mermaEnCustodiaDeLaNave
+  | tasasEImpuestosPortuarios
   | actoPropio
   deriving Repr, DecidableEq
 
 def respondeElAgente : Hecho → Bool
-  | .actoPropio => true
+  | .actoPropio | .tasasEImpuestosPortuarios => true
   | _ => false
 
 /-- Art. 886: "Solo podrá desempeñarse como agente quien tenga matrícula de agencia naviera". -/

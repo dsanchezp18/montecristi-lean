@@ -42,13 +42,21 @@ def exigibleConCuotas (convencionDeAnticipacion : Bool) (cuotas : List (Centavos
 example : exigibleConCuotas false [(usd 100, true), (usd 100, false)] = usd 100 := by decide
 example : exigibleConCuotas true [(usd 100, true), (usd 100, false)] = usd 200 := by decide
 
+/-- Primera fecha hábil desde `f`, buscando hasta `vueltas` días. -/
+def primeraFechaHabilDesde (habil : Fecha → Bool) : Nat → Fecha → Fecha
+  | 0, f => f
+  | v + 1, f => if habil f then f else primeraFechaHabilDesde habil v f.siguiente
+
 /-- Art. 147: "La letra de cambio a la vista será pagadera a su presentación. Deberá presentarse al
 pago dentro del plazo de seis meses de su fecha de emisión, salvo convención o disposición legal en
-distinto sentido". El artículo añade una frase sobre las letras a cierto plazo de vista (I-4010). -/
-def ultimoDiaParaPresentarALaVista (emision : Fecha) (mesesPactados : Option Nat) : Fecha :=
-  ultimoDiaDelPlazo emision (mesesPactados.getD 6)
+distinto sentido". El artículo añade una frase sobre las letras a cierto plazo de vista (I-4010).
+Si el último día no es hábil, el plazo se prorroga (Art. 181). -/
+def ultimoDiaParaPresentarALaVista (habil : Fecha → Bool) (emision : Fecha)
+    (mesesPactados : Option Nat) : Fecha :=
+  primeraFechaHabilDesde habil 30 (ultimoDiaDelPlazo emision (mesesPactados.getD 6))
 
-example : ultimoDiaParaPresentarALaVista ⟨2026, 3, 15⟩ none = ⟨2026, 9, 15⟩ := by decide
+example : ultimoDiaParaPresentarALaVista (fun _ => true) ⟨2026, 3, 15⟩ none =
+    ⟨2026, 9, 15⟩ := by decide
 
 /-- Art. 148: "A falta de protesto, una aceptación sin fecha se considerará, por lo que toca al
 aceptante, como efectuada el último día del plazo legal o convencional fijado para la

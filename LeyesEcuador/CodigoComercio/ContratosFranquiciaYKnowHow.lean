@@ -126,9 +126,13 @@ def puedeDivulgar (pactoEnContrario : Bool) : Bool := pactoEnContrario
 
 /-- Art. 582: responden quienes actuaron contra los usos honestos usando, adquiriendo o
 divulgando sin autorización, "asimismo, los que obtengan beneficios económicos de tales actos o
-prácticas". -/
+prácticas". Los dos primeros parámetros describen el acto, propio o ajeno, del que sale el
+beneficio. -/
 def responde (usoHonesto autorizado usoAdquirioODivulgo obtieneBeneficio : Bool) : Bool :=
-  (!usoHonesto && usoAdquirioODivulgo && !autorizado) || obtieneBeneficio
+  !usoHonesto && !autorizado && (usoAdquirioODivulgo || obtieneBeneficio)
+
+/-- El licenciatario que gana con un uso honesto y autorizado no responde. -/
+example : responde true true true true = false := by decide
 
 /-- Art. 584, literal b: no otorgar licencias ni cederlas "sin autorización del licenciante".
 Literal d: finalizado el plazo "deberá abstenerse en general de ostentar, o utilizar" el

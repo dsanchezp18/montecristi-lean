@@ -70,8 +70,12 @@ def efectoAntesDelZarpe : Suceso → Efecto
   | .cierreDelPuerto | .impedimentoTemporal => .seSuspende
   | _ => .termina
 
-/-- Art. 977: en el impedimento temporal durante el viaje "no habrá lugar a aumento del flete". -/
-def fleteTrasImpedimento (flete _diasDeImpedimento : Nat) : Nat := flete
+/-- Art. 977: en el impedimento temporal durante el viaje "no habrá lugar a aumento del flete". Si
+el fletador descarga mientras dura, paga "un flete proporcional que se acordará entre las partes o
+determinado por autoridad competente." -/
+def fleteTrasImpedimento (flete _diasDeImpedimento : Nat) (proporcionalPorDescarga : Option Nat) :
+    Nat :=
+  proporcionalPorDescarga.getD flete
 
 /-- Art. 978: salvo pacto, el flete "será exigible desde el momento en que terminan las tareas de
 carga respectivas." -/

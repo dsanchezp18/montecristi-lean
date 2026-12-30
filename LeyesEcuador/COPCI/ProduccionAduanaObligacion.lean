@@ -97,7 +97,7 @@ def exigibleDesde : OrigenDeLaDeuda → Nat
   | .otroActo h _ _ _ => h
 
 /-- Art. 116: en la declaración y las tasas se paga "dentro de los dos (2) días hábiles siguientes";
-en lo demás, cuando el acto "adquiera firmeza". -/
+en lo demás, cuando el acto "adquiera firmeza". La firmeza se toma como último día (I-4604). -/
 def pagoEnPlazo (cal : Calendario) (o : OrigenDeLaDeuda) (pago : Nat) : Bool :=
   match o with
   | .declaracion d => enTermino cal 2 d pago
@@ -145,15 +145,15 @@ inductive Siniestro where
   | otro
   deriving Repr, DecidableEq
 
-/-- Art. 122: la pérdida o destrucción extingue la obligación antes del arribo, en depósito
+/-- Art. 122: la pérdida o destrucción total extingue la obligación antes del arribo, en depósito
 temporal o en perfeccionamiento activo, por "caso fortuito o fuerza mayor, aceptado por la
 Administración Aduanera"; no la extingue "la sustracción, el hurto o el robo de las mercancías
 producido dentro del territorio nacional." -/
-def extinguePorPerdida (m : Momento) (s : Siniestro) (aceptado : Bool) : Bool :=
-  m != .otro && s == .casoFortuitoOFuerzaMayor && aceptado
+def extinguePorPerdida (m : Momento) (s : Siniestro) (aceptado total : Bool) : Bool :=
+  m != .otro && s == .casoFortuitoOFuerzaMayor && aceptado && total
 
-theorem el_robo_no_extingue (m : Momento) (a : Bool) :
-    extinguePorPerdida m .sustraccionHurtoORobo a = false := by
+theorem el_robo_no_extingue (m : Momento) (a t : Bool) :
+    extinguePorPerdida m .sustraccionHurtoORobo a t = false := by
   cases m <;> rfl
 
 /-- Art. 114: "La obligación tributaria aduanera se extingue por".
@@ -164,11 +164,13 @@ def saldo (obligacion pagado compensado : Nat) : Nat := obligacion - pagado - co
 /-! ## Art. 120: prescripción -/
 
 /-- Art. 120: la acción de cobro "prescribe en el plazo de cinco años contados desde la fecha en que
-fueron exigibles." y la interrupción reinicia la cuenta desde la notificación (I-3621). Las fechas
-usan el calendario civil. -/
+fueron exigibles." y la interrupción reinicia la cuenta desde la notificación (I-3621), si llega
+"antes del vencimiento del plazo de prescripción señalado." Las fechas usan el calendario civil. -/
 def vencimientoDePrescripcion (exigible : Fecha) (interrupcion : Option Fecha) : Fecha :=
-  let base := interrupcion.getD exigible
-  ⟨base.anio + 5, base.mes, base.dia⟩
+  let limite := COGEP.ultimoDiaDelPlazo exigible 60
+  match interrupcion with
+  | some i => if i.noDespuesDe limite then COGEP.ultimoDiaDelPlazo i 60 else limite
+  | none => limite
 
 /-- Art. 120: "La prescripción en materia aduanera debe ser alegada expresamente" y no se declara
 de oficio. -/
@@ -179,8 +181,12 @@ theorem sin_alegarla_no_hay_prescripcion (t : Bool) : seDeclaraPrescrita t false
 
 /-- Art. 120: el reclamo de pago indebido "prescribe en cinco años contados desde la fecha en que se
 verificó el pago". -/
-def limiteParaReclamarPago (pago : Fecha) : Fecha := ⟨pago.anio + 5, pago.mes, pago.dia⟩
+def limiteParaReclamarPago (pago : Fecha) : Fecha := COGEP.ultimoDiaDelPlazo pago 60
 
 example : vencimientoDePrescripcion ⟨2026, 3, 1⟩ none = ⟨2031, 3, 1⟩ := by decide
+
+/-- Notificar después de vencido el plazo no lo revive. -/
+example : vencimientoDePrescripcion ⟨2020, 3, 1⟩ (some ⟨2026, 1, 10⟩) = ⟨2025, 3, 1⟩ ∧
+    vencimientoDePrescripcion ⟨2020, 3, 1⟩ (some ⟨2024, 1, 10⟩) = ⟨2029, 1, 10⟩ := by decide
 
 end LeyesEcuador.COPCI

@@ -73,13 +73,16 @@ structure Factura where
   devueltaOReclamada : Bool
   exigible : Bool
   prescrita : Bool
+  cumpleRequisitosDelCapitulo : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 203: son títulos negociables y ejecutivos "cuando contengan una orden incondicional de
 pago, cuya aceptación sea suscrita por el comprador o adquirente de bienes, derechos o
-servicios", con declaración de haberlos recibido, "o que hubieren sido aceptadas tácitamente". -/
+servicios", con declaración de haberlos recibido, "o que hubieren sido aceptadas tácitamente y
+siempre que cumplan con las reglas dispuestas en este capítulo." -/
 def esTituloEjecutivo (f : Factura) : Bool :=
-  f.ordenIncondicional && (f.aceptacionConRecepcion || f.aceptadaTacitamente)
+  f.cumpleRequisitosDelCapitulo && f.ordenIncondicional &&
+    (f.aceptacionConRecepcion || f.aceptadaTacitamente)
 
 /-- Art. 208: cobro ejecutivo si "la factura no haya sido devuelta o reclamada" y "su pago sea
 actualmente exigible y la acción para el cobro, en vía ejecutiva, no se encuentre prescrita." -/

@@ -56,15 +56,17 @@ def quienEjerceLaActividad : SituacionDelMenor → QuienEjerce
 
 /-- Art. 45: el emancipado con la edad para trabajar ejerce el comercio "siempre que para ello
 fuere autorizado por su tutor". La autorización se presume cuando "ejerce públicamente el comercio,
-aunque no se hubiere otorgado escritura, mientras no haya reclamación o protesta de su tutor"
-(I-4003). -/
+aunque no se hubiere otorgado escritura, mientras no haya reclamación o protesta de su tutor,
+puesta de antemano en conocimiento del público o del que contratare" (I-4003). -/
 def autorizadoParaComerciar (cumpleEdad autorizacionExpresa ejercePublicamente
-    protestaDelTutor : Bool) : Bool :=
-  cumpleEdad && (autorizacionExpresa || (ejercePublicamente && !protestaDelTutor))
+    protestaDelTutor protestaConocidaDeAntemano : Bool) : Bool :=
+  cumpleEdad && (autorizacionExpresa ||
+    (ejercePublicamente && !(protestaDelTutor && protestaConocidaDeAntemano)))
 
-example : autorizadoParaComerciar true false true false = true := by decide
-example : autorizadoParaComerciar true false true true = false := by decide
-example : autorizadoParaComerciar false true true false = false := by decide
+example : autorizadoParaComerciar true false true false false = true := by decide
+example : autorizadoParaComerciar true false true true true = false := by decide
+example : autorizadoParaComerciar true false true true false = true := by decide
+example : autorizadoParaComerciar false true true false false = false := by decide
 
 /-- Art. 46: los menores emancipados autorizados "se reputarán como plenamente capaces en el uso que
 hagan de esta autorización para ejercer el comercio". -/

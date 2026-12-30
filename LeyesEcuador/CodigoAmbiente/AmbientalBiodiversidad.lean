@@ -42,9 +42,11 @@ theorem solo_el_germoplasma_sale_de_la_autoridad (m : MedioExSitu) :
 permanente, de cualquier tipo de especies exóticas de la fauna silvestre" que puedan perturbar el
 equilibrio ecológico, "a excepción de un pedido expreso de la Autoridad Ambiental Nacional en
 cumplimiento a lo que establece el artículo 71 de este Código." El Art. 71 trata del control de
-poblaciones, no de introducciones (I-3805). -/
-def introduccionExoticaSilvestre (puedePerturbar pedidoDeLaAutoridad : Bool) : Bool :=
-  !puedePerturbar || pedidoDeLaAutoridad
+poblaciones, no de introducciones (I-3805). Toda introducción "se realizará sobre la base de una
+evaluación de riesgo". -/
+def introduccionExoticaSilvestre (evaluacionDeRiesgo puedePerturbar pedidoDeLaAutoridad : Bool) :
+    Bool :=
+  evaluacionDeRiesgo && (!puedePerturbar || pedidoDeLaAutoridad)
 
 /-- Art. 69: en las áreas protegidas "Se prohíbe la introducción de especies exóticas", salvo
 "para el control biológico cuando exista la justificación técnica y científica demostrada a
@@ -74,8 +76,8 @@ amenazadas, en peligro de extinción o migratorias". "Con excepción de las espe
 invasoras, se prohíbe la cacería en el Sistema Nacional de Áreas Protegidas" y en las demás
 zonas. "Se reconocerá las actividades de cacería con fines de subsistencia y las prácticas
 culturales medicinales, cuyos objetivos no sean comerciales ni de lucro." Las excepciones no
-alcanzan a las especies listadas, y las exóticas e invasoras se pueden cazar en cualquier zona
-(I-3806). -/
+alcanzan a las especies listadas, y las exóticas e invasoras se pueden cazar en cualquier zona. La
+subsistencia tampoco distingue zona: `zonaVedada` no cambia el resultado (I-3806). -/
 def cazaPermitida (c : Caceria) : Bool :=
   !c.especieListada && (c.subsistenciaSinLucro || c.exoticaOInvasora || c.controlAutorizado)
 

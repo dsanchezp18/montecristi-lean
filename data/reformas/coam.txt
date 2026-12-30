@@ -1,7 +1,8 @@
 # Reformas al Código Orgánico del Ambiente: Ley Orgánica Reformatoria del Código Orgánico del
 # Ambiente, R.O.-5S. 360, 2-IX-2026, publicada como imagen. Rige desde su publicación.
-# Transcripción: lectura con OCR (Tesseract, 250 ppp) revisada contra las páginas. Las páginas son
-# las del PDF. Solo cambia el Libro IV: Arts. 247, 248, 250, 251, 253, 254, 257, 260 y 261, y agrega
+# Transcripción: lectura con OCR (Tesseract, 250 ppp), cotejada palabra por palabra con una segunda
+# lectura a 300 ppp. Las páginas son las del PDF. Solo cambia el Libro IV: Arts. 247, 248,
+# 250, 251, 253, 254, 257, 260 y 261, y agrega
 # los Arts. 251.1, 251.2, 253.1 a 253.3, 254.1, 254.2, 255.1 y 259.1. Las nuevas denominaciones del
 # Título II y de sus capítulos (arts. 11, 12 y 16) no son artículos y no se transcriben.
 # Formato en scripts/articulos_citas.py (read_reforms). Fuente: docs/fuentes.md.

@@ -39,7 +39,9 @@ example : nuloPorFaltaDeElementos ⟨true, true, true, true, false, true, true�
 
 /-- Art. 693: el riesgo es un evento incierto "que no depende exclusivamente de la voluntad del
 solicitante, asegurado o beneficiario, ni la del asegurador". "En términos generales, los hechos
-ciertos, salvo la muerte, y los imposibles, no constituyen riesgo." -/
+ciertos, salvo la muerte, y los imposibles, no constituyen riesgo." Es la regla general: en los
+seguros paramétricos la Junta de Política y Regulación Financiera y Monetaria "podrá determinar los
+elementos o eventos que constituyan riesgo asegurable". -/
 def esRiesgo (imposible cierto esMuerte dependeSoloDeLasPartes : Bool) : Bool :=
   !imposible && (!cierto || esMuerte) && !dependeSoloDeLasPartes
 
@@ -172,16 +174,20 @@ def solicitantePuedeCobrar (_tieneLaPoliza consentimientoDelAsegurado : Bool) : 
 
 /-- Art. 710: la reticencia o falsedad sobre un hecho conocido que habría influido vicia el
 contrato de nulidad relativa. No la hay si el asegurador no pidió más información y no se prueba
-dolo, ni si conocía o debía conocer el hecho, ni si después lo acepta (I-4316). -/
-def nulidadRelativa (conocidoPorElSolicitante habriaInfluido ocultado dolo pidioMasInformacion
+dolo, ni si conocía o debía conocer el hecho, ni si después lo acepta (I-4316). Queda fuera la edad
+en el seguro de vida, "con la salvedad prevista para el seguro de vida en el caso de inexactitud en
+la declaración de la edad del asegurado", que tiene su propia regla. -/
+def nulidadRelativa (edadEnSeguroDeVida conocidoPorElSolicitante habriaInfluido ocultado dolo
+    pidioMasInformacion
     aseguradorLoConocia aceptadoDespues : Bool) : Bool :=
-  conocidoPorElSolicitante && habriaInfluido && ocultado && (dolo || pidioMasInformacion) &&
+  !edadEnSeguroDeVida && conocidoPorElSolicitante && habriaInfluido && ocultado &&
+    (dolo || pidioMasInformacion) &&
     !aseguradorLoConocia && !aceptadoDespues
 
 /-- Art. 710: "la nulidad de que trata este artículo se entiende como saneada" si el asegurador
 conocía las circunstancias. -/
-theorem lo_conocido_no_anula (a b c d e f : Bool) :
-    nulidadRelativa a b c d e true f = false := by
+theorem lo_conocido_no_anula (v a b c d e f : Bool) :
+    nulidadRelativa v a b c d e true f = false := by
   simp [nulidadRelativa]
 
 /-- Art. 712: la notificación va "dentro de los diez días hábiles siguientes a la fecha de la
@@ -203,13 +209,14 @@ inductive Remedio where
 /-- Art. 712: notificado, el asegurador termina el contrato "si la modificación es producto de
 mala fe, dolo o fraude; o a exigir un ajuste en la prima" si no. "La falta de notificación da
 derecho al asegurador a dar por terminado el contrato", con la prima devengada como pena. Nada
-de esto corre en los seguros de personas ni si consintió por escrito. La remisión al inciso
+de esto corre en los seguros de personas. La sanción por no notificar tampoco, si el asegurador
+conoció el cambio y "consiente en ella expresamente por escrito." La remisión al inciso
 segundo para los términos está rota (I-4303). -/
 def remedioPorAgravamiento (dePersonas consintioPorEscrito notificado malaFe : Bool) : Remedio :=
-  if dePersonas || consintioPorEscrito then .ninguno
-  else if !notificado then .terminarYRetenerPrima
-  else if malaFe then .terminar
-  else .ajustarPrima
+  if dePersonas then .ninguno
+  else if notificado then (if malaFe then .terminar else .ajustarPrima)
+  else if consintioPorEscrito then .ninguno
+  else .terminarYRetenerPrima
 
 theorem personas_sin_remedio (c n m : Bool) : remedioPorAgravamiento true c n m = .ninguno := rfl
 

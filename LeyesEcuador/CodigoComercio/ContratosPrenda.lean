@@ -145,7 +145,8 @@ def admiteIndustrial : Bien → Bool
   | .elementosDeTrabajoIndustrial | .animalesDeServicioIndustrial | .productosIndustriales => true
   | _ => false
 
-/-- Las dos listas no se cruzan. -/
+/-- Cada bien del tipo está en una sola lista. Vale por cómo se separó el tipo: un animal al
+servicio de una industria podría caber en ambas según el texto. -/
 theorem listas_disjuntas (b : Bien) : (admiteAgricola b && admiteIndustrial b) = false := by
   cases b <;> rfl
 
@@ -155,8 +156,8 @@ def puedeConstituirse (pendienteOInmueblePorDestino fincaHipotecada permisoHipot
     Bool :=
   !(pendienteOInmueblePorDestino && fincaHipotecada) || permisoHipotecario
 
-/-- Art. 642: si la prenda es anterior a la hipoteca, esos bienes "se considerarán excluidos del
-gravamen hipotecario". -/
+/-- Art. 642: si la prenda es anterior a la hipoteca, los "bienes inmuebles por su
+destino se considerarán excluidos del gravamen hipotecario". No lo dice de los frutos pendientes. -/
 def excluidoDeLaHipoteca (diaDeLaPrenda diaDeLaHipoteca : Nat) : Bool :=
   decide (diaDeLaPrenda < diaDeLaHipoteca)
 
@@ -177,8 +178,9 @@ def constanciaDeGanado (marcaRegistrada marcaAplicada clase edad sexo calidad nu
 /-! ## Arts. 645 a 650: cesión, pago, extinción y cuidado -/
 
 /-- Art. 645: la cesión "no surtirá efecto respecto del deudor, ni de terceros, sino en virtud de
-la notificación al deudor", y "Cada transferencia se registrará". -/
-def cesionOponible (notificada registrada : Bool) : Bool := notificada && registrada
+la notificación al deudor", y "Cada transferencia se registrará". El registro es un deber
+aparte: el artículo ata el efecto a la notificación. -/
+def cesionOponible (notificada _registrada : Bool) : Bool := notificada
 
 /-- Art. 646: el deudor extingue antes del vencimiento "pagando íntegramente el capital y los
 intereses debidos, más el interés de un mes adicional" (I-4237). Interés mensual simple en
@@ -208,8 +210,9 @@ theorem prescrita_la_prenda_queda_el_credito : conPrivilegio 24 = false ∧
 /-- Art. 649: "El acreedor prendario tendrá derecho en todo tiempo a exigir al deudor que le
 mejore la prenda" si las cosas se perdieren o deterioraren hasta no bastar, "a no ser que
 consienta en que se le dé otra seguridad equivalente". -/
-def puedeExigirMejora (valorDeLaPrenda deuda : Nat) (aceptoOtraSeguridad : Bool) : Bool :=
-  decide (valorDeLaPrenda < deuda) && !aceptoOtraSeguridad
+def puedeExigirMejora (perdidaODeterioro : Bool) (valorDeLaPrenda deuda : Nat)
+    (aceptoOtraSeguridad : Bool) : Bool :=
+  perdidaODeterioro && decide (valorDeLaPrenda < deuda) && !aceptoOtraSeguridad
 
 /-- Art. 650: la póliza se extiende a favor del acreedor, "a fin de que pueda cobrar el seguro en
 caso de daño, y reembolsarse en cuanto sea posible el monto del préstamo, los intereses y

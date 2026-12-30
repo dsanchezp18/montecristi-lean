@@ -70,20 +70,24 @@ structure Hecho where
   paraSalvar : Bool := false
   riesgoConocidoYEfectivo : Bool := false
   culpaDeUnaParte : Bool := false
+  /-- Es uno de los casos de las letras a) a k) del Art. 1087. -/
+  enumeradoEnElArt1087 : Bool := false
 
 /-- Art. 1077: "no son averías los gastos ordinarios". Art. 1087: son gruesas los daños y gastos
 "que se causen deliberadamente para salvar la nave, su cargamento o ambas cosas a la vez, de un
-riesgo conocido y efectivo". Art. 1083: particulares los daños y gastos "que no
+riesgo conocido y efectivo", y las letras a) a k), como "Los gastos de la liquidación de la avería."
+Art. 1083: particulares los daños y gastos "que no
 merezcan la calificación de avería gruesa o común." Art. 1096: "Habrá lugar a la
 liquidación de la avería gruesa o común, aunque el suceso que hubiere originado el daño o gasto, se
 haya debido a culpa de una de las partes". -/
 def calificar (h : Hecho) : Calificacion :=
   if h.ordinario then .gastoOrdinario
-  else if h.deliberado && h.paraSalvar && h.riesgoConocidoYEfectivo then .gruesa
+  else if h.enumeradoEnElArt1087 ||
+      (h.deliberado && h.paraSalvar && h.riesgoConocidoYEfectivo) then .gruesa
   else .particular
 
-theorem la_culpa_no_cambia_la_calificacion (o d s r a b : Bool) :
-    calificar ⟨o, d, s, r, a⟩ = calificar ⟨o, d, s, r, b⟩ := rfl
+theorem la_culpa_no_cambia_la_calificacion (o d s r a b e : Bool) :
+    calificar ⟨o, d, s, r, a, e⟩ = calificar ⟨o, d, s, r, b, e⟩ := rfl
 
 /-- Art. 1078: los gastos ordinarios son "de cuenta y de cargo del transportador o fletante, a menos
 que otras reglas de este libro o el acuerdo de las partes establezcan otra cosa." -/

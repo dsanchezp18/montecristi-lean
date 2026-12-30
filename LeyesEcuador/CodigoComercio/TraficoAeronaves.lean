@@ -138,14 +138,15 @@ def puedeExportarse (hipotecada consentimientoEscrito : Bool) : Bool :=
 
 /-- Art. 1287: la hipoteca se extingue por pérdida o destrucción total, renuncia, extinción de la
 obligación, adjudicación en remate, y "Por haber transcurrido diez años contados a partir de la
-fecha de su inscripción, si ésta no fuere renovada". -/
-def extinguida (destruida renuncia obligacionExtinta adjudicada renovada : Bool)
-    (anosDesdeLaInscripcion : Nat) : Bool :=
+fecha de su inscripción, si ésta no fuere renovada". La renovación abre
+otros diez años (I-4626). -/
+def extinguida (destruida renuncia obligacionExtinta adjudicada : Bool)
+    (anosDesdeLaInscripcionORenovacion : Nat) : Bool :=
   destruida || renuncia || obligacionExtinta || adjudicada ||
-    (!renovada && decide (10 ≤ anosDesdeLaInscripcion))
+    decide (10 ≤ anosDesdeLaInscripcionORenovacion)
 
-theorem sin_causal_antes_de_diez_anos (r : Bool) (a : Nat) (h : a < 10) :
-    extinguida false false false false r a = false := by
+theorem sin_causal_antes_de_diez_anos (a : Nat) (h : a < 10) :
+    extinguida false false false false a = false := by
   have : ¬ 10 ≤ a := by omega
   simp [extinguida, this]
 
@@ -166,8 +167,9 @@ def procedeEmbargoPreventivo : CausaDeEmbargo → Bool
 
 /-- Art. 1294: el título rige aunque la aeronave no la explote su propietario, salvo que este o el
 poseedor haya sido desposeído "por un acto ilícito o medie mala fe del acreedor". -/
-def seAplicanLosPrivilegios (desposeidoPorIlicito malaFeDelAcreedor : Bool) : Bool :=
-  !desposeidoPorIlicito && !malaFeDelAcreedor
+def seAplicanLosPrivilegios (laExplotaElPropietario desposeidoPorIlicito malaFeDelAcreedor : Bool) :
+    Bool :=
+  laExplotaElPropietario || (!desposeidoPorIlicito && !malaFeDelAcreedor)
 
 inductive Privilegio where
   | judicialesYConservacion
@@ -194,10 +196,29 @@ def rango : Privilegio → Nat
 theorem la_hipoteca_va_al_final (p : Privilegio) : rango p ≤ rango .hipoteca := by
   cases p <;> decide
 
+/-- Art. 1295, letras d) y e): los gastos del comandante y los salarios tienen privilegio solo por
+el último viaje, que es el 0. La letra b) pide además que la asistencia sea "durante la vigencia de
+la hipoteca aeronáutica", lo que aquí se supone. -/
+def gozaDePrivilegio (viaje : Nat) : Privilegio → Bool
+  | .gastosDelComandante | .salarios => viaje == 0
+  | .hipoteca => false
+  | _ => true
+
 /-- Art. 1296: "los créditos privilegiados causados en el último viaje gozarán de preferencia a los
-provenientes de los viajes precedentes". El viaje 0 es el último. -/
+provenientes de los viajes precedentes". El viaje 0 es el último. Art. 1286: la hipoteca va
+después de todo crédito privilegiado, de cualquier viaje, y antes de los que no lo son. Entre dos
+hipotecas decide la inscripción (Art. 1282). -/
 def pagaAntes (viajeA : Nat) (a : Privilegio) (viajeB : Nat) (b : Privilegio) : Bool :=
-  decide (viajeA < viajeB) || (viajeA == viajeB && decide (rango a < rango b))
+  match a, b with
+  | .hipoteca, .hipoteca => false
+  | .hipoteca, q => !gozaDePrivilegio viajeB q
+  | p, .hipoteca => gozaDePrivilegio viajeA p
+  | p, q => gozaDePrivilegio viajeA p && (!gozaDePrivilegio viajeB q ||
+      decide (viajeA < viajeB) || (viajeA == viajeB && decide (rango p < rango q)))
+
+theorem la_hipoteca_no_antecede (v w : Nat) (p : Privilegio) (h : gozaDePrivilegio w p = true) :
+    pagaAntes v .hipoteca w p = false := by
+  cases p <;> simp_all [pagaAntes, gozaDePrivilegio]
 
 /-- Art. 1296: los de igual categoría "se cobrarán a prorrata". -/
 def prorrata (disponible : Centavos) (creditos : List Centavos) : List Centavos :=

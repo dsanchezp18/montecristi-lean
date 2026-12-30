@@ -81,7 +81,7 @@ example : primerLaborable laborablesDeSemana (vencimientoDeLaPropuesta 2 none) =
 "El silencio o la inacción, por sí solos, constituirán negativa". La tácita vale "siempre que el
 proponente tenga conocimiento de tal hecho dentro del plazo". Art. 231: "La aceptación
 condicional, parcial, limitativa, con salvedades o extemporánea, será considerada como una nueva
-propuesta." -/
+propuesta." La tácita conocida fuera de plazo se trata como extemporánea (I-4617). -/
 inductive Respuesta where
   | silencio
   | total (oportuna : Bool)
@@ -101,9 +101,14 @@ def resultado : Respuesta → Resultado
   | .total false => .nuevaPropuesta
   | .condicional => .nuevaPropuesta
   | .ejecucion true => .perfeccionado
-  | .ejecucion false => .negativa
+  | .ejecucion false => .nuevaPropuesta
 
 theorem silencio_nunca_perfecciona : resultado .silencio ≠ .perfeccionado := by decide
+
+/-- Art. 228: perfeccionado, surte sus efectos "salvo la muerte o incapacidad legal del
+proponente." -/
+def surteEfectos (r : Respuesta) (proponenteMuertoOIncapaz : Bool) : Bool :=
+  resultado r == .perfeccionado && !proponenteMuertoOIncapaz
 
 /-- Art. 230: "La propuesta será irrevocable mientras no haya vencido el plazo para su
 aceptación." Art. 230: "La oferta, aun cuando sea irrevocable, quedará extinguida cuando su
@@ -124,9 +129,11 @@ def puedeDemandarDondeElOferente (sedeAlli ejecutaAlli : Bool) : Bool := sedeAll
 
 /-- Art. 233: "La falta de señalamiento de plazo hará exigible la oferta hasta la última hora
 laborable del día siguiente de la última publicación". Art. 233: si al aceptar se agotaron las
-mercaderías, "se tendrá por terminada la oferta por justa causa." -/
-def ofertaPublicaExigible (publicacion hoy : Nat) (plazo : Option Nat) (agotadas : Bool) : Bool :=
-  !agotadas && decide (hoy ≤ plazo.getD (publicacion + 1))
+mercaderías, "se tendrá por terminada la oferta por justa causa." Tampoco obliga si sus condiciones
+fueron "modificadas por una oferta posterior." -/
+def ofertaPublicaExigible (publicacion hoy : Nat) (plazo : Option Nat)
+    (agotadas modificadaPorOtra : Bool) : Bool :=
+  !modificadaPorOtra && !agotadas && decide (hoy ≤ plazo.getD (publicacion + 1))
 
 /-- Art. 233: la oferta en vitrina con precio es obligatoria "mientras tales mercaderías estén
 expuestas al público." -/
@@ -148,19 +155,25 @@ def arrasSeDevuelven (cumplido indemnizado : Bool) : Bool := cumplido || indemni
 /-- Art. 237: "La obligación que vence en día domingo o en día festivo, es pagadera en el
 siguiente día hábil." Art. 220: no se reconocen "términos de gracia ni usos que difieran el
 cumplimiento de las obligaciones más allá del plazo". El sábado no festivo no se corre
-(I-4104). -/
+(I-4104), pero lo que se corre no cae en sábado (I-4614). -/
 def diaDePago (festivo : Nat → Bool) (vence : Nat) : Nat :=
-  primerLaborable (fun d => decide (d % 7 ≠ 6) && !festivo d) vence
+  if vence % 7 = 6 || festivo vence then
+    primerLaborable (fun d => laborablesDeSemana d && !festivo d) vence
+  else vence
 
 /-- Vence el domingo (día 6) y se paga el lunes; el sábado se paga el mismo sábado. -/
 example : diaDePago (fun _ => false) 6 = 7 ∧ diaDePago (fun _ => false) 5 = 5 := by decide
 
+/-- Vence un viernes festivo (día 4) y se paga el lunes. -/
+example : diaDePago (· == 4) 4 = 7 := by decide
+
 /-! ## Arts. 238 a 247: mensajes de datos -/
 
 /-- Art. 238: en un acto ofertado por teléfono con débito directo o cobro automático, "la
-aceptación siempre deberá ser expresa". -/
-def aceptacionTelefonicaValida (debitoAutomatico expresa tacita : Bool) : Bool :=
-  if debitoAutomatico then expresa else expresa || tacita
+aceptación siempre deberá ser expresa, empleándose para el efecto medios o canales electrónicos." -/
+def aceptacionTelefonicaValida (debitoAutomatico expresa tacita porMedioElectronico : Bool) :
+    Bool :=
+  if debitoAutomatico then expresa && porMedioElectronico else expresa || tacita
 
 /-- Art. 240: el mensaje proviene del proponente si fue enviado "Por el propio emisor", por una
 persona facultada o "Por un sistema de información programado por el proponente o en su
@@ -212,12 +225,10 @@ example : puedeTenerloPorNoEnviado 24 false true = true ∧
 condicionado: con la letra, todo mensaje corriente se tendría por no enviado. -/
 theorem el_mensaje_corriente_no_se_habria_enviado : noEnviadoSegunArt244 false = true := rfl
 
-/-- Art. 247: con varios establecimientos cuenta "el que guarde una relación más estrecha con la
-operación subyacente" y, sin operación, el principal; sin establecimiento, "se tendrá en cuenta
-su lugar de residencia habitual." -/
-def lugarDelMensaje (vinculado principal : Option Nat) (residencia : Nat) : Nat :=
-  match vinculado with
-  | some l => l
-  | none => principal.getD residencia
+/-- Art. 247: "De no convenir otra cosa el emisor y el destinatario", con varios establecimientos
+cuenta "el que guarde una relación más estrecha con la operación subyacente" y, sin operación, el
+principal; sin establecimiento, "se tendrá en cuenta su lugar de residencia habitual." -/
+def lugarDelMensaje (convenido vinculado principal : Option Nat) (residencia : Nat) : Nat :=
+  convenido.getD (vinculado.getD (principal.getD residencia))
 
 end LeyesEcuador.CodigoComercio.Consentimiento

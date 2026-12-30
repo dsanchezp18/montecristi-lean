@@ -52,14 +52,14 @@ structure Documento where
   declaraSiEsNegociable : Bool
   lugarYFechaDeEmision : Bool
   firma : Bool
-  flete : Bool
+  fleteSiProcede : Bool
   itinerarioSiSeConoce : Bool
   deriving Repr, DecidableEq
 
 def documentoCompleto (d : Documento) : Bool :=
   d.mercancias && d.estadoAparente && d.operador && d.expedidor && d.consignatarioSiSeComunico &&
     d.lugarYFechaDeCustodia && d.lugarDeEntrega && d.plazoSiSeConvino && d.declaraSiEsNegociable &&
-    d.lugarYFechaDeEmision && d.firma && d.flete && d.itinerarioSiSeConoce
+    d.lugarYFechaDeEmision && d.firma && d.fleteSiProcede && d.itinerarioSiSeConoce
 
 /-- Art. 1339: si no se anota el estado aparente, "se considerará que las mercancías se hallaban en
 buen estado aparente". `anotado` es si constaban en buen estado. -/
@@ -91,13 +91,14 @@ empleados. -/
 def puedeLimitar (intencion temeridadASabiendas : Bool) : Bool :=
   !intencion && !temeridadASabiendas
 
-/-- Art. 1348: sin procedimiento iniciado, la acción "prescribirá en el plazo de un año contado a
-partir del día siguiente" a la entrega, o a la fecha en que debió entregarse. El año son 365 días
-(I-02). -/
-def prescrita (procedimientoIniciado : Bool) (entrega : Option Nat) (debioEntregarse hoy : Nat) :
-    Bool :=
-  !procedimientoIniciado && decide (entrega.getD debioEntregarse + 365 < hoy)
+/-- Art. 1348: sin procedimiento iniciado en ese plazo, la acción "prescribirá en el plazo de un año
+contado a partir del día siguiente" a la entrega, o a la fecha en que debió entregarse. El año son
+365 días (I-02). -/
+def prescrita (inicioDelProcedimiento entrega : Option Nat) (debioEntregarse hoy : Nat) : Bool :=
+  decide (entrega.getD debioEntregarse + 365 < inicioDelProcedimiento.getD hoy)
 
-theorem iniciado_no_prescribe (e : Option Nat) (d h : Nat) : prescrita true e d h = false := rfl
+theorem iniciado_a_tiempo_no_prescribe (e : Option Nat) (d i h : Nat) (hi : i ≤ e.getD d + 365) :
+    prescrita (some i) e d h = false := by
+  simpa [prescrita] using hi
 
 end LeyesEcuador.CodigoComercio.Multimodal

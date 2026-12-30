@@ -15,6 +15,7 @@ namespace LeyesEcuador.CodigoComercio
 structure LetraEscrita where
   denominacion : Bool
   aLaOrdenExpresa : Bool
+  /-- Orden incondicional de pagar una cantidad determinada. -/
   ordenIncondicional : Bool
   nombreDelGirado : Bool
   vencimientoIndicado : Bool
@@ -25,6 +26,7 @@ structure LetraEscrita where
   lugarDeEmision : Option Nat
   lugarJuntoAlGirador : Option Nat
   firmaDelGirador : Bool
+  beneficiarioEligeLugar : Bool
   deriving Repr, DecidableEq
 
 /-- Art. 114: "Las letras de cambio que no lleven la referida denominación, serán, sin embargo,
@@ -45,10 +47,12 @@ def lugarDeEmisionEfectivo (l : LetraEscrita) : Option Nat :=
 vencimiento, el lugar de pago, el beneficiario, la fecha y lugar de giro y la firma del girador.
 
 Art. 115: sin alguna de ellas "no es válido como letra de cambio", salvo los casos que se suplen: sin
-vencimiento es pagadera a la vista. -/
+vencimiento es pagadera a la vista. Art. 115: "Es válida la letra de cambio en que se indique que el
+beneficiario podrá elegir el lugar". -/
 def valeComoLetra (l : LetraEscrita) : Bool :=
   llevaDenominacion l && l.ordenIncondicional && l.nombreDelGirado &&
-    (lugarDePagoEfectivo l).isSome && l.beneficiario && l.fechaDeEmision &&
+    ((lugarDePagoEfectivo l).isSome || l.beneficiarioEligeLugar) && l.beneficiario &&
+    l.fechaDeEmision &&
     (lugarDeEmisionEfectivo l).isSome && l.firmaDelGirador
 
 /-- Art. 115: "La letra de cambio en la que no se indique el vencimiento será considerada como
@@ -63,7 +67,8 @@ theorem sin_firma_no_es_letra (l : LetraEscrita) (h : l.firmaDelGirador = false)
   simp [valeComoLetra, h]
 
 example : valeComoLetra
-    ⟨false, true, true, true, false, none, some 1, true, true, none, some 2, true⟩ = true := by
+    ⟨false, true, true, true, false, none, some 1, true, true, none, some 2, true, false⟩ =
+      true := by
   decide
 
 /-- Art. 119: la estipulación de intereses solo cabe en la letra pagadera a la vista o a cierto
@@ -98,8 +103,9 @@ def importeDeLaLetra (enLetras enCifras : List Centavos) : Option Centavos :=
 example : importeDeLaLetra [usd 500] [usd 900] = some (usd 500) := by decide
 example : importeDeLaLetra [usd 500, usd 300] [] = some (usd 300) := by decide
 
-/-- Art. 121: la firma de un incapaz, falsa, de persona ficticia o que por otra razón no obliga "no
-afectará la validez de las obligaciones contraídas por los demás signatarios." -/
+/-- Art. 121: la firma de un incapaz, falsa o de persona ficticia "no
+afectará la validez de las obligaciones contraídas por los demás signatarios." Las que no
+obligan por otra razón siguen la misma regla y no se modelan. -/
 def obligaLaFirma (capaz autentica real : Bool) : Bool := capaz && autentica && real
 
 def firmasQueObligan (firmas : List (Bool × Bool × Bool)) : Nat :=

@@ -30,15 +30,17 @@ equipaje, desde que se hizo cargo "en tierra o a bordo". -/
 def cubre : Cubierto → Momento → Bool
   | .pasajero, .aBordoOEmbarcando => true
   | .pasajero, _ => false
-  | .equipajeDeCamarote, .enTerminalOMuelle => false
+  | .equipajeDeCamarote, .enTerminalOMuelle | .otroEquipaje, .enTerminalOMuelle => false
   | _, _ => true
 
 /-- Art. 1042: debe entregar boleto y guía de equipaje; "La omisión de estas obligaciones impedirá
 al transportador limitar su responsabilidad, tanto respecto de daños al pasajero como a su equipaje,
-según sea el documento faltante." -/
+según sea el documento faltante." Art. 1062: no dar el formulario de reclamo priva además "del
+derecho a limitar responsabilidad", que aquí se aplica al equipaje. -/
 def puedeLimitarPorElPasajero (entregoBoleto : Bool) : Bool := entregoBoleto
 
-def puedeLimitarPorElEquipaje (entregoGuia : Bool) : Bool := entregoGuia
+def puedeLimitarPorElEquipaje (entregoGuia dioFormulario : Bool) : Bool :=
+  entregoGuia && dioFormulario
 
 /-- Art. 1042: el boleto nominativo no se cede "sin el consentimiento del transportador y, si no lo
 es, tampoco podrá transferirse una vez iniciado el viaje." -/
@@ -59,7 +61,8 @@ def porCancelacion (pagado perjuicios : Nat) (pruebaFuerzaMayor : Bool) : Nat :=
   pagado + if pruebaFuerzaMayor then 0 else perjuicios
 
 /-- Art. 1045: en el atraso del zarpe puede pedir la resolución, el pasaje y daños, "a menos que el
-transportador pruebe que no es responsable de dicha demora." -/
+transportador pruebe que no es responsable de dicha demora." La prueba excusa todo, a diferencia de
+la cancelación (I-4600). -/
 def porAtrasoDelZarpe (resuelve : Bool) (pasaje perjuicios : Nat) (pruebaNoSerResponsable : Bool) :
     Nat :=
   if resuelve && !pruebaNoSerResponsable then pasaje + perjuicios else 0
@@ -164,11 +167,12 @@ ejercicio de sus funciones." -/
 def dependienteDePasajeInvoca (pruebaFunciones : Bool) : Bool := pruebaFunciones
 
 /-- Art. 1060: los límites rigen "para el total de las sumas exigibles respecto de todas las
-reclamaciones" de un mismo evento. Art. 1061: no hay límite con intención o conocimiento probable
+reclamaciones" de un mismo pasajero en un mismo evento; con varios pasajeros se aplica a cada uno.
+Art. 1061: no hay límite con intención o conocimiento probable
 del daño. Art. 1061: no podrá acogerse al límite "si se probare que la muerte, pérdidas o daños fueron
 consecuencia de un acto u omisión suyo, ejecutado con intención de causar tales daños". -/
-def totalDelEvento (reclamos : List Nat) (limite : Nat) (intencion : Bool) : Nat :=
-  if intencion then reclamos.sum else min reclamos.sum limite
+def totalDelEvento (reclamosDeUnPasajero : List Nat) (limite : Nat) (intencion : Bool) : Nat :=
+  if intencion then reclamosDeUnPasajero.sum else min reclamosDeUnPasajero.sum limite
 
 example : totalDelEvento [usd 60, usd 70] (usd 100) false = usd 100 ∧
     totalDelEvento [usd 60, usd 70] (usd 100) true = usd 130 := by decide
