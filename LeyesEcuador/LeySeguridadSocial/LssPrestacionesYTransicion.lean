@@ -286,6 +286,33 @@ def mesDecimotercera : Nat := 12
 
 def mesDecimocuartaValido (mes : Nat) : Bool := mes == 4 || mes == 9
 
+/-- Art. 236, incisos agregados en diciembre de 2026: "el IESS recaudará la prima total de
+aportación obligatoria personal y patronal establecida para los afiliados del sector
+público y privado bajo relación de dependencia, sobre las decimotercera y decimocuarta
+remuneraciones." La tasa no está en el artículo y entra como dato, en centésimas de punto. -/
+def aporteSobreDecimos (tasaEnCentesimas decimosGravados : Centavos) : Centavos :=
+  decimosGravados * tasaEnCentesimas / 10000
+
+/-- Con un sueldo de US$ 500 y un básico de US$ 500, los dos décimos de un año suman US$ 1.000. Con
+las tasas de 9,45 % y 11,15 %, el trabajador aporta US$ 94,50 más al año y el empleador US$ 111,50. -/
+example : aporteSobreDecimos 945 (usd 1000) = 9450 ∧ aporteSobreDecimos 1115 (usd 1000) = 11150 := by
+  decide
+
+/-- Art. 236: "Las decimotercera y decimocuarta remuneraciones no se considerarán para la
+determinación de la base de cálculo de las pensiones". Se aporta sobre los décimos, pero la base de la
+pensión es la remuneración sin ellos. -/
+def baseDePension (remuneracion _decimos : Centavos) : Centavos := remuneracion
+
+/-- Con una tasa de al menos un punto, un décimo de un dólar o más paga aporte y no sube la base de
+la pensión. -/
+theorem decimos_aportan_sin_subir_la_pension (tasa remuneracion decimos : Nat) (ht : 100 ≤ tasa)
+    (hd : 100 ≤ decimos) :
+    0 < aporteSobreDecimos tasa decimos ∧
+      baseDePension remuneracion decimos = baseDePension remuneracion 0 := by
+  refine ⟨?_, rfl⟩
+  have h : 100 * 100 ≤ decimos * tasa := Nat.mul_le_mul hd ht
+  exact Nat.div_pos h (by decide)
+
 /-- Art. 237: "el IESS cubrirá el sesenta por ciento (60%) de la pensión
 respectiva y el Estado continuará financiando obligatoriamente el cuarenta por
 ciento (40%) restante; pero, en cualquier circunstancia, el IESS otorgará la

@@ -354,5 +354,68 @@
       "A quien ya consta en el registro de incumplidos se le abre el procedimiento sancionatorio por una infracción leve de protección de datos. Por una grave, recibe primero medidas correctivas. Si las cumple a tiempo y por completo, no hay multa."
     ],
     "teorema": "registrado_sancion_directa_solo_por_leve"
+  },
+  {
+    "tipo": "viene",
+    "norma": "lrti",
+    "articulos": "Art. 97.5",
+    "estado": "Regla vigente",
+    "titulo": "En enero, un emprendedor puede salir del RIMPE sin vender más",
+    "citas": [],
+    "texto": [
+      "El régimen dura tres años para los emprendedores. Al cuarto quedan fuera, vendan lo que vendan. A los negocios populares ese plazo no los saca.",
+      "El SRI anunció que actualizará las categorías desde el 1 de enero de 2027. No encontramos cuántos contribuyentes cambian."
+    ],
+    "teorema": "emprendedor_sale_al_cuarto_anio",
+    "fuente": {
+      "texto": "Anuncio del SRI, en Primicias",
+      "url": "https://www.primicias.ec/economia/sri-cambio-contribuyentes-rimpe-ecuador-impuestos-enero-140468/"
+    }
+  },
+  {
+    "tipo": "viene",
+    "norma": "lrti",
+    "articulos": "Arts. 36 y 97.6",
+    "estado": "Cálculo con la tabla de 2027",
+    "titulo": "Salir del RIMPE no siempre cuesta más",
+    "citas": [],
+    "texto": [
+      "El RIMPE cobra sobre las ventas; el régimen general, sobre la utilidad. Con ventas de 100.000 dólares, el RIMPE cobra 1.047,50. Fuera, una persona paga cero si gana 10.000 y 1.855,90 si gana 30.000. Una sociedad pequeña que gana 10.000 paga 2.200.",
+      "La cuenta solo cubre el impuesto a la renta. No incluye gastos personales, otros ingresos ni el costo de llevar contabilidad."
+    ],
+    "teorema": "con_utilidad_baja_paga_menos_fuera"
+  },
+  {
+    "tipo": "viene",
+    "norma": "lrti",
+    "articulos": "Arts. 97.1 a 97.10",
+    "estado": "Sin proyecto conocido",
+    "titulo": "Cambiar el RIMPE necesita una ley",
+    "citas": [],
+    "texto": [
+      "Los topes, el plazo y las tarifas están en la ley, y solo el Presidente puede proponer cambios a los impuestos. Hasta el 21 de diciembre de 2026 no encontramos un proyecto que lo haga.",
+      "Lo más cercano es el IVA presuntivo para sectores informales que el Gobierno acordó con el FMI para 2027. Todavía no se conocen los sectores ni la fórmula, así que no hay regla que calcular."
+    ],
+    "fuente": {
+      "texto": "Sexta revisión del programa con el FMI",
+      "url": "https://www.imf.org/en/publications/cr/issues/2026/12/03/ecuador-sixth-review-under-the-extended-arrangement-under-the-extended-fund-facility-581477"
+    }
+  },
+  {
+    "tipo": "viene",
+    "norma": "ley-seguridad-social",
+    "articulos": "Arts. 11 y 236, reformados en 2026",
+    "estado": "Ya es ley, desde el 1 de enero de 2027",
+    "titulo": "Los décimos empiezan a aportar al IESS",
+    "citas": [],
+    "texto": [
+      "Con un sueldo y un salario básico de 500 dólares, los dos décimos suman 1.000 al año. Con las tasas de 9,45 % y 11,15 %, el trabajador aporta 94,50 más y el empleador 111,50.",
+      "La ley dice que esos décimos no entran en la base con la que se calcula la pensión."
+    ],
+    "teorema": "decimos_aportan_sin_subir_la_pension",
+    "fuente": {
+      "texto": "Registro Oficial 439, séptimo suplemento",
+      "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzc4MTRlMWQtMzI4MS00YmQ5LWI2YTItZGE4Njg3MDQyNDdkLnBkZiJ9"
+    }
   }
 ]
