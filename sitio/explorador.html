@@ -5,6 +5,16 @@
 <title>Leyes y artículos de Montecristi.lean</title>
 <meta name="claude:search" content="Explorador de las leyes ecuatorianas formalizadas en Lean. Se busca por palabra o número de artículo, se filtra por estado y se abre cada artículo para ver su nota, sus citas y sus interpretaciones.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // El tema guardado (o el del sistema) se aplica antes de pintar la página.
+  (function () {
+    try {
+      const guardado = localStorage.getItem("tema");
+      if (guardado) document.documentElement.dataset.theme = guardado;
+    } catch (error) {}
+  })();
+</script>
+<link rel="stylesheet" href="menu.css">
 <style>
   /* Plan: tabla de leyes -> mosaico de artículos -> ficha al lado */
   :root { color-scheme: light; --bg:#f6f5f1; --surface:#fff; --ink:#111; --muted:#5a5d5b; --line:#dcdbd6; --link:#34507f;
@@ -16,7 +26,7 @@
     --formalizado:#6f9bea; --sin_regla:#3b475e; --pendiente:#d9a03c; --derogado:#1b2332; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15.5px/1.55 var(--sans); }
-  main { max-width:1180px; margin:0 auto; padding:24px 20px 60px; }
+  main { max-width:1100px; margin:0 auto; padding:40px 24px 60px; }
   h1,h2,h3 { font-family:var(--serif); line-height:1.2; margin:0 0 6px; text-wrap:balance; }
   a { color:var(--link); }
   .muted { color:var(--muted); }
@@ -38,7 +48,7 @@
   .art { padding:6px 2px; border-radius:5px; background:var(--c); font-size:12.5px; font-variant-numeric:tabular-nums; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   .art.formalizado, .art.pendiente { color:var(--bg); }
   .art[aria-current="true"] { outline:3px solid var(--ink); }
-  .ficha { position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .ficha { position:sticky; top:76px; max-height:calc(100vh - 92px); overflow:auto; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; }
   blockquote { margin:8px 0; padding-left:12px; border-left:3px solid var(--formalizado); font-family:var(--serif); }
   .resultado { display:block; width:100%; text-align:left; padding:10px 6px; border-bottom:1px solid var(--line); }
   [hidden] { display:none !important; }
@@ -46,6 +56,7 @@
 </style>
 </head>
 <body>
+{{cabecera}}
 <main>
   <h1>Leyes y artículos</h1>
   <p class="muted" id="totales"></p>
@@ -140,5 +151,6 @@
   ruta.ley = location.hash.slice(1) || null;
   pintar();
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

@@ -3,5 +3,13 @@
 data/raw/
 data/texto/
 sitio/index.html
+sitio/como-funciona.html
+sitio/proyecciones.html
+sitio/hallazgos.html
+sitio/normas.html
+sitio/interpretaciones.html
+sitio/avance.html
+sitio/metodo.html
+sitio/proyecciones/
 sitio/leyes.html
 __pycache__/

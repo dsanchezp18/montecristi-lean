@@ -22,9 +22,11 @@ class ArticleMapTests(unittest.TestCase):
         shutil.copyfile(project / "scripts/generar_sitio.py", self.generator)
         site = root / "sitio"
         site.mkdir()
-        self.output = site / "index.html"
-        (site / "plantilla.html").write_text("{{DATOS}}", encoding="utf-8")
-        for name in ("extractos", "hallazgos"):
+        self.output = site / "normas.html"
+        # La página de normas queda reducida a sus datos.
+        shutil.copytree(project / "sitio/partes", site / "partes")
+        (site / "partes/base.html").write_text("{{datos}}", encoding="utf-8")
+        for name in ("extractos", "hallazgos", "proyecciones"):
             (site / f"{name}.json").write_text("[]", encoding="utf-8")
         # Solo las dos normas cuyos ledgers crea la prueba, más las que no tienen.
         laws = [

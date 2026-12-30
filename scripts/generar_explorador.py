@@ -5,7 +5,8 @@
 #          el estado y la nota de cada artículo de su ledger, las citas
 #          verificadas con el texto tal como está en el módulo Lean y las
 #          interpretaciones que nombran el artículo.
-# Inputs:  sitio/explorador.html, sitio/normas.json, data/cobertura-*.csv,
+# Inputs:  sitio/explorador.html, sitio/partes/cabecera.html,
+#          sitio/normas.json, data/cobertura-*.csv,
 #          data/verificacion-citas.csv, docs/interpretaciones.md,
 #          LeyesEcuador/<carpeta>/*.lean
 # Outputs: sitio/leyes.html
@@ -120,7 +121,13 @@ for law in laws:
 data_json = json.dumps(
     {"repo": repo_url, "normas": data}, ensure_ascii=False, separators=(",", ":")
 )
-page = template.replace("{{DATOS}}", data_json.replace("</", "<\\/"))
+header = (site_dir / "partes" / "cabecera.html").read_text(encoding="utf-8")
+header = header.replace("{{raiz}}", "").replace(
+    'data-pagina="leyes"', 'aria-current="page"'
+)
+page = template.replace("{{cabecera}}", header).replace(
+    "{{DATOS}}", data_json.replace("</", "<\\/")
+)
 (site_dir / "leyes.html").write_text(page, encoding="utf-8")
 logger.info(
     "sitio/leyes.html: %d normas, %d artículos, %.1f MB",

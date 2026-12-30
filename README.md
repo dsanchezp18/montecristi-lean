@@ -50,13 +50,19 @@ los ejemplos son correctos. La integración continua rechaza `sorry`, `axiom` y
 
 ## Página web
 
-`sitio/plantilla.html` es la página del proyecto: cómo funciona, el avance commit
-por commit, los hallazgos, cada norma con sus módulos, teoremas y referencias, y
-las interpretaciones. `scripts/generar_sitio.py` la llena con los ledgers, la
-verificación de citas, las tablas de `data/remisiones/` y `data/fallas/`,
-`docs/interpretaciones.md` y el historial de git, y escribe `sitio/index.html`
-(no se guarda en git). El flujo `.github/workflows/pages.yml` la genera y la
+El sitio tiene una página por tema: cómo funciona, proyecciones, hallazgos, normas,
+búsqueda de artículos, interpretaciones, avance y método. `scripts/generar_sitio.py`
+las llena con los ledgers, la verificación de citas, las tablas de `data/remisiones/` y
+`data/fallas/`, `docs/interpretaciones.md` y el historial de git.
+`scripts/generar_explorador.py` hace la de búsqueda (`leyes.html`). Las páginas
+generadas no se guardan en git. El flujo `.github/workflows/pages.yml` las genera y las
 publica en GitHub Pages en cada push a `main`.
+
+- `sitio/partes/`: el contenido de cada página, la base común y la cabecera con el menú.
+- `sitio/estilo.css`, `sitio/menu.css`, `sitio/sitio.js` y `sitio/menu.js`: estilos y código.
+- `sitio/proyecciones.json`: título, fecha, estado y fuentes de cada proyección, en el
+  orden en que salen. El texto va en `sitio/entradas/<clave>.html`, donde
+  `{{teorema:nombre}}` pone el enunciado leído del código.
 
 En la pestaña de cada norma con ledger se puede elegir
 un artículo por la lista o el mapa. La ficha distingue los derogados y
@@ -66,13 +72,14 @@ o innumerados, solo se muestra el total de citas de esa norma.
 - `sitio/normas.json`: una entrada por norma (carpeta de Lean, ledger, prefijo
   de interpretaciones, tablas de referencias). Para sumar una ley a la página
   basta agregar su entrada.
-- `sitio/hallazgos.json`: los casos de las secciones Hallazgos y Lo que viene (tipo `viene`); el enunciado de
-  cada teorema se lee del código.
-- `sitio/extractos.json`: las declaraciones de Lean que la sección "Cómo
+- `sitio/hallazgos.json`: los casos de la página Hallazgos; el enunciado de cada
+  teorema se lee del código.
+- `sitio/extractos.json`: las declaraciones de Lean que la página "Cómo
   funciona" muestra completas.
 
 ```powershell
 python scripts/generar_sitio.py
+python scripts/generar_explorador.py
 ```
 
 ## Estructura

@@ -1,0 +1,13 @@
+<section>
+  <div class="ancho">
+    <h1>Cómo se verifica</h1>
+    <ol class="pasos">
+      <li>Cada definición en Lean lleva en su comentario la frase exacta del artículo que la justifica.</li>
+      <li>Un script busca cada una de las {{citas}} citas en el texto vigente de su norma y comprueba que esté en el artículo que el comentario nombra. Hoy {{citas_vigentes}} de {{citas}} están en el texto vigente.</li>
+      <li>Los artículos reformados (como el 79 de la Constitución en 2024 y el 407 en 2018) se comparan además con el Registro Oficial que publicó la reforma.</li>
+      <li>Otro script revisa las referencias de cada norma: a qué artículos se remite y qué leyes nombra, si esos artículos existen y si esas leyes siguen vigentes. Los resultados están en la página de <a href="normas.html">normas</a>.</li>
+      <li>Lean compila el proyecto en cada cambio. Las demostraciones usan solo el núcleo de Lean, sin <code>sorry</code> ni axiomas nuevos.</li>
+      <li>Esta página se genera desde el mismo repositorio en cada cambio, así que sus cifras son las del código.</li>
+    </ol>
+  </div>
+</section>
