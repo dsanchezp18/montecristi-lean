@@ -774,6 +774,18 @@ Notas:
 - Las tablas de 2027 vienen de la Resolución NAC-DGERCGC26-00000045 (R.O.-7S. 434, 22-XII-2026) y están en
   `LrtiTablas2027.lean`. Rigen desde el 1-I-2027.
 
+### RIMPE: reglamento, resolución y boletín
+
+`RimpeIncompatibilidades.lean` compara la ley con tres textos leídos en línea el 30-XII-2026. No están en
+`data/raw/` y el verificador de citas no los cubre, así que el módulo los parafrasea.
+
+- [Reglamento de la LRTI](https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/fe699a5c-a49a-42e1-a71f-61d66e752ed8/Reglamento%20para%20la%20Aplicaci%C3%B3n%20de%20la%20Ley%20de%20R%C3%A9gimen%20Tributario%20Interno.pdf),
+  Arts. 215 a 238, copia del SRI con reformas hasta el 15-VII-2025. No se buscó una posterior.
+- [Resolución NAC-DGERCGC24-00000027](https://lexadvisorecuador.com/wp-content/uploads/2024/08/SRI-RIMPE-SRO612-31072024.pdf)
+  (R.O.-S. 612, 31-VII-2024). Una búsqueda web no encontró reformas.
+- [Boletín 066 del SRI](https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c2e6fe9d-4049-4359-989e-836362296620/BOLET%c3%8dN%20066%20-%20SRI%20ACTUALIZAR%c3%81%20LAS%20CATEGOR%c3%8dAS%20DE%20LOS%20CONTRIBUYENTES%20RIMPE%20DESDE%20ENERO%20DE%202027.pdf)
+  (29-XII-2026). Es un comunicado, no una norma.
+
 ### Texto que perdió vigencia el 31 de diciembre de 2024
 
 La Corte Constitucional declaró inconstitucional por la forma la Ley de Fomento Ambiental (R.O.-S. 583,
