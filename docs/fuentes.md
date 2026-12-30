@@ -1818,6 +1818,44 @@ portal, y desestima los cargos contra los numerales 14 y 15 del Art. 13. No camb
 recuerda que la información del Art. 19 se actualiza por lo menos cada mes. No se hizo una búsqueda
 de reformas posteriores a la copia de Lexis (1-IX-2025).
 
+## Código Orgánico de la Producción, Comercio e Inversiones (COPCI)
+
+R.O.-S. 351, 29-XII-2010.
+
+| Texto | Última reforma | Enlace |
+|-------|----------------|--------|
+| Consolidado de Lexis, publicado por el SENAE | 29-VII-2026 | <https://www.aduana.gob.ec/gacnorm/data/CODIGO-ORGANICO-DE-LA-PRODUCCION-COMERCIO-E-INVERSIONES.pdf> |
+
+El archivo local es `data/raw/comparacion/copci-lexis-aduana-2026.pdf` (descargado el 29-XII-2026;
+SHA-256 empieza por `72e2dde0894ed59b`). No se comparó con el Registro Oficial.
+
+## Código de Comercio
+
+R.O.-S. 497, 29-V-2019.
+
+| Texto | Última reforma | Enlace |
+|-------|----------------|--------|
+| Consolidado de Lexis, publicado por el Registro de la Propiedad de Playas | 13-X-2025 | <https://www.rmpplayas.gob.ec/wp-content/uploads/2026/01/C-COMERCIO-05-01-2026.pdf> |
+
+El archivo local es `data/raw/comparacion/codigo-comercio-lexis-rmpplayas-2025.pdf` (descargado el
+29-XII-2026; SHA-256 empieza por `8bc1b73fa99c1774`). La copia de Andina Ediciones que publica
+LegalCloud dice "Reformado: 06/03/2026"; al comparar el texto del código no aparece ningún cambio.
+No se comparó con el Registro Oficial.
+
+## Código Orgánico del Ambiente
+
+R.O.-S. 983, 12-IV-2017.
+
+| Texto | Última reforma | Enlace |
+|-------|----------------|--------|
+| Consolidado de Lexis, publicado por la EPMHV de Quito | 21-XII-2021 | <https://epmhvr.gob.ec/wp-content/uploads/2025/08/CODIGO-ORGANICO-DEL-AMBIENTE.pdf> |
+| Ley reformatoria, R.O.-5S. 360 (imagen) | 2-IX-2026 | <https://www.asambleanacional.gob.ec/es/system/files/ro_35.pdf> |
+
+El archivo local es `data/raw/comparacion/coam-lexis-epmhvr-2021.pdf` (descargado el 29-XII-2026;
+SHA-256 empieza por `4e1e08fd7528945`). La reforma de 2026 cambia el Libro IV y agrega nueve
+artículos; está en `data/reformas/coam.txt`, leída con OCR y revisada contra la imagen solo en parte
+de las páginas. No se buscaron sentencias posteriores a 2021 que afecten al consolidado.
+
 ## Normas y sentencias de fuera de las leyes cubiertas
 
 Se usan para decidir qué regla se aplica (ver `docs/interpretaciones.md`). No se citan entre comillas en

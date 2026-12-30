@@ -29,7 +29,7 @@ jobs:
       - name: Cobertura de las otras leyes
         run: |
           for n in cootad codigo-tributario logjcc ley-seguridad-social coip losep \
-            codigo-civil ley-companias cogep codigo-democracia lrti lodc comf coplafip lopd irbp; do
+            codigo-civil ley-companias cogep codigo-democracia lrti lodc comf coplafip lopd irbp copci codigo-comercio coam; do
             python scripts/cobertura_norma.py "$n" || exit 1
           done
 

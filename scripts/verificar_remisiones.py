@@ -12,11 +12,14 @@
 #          copia consolidada de Lexis de 2026, que es solo de comparación,
 #          y se listan las reformas que, según sus notas, tocaron cada
 #          artículo.
+#          Chequeo 6: remisiones sin número ("el artículo siguiente") que hoy
+#          apuntan a un artículo derogado o distinto del de 2005.
 #          Escribe también el archivo Lean con la estructura de 2005, donde
 #          se prueban las listas de fallas.
 # Inputs:  data/texto/codigo-trabajo.txt (R.O.-S. 167, 2005)
 #          data/raw/comparacion/codigo-trabajo-lexis-2026.pdf (pdftotext)
 #          data/derogaciones.csv (normas derogadas, a mano, con su R.O.)
+#          data/cobertura-codigo-trabajo.csv (qué artículos están derogados)
 # Outputs: data/remisiones/codigo-trabajo-2005.csv (todas las remisiones)
 #          data/fallas/codigo-trabajo.csv (fallas de los chequeos 1 y 2)
 #          LeyesEcuador/CodigoTrabajo/Remisiones.lean (generado)
@@ -29,6 +32,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from articulos_citas import split_labor_articles
+
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("verificar_remisiones")
 
@@ -38,6 +43,7 @@ constitution_path = project_root / "data" / "texto" / "constitucion-2008.txt"
 lexis_path = (
     project_root / "data" / "raw" / "comparacion" / "codigo-trabajo-lexis-2026.pdf"
 )
+ledger_path = project_root / "data" / "cobertura-codigo-trabajo.csv"
 repeals_path = project_root / "data" / "derogaciones.csv"
 references_path = project_root / "data" / "remisiones" / "codigo-trabajo-2005.csv"
 faults_path = project_root / "data" / "fallas" / "codigo-trabajo.csv"
@@ -47,6 +53,11 @@ lean_path = project_root / "LeyesEcuador" / "CodigoTrabajo" / "Remisiones.lean"
 reference_pattern = re.compile(
     r"\b(?:art[íi]culos?|arts?\.)\s+((?:\d+(?:\.\d+)?(?:\s*(?:,|y|e|o|al|a)\s*)?)+)",
     re.IGNORECASE,
+)
+
+# Remisión sin número: "el artículo siguiente", "el artículo anterior".
+relative_pattern = re.compile(
+    r"\bart[íi]culo\s+(siguiente|anterior|precedente)\b", re.IGNORECASE
 )
 
 # Es externa si, antes de terminar la frase, dice de qué otra norma es:
@@ -69,6 +80,9 @@ lexis = subprocess.run(
 
 with repeals_path.open(encoding="utf-8") as handle:
     repeals = list(csv.DictReader(handle))
+
+with ledger_path.open(encoding="utf-8", newline="") as handle:
+    states = {row["articulo"]: row["estado"] for row in csv.DictReader(handle)}
 
 # %% 2. Prepare data: split each text into articles
 # Texto oficial: se quitan marcas de página y cortes de palabra, y se toma
@@ -117,6 +131,10 @@ for number, body in zip(parts[1::2], parts[2::2]):
         notes = notes[: closing.start()]
     articles_2026[number] = articles_2026.get(number, "") + " " + text
     notes_2026[number] = notes_2026.get(number, "") + " " + notes
+
+# Para el chequeo 6 hace falta el orden real de los artículos, con los
+# innumerados identificados como en el ledger.
+ordered_2026 = split_labor_articles(lexis)
 
 repealed_2026 = sorted(
     int(n)
@@ -309,17 +327,48 @@ for origin, body in articles_2026.items():
             }
         )
 
+# Chequeo 6: remisiones sin número. El destino es el vecino en el texto
+# vigente. Es falla si está derogado, o si el artículo ya existía en 2005 y
+# su vecino de entonces era otro (se insertaron artículos en medio).
+ids_2026 = list(ordered_2026)
+relative_faults = []
+for position, (origin, body) in enumerate(ordered_2026.items()):
+    text = re.split(r"Nota:|CONCORDANCIAS:|JURISPRUDENCIA:", body)[0]
+    for match in relative_pattern.finditer(text):
+        step = 1 if match.group(1).lower() == "siguiente" else -1
+        target = ids_2026[position + step]
+        before = str(int(origin) + step) if origin.isdigit() else target
+        if states[target] != "derogado" and target == before:
+            continue
+        relative_faults.append((origin, target, before))
+        reason = (
+            "que está derogado"
+            if states[target] == "derogado"
+            else f"y en 2005 era el {before}"
+        )
+        faults.append(
+            {
+                "chequeo": "6. remisión sin número rota (2026)",
+                "articulo": origin,
+                "detalle": f'"{match.group(0)}" es hoy el {target}, {reason}',
+                "derogada_por": "",
+                "en_2005": "",
+                "en_2026": "sí",
+                "reformas_del_articulo": "",
+            }
+        )
+
 # %% 4. Write outputs
 references_path.parent.mkdir(parents=True, exist_ok=True)
 faults_path.parent.mkdir(parents=True, exist_ok=True)
 
 with references_path.open("w", newline="", encoding="utf-8") as handle:
-    writer = csv.DictWriter(handle, fieldnames=list(references[0]))
+    writer = csv.DictWriter(handle, fieldnames=list(references[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(references)
 
 with faults_path.open("w", newline="", encoding="utf-8") as handle:
-    writer = csv.DictWriter(handle, fieldnames=list(faults[0]))
+    writer = csv.DictWriter(handle, fieldnames=list(faults[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(faults)
 
@@ -333,6 +382,7 @@ constructors = "\n".join(
     f"  | {r['id']}"
     for r in repeals
 )
+relative_list = ", ".join(f'("{a}", "{t}", "{b}")' for a, t, b in relative_faults)
 dates = "\n".join(f"  | .{r['id']} => {r['fecha'].replace('-', '')}" for r in repeals)
 
 lean_path.write_text(
@@ -346,6 +396,7 @@ Chequeos de la página "Ecuador legislation MCP":
 
 * Chequeo 3: la numeración no tiene saltos ni números repetidos.
 * Chequeo 2: toda remisión interna apunta a un artículo que existe.
+* Chequeo 6: remisiones sin número que hoy apuntan a otro artículo.
 * Chequeo 1: qué artículos mencionan normas que estaban derogadas en una fecha.
 
 Las fechas son números `AAAAMMDD`.
@@ -383,6 +434,17 @@ def remisionesRotas : List (Nat × Nat) :=
 /-- Chequeo 2: ninguna remisión interna de 2005 apunta a un artículo que no
 existe. -/
 theorem sin_remisiones_rotas : remisionesRotas = [] := by decide
+
+/-- Chequeo 6, sobre el texto vigente: remisiones sin número ("el artículo
+siguiente" o "anterior") que se rompieron. Cada una es (artículo que remite,
+artículo al que hoy apunta, artículo al que apuntaba en 2005). -/
+def remisionesSinNumeroRotas : List (String × String × String) :=
+  [{relative_list}]
+
+/-- Son dos: el Art. 153 apunta al innumerado que se insertó tras el 152.4, y
+el Art. 180 apunta al 181, derogado. -/
+theorem dos_remisiones_sin_numero_rotas :
+    remisionesSinNumeroRotas.map (·.1) = ["153", "180"] := by decide
 
 /-- Normas que el Código menciona y que hoy están derogadas. -/
 inductive NormaDerogada where

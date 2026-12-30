@@ -98,6 +98,9 @@ norms = {
     "lotttsv": ("Transito", "lotttsv-lexis-bomberosquito-2026.pdf"),
     "loei": ("Educacion", "loei-edicioneslegales-2025.pdf"),
     "lotaip": ("LOTAIP", "lotaip-lexis-rmpplayas-2025.pdf"),
+    "copci": ("COPCI", "copci-lexis-aduana-2026.pdf"),
+    "codigo-comercio": ("CodigoComercio", "codigo-comercio-lexis-rmpplayas-2025.pdf"),
+    "coam": ("CodigoAmbiente", "coam-lexis-epmhvr-2021.pdf"),
 }
 # Saltos de numeración mayores que cinco: en la Ley de Seguridad Social, el
 # Título VIII (Arts. 255 a 273) se derogó sin dejar encabezados; en el Código
@@ -115,6 +118,7 @@ max_gaps = {
     "cona": 23,
     "lotttsv": 42,
     "lomh": 7,
+    "copci": 10,
 }
 # Artículos del texto que el ledger cuenta dentro de otro (docs/fuentes.md).
 grouped_articles = {

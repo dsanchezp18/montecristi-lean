@@ -1,0 +1,536 @@
+# Reformas al Código Orgánico del Ambiente: Ley Orgánica Reformatoria del Código Orgánico del
+# Ambiente, R.O.-5S. 360, 2-IX-2026, publicada como imagen. Rige desde su publicación.
+# Transcripción: lectura con OCR (Tesseract, 250 ppp) revisada contra las páginas. Las páginas son
+# las del PDF. Solo cambia el Libro IV: Arts. 247, 248, 250, 251, 253, 254, 257, 260 y 261, y agrega
+# los Arts. 251.1, 251.2, 253.1 a 253.3, 254.1, 254.2, 255.1 y 259.1. Las nuevas denominaciones del
+# Título II y de sus capítulos (arts. 11, 12 y 16) no son artículos y no se transcriben.
+# Formato en scripts/articulos_citas.py (read_reforms). Fuente: docs/fuentes.md.
+
+== 247 | sustituye | R.O.-5S. 360, art. 1, p. 9
+Objeto. El presente Libro tiene por objeto establecer el marco legal e
+institucional para la planificación, articulación, coordinación y monitoreo de las
+políticas públicas en materia de cambio climático, orientadas a diseñar, gestionar y
+ejecutar, a nivel local, regional y nacional, acciones de adaptación, mitigación y abordaje
+de pérdidas y daños asociados a los efectos adversos del cambio climático, así como el
+desarrollo e implementación de instrumentos financieros, mecanismos de carbono,
+enfoques cooperativos y enfoques de no mercado.
+Estas políticas se implementarán de manera transversal, oportuna, eficaz, participativa
+y coordinada, en coherencia con los instrumentos internacionales ratificados por el
+Estado y con el principio de responsabilidades comunes pero diferenciadas y
+capacidades respectivas.
+Las políticas nacionales en esta materia estarán orientadas a prevenir, reducir y
+responder a los efectos del cambio climático, así como a contribuir a los esfuerzos
+globales frente a este fenómeno de origen antropogénico.
+
+== 248 | reforma | R.O.-5S. 360, art. 2, p. 10
+- quita: Regular y controlar las acciones | adaptación y mitigación del cambio climático
+- quita: Fomentar el uso y garantizar | que se establezcan para el efecto
+4. Regular y controlar las acciones y medidas para la adaptación, mitigación y abordaje
+de pérdidas y daños asociados al cambio climático;
+9. Fomentar el uso y promover el acceso progresivo a energías renovables;
+10. Promover el desarrollo de instrumentos financieros y mecanismos económicos,
+mecanismos de carbono, enfoques cooperativos, enfoques de no mercado y demás
+modalidades de cooperación climática que contribuyan a la mitigación, adaptación,
+abordaje de pérdidas y daños, movilización de financiamiento climático y al
+cumplimiento de los compromisos internacionales del Estado en esta materia;
+11. Establecer, fortalecer y articular la implementación de salvaguardas sociales y
+ambientales, mecanismos de participación, transparencia, integridad ambiental y
+trazabilidad aplicables a la gestión climática, conforme a la Constitución, la ley, los
+instrumentos internacionales ratificados por el Estado y la normativa secundaria que
+se expida para el efecto; y,
+12. Las demás que se establezcan para el efecto.
+
+== 250 | sustituye | R.O.-5S. 360, art. 3, p. 10
+De los instrumentos. La gestión del cambio climático se realizará
+conforme a la política y la Estrategia Nacional de Cambio Climático, las Contribuciones
+Determinadas a Nivel Nacional y los demás instrumentos de planificación,
+implementación, monitoreo, reporte, verificación, evaluación y transparencia climática
+que serán formulados, actualizados y ejecutados conforme a las competencias previstas
+en este Libro.
+Los instrumentos de gestión del cambio climático deberán establecer períodos de
+vigencia definidos y serán objeto de procesos de seguimiento, evaluación y actualización
+al término de sus respectivas temporalidades, o cuando la evolución de la evidencia
+científica, la política nacional o los compromisos internacionales del Estado así lo
+requieran, conforme a los lineamientos que establezca la Autoridad Ambiental
+Nacional.
+
+== 251 | sustituye | R.O.-5S. 360, art. 4, p. 11
+Mecanismos de coordinación y articulación. La Autoridad Ambiental
+Nacional coordinará con las entidades públicas competentes, con los diferentes niveles
+de gobierno, sector privado, academia y ciudadanía en general, según corresponda, la
+formulación, implementación, seguimiento y evaluación de las políticas, instrumentos,
+objetivos y medidas frente a los efectos del cambio climático. Se velará por su
+incorporación transversal en los programas y proyectos de dichos sectores mediante
+mecanismos creados para el efecto.
+Para el efecto se establece el Comité Interinstitucional de Cambio Climático como
+instancia de coordinación intersectorial de alto nivel para la formulación, articulación,
+seguimiento y evaluación de la política pública nacional en materia de cambio climático.
+Las entidades intersectoriales que sean priorizadas en materia de cambio climático
+participarán de forma obligatoria y pondrán a disposición de la Autoridad Ambiental
+Nacional y del Comité Interinstitucional de Cambio Climático la información que les sea
+requerida de manera oportuna, conforme a los mecanismos que se definan para este
+fin.
+
+== 251.1 | agrega | R.O.-5S. 360, art. 5, p. 12
+Comité Interinstitucional de Cambio Climático. El Comité
+Interinstitucional de Cambio Climático es el cuerpo colegiado de coordinación
+intersectorial de alto nivel encargado de articular, orientar y dar seguimiento a la política
+pública nacional de cambio climático, sin perjuicio de las competencias legales de la
+Autoridad Ambiental Nacional y de las demás entidades públicas competentes.
+El Comité Interinstitucional de Cambio Climático estará conformado por las máximas
+autoridades o por sus delegados permanentes con poder de decisión de las siguientes
+instituciones:
+a. La Autoridad Ambiental Nacional, quien lo presidirá y tendrá voto dirimente;
+b. La Autoridad Nacional de Relaciones Exteriores y Movilidad Humana;
+c. La Autoridad Nacional de Planificación;
+d. La Autoridad Nacional de Economía y Finanzas;
+e. La Autoridad Nacional de Gestión de Riesgos;
+f. La Autoridad Única del Agua;
+g. La Autoridad Agraria Nacional;
+h. La Autoridad Nacional de Electricidad y Energía Renovable;
+i. La Autoridad Nacional de Industrias y Productividad;
+j. La Autoridad Nacional de Hidrocarburos;
+k. La Autoridad Nacional de Transporte y Obras Públicas;
+l. La Autoridad Nacional de Desarrollo Urbano y Vivienda;
+m. La Autoridad Nacional de Salud Pública;
+n. La Autoridad Nacional de Inclusión Económica y Social;
+o. La Autoridad Nacional de Educación Superior, Ciencia, Tecnología e Innovación;
+p. Un representante de los Gobiernos Autónomos Descentralizados Provinciales, uno de
+los Gobiernos Autónomos Descentralizados Municipales y Metropolitanos y uno de los
+Gobiernos Autónomos Descentralizados Parroquiales Rurales, designados conforme al
+mecanismo que establezca la normativa correspondiente, quienes participarán con voz
+en las materias de incidencia territorial y con voto en aquellas decisiones relacionadas
+con la planificación, implementación y seguimiento de instrumentos climáticos que
+involucren competencias concurrentes; y,
+q. Las demás entidades públicas que determine el reglamento interno del Comité o el
+acto administrativo correspondiente, de acuerdo con la evolución institucional del
+Estado y las necesidades de la política climática nacional.
+La Autoridad Ambiental Nacional presidirá el Comité Interinstitucional de Cambio
+Climático y tendrá voto dirimente. La dependencia responsable de cambio climático de
+la Autoridad Ambiental Nacional ejercerá la Secretaría Técnica del Comité.
+El Comité Interinstitucional de Cambio Climático podrá convocar, según las
+necesidades del caso, a comparecientes o delegados especializados de otras entidades
+públicas, Gobiernos Autónomos Descentralizados, academia, sector privado,
+organizaciones de la sociedad civil, comunas, comunidades, pueblos y nacionalidades,
+organismos de cooperación y otros actores relevantes, quienes participarán en las
+reuniones del Comité Interinstitucional de Cambio Climático en calidad de invitados.
+El reglamento interno del Comité Interinstitucional de Cambio Climático regulará la
+convocatoria, instalación, quórum, adopción de decisiones, mecanismos de delegación,
+comisiones, grupos de trabajo, comparecientes especiales, seguimiento de resoluciones
+y demás reglas necesarias para su funcionamiento.
+
+== 251.2 | agrega | R.O.-5S. 360, art. 5, p. 14
+Atribuciones del Comité Interinstitucional de Cambio Climático.
+Serán atribuciones del Comité Interinstitucional de Cambio Climático:
+1. Coordinar la formulación, actualización, implementación, seguimiento y evaluación
+de la política pública nacional de cambio climático y sus instrumentos;
+2. Articular la incorporación transversal de la adaptación, mitigación y abordaje de
+pérdidas y daños en las políticas, planes, programas y proyectos de las entidades que
+lo integran;
+3. Conocer, coordinar, validar o aprobar, según corresponda conforme a la normativa
+aplicable, los instrumentos nacionales de cambio climático, incluyendo la Estrategia
+Nacional de Cambio Climático, las Contribuciones Determinadas a Nivel Nacional,
+planes nacionales de adaptación y mitigación y demás instrumentos relacionados;
+4. Coordinar la implementación de compromisos climáticos internacionales asumidos
+por el Estado, sin perjuicio de las competencias de la Autoridad Ambiental Nacional y
+de la autoridad rectora de relaciones exteriores;
+5. Promover la generación, intercambio y entrega oportuna de información climática,
+sectorial, territorial y financiera necesaria para el seguimiento de la acción climática
+nacional;
+6. Recomendar criterios de política pública para la movilización de financiamiento
+climático, mecanismos de cooperación climática, mecanismos de carbono, enfoques
+cooperativos y enfoques de no mercado;
+7. Coordinar lineamientos intersectoriales para el abordaje de pérdidas y daños
+asociados al cambio climático, la gestión de riesgos climáticos y la protección de
+poblaciones, territorios y ecosistemas vulnerables;
+8. Promover la aplicación de salvaguardas ambientales y sociales, participación plena y
+efectiva, transparencia, enfoque de género, interculturalidad y respeto de derechos
+colectivos en la gestión climática;
+9. Conformar Subcomités Técnicos Sectoriales permanentes o temporales para el
+análisis especializado de materias relacionadas con mitigación, adaptación,
+financiamiento climático, mecanismos de carbono, transparencia, pérdidas y daños, uso
+del suelo u otras áreas necesarias para la implementación de la política pública nacional
+de cambio climático; y,
+10. Las demás que establezca la ley, el reglamento, su reglamento interno o las
+resoluciones válidamente adoptadas por el Comité.
+
+== 253 | sustituye | R.O.-5S. 360, art. 6, p. 15
+Mecanismos de financiamiento. La Autoridad Ambiental Nacional,
+en coordinación y articulación con las entidades competentes, establecerá mecanismos
+para identificar, movilizar, articular y canalizar financiamiento climático proveniente de
+fuentes nacionales e internacionales, públicas, privadas, multilaterales, bilaterales o
+mixtas para gestionar medidas y acciones de mitigación, adaptación y abordaje de
+pérdidas y daños asociados al cambio climático.
+El Fondo Nacional para la Gestión Ambiental será una de las herramientas para
+gestionar dichos recursos cuando fuere aplicable.
+Asimismo, la Autoridad Ambiental Nacional promoverá el desarrollo e implementación
+de instrumentos financieros, mecanismos económicos, esquemas de pago por
+resultados climáticos, mecanismos de carbono, enfoques cooperativos, enfoques de no
+mercado y demás modalidades de cooperación climática que contribuyan a la
+mitigación, adaptación, abordaje de pérdidas y daños, movilización de financiamiento
+climático y cumplimiento de compromisos nacionales e internacionales de conformidad
+con la política nacional de cambio climático, los instrumentos internacionales
+ratificados por el Estado y la normativa que se dicte para el efecto.
+La gestión de los recursos provenientes del financiamiento climático observará criterios
+de transparencia, trazabilidad, publicidad, rendición de cuentas, auditoría y control
+conforme al ordenamiento jurídico aplicable.
+
+== 253.1 | agrega | R.O.-5S. 360, art. 7, p. 16
+Instrumentos de cooperación climática y mecanismos de
+carbono. El Estado, a través de la Autoridad Ambiental Nacional y en coordinación con
+las entidades competentes, promoverá, regulará y supervisará el desarrollo e
+implementación de instrumentos de cooperación climática y mecanismos de carbono
+que contribuyan al cumplimiento de los compromisos nacionales e internacionales
+asumidos por el Ecuador en el marco de la Convención Marco de las Naciones Unidas
+sobre el Cambio Climático y el Acuerdo de París y otros instrumentos internacionales
+aplicables.
+Para estos efectos, se podrá participar y desarrollar en:
+1. Mercados de carbono regulados, incluidos aquellos establecidos en el marco de
+acuerdos internacionales, instrumentos nacionales, enfoques cooperativos,
+mecanismos del artículo 6 del Acuerdo de París u otros esquemas de cumplimiento que
+regulen la generación, reconocimiento, autorización, transferencia, uso, retiro o
+cancelación de resultados de mitigación;
+2. Mercados de carbono no regulados o voluntarios, que comprenden iniciativas
+desarrolladas por actores públicos, privados, comunitarios o mixtos destinadas a
+generar, registrar, transferir, retirar o cancelar reducciones, evitaciones, remociones o
+capturas de emisiones de gases de efecto invernadero, en esquemas voluntarios de
+compensación, mitigación dentro de cadenas de valor, programas sectoriales,
+jurisdiccionales o territoriales, conforme a la normativa aplicable;
+3. Enfoques cooperativos, incluidos aquellos que entrañen el uso de resultados de
+mitigación de transferencia internacional para el cumplimiento de Contribuciones
+Determinadas a Nivel Nacional u otros usos internacionales autorizados; y,
+4. Enfoques de no mercado, que corresponden a mecanismos de cooperación climática
+que promueven acciones de mitigación, adaptación o abordaje de pérdidas y daños sin
+la generación o transferencia de unidades de carbono, tales como esquemas de
+financiamiento climático, pagos por resultados, transferencia de tecnología,
+fortalecimiento de capacidades, cooperación científica u otras modalidades de
+cooperación internacional compatibles con la política climática nacional.
+La Autoridad Ambiental Nacional establecerá los lineamientos, condiciones y
+procedimientos para la participación del país en estos instrumentos, incluyendo las
+reglas aplicables a los mecanismos de compensación (offsetting), mitigación en cadena
+de valor (insetting), autorización, reconocimiento, registro, titularidad registral,
+contabilidad, transferencia, uso, retiro, cancelación, reporte e interoperabilidad de
+resultados de mitigación, unidades o instrumentos climáticos, garantizando la
+integridad ambiental, transparencia, seguridad jurídica, compatibilidad con las
+Contribuciones Determinadas a Nivel Nacional, prevención de doble contabilidad,
+respeto de salvaguardas y coherencia con los instrumentos internacionales ratificados
+por el Estado.
+Los procedimientos administrativos previstos en este artículo observarán los principios
+de simplificación y celeridad; garantizarán el derecho a la seguridad jurídica, el debido
+proceso y la debida motivación; asegurarán la interoperabilidad institucional; y, serán
+resueltos por la autoridad competente dentro de un plazo razonable, de conformidad
+con la Constitución y la ley.
+
+== 253.2 | agrega | R.O.-5S. 360, art. 7, p. 17
+Salvaguardas ambientales y sociales aplicables a la gestión
+climática. Las políticas, planes, programas, proyectos, acciones, mecanismos de
+carbono, enfoques cooperativos, enfoques de no mercado, pagos por resultados
+climáticos y demás instrumentos de gestión climática deberán observar salvaguardas
+ambientales y sociales, conforme a la Constitución, la ley, los instrumentos
+internacionales ratificados por el Estado, incluyendo los estándares internacionales de
+acceso a la información, participación pública y transparencia aplicables a la gestión
+climática, la política nacional de cambio climático y la normativa secundaria que expida
+la Autoridad Ambiental Nacional.
+Las salvaguardas deberán orientarse, al menos, a prevenir, evitar, reducir o gestionar
+impactos ambientales y sociales adversos; garantizar la transparencia, participación
+plena y efectiva y acceso a información; respetar los derechos de comunas,
+comunidades, pueblos y nacionalidades; promover el enfoque de género,
+interculturalidad e intergeneracional; proteger la biodiversidad, los ecosistemas
+naturales y los derechos de la naturaleza; prevenir desplazamiento de emisiones,
+reversión y afectaciones a la integridad ambiental; y, establecer mecanismos de quejas,
+seguimiento y mejora continua cuando corresponda.
+Cuando las acciones o instrumentos climáticos puedan afectar directamente a derechos
+colectivos, territorios, tierras o formas de vida de comunas, comunidades, pueblos o
+nacionalidades, deberán observarse los mecanismos de participación y consulta
+previstos en la Constitución, los instrumentos internacionales ratificados por el Estado
+y la ley. En los casos previstos por el ordenamiento jurídico se garantizará la consulta
+previa, libre e informada o el consentimiento cuando corresponda. La aplicación de
+salvaguardas ambientales y sociales no sustituirá ni limitará los procesos de consulta,
+consentimiento, participación o autorización que sean exigibles por el ordenamiento
+jurídico.
+La Autoridad Ambiental Nacional podrá establecer sistemas, reportes, lineamientos,
+estándares, procedimientos o mecanismos de información sobre el abordaje y respeto
+de salvaguardas aplicables a la gestión climática, sin perjuicio de las reglas específicas
+que correspondan para iniciativas, mecanismos o instrumentos vinculados a resultados
+de mitigación.
+
+== 253.3 | agrega | R.O.-5S. 360, art. 7, p. 19
+Iniciativas e instrumentos vinculados a resultados de mitigación
+en el sector uso del suelo, cambio de uso del suelo y silvicultura. Las iniciativas,
+programas, proyectos, acuerdos o arreglos, cualquiera que sea su denominación, que
+generen o pretendan generar resultados de mitigación cuantificables, verificables y
+trazables en el sector uso del suelo, cambio de uso del suelo y silvicultura, incluyendo
+REDD+, conservación, restauración, manejo forestal sostenible, sistemas
+agroforestales, sistemas silvopastoriles, carbono azul, soluciones basadas en la
+naturaleza u otros similares, deberán sujetarse, conforme a la naturaleza y alcance de
+cada iniciativa, al régimen de registro, trazabilidad, notificación, reconocimiento,
+autorización, uso, retiro, cancelación, transferencia, reporte y control que establezca la
+Autoridad Ambiental Nacional.
+Este régimen recaerá sobre resultados de mitigación, sin que ello implique apropiación,
+privatización, comercialización o transferencia de servicios ambientales, funciones
+ecosistémicas, carbono contenido en los ecosistemas o elementos de la naturaleza.
+Cuando dichas iniciativas tengan incidencia en tierras, territorios o áreas de comunas,
+comunidades, pueblos o nacionalidades, deberán observar las salvaguardas
+ambientales y sociales previstas en el artículo 253.2 de este Código, sin perjuicio de los
+derechos colectivos y de los procesos de participación, consulta, consentimiento o
+consulta previa, libre e informada que correspondan conforme al ordenamiento jurídico.
+Cuando estas iniciativas se desarrollen conjuntamente con comunas, comunidades,
+pueblos o nacionalidades, deberán promover mecanismos transparentes de gestión
+compartida y acuerdos previamente informados respecto de la distribución de
+responsabilidades, beneficios, monitoreo, seguimiento y rendición de cuentas,
+respetando plenamente los derechos colectivos, las formas propias de organización y los
+instrumentos válidamente celebrados.
+Ningún instrumento privado, estándar, certificación, registro externo, carta de
+intención, memorando de entendimiento o acuerdo entre particulares podrá ser
+invocado, por sí solo, como autorización, reconocimiento, inscripción, constancia
+registral, validación estatal, transferencia, comercialización, uso o habilitación de
+resultados de mitigación o unidades de carbono generados en el territorio ecuatoriano,
+sin el cumplimiento previo de los requisitos que correspondan ante la Autoridad
+Ambiental Nacional.
+
+== 254 | sustituye | R.O.-5S. 360, art. 8, p. 20
+Registro Nacional de Cambio Climático. Créese el Registro Nacional
+de Cambio Climático como el sistema oficial de información, seguimiento, trazabilidad
+y gestión registral de las acciones, instrumentos, programas y resultados relacionados
+con la gestión del cambio climático en el Ecuador. Su administración, rectoría y
+supervisión estarán a cargo de la Autoridad Ambiental Nacional.
+El Registro Nacional de Cambio Climático constituirá la plataforma oficial para el
+seguimiento, reporte, registro, trazabilidad y gestión de información de las acciones de
+mitigación, adaptación, abordaje de pérdidas y daños, financiamiento climático,
+cooperación climática, mecanismos de carbono, enfoques cooperativos, enfoques de no
+mercado y demás instrumentos relacionados con la gestión del cambio climático en el
+país.
+El Registro incorporará, según corresponda, mecanismos de monitoreo, reporte y
+verificación, metodologías oficiales, indicadores estandarizados, registros sectoriales,
+registros de transacciones, interoperabilidad con sistemas nacionales e internacionales,
+y demás herramientas técnicas que determine la Autoridad Ambiental Nacional,
+garantizando transparencia, trazabilidad, integridad, consistencia, disponibilidad y
+seguridad de la información.
+El Registro Nacional de Cambio Climático incluirá, entre otros, un registro o módulo de
+transacciones climáticas y de carbono, destinado al registro, seguimiento y trazabilidad
+de resultados de mitigación, reducciones, evitaciones, remociones o capturas de gases
+de efecto invernadero, así como de unidades, instrumentos climáticos o estados
+registrales asociados a mecanismos de mercado, enfoques cooperativos, mercados
+voluntarios y enfoques de no mercado, incluyendo aquellos vinculados al artículo 6 del
+Acuerdo de París, conforme a la normativa aplicable.
+La Autoridad Ambiental Nacional definirá los criterios, alcances y procedimientos para
+el registro, así como las actividades, acciones, programas, proyectos, unidades o
+resultados a ser registradas de conformidad con los principios establecidos en este
+Libro.
+La operación tecnológica o gestión operativa del Registro Nacional de Cambio Climático
+o de sus módulos podrá ser realizada directamente por el Estado o mediante los
+mecanismos legalmente aplicables, sin perjuicio de que la rectoría, regulación, control,
+supervisión y administración registral permanezcan en la Autoridad Ambiental
+Nacional.
+La información contenida en el Registro Nacional de Cambio Climático será pública,
+salvo aquella protegida por la Constitución y la ley por razones de confidencialidad,
+seguridad, protección de datos personales o secretos comerciales legítimamente
+protegidos, garantizando el acceso oportuno a la información ambiental conforme a la
+Constitución y los instrumentos internacionales ratificados por el Estado.
+
+== 254.1 | agrega | R.O.-5S. 360, art. 9, p. 21
+Naturaleza jurídica de los resultados de mitigación, unidades e
+instrumentos climáticos. Para efectos del presente Capítulo, las reducciones,
+evitaciones, remociones de emisiones de gases de efecto invernadero, cuando sean
+reconocidas conforme a la normativa aplicable y registradas de acuerdo con los
+mecanismos establecidos por la Autoridad Ambiental Nacional, podrán dar lugar a
+resultados de mitigación, unidades de carbono, resultados registrados de mitigación,
+resultados autorizados de mitigación u otros instrumentos climáticos susceptibles de
+registro, trazabilidad, uso, transferencia, cancelación o retiro, según corresponda.
+Los resultados de mitigación, unidades o instrumentos climáticos constituyen efectos
+cuantificables, verificables y sujetos a la regulación pública para fines de gestión
+climática, contabilidad climática, cooperación internacional, financiamiento climático,
+cumplimiento, compensación, mercados regulados o voluntarios, y no constituyen
+apropiación de servicios ambientales, de la naturaleza, del carbono contenido en los
+ecosistemas, ni de las funciones ecosistémicas.
+El servicio ambiental permanecerá sujeto al régimen constitucional de no apropiación y
+regulación estatal previsto en la Constitución. El reconocimiento, registro, autorización,
+transferencia, uso, retiro o cancelación de resultados de mitigación, unidades o
+instrumentos climáticos no alterará dicho régimen ni habilitará la privatización,
+apropiación o mercantilización de los servicios ambientales como tales.
+La Autoridad Ambiental Nacional establecerá, mediante normativa secundaria, las
+condiciones, características, requisitos, efectos, modalidades de reconocimiento,
+registro, autorización, emisión, titularidad registral, transferencia, cancelación, retiro,
+trazabilidad e interoperabilidad aplicables a dichos resultados, unidades o
+instrumentos, de conformidad con la política nacional de cambio climático, los
+instrumentos internacionales ratificados por el Estado, las demás normas que resulten
+aplicables con observancia del principio de legalidad, garantizando el derecho a la
+seguridad jurídica y aplicando criterios de transparencia, integridad ambiental y
+trazabilidad previstos en este Código y en los instrumentos internacionales aplicables
+previstos en este Código.
+El reconocimiento o registro de resultados, unidades o instrumentos climáticos bajo el
+presente Libro no implicará, por sí mismo, autorización automática para su
+comercialización, transferencia nacional o internacional, uso para cumplimiento,
+cancelación o retiro, ni prejuzgará sobre los regímenes específicos que deban observarse
+para su uso en mercados regulados, mercados voluntarios o mecanismos de
+cooperación internacional.
+La Autoridad Ambiental Nacional garantizará los mecanismos de acceso público a la
+información registral, interoperabilidad institucional y trazabilidad de las operaciones
+registradas.
+
+== 254.2 | agrega | R.O.-5S. 360, art. 9, p. 23
+Titularidad registral y potestades públicas sobre resultados de
+mitigación. La titularidad registral de los resultados de mitigación, unidades o
+instrumentos climáticos corresponderá, para efectos administrativos, registrales, de
+trazabilidad y contabilidad climática, a quien figure inscrito como titular en el registro
+correspondiente reconocido por la Autoridad Ambiental Nacional. La titularidad registral
+no prejuzga ni resuelve, por sí sola, controversias de titularidad material, contractual,
+patrimonial, comunitaria, territorial o de distribución de beneficios, las cuales deberán
+sustanciarse ante autoridad competente conforme al ordenamiento jurídico aplicable y
+a los instrumentos válidamente celebrados.
+Las potestades de la Autoridad Ambiental Nacional sobre los resultados de mitigación,
+unidades o instrumentos climáticos son de naturaleza pública, regulatoria, registral,
+climática y contable, e incluyen, según corresponda, aprobación, autorización,
+reconocimiento, registro, control, trazabilidad, bloqueo, suspensión, revocatoria,
+cancelación, reporte, conciliación, articulación con la contabilidad climática nacional y
+demás potestades previstas en la normativa aplicable, sin que su ejercicio atribuya al
+Estado titularidad patrimonial sobre dichos resultados, unidades o instrumentos.
+La titularidad registral se ejercerá con sujeción a las condiciones, limitaciones,
+restricciones, reservas, bloqueos, cargas, afectaciones y demás estados registrales
+previstos en la normativa aplicable, en el acto de inscripción registral, en el acto de
+autorización cuando corresponda, o en otros actos válidamente emitidos por autoridad
+competente.
+Cuando exista controversia debidamente acreditada sobre la titularidad material,
+territorial, comunitaria o patrimonial de los resultados de mitigación, o medie orden
+emitida por autoridad competente, la Autoridad Ambiental Nacional podrá disponer la
+anotación preventiva de la controversia o la suspensión temporal de los actos registrales
+correspondientes, hasta que la controversia sea resuelta conforme al ordenamiento
+jurídico aplicable.
+Cuando los resultados de mitigación provengan de iniciativas desarrolladas
+conjuntamente con comunas, comunidades, pueblos o nacionalidades, la distribución
+de los beneficios derivados de tales iniciativas deberá observar criterios de equidad,
+transparencia, trazabilidad y acuerdos previamente informados entre las partes, sin
+perjuicio de los derechos colectivos reconocidos por la Constitución y la ley.
+
+== 255.1 | agrega | R.O.-5S. 360, art. 10, p. 24
+De la Agenda Nacional de Investigación, Desarrollo e Innovación
+Climática. La Autoridad Ambiental Nacional, en coordinación con la autoridad nacional
+rectora en materia de ciencia, tecnología, innovación y saberes ancestrales, promoverá
+la definición, actualización e implementación de una Agenda Nacional de Investigación,
+Desarrollo e Innovación Climática, orientada a fortalecer la generación de conocimiento,
+el desarrollo tecnológico y las capacidades nacionales para la mitigación, adaptación y
+el abordaje de pérdidas y daños asociados al cambio climático.
+Esta agenda priorizará líneas de investigación y desarrollo considerando las
+necesidades, vulnerabilidades y prioridades estratégicas del país; fomentará la
+cooperación científica nacional e internacional; y, promoverá la articulación entre
+entidades públicas, academia, centros de investigación, sector privado, comunas,
+comunidades, pueblos y nacionalidades y otros actores relevantes.
+
+== 257 | sustituye | R.O.-5S. 360, art. 13, p. 25
+Enfoques para la adaptación, mitigación y abordaje de pérdidas y
+daños por efectos adversos del cambio climático. En las acciones de adaptación se
+crearán y fortalecerán las capacidades del país para afrontar los impactos del cambio
+climático, con énfasis en la reducción de la vulnerabilidad, el fortalecimiento de la
+resiliencia y las prioridades establecidas por la Autoridad Ambiental Nacional.
+En aquellas zonas vulnerables o de alto riesgo, el Estado priorizará la inversión para la
+adaptación al cambio climático con especial énfasis en la prevención y gestión de riesgos
+climáticos y desastres.
+Para las acciones de mitigación se implementarán, entre otras, aquellas tendientes a
+reducir, evitar, remover o capturar emisiones de gases de efecto invernadero,
+incrementar sumideros de carbono y crear condiciones favorables para la adopción de
+dichas acciones en los sectores priorizados de conformidad con los acuerdos
+internacionales ratificados por el Estado y con las políticas nacionales en materia de
+cambio climático.
+Para el abordaje de pérdidas y daños se promoverán medidas orientadas a identificar,
+evaluar, prevenir, reducir, gestionar y responder a afectaciones económicas y no
+económicas derivadas de eventos climáticos extremos y procesos de evolución lenta
+asociados al cambio climático, conforme a los lineamientos que emita la Autoridad
+Ambiental Nacional en coordinación con las entidades competentes.
+
+== 259.1 | agrega | R.O.-5S. 360, art. 14, p. 26
+Criterios para las medidas destinadas a abordar las pérdidas y
+daños derivados de los efectos adversos del cambio climático. La Autoridad
+Ambiental Nacional, en coordinación con las entidades competentes, establecerá
+lineamientos para identificar, evaluar, prevenir, reducir, gestionar y responder a las
+pérdidas y daños asociados al cambio climático. Para el desarrollo de medidas
+destinadas a abordar las pérdidas y daños derivados de los efectos adversos del cambio
+climático se tomarán en cuenta, al menos, los siguientes criterios:
+1. Considerar los impactos derivados de eventos climáticos extremos y procesos de
+evolución lenta asociados al cambio climático que puedan generar afectaciones
+económicas y no económicas en la población, los ecosistemas y los sistemas
+productivos, los medios de vida, la salud, el patrimonio natural y cultural y otros bienes
+materiales e inmateriales;
+2. Fortalecer la resiliencia de los sistemas humanos y naturales frente a los efectos
+adversos del cambio climático y reducir la vulnerabilidad de los territorios y poblaciones
+expuestas;
+3. Promover información, metodologías, criterios de atribución, evaluación de riesgo
+climático, monitoreo, reporte y mecanismos de financiamiento aplicables al abordaje de
+pérdidas y daños;
+4. Priorizar a las personas, territorios, ecosistemas, medios de vida y sectores más
+vulnerables, con enfoque de derechos, género, interculturalidad, intergeneracional y
+justicia climática; y,
+5. Articular las medidas de abordaje de pérdidas y daños con la gestión de riesgos,
+adaptación al cambio climático, planificación territorial, restauración de ecosistemas,
+protección social, salud pública, infraestructura resiliente, seguridad alimentaria y
+demás políticas públicas relacionadas.
+Las medidas previstas en este artículo se implementarán de manera progresiva,
+conforme a la disponibilidad de financiamiento climático, cooperación internacional,
+asignaciones presupuestarias legalmente aprobadas y competencias institucionales
+correspondientes.
+
+== 260 | sustituye | R.O.-5S. 360, art. 15, p. 27
+De los gases de efecto invernadero. La Autoridad Ambiental Nacional
+podrá determinar, establecer, reconocer y regular esquemas de compensación de
+emisiones de gases de efecto invernadero en el ámbito nacional, así como mecanismos
+de carbono, sistemas de contabilidad climática y demás instrumentos relacionados con
+la reducción, evitación, remoción o captura de emisiones de gases de efecto invernadero.
+Estos esquemas de compensación e instrumentos serán reconocidos por la Autoridad
+Ambiental Nacional o compatibles con los instrumentos internacionales ratificados por
+el Estado, las Contribuciones Determinadas a Nivel Nacional y la política nacional de
+cambio climático.
+Los inventarios de gases de efecto invernadero, la contabilidad de reducción de
+emisiones, los resultados de mitigación, su autorización, reconocimiento, registro,
+trazabilidad, transferencia, uso, retiro, cancelación y reporte, y los esquemas de
+compensación serán regulados por la Autoridad Ambiental Nacional.
+La regulación prevista en este artículo observará criterios de integridad ambiental,
+transparencia, trazabilidad, coherencia con la contabilidad nacional de emisiones y
+remociones, prevención de la doble contabilidad, seguridad jurídica, compatibilidad con
+las Contribuciones Determinadas a Nivel Nacional y cumplimiento de los compromisos
+climáticos nacionales e internacionales del Estado.
+
+== 261 | sustituye | R.O.-5S. 360, art. 17, p. 28
+De las medidas mínimas para adaptación, mitigación y abordaje
+de pérdidas y daños atribuidos al cambio climático. La Autoridad Ambiental
+Nacional, como ente rector, coordinará con las entidades intersectoriales priorizadas
+para el efecto con base en las capacidades locales, lo siguiente:
+1. La elaboración y difusión del mapa nacional de vulnerabilidades frente al cambio
+climático;
+2. La definición de los lineamientos y criterios sostenibles para la gestión de cambio
+climático en los planes de desarrollo y ordenamiento territorial;
+3. La identificación de acciones de prevención y control de incendios en los diferentes
+ecosistemas;
+4. La rehabilitación y protección de las zonas vulnerables a inundaciones, sequías,
+heladas y degradación del suelo, de acuerdo a la priorización que se dicte para el efecto;
+5. El manejo de forma integral de la zona marino-costera, así como la promoción de su
+capacidad adaptativa a los efectos de la variabilidad climática y cambio climático;
+6. La cuantificación de la emisión de gases de efecto invernadero, según los sectores
+priorizados y la promoción de las acciones de mitigación;
+7. El diseño y promoción de programas de capacitación, educación, sensibilización y
+concienciación sobre la gestión del cambio climático considerando los idiomas oficiales
+de relación intercultural;
+8. El impulso a la implementación de acciones preventivas y de control sobre las
+enfermedades derivadas de los efectos del cambio climático;
+9. La promoción y el fomento de programas de eficiencia energética, dentro de toda la
+cadena, así como el establecimiento de incentivos económicos y no económicos de
+energías renovables convencionales y no convencionales;
+10. El fomento de medios de transporte sostenibles y bajos en emisiones de gases de
+efecto invernadero;
+11. La promoción de la restauración de zonas y ecosistemas degradados y afectados e
+impulso y articulación de medidas que protejan los bosques naturales;
+12. La promoción de la reutilización de residuos orgánicos e inorgánicos, así como el
+aprovechamiento de su potencial energético;
+13. El cálculo del factor de emisión de la matriz energética del país;
+14. El diseño y aplicación de metodologías para la detección, atribución, identificación
+y cuantificación de las pérdidas y daños por efectos adversos del cambio climático,
+incluyendo eventos extremos y procesos de evolución lenta;
+15. El diseño e implementación de medidas para la reconstrucción, rehabilitación,
+restauración y reubicación de sistemas afectados por los efectos adversos del cambio
+climático, considerando el fortalecimiento de su resiliencia;
+16. El fortalecimiento de mecanismos de información, participación, aplicación de
+salvaguardas ambientales y sociales, transparencia y rendición de cuentas aplicables a
+medidas de adaptación, mitigación, mecanismos de carbono y abordaje de pérdidas y
+daños;
+17. El desarrollo de instrumentos financieros, mecanismos de cooperación,
+transferencia de tecnología, fortalecimiento de capacidades y arreglos institucionales
+orientados al abordaje de pérdidas y daños asociados al cambio climático; y,
+18. Otras que se establezcan en el marco de la coordinación intersectorial.

@@ -1,0 +1,1358 @@
+articulo,estado,archivo,nota
+1,sin_regla,,ámbito del Código
+2,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en esComerciante
+3,sin_regla,,principios
+4,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en operacionOcasional
+5,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en FuenteSupletoria
+6,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en costumbreSupleLaLey
+7,sin_regla,,definición de actividad mercantil
+8,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en DocumentoDeCambio
+9,sin_regla,,definición de mercadería
+10,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en quedaSujetoComoComerciante
+11,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en Exclusion
+12,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en presumeQueComercia
+13,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en actoEsMercantil
+14,sin_regla,,definición de empresa y establecimiento
+15,formalizado,LeyesEcuador/CodigoComercio/MercantilActos.lean,regla en derechoIntegraLaEmpresa
+16,sin_regla,,definición del establecimiento
+17,sin_regla,,declarativo: operaciones sobre el establecimiento
+18,sin_regla,,"valoración libre por acuerdo, sin regla computable"
+19,sin_regla,,declarativo
+20,sin_regla,,declarativo
+21,sin_regla,,definición de matriz y filial
+22,formalizado,LeyesEcuador/CodigoComercio/MercantilRegistroMercantil.lean,regla en pasivoCoactivoSeDeclara
+23,formalizado,LeyesEcuador/CodigoComercio/MercantilRegistroMercantil.lean,regla en plazoDeInscripcionMercantil
+24,sin_regla,,lista de actos inscribibles; el plazo está en el Art. 25
+25,formalizado,LeyesEcuador/CodigoComercio/MercantilRegistroMercantil.lean,regla en plazoDeInscripcionMercantil
+26,formalizado,LeyesEcuador/CodigoComercio/MercantilRegistroMercantil.lean,regla en actoOponibleATercero
+27,formalizado,LeyesEcuador/CodigoComercio/MercantilRegistroMercantil.lean,regla en puedeObtener
+28,sin_regla,,remite al ordenamiento
+29,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en exhibicionParcialProcede
+30,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en decidePor
+31,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en admitePruebaContraSusAsientos
+32,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en CasoDeExamenGeneral
+33,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en puedePedirseAlJuezDelLugarDeLosLibros
+34,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en SalidaPorNegativa
+35,formalizado,LeyesEcuador/CodigoComercio/MercantilContabilidad.lean,regla en debeConservarLibros
+36,sin_regla,,declarativo
+37,sin_regla,,"deber de guardar documentos, sin plazo ni efecto"
+38,sin_regla,,remite al sigilo de otras leyes
+39,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en puedeEjercerElComercio
+40,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en inhabilitadoParaComerciar
+41,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en puedeEjercerElComercio
+42,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en quienEjerceLaActividad
+43,sin_regla,,remite a la ley civil
+44,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en bienesQueResponden
+45,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en autorizadoParaComerciar
+46,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en capazParaElActo
+47,formalizado,LeyesEcuador/CodigoComercio/MercantilCapacidad.lean,regla en responsabilidadDelMenorConPeculio
+48,sin_regla,,declarativo
+49,sin_regla,,remite a otras normas del Código
+50,sin_regla,,definicional y remisión
+51,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en mandatoEnForma
+52,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en actoAparenteObligaAlComerciante
+53,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en rescindiblePorConflicto
+54,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en rescindiblePorAutocontrato
+55,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en apoderadoGeneralPuede
+56,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en obligadoPorElApoderadoGeneral
+57,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en revocacionOponible
+58,sin_regla,,remite a las instrucciones
+59,sin_regla,,definicional
+60,sin_regla,,definicional
+61,sin_regla,,remite a requisitos legales
+62,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en seIndemnizaAlDependiente
+63,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en aparienciaObligaAlPrincipal
+64,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en autorizacionExigeEscritura
+65,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en dependientePuedeCobrar
+66,sin_regla,,facultad sin condiciones
+67,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en principalCumple
+68,sin_regla,,
+69,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en principalObligadoPorDelegado
+70,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en paraElPrincipal
+71,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en revocacionEspecialOponible
+72,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en mandatoDelDependienteSeExtingue
+73,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en multaDelDependiente
+74,sin_regla,,definicional
+75,sin_regla,,remite a la Ley de Comercio Electrónico
+76,sin_regla,,definicional
+77,formalizado,LeyesEcuador/CodigoComercio/MercantilAuxiliares.lean,regla en responsableDelContratoInteligente
+78,sin_regla,,definicional
+79,sin_regla,,"obligación literal, sin regla computable"
+80,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en RequisitosDelTitulo
+81,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en lugaresDeCumplimiento
+82,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en llenadoValido
+83,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en importeDelTitulo
+84,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en saldoDelTitulo
+85,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en eficazElTitulo
+86,sin_regla,,definicional
+87,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en signatariosObligados
+88,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en cedenteRespondeSolidariamente
+89,sin_regla,,declarativo: transmisión de accesorios
+90,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en afectacionSurteEfectos
+91,sin_regla,,remite al Código Civil y a normas especiales
+92,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en firmaValeComoAval
+93,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en montoAvalado
+94,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en avalistaDelTituloObligado
+95,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en avalados
+96,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en contraQuienesRepiteElAvalista
+97,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en representadoObligado
+98,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en representadoObligado
+99,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en quienSeObliga
+100,sin_regla,,declarativo: derechos del tenedor
+101,sin_regla,,remite a la ley extranjera
+102,sin_regla,,cláusula de supletoriedad
+103,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en claseDeTitulo
+104,sin_regla,,definicional
+105,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en claseDeTitulo
+106,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en derechosSinEndoso
+107,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en repiteContraElEmisor
+108,sin_regla,,remite al endoso de la letra
+109,sin_regla,,remite a la ley de valores
+110,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en alPortadorProduceEfectos
+111,sin_regla,,definicional
+112,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en modoDeCirculacion
+innumerado-tras-112-1,formalizado,LeyesEcuador/CodigoComercio/MercantilTitulos.lean,regla en validoEnFormaElectronica
+113,sin_regla,,definicional
+innumerado-tras-113-1,sin_regla,,equivalencia de la firma electrónica
+114,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en llevaDenominacion
+115,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en lugarDePagoEfectivo
+116,sin_regla,,permisos sin condiciones
+117,sin_regla,,definición de letra domiciliada
+118,sin_regla,,definiciones de vencimiento
+119,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en interesEstipuladoVale
+120,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en importeDeLaLetra
+121,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en obligaLaFirma
+122,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en firmanteRespondePersonalmente
+123,formalizado,LeyesEcuador/CodigoComercio/MercantilLetra.lean,regla en garantiasDelGirador
+124,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en efectoSegunClausula
+125,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en endosoValido
+126,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en endosoValido
+127,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en opcionesDelPortador
+128,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en endosanteGarantiza
+129,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en serieNoInterrumpida
+130,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en oponeExcepcionesPersonalesDeAnteriores
+131,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en puedeEndosarCon
+132,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en puedeEndosarCon
+133,formalizado,LeyesEcuador/CodigoComercio/MercantilEndoso.lean,regla en efectoDelEndosoTardio
+134,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en presentacionAAceptacionPosible
+135,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en ClausulaDeAceptacion
+136,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en plazoDeAceptacionEnMeses
+137,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en puedeAlegarseSegundaPresentacionNegada
+138,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en hayAceptacion
+139,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en esAceptacionRehusada
+140,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en quienPagaEnLugarDistinto
+141,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en hayAccionDirectaContraElGirado
+142,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en aceptacionTachadaObliga
+143,sin_regla,,declarativo
+144,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en firmaEnElAnversoEsAval
+145,formalizado,LeyesEcuador/CodigoComercio/MercantilAceptacionAval.lean,regla en avalistaDeLaLetraObligado
+146,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en letraNulaPorVencimiento
+147,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en ultimoDiaParaPresentarALaVista
+148,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en diaDeVista
+149,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en debeProtestarse
+150,sin_regla,,definición de protesto
+151,sin_regla,,declarativo: la diligencia no se suspende
+152,sin_regla,,remite a los lugares del título
+153,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en vencimientoPorMeses
+154,sin_regla,,"conflicto de calendarios, sin regla computable"
+155,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en diaDePresentacionAlPago
+156,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en pagoParcial
+157,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en quedaExonerado
+158,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en puedePagarEnMonedaLegal
+159,formalizado,LeyesEcuador/CodigoComercio/MercantilVencimientoPago.lean,regla en puedeConsignar
+160,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en accionContra
+161,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en recursoAnticipado
+162,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en recursoPorInsolvenciaDelGirado
+163,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en avisoATiempo
+164,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en cobraLosGastosDeProtesto
+165,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en puedeDemandar
+166,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en comisionCambiaria
+167,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en totalDelReembolsante
+168,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en endososTrasTestar
+169,sin_regla,,facultad de anotar el reembolso
+170,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en resacaValida
+171,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en subsisteTrasCaducidad
+172,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en diaDeInicioDeLosTreinta
+173,formalizado,LeyesEcuador/CodigoComercio/MercantilRecursosCambiarios.lean,regla en subsisteAccionDeEnriquecimiento
+174,sin_regla,,derecho a sacar copias
+175,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en accionaContraEndosantesDeLaCopia
+176,sin_regla,,forma de ceder la copia avalada
+177,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en firmaValidaPeseAFalsificacion
+178,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en importeQueObliga
+179,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en inicioDeLaPrescripcion
+180,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en interrumpidaPara
+181,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en ultimoDiaDelTerminoCambiario
+182,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en enPlazoCambiario
+183,formalizado,LeyesEcuador/CodigoComercio/MercantilPrescripcionYLeyes.lean,regla en obligadoPorLaLetra
+184,sin_regla,,remite a la ley del lugar de suscripción
+185,sin_regla,,remite a la ley del lugar del acto
+186,sin_regla,,definicional; ver I-4016
+187,formalizado,LeyesEcuador/CodigoComercio/MercantilPagare.lean,regla en valeComoPagare
+188,formalizado,LeyesEcuador/CodigoComercio/MercantilPagare.lean,regla en lugarDeEmisionDelPagare
+189,formalizado,LeyesEcuador/CodigoComercio/MercantilPagare.lean,regla en seAplicaAlPagare
+innumerado-tras-189-1,sin_regla,,equivalencia de la firma electrónica
+190,formalizado,LeyesEcuador/CodigoComercio/MercantilPagare.lean,regla en inicioDelPlazoDeVista
+191,sin_regla,,definición
+192,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,giro y letra adherida
+193,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,sin cantidad es introducción
+194,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,revocación y daños
+195,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,pago al corresponsal y fianza
+196,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,saldo disponible
+197,sin_regla,,remisión al protesto
+198,sin_regla,,deber de recibo sin cuenta
+199,sin_regla,,deber de identificarse
+200,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,factura sin entrega prohibida
+201,sin_regla,,derecho a factura
+202,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,aceptación tácita a los ocho días
+203,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,título ejecutivo
+204,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,ejemplares transferibles
+205,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,perfección de la transferencia
+206,sin_regla,,remite al certificado; documento en 209
+207,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,requisitos
+208,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,cobro ejecutivo
+209,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,documento de pago y excepciones
+210,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,cláusulas contra la circulación
+211,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,endoso tras aceptación
+212,formalizado,LeyesEcuador/CodigoComercio/ComercioDocumentos.lean,vencimiento a treinta días
+213,sin_regla,,inscripción facultativa
+214,sin_regla,,habilitación con remisión
+215,sin_regla,,validez por remisión
+216,sin_regla,,remisión al derecho civil
+217,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,prestación irrisoria
+218,sin_regla,,definición
+219,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,mercantilidad
+220,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,sin términos de gracia
+221,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,mala fe precontractual
+222,sin_regla,,definición
+223,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,restitución o daños
+224,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,obligaciones cumplidas
+225,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,oferta a persona determinada
+226,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,propuesta verbal
+227,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,tres días
+228,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,silencio y aceptación
+229,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,prórroga a día laborable
+230,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,irrevocabilidad
+231,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,aceptación condicional
+232,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,lugar y fuero
+233,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,oferta pública
+234,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,arras sin retracto
+235,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,arras no liberan
+236,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,devolución de arras
+237,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,vence domingo o festivo
+238,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,aceptación telefónica expresa
+239,sin_regla,,principio de validez
+240,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,atribución del mensaje
+241,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,momento de emisión
+242,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,momento de recepción
+243,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,recibo no es aceptación
+244,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,"texto literal, posible error"
+245,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,aviso de 24 horas
+246,sin_regla,,deber sin consecuencia
+247,formalizado,LeyesEcuador/CodigoComercio/ComercioConsentimiento.lean,lugar del mensaje
+248,sin_regla,,definición
+249,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,moneda de pago
+250,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,lugar de pago
+251,sin_regla,,remisión sin número
+252,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,ley aplicable
+253,sin_regla,,conversión por acuerdo o peritos
+254,sin_regla,,remisión al uso del lugar
+255,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,pago anticipado
+256,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,pago parcial
+257,sin_regla,,derecho a factura
+258,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,finiquito presume anteriores
+259,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,cuentas aprobadas a seis meses
+260,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,cuotas anteriores
+261,sin_regla,,remisión al Código Civil
+262,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,pago por transferencia
+263,sin_regla,,criterios de interpretación
+264,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,duda a favor del no comerciante
+265,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,idioma preferido
+266,sin_regla,,principio
+267,sin_regla,,criterio de usos
+268,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,testigos sin límite de importe
+269,formalizado,LeyesEcuador/CodigoComercio/ComercioPagoYPrueba.lean,forma escrita solemne
+270,sin_regla,,remisión al Código Civil
+271,sin_regla,,presunción probatoria
+272,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,efecto entre las partes
+273,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,notificación al deudor
+274,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,momento de transferencia
+275,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,excepciones y compensación
+276,sin_regla,,remisión al Código Civil
+277,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,consentimiento
+278,sin_regla,,facultad
+279,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,sustitución eficaz
+280,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,liberación del cedente
+281,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,excepciones del cesionario
+282,sin_regla,,exclusión por remisión
+283,sin_regla,,remisión
+284,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,solidaridad sin consentimiento
+285,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,liberación y solidaridad
+286,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,consentimiento anticipado
+287,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,excepciones del nuevo deudor
+288,sin_regla,,definición
+289,sin_regla,,remisión a la ley
+290,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,inoponibilidad
+291,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,nulidad parcial
+292,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,inicio de la prescripción
+293,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,no de oficio
+294,formalizado,LeyesEcuador/CodigoComercio/ComercioCesionYPrescripcion.lean,sin repetición
+295,sin_regla,,definición
+296,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,venta o permuta
+297,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,ámbito
+298,sin_regla,,orden de fuentes
+299,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,lugar del contrato
+300,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,forma
+301,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,modificación
+302,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,terminación a las 72 horas
+303,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,sin plazo de gracia
+304,sin_regla,,deber general
+305,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,lugar de entrega
+306,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,aviso de expedición
+307,sin_regla,,estándar abierto
+308,sin_regla,,deber de informar
+309,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,momento de entrega
+310,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,subsanar documentos
+311,sin_regla,,remisión
+312,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,cantidad y calidad
+313,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,conformidad
+314,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,defecto conocido
+315,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,responsabilidad por conformidad
+316,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,examen en siete días
+317,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,comunicar el defecto
+318,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,rechazo de no conformes
+319,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,libres de gravamen
+320,sin_regla,,declarativo
+321,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,exigir cumplimiento
+322,sin_regla,,facultad de pedir reparación
+323,sin_regla,,facultad de fijar plazo
+324,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,plazo adicional
+325,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,pérdida del derecho a terminar
+326,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,excedente
+327,sin_regla,,deber general
+328,sin_regla,,precio supletorio abierto
+329,sin_regla,,regla de prueba
+330,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,lugar de pago
+331,sin_regla,,asignación de gastos sin cuenta
+332,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,momento de pago
+333,sin_regla,,deber general
+334,sin_regla,,declarativo
+335,sin_regla,,estándar abierto
+336,sin_regla,,deber general
+337,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,plazo suplementario
+338,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,pérdida del derecho del vendedor
+339,formalizado,LeyesEcuador/CodigoComercio/ComercioCompraventa.lean,especificación
+340,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,riesgo y precio
+341,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,riesgo con transporte
+342,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,riesgo en tránsito
+343,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,otros casos
+344,sin_regla,,salvaguarda
+345,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,diferir el cumplimiento
+346,sin_regla,,facultad
+347,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,daño emergente y lucro cesante
+348,sin_regla,,remisión a la tasa
+349,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,fuerza mayor
+350,sin_regla,,principio de causalidad
+351,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,cláusulas que sobreviven
+352,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,restitución con intereses
+353,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,retención del vendedor
+354,formalizado,LeyesEcuador/CodigoComercio/ComercioRiesgoYRemedios.lean,retención del comprador
+355,sin_regla,,facultad de depositar
+356,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,"reserva, dominio y riesgo"
+357,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,solemnidades
+358,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,diez días
+359,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,actos prohibidos
+360,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,tope de un tercio y quince días
+361,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,remate
+362,sin_regla,,asignación sin cuenta
+363,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,concurso
+364,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,oposición al embargo
+365,sin_regla,,trámite
+366,sin_regla,,subrogación en el seguro
+367,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,cesión y notificación
+368,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,prescripción de tres años
+369,sin_regla,,remisión al procedimiento sumario
+370,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,venta comercial de inmuebles
+371,formalizado,LeyesEcuador/CodigoComercio/ComercioReservaDeDominio.lean,gravámenes
+372,sin_regla,,deber de permisos
+373,sin_regla,,remisión a lesión enorme
+374,sin_regla,,definición y remisión
+375,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,firmas de la transferencia
+376,sin_regla,,libertad contractual
+377,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,escritura
+378,sin_regla,,contenido de la escritura
+379,sin_regla,,facultad
+380,sin_regla,,deber de entrega documental
+381,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,conformidad con balance
+382,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,no competencia dos años
+383,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,solidaridad por un año
+384,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,oposición en dos meses
+385,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,salida de contratos
+386,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,pasivos fuera de libros
+387,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,legitimidad del crédito
+388,sin_regla,,facultad
+389,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,subarriendo
+390,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,activos fijos
+391,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,deterioro y resolución
+392,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,gastos
+393,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,competencia del arrendatario
+394,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,utilidades proporcionales
+395,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,pasivos y herederos
+396,formalizado,LeyesEcuador/CodigoComercio/ComercioEmpresa.lean,escritura
+397,sin_regla,,definición
+398,sin_regla,,acuerdo de las partes
+399,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,precio medio
+400,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,precio presumido
+401,sin_regla,,remisión a la costumbre
+402,sin_regla,,presunción de precio
+403,sin_regla,,inmutabilidad sin cuenta
+404,sin_regla,,época de entrega abierta
+405,sin_regla,,remisión al Código Civil
+406,sin_regla,,preaviso sin plazo fijado
+407,sin_regla,,remisión sectorial
+408,sin_regla,,definición
+409,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,no concesión mercantil
+410,sin_regla,,libertad contractual
+411,sin_regla,,deber de pagar
+412,sin_regla,,libertad contractual
+413,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,uso comercial
+414,sin_regla,,deber de entrega
+415,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,restitución
+416,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,reparaciones y cinco días
+417,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,mejoras
+418,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,instalaciones
+419,sin_regla,,regla de prueba
+420,formalizado,LeyesEcuador/CodigoComercio/ComercioSuministroYLocales.lean,muebles no obligatorios
+421,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+422,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+423,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+424,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+425,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+426,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+427,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+428,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+429,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+430,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+431,sin_regla,,Traslado de beneficios de importación; sin cuenta
+432,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+433,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+434,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+435,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+436,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+437,sin_regla,,Exime de un límite de otra ley
+438,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+439,formalizado,LeyesEcuador/CodigoComercio/ContratosArrendamiento.lean,
+440,sin_regla,,Remite el cobro a la autoridad competente
+441,sin_regla,,Definiciones
+442,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+443,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+444,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+445,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+446,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+447,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+448,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+449,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+450,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+451,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+452,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+453,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+454,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+455,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+456,sin_regla,,Deber de informar
+457,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+458,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+459,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+460,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+461,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+462,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+463,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+464,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+465,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+466,sin_regla,,Remite la sanción a la ley
+467,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+468,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+469,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+470,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+471,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+472,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+473,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+474,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+475,sin_regla,,Forma de la factura
+476,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+477,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+478,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+479,formalizado,LeyesEcuador/CodigoComercio/ContratosComision.lean,
+480,sin_regla,,Supletoriedad del Código Civil
+481,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+482,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+483,sin_regla,,Responsabilidad genérica
+484,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+485,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+486,sin_regla,,Remisión a leyes especiales
+487,sin_regla,,Lista de deberes
+488,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+489,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+490,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+491,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+492,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+493,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+494,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+495,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+496,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+497,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+498,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+499,formalizado,LeyesEcuador/CodigoComercio/ContratosAgencia.lean,
+500,sin_regla,,Distingue del agente de comercio laboral
+501,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+502,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+503,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+504,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+505,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+506,sin_regla,,Deber genérico y pacto de asociación
+507,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+508,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+509,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+510,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+511,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+512,sin_regla,,Deber de informar
+513,sin_regla,,Deber de conservar y llevar libros
+514,sin_regla,,Responsabilidad genérica
+515,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+516,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+517,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+518,sin_regla,,Declarativo
+519,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+520,formalizado,LeyesEcuador/CodigoComercio/ContratosCorretaje.lean,
+521,sin_regla,,Calificación de comerciantes
+522,sin_regla,,Definición
+523,sin_regla,,Alcance general
+524,sin_regla,,Definición
+525,sin_regla,,Libertad de pacto
+526,sin_regla,,Remite a la ley de poder de mercado
+527,sin_regla,,Facultad que pacta el contrato
+528,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+529,sin_regla,,Declarativo
+530,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+531,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+532,sin_regla,,Libertad de pacto
+533,sin_regla,,Deber de informar
+534,sin_regla,,Deber de informar
+535,sin_regla,,Criterio de organización de pedidos
+536,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+537,sin_regla,,"El plazo se adapta a la caducidad, sin cifra"
+538,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+539,sin_regla,,Autorización de garantías
+540,sin_regla,,Remisión
+541,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+542,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+543,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+544,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+545,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+546,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+547,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+548,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+549,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+550,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+551,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+552,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+553,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+554,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+555,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+556,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+557,formalizado,LeyesEcuador/CodigoComercio/ContratosDistribucion.lean,
+558,sin_regla,,Definición
+559,sin_regla,,Clasificación
+560,sin_regla,,Definición
+561,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+562,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+563,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+564,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+565,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+566,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+567,sin_regla,,Contenido posible
+568,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+569,sin_regla,,Lista de derechos
+570,sin_regla,,Deber de transmitir
+571,sin_regla,,Lista de deberes
+572,sin_regla,,Facultades y derechos
+573,sin_regla,,Remisión
+574,sin_regla,,Entrega de manuales
+575,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+576,sin_regla,,Supletoriedad
+577,sin_regla,,Definición
+578,sin_regla,,Definición
+579,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+580,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+581,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+582,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+583,sin_regla,,Lista de deberes
+584,formalizado,LeyesEcuador/CodigoComercio/ContratosFranquiciaYKnowHow.lean,
+585,sin_regla,,Definición
+586,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+587,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+588,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+589,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+590,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+591,sin_regla,,Calificación
+592,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+593,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+594,sin_regla,,Facultativo
+595,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+596,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+597,sin_regla,,Facultativo
+598,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+599,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+600,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+601,sin_regla,,Definición
+602,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+603,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+604,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+605,sin_regla,,Calificación y remisión tributaria
+606,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+607,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+607.1,sin_regla,,Definición
+607.2,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+607.3,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+607.4,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+607.5,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+607.6,formalizado,LeyesEcuador/CodigoComercio/ContratosColaboracion.lean,
+608,sin_regla,,Definición
+609,sin_regla,,Remisión
+610,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+611,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+612,sin_regla,,Definición
+613,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+614,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+615,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+616,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+617,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+618,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+619,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+620,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+621,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+622,formalizado,LeyesEcuador/CodigoComercio/ContratosCuentaCorriente.lean,
+623,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+624,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+625,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+626,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+627,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+628,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+629,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+630,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+631,sin_regla,,Regla probatoria sin cuenta
+632,sin_regla,,Remite al COGEP
+633,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+634,sin_regla,,Remite la sanción a la ley
+635,sin_regla,,Remisión
+636,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+637,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+638,sin_regla,,Definición (ver I-4236)
+639,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+640,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+641,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+642,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+643,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+644,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+645,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+646,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+647,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+648,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+649,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+650,formalizado,LeyesEcuador/CodigoComercio/ContratosPrenda.lean,
+651,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,entrega y estafa del deudor prendario
+652,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+653,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+654,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,caducidad del secuestro a los 15 días
+655,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+656,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+657,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,preferencia y saldo
+658,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,pago por orden de inscripción
+659,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+660,sin_regla,,honorario que fija el juez
+661,sin_regla,,remisión supletoria al Código Civil
+662,sin_regla,,definición
+663,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+664,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,prenda o fianza
+665,sin_regla,,facultad de pactar retribución
+666,formalizado,LeyesEcuador/CodigoComercio/NegociosPrendaYFianza.lean,solidaridad y excusión a la vez (I-4300)
+667,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+668,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+669,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+670,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+671,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+672,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+673,sin_regla,,definición
+674,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+675,sin_regla,,declarativo
+676,sin_regla,,deber general del prestador
+677,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+678,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+679,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,precio al desistir
+680,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+681,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+682,sin_regla,,definición
+683,sin_regla,,facultativo
+684,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+685,sin_regla,,criterio interpretativo
+686,formalizado,LeyesEcuador/CodigoComercio/NegociosFactoringYServicios.lean,"factoring, servicios o logística"
+687,sin_regla,,deber general
+688,sin_regla,,deber general
+689,sin_regla,,lista enunciativa
+690,sin_regla,,definición
+691,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,nulidad por falta de elementos
+692,sin_regla,,definiciones
+693,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+694,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+695,sin_regla,,definición
+696,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+697,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,póliza en término de tres días
+698,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+699,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+700,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+701,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+702,sin_regla,,descriptivo
+703,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+704,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+705,sin_regla,,exigencia de claridad
+706,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+707,sin_regla,,clasificación
+708,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+709,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+710,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,nulidad relativa por reticencia
+711,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+712,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,agravamiento del riesgo; remisión rota
+713,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,prima y mora
+714,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+715,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+716,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroContrato.lean,"contrato, póliza, riesgo o prima"
+717,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+718,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+719,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+720,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+721,sin_regla,,definición y facultad
+722,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+723,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+724,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+725,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+726,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,30 días para aceptar o negar; 10 para pagar
+727,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+728,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,siniestro y reclamo
+729,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroSiniestro.lean,"prescripción de 3 años, máximo 5"
+730,sin_regla,,definición del interés
+731,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+732,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+733,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+734,sin_regla,,libertad de estipulación
+735,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+736,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,principio indemnizatorio
+737,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+738,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+739,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+740,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+741,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+742,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,regla proporcional
+743,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+744,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+745,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+746,sin_regla,,excepciones oponibles
+747,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+748,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+749,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+750,sin_regla,,facultativo
+751,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+752,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+753,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+754,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+755,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+756,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+757,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+758,sin_regla,,asimilación
+759,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+760,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+761,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+762,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+763,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+764,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+765,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroDanos.lean,seguros de daños
+766,sin_regla,,remisión supletoria
+767,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+768,sin_regla,,libertad de estipulación
+769,sin_regla,,remisión a seguros de daños
+770,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+771,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+772,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,muerte simultánea
+773,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+774,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+775,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+776,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+777,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+778,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+779,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+780,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+781,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+782,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,exclusión del suicidio
+783,sin_regla,,permisivo
+784,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+785,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+786,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+787,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+788,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,ajuste por error de edad
+789,sin_regla,,definición
+790,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+791,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+792,formalizado,LeyesEcuador/CodigoComercio/NegociosSeguroPersonas.lean,seguros de personas o reaseguro
+793,sin_regla,,declarativo
+794,sin_regla,,supletoriedad
+795,sin_regla,,definiciones
+796,sin_regla,,ámbito y remisión
+797,sin_regla,,remite al contrato y la ley
+798,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+799,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+800,sin_regla,,definición
+801,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+802,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+803,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+804,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+805,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+806,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+807,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+808,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+809,sin_regla,,definición
+810,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+811,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+812,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+813,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+814,sin_regla,,remite al contrato y la costumbre
+815,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+816,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+817,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+818,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,reparto del riesgo de la carga
+819,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+820,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+821,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+822,sin_regla,,mutuo acuerdo
+823,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+824,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+825,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+826,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+827,sin_regla,,deber sin regla calculable
+828,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+829,sin_regla,,declarativo
+830,sin_regla,,deber de custodia
+831,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+832,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+833,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+834,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+835,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+836,sin_regla,,remite al contrato
+837,sin_regla,,no fija tarifa del demoraje
+838,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,privilegio del porteador
+839,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+840,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+841,formalizado,LeyesEcuador/CodigoComercio/NegociosTransporteTerrestre.lean,transporte terrestre
+842,sin_regla,,ámbito
+843,sin_regla,,prueba por sana crítica
+844,sin_regla,,definiciones
+845,sin_regla,,naturaleza jurídica
+846,sin_regla,,declarativo
+847,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+848,sin_regla,,modos de adquirir
+849,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,forma según tonelaje
+850,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+851,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+852,sin_regla,,remite al remate
+853,sin_regla,,remisión
+854,sin_regla,,extensión de ámbito
+855,sin_regla,,naturaleza de la comunidad
+856,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+857,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+858,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+859,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+860,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+861,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+862,sin_regla,,definiciones
+863,sin_regla,,ámbito
+864,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+865,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+866,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+867,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+868,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+869,sin_regla,,remite a normas andinas e instrumentos
+870,sin_regla,,atribuciones generales
+871,sin_regla,,designación supletoria
+872,sin_regla,,representación
+873,sin_regla,,deber general
+874,sin_regla,,declarativo
+875,sin_regla,,deber general
+876,sin_regla,,extensión de ámbito
+877,sin_regla,,deber documental
+878,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+879,sin_regla,,lista de obligaciones
+880,sin_regla,,deber de custodia
+881,sin_regla,,deber de comunicación
+882,sin_regla,,ley aplicable
+883,sin_regla,,clasificación
+884,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+885,sin_regla,,remisión al mandato
+886,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+887,sin_regla,,libertad de forma
+888,sin_regla,,facultades
+889,sin_regla,,representación
+890,sin_regla,,lista facultativa
+891,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,notificación por el agente
+892,sin_regla,,facultad
+893,sin_regla,,responsabilidad declarativa por tasas
+894,formalizado,LeyesEcuador/CodigoComercio/NegociosMaritimo.lean,comercio marítimo
+895,sin_regla,,definiciones
+896,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+897,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+898,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+899,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+900,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+901,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+902,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+903,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+904,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+905,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+906,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+907,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+908,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+909,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+910,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+911,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+912,sin_regla,,remite al Código Civil
+913,formalizado,LeyesEcuador/CodigoComercio/OperacionesHipotecaNaval.lean,hipoteca naval
+914,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+915,sin_regla,,remite a convenios
+916,sin_regla,,remite a convenios
+917,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+918,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+919,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+920,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+921,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+922,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+923,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+924,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+925,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+926,sin_regla,,extiende el título a naves en construcción
+927,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+928,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+929,sin_regla,,remite a la legislación
+930,sin_regla,,remite a la legislación
+931,sin_regla,,remite a normas andinas e internacionales
+932,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+933,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+934,sin_regla,,declarativo
+935,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+936,formalizado,LeyesEcuador/CodigoComercio/OperacionesPrivilegiosYEmbargo.lean,"privilegios, ejecución y embargo"
+937,sin_regla,,clasificación
+938,sin_regla,,definiciones
+939,sin_regla,,"consentimiento, sin regla calculable"
+940,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+941,sin_regla,,define por escrito
+942,sin_regla,,remite al libro
+943,sin_regla,,carácter imperativo general
+944,sin_regla,,ley supletoria
+945,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+946,sin_regla,,declarativo
+947,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+948,sin_regla,,clasificación
+949,sin_regla,,definición
+950,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+951,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+952,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+953,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+954,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+955,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+956,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+957,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+958,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+959,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+960,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+961,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+962,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoPorTiempo.lean,forma del fletamento y fletamento por tiempo
+963,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+964,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+965,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+966,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+967,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+968,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+969,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+970,sin_regla,,declarativo
+971,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+972,sin_regla,,remite a estándares del puerto
+973,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+974,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+975,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+976,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+977,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+978,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+979,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+980,sin_regla,,definición
+981,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+982,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+983,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+984,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+985,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+986,formalizado,LeyesEcuador/CodigoComercio/OperacionesFletamentoViajeYCasco.lean,fletamento por viaje y a casco desnudo
+987,sin_regla,,obligación sin cómputo
+988,sin_regla,,remisión supletoria
+989,sin_regla,,definición
+990,sin_regla,,definiciones
+991,sin_regla,,definición
+992,sin_regla,,definición
+993,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+994,sin_regla,,"cualquier nacionalidad, sin cómputo"
+995,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+996,sin_regla,,cubierto por el Art. 997
+997,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+998,sin_regla,,remite a normas andinas
+999,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1000,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1001,sin_regla,,trámite de investigación
+1002,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1003,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1004,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1005,sin_regla,,remite a normas andinas
+1006,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1007,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1008,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1009,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1010,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1011,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1012,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1013,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1014,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1015,sin_regla,,extensión al transportador efectivo
+1016,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1017,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1018,sin_regla,,deja a salvo la repetición
+1019,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1020,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1021,formalizado,LeyesEcuador/CodigoComercio/OperacionesTransporteResponsabilidad.lean,responsabilidad del transportador y del cargador
+1022,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1023,sin_regla,,enumera estipulaciones sin efecto por omisión; repite el flete
+1024,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1025,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1026,sin_regla,,devolución de recibo
+1027,sin_regla,,remite a normas andinas
+1028,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1029,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1030,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1031,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1032,sin_regla,,deber de colaboración
+1033,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1034,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1035,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1036,formalizado,LeyesEcuador/CodigoComercio/OperacionesConocimientoYAvisos.lean,"conocimiento de embarque, flete, avisos y jueces"
+1037,sin_regla,,admite arbitraje
+1038,sin_regla,,definición
+1039,sin_regla,,definiciones
+1040,sin_regla,,plazo razonable no determinado
+1041,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1042,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1043,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1044,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1045,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1046,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1047,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1048,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1049,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1050,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1051,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1052,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1053,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1054,sin_regla,,deja a salvo la repetición
+1055,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1056,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1057,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1058,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1059,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1060,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1061,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1062,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1063,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1064,sin_regla,,remite a límites previos
+1065,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1066,formalizado,LeyesEcuador/CodigoComercio/OperacionesPasaje.lean,contrato de pasaje
+1067,sin_regla,,definición
+1068,sin_regla,,orden supletorio
+1069,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1070,sin_regla,,normas supletorias
+1071,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1072,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1073,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1074,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1075,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1076,sin_regla,,definición de avería
+1077,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1078,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1079,sin_regla,,clasificación
+1080,sin_regla,,supletorio
+1081,sin_regla,,ley del lugar
+1082,sin_regla,,definición de avería
+1083,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1084,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1085,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1086,sin_regla,,libertad de elegir reglas
+1087,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1088,sin_regla,,libertad de elegir reglas
+1089,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1090,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1091,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1092,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1093,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1094,sin_regla,,"carga de la prueba, texto defectuoso"
+1095,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1096,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1097,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1098,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1099,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1100,formalizado,LeyesEcuador/CodigoComercio/OperacionesRemolqueYAverias.lean,remolque y averías
+1101,sin_regla,,privilegio sin cómputo
+1102,sin_regla,,definición
+1103,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1104,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1105,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1106,sin_regla,,extiende el ámbito
+1107,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1108,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1109,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1110,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1111,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1112,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1113,sin_regla,,presunción sobre hechos del sumario
+1114,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1115,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1116,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1117,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1118,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1119,formalizado,LeyesEcuador/CodigoComercio/OperacionesAbordajeYNaufragio.lean,"arribada, abordaje y naufragio"
+1120,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1121,sin_regla,,"deber de separar cuentas, sin regla calculable"
+1122,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1123,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1124,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1125,sin_regla,,trámite del juicio; remisión errada (I-4520)
+1126,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1127,sin_regla,,no suspensión de la liquidación
+1128,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1129,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1130,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1131,sin_regla,,remite a lo exigido a cada asegurador
+1132,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1133,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1134,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1135,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1136,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1137,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1138,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1139,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1140,formalizado,LeyesEcuador/CodigoComercio/TraficoAverias.lean,
+1141,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1142,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1143,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1144,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1145,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1146,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1147,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1148,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1149,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1150,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1151,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1152,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1153,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1154,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1155,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1156,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1157,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1158,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1159,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1160,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1161,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1162,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1163,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1164,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1165,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1166,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1167,formalizado,LeyesEcuador/CodigoComercio/TraficoSalvamento.lean,
+1168,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1169,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1170,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1171,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1172,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1173,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1174,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1175,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1176,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1177,sin_regla,,cesión; remite a la cesión de créditos
+1178,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1179,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1180,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1181,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1182,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1183,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1184,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1185,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1186,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1187,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1188,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1189,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1190,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1191,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1192,sin_regla,,"carga de la prueba, sin cálculo"
+1193,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1194,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1195,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1196,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1197,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1198,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1199,sin_regla,,texto corrupto (I-4507)
+1200,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1201,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1202,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1203,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1204,sin_regla,,efectos declarativos
+1205,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1206,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1207,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1208,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1209,formalizado,LeyesEcuador/CodigoComercio/SegurosMaritimos.lean,
+1210,formalizado,LeyesEcuador/CodigoComercio/TraficoPrescripcionMaritima.lean,
+1211,formalizado,LeyesEcuador/CodigoComercio/TraficoPrescripcionMaritima.lean,
+1212,formalizado,LeyesEcuador/CodigoComercio/TraficoPrescripcionMaritima.lean,
+1213,formalizado,LeyesEcuador/CodigoComercio/TraficoPrescripcionMaritima.lean,
+1214,formalizado,LeyesEcuador/CodigoComercio/TraficoPrescripcionMaritima.lean,
+1215,formalizado,LeyesEcuador/CodigoComercio/TraficoPrescripcionMaritima.lean,
+1216,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1217,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1218,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1219,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1220,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1221,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1222,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1223,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1224,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1225,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1226,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1227,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1228,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1229,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1230,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1231,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1232,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1233,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1234,sin_regla,,declarativo; ver I-4511
+1235,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1236,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1237,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1238,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1239,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1240,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1241,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1242,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1243,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1244,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1245,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1246,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1247,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1248,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1249,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1250,sin_regla,,solidaridad declarativa; ver I-4521
+1251,formalizado,LeyesEcuador/CodigoComercio/TraficoAereo.lean,
+1252,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1253,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1254,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1255,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1256,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1257,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1258,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1259,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1260,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1261,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1262,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1263,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1264,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1265,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1266,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1267,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1268,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1269,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1270,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1271,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1272,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1273,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1274,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1275,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1276,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1277,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1278,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1279,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1280,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1281,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1282,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1283,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1284,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1285,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1286,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1287,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1288,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1289,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1290,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1291,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1292,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1293,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1294,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1295,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1296,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1297,formalizado,LeyesEcuador/CodigoComercio/TraficoAeronaves.lean,
+1298,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1299,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1300,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1301,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1302,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1303,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1304,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1305,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1306,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1307,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1308,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1309,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1310,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1311,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1312,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1313,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1314,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1315,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1316,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1317,sin_regla,,remite a resolución de la autoridad
+1318,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1319,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1320,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1321,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1322,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1323,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1324,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1325,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1326,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1327,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1328,formalizado,LeyesEcuador/CodigoComercio/TraficoResponsabilidadAerea.lean,
+1329,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1330,formalizado,LeyesEcuador/CodigoComercio/SegurosAereos.lean,
+1331,formalizado,LeyesEcuador/CodigoComercio/SegurosAereos.lean,
+1332,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1333,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1334,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1335,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1336,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1337,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1338,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1339,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1340,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1341,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1342,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1343,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1344,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1345,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,
+1346,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1347,sin_regla,,"declarativo, definicional o remisión sin regla calculable"
+1348,formalizado,LeyesEcuador/CodigoComercio/TraficoMultimodal.lean,

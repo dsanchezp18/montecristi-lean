@@ -18,14 +18,19 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 13.024 citas: 536 de la Constitución, 861 del Código
-del Trabajo y 11.627 de las otras 34 leyes (el detalle por ley está en la
-cobertura del README). Los controles de cobertura de las 36 normas
+El informe contiene 14.755 citas: 536 de la Constitución, 861 del Código
+del Trabajo y 13.358 de las otras 37 leyes (el detalle por ley está en la
+cobertura del README). Los controles de cobertura de las 39 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros
 120 caracteres normalizados de la cita actual. La integración continua
 usa el CSV del repositorio y textos ficticios. Para verificar el texto
 completo hay que regenerar el CSV con los PDF al cambiar las citas o las
 fuentes.
+
+Las 1.731 citas del COPCI, el Código de Comercio y el Código del Ambiente se
+compararon el 29-XII-2026 solo contra el texto vigente, no contra el original
+del Registro Oficial. El comparador se corrió limitado a esas tres normas y sus
+filas se agregaron al informe, porque no estaban los PDF de las demás.
 
 El script también comprueba que cada cita esté dentro del artículo que
 nombra su comentario (o, si el comentario no nombra ninguno, alguno de los
@@ -336,9 +341,27 @@ normas.
   264, 269, 277, 311, 312, 560, 562 y 563) y nadie remite a ellos. El 266 se
   derogó en 2015 y su número se volvió a usar en 2025 para otro artículo.
 
-El chequeo mira números, no contenido. No detecta remisiones como la del
+El chequeo 2 mira números, no contenido. No detecta remisiones como la del
 Art. 136 al Art. 119: el Art. 119 existe, pero desde 2015 trata de otra cosa.
 Ese caso necesita el chequeo 5 o una revisión a mano.
+
+### Chequeo 6: remisiones sin número
+
+"El artículo siguiente", "anterior" o "precedente" apuntan a un vecino, y el
+vecino cambia cuando una reforma deroga o inserta artículos. El chequeo toma el
+vecino en el texto vigente y falla si está derogado, o si el artículo que
+remite ya existía en 2005 y su vecino de entonces era otro. Hay dos fallas:
+
+- **Art. 153:** "doce semanas que fija el artículo anterior". En 2005 era el
+  152. En 2009 se insertaron los artículos 152.1 y siguientes, y hoy el
+  anterior es el innumerado tras el 152.4, sobre licencia para tratar hijos
+  con enfermedad degenerativa. El modelo usa la licencia del 152 (I-108).
+- **Art. 180:** "en caso de terminación intempestiva del contrato, se estará a
+  lo dispuesto en el artículo siguiente". El 181, que fijaba la indemnización
+  del cincuenta por ciento de lo que faltaba del plazo, está derogado.
+
+El chequeo no detecta remisiones en plural ("los artículos anteriores") ni un
+vecino que se sustituyó por otro contenido con el mismo número.
 
 ### Chequeo 1: menciones a normas derogadas
 
