@@ -162,6 +162,7 @@
   .tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--sombra); }
   .tarjeta h3 { margin: 4px 0 6px; font-size: 1.2rem; }
   .tarjeta p { margin: 8px 0 0; }
+  .tarjeta .estado { margin-top: 0; color: var(--muted); font-size: 0.92rem; }
   .art { font-size: 0.92rem; color: var(--gold-ink); font-weight: 600; }
   blockquote { margin: 10px 0 0; padding: 8px 14px; border-left: 3px solid var(--gold); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 0.95rem; font-style: italic; }
   pre {
@@ -349,6 +350,7 @@
       <a href="#como">Cómo funciona</a>
       <a href="#avance">Avance</a>
       <a href="#hallazgos">Hallazgos</a>
+      <a href="#viene">Lo que viene</a>
       <a href="#normas">Normas</a>
       <a href="leyes.html">Artículos</a>
       <a href="#interpretaciones">Interpretaciones</a>
@@ -503,6 +505,15 @@
     <h3 class="subtitulo">Lo que Lean demuestra</h3>
     <p class="intro">Un teorema vale para todos los casos posibles, no solo para los ejemplos. Si alguien cambia una definición y el teorema deja de cumplirse, el proyecto no compila.</p>
     <div class="tarjetas" id="teoremas"></div>
+  </div>
+</section>
+
+<section id="viene">
+  <div class="ancho">
+    <h2>Lo que viene</h2>
+    <p class="intro">Desde el 1 de enero de 2027 el SRI actualiza quién sigue en el RIMPE, el régimen de impuestos de los pequeños negocios. Para que alguien salga no hace falta una ley nueva: basta que se cumpla un plazo que ya está escrito. Como las reglas están en código, podemos calcular qué pasa cuando llega una fecha o cambia una cifra.</p>
+    <p class="intro">Son cuentas con las reglas publicadas hasta el 30 de diciembre de 2026. Dicen qué cambia para un caso dado, no cuánta gente cambiará su conducta. Cada tarjeta indica si la regla ya rige o si todavía es un anuncio.</p>
+    <div class="tarjetas" id="escenarios"></div>
   </div>
 </section>
 
@@ -694,9 +705,12 @@
     const textos = h.texto.map(t => `<p>${escapar(t)}</p>`).join("");
     const codigo = h.enunciado ? `<pre>${lean(h.enunciado)}</pre>` : "";
     const ley = datos.normas.find(n => n.clave === h.norma);
-    return `<div class="tarjeta"><div class="art">${ley ? escapar(ley.corto) + ", " : ""}${escapar(h.articulos)}</div><h3>${escapar(h.titulo)}</h3>${citas}${textos}${codigo}</div>`;
+    const estado = h.estado ? `<p class="estado">${escapar(h.estado)}</p>` : "";
+    const fuente = h.fuente ? `<p><a href="${escapar(h.fuente.url)}">${escapar(h.fuente.texto)}</a></p>` : "";
+    return `<div class="tarjeta"><div class="art">${ley ? escapar(ley.corto) + ", " : ""}${escapar(h.articulos)}</div><h3>${escapar(h.titulo)}</h3>${estado}${citas}${textos}${codigo}${fuente}</div>`;
   }
   $("#abiertos").innerHTML = datos.hallazgos.filter(h => h.tipo === "abierto").map(tarjeta).join("");
+  $("#escenarios").innerHTML = datos.hallazgos.filter(h => h.tipo === "viene").map(tarjeta).join("");
   $("#teoremas").innerHTML = datos.hallazgos.filter(h => h.tipo === "teorema").map(tarjeta).join("");
 
   // Normas: una pestaña por norma, con su mapa de artículos (si tiene ledger) y sus módulos.

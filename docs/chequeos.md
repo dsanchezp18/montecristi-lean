@@ -18,8 +18,8 @@ identificador del ledger entre acentos graves, por ejemplo
 del artículo 77. El comparador escribe el CSV y devuelve un error si alguna
 cita falta en el consolidado o está fuera de los artículos indicados.
 
-El informe contiene 14.819 citas: 536 de la Constitución, 861 del Código
-del Trabajo y 13.422 de las otras 37 leyes (el detalle por ley está en la
+El informe contiene 14.823 citas: 536 de la Constitución, 862 del Código
+del Trabajo y 13.425 de las otras 37 leyes (el detalle por ley está en la
 cobertura del README). Los controles de cobertura de las 39 normas
 cruzan cada artículo formalizado con el módulo, la línea y los primeros
 120 caracteres normalizados de la cita actual. La integración continua
@@ -36,6 +36,11 @@ El 30-XII-2026 se hizo una segunda revisión de esas tres leyes: los 90 módulos
 texto completo de cada artículo. Los errores confirmados se corrigieron y las lecturas que no estaban
 registradas son las I-4600 a I-4631, todas abiertas. El contrabando fraccionado (COPCI, Art. 191) no
 se contrastó con el COIP vigente.
+
+El 30-XII-2026 se agregaron las reformas de la ley de alivio por El Niño (R.O.-7S. 439). Las citas del
+Código del Trabajo se compararon con la copia de Lexis. Las tres citas nuevas de la Ley de Seguridad
+Social se compararon solo con la transcripción de `data/reformas/`, porque no estaba el PDF del
+consolidado; las demás de esa ley no cambiaron.
 
 El script también comprueba que cada cita esté dentro del artículo que
 nombra su comentario (o, si el comentario no nombra ninguno, alguno de los

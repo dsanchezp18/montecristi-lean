@@ -105,6 +105,8 @@ Notas sobre artículos formalizados:
 - **Art. 97.1** (tope de utilidades). Declarado inconstitucional por la
   sentencia 002-18-SIN-CC (R.O. Edición Constitucional 40, 6-IV-2018). No se
   formaliza.
+- **Art. 112.** La ley de alivio por El Niño (R.O.-7S. 439, 30-XII-2026, reformatoria segunda) eliminó la
+  exclusión de los aportes al IESS. Ver la sección de la Ley de Seguridad Social.
 - **Art. 136.** Remite al Art. 119 para la remuneración de adolescentes, pero
   el Art. 119 trata desde 2015 del Consejo Nacional del Trabajo y Salarios. La
   remisión quedó desactualizada.
@@ -258,6 +260,14 @@ disposición reformatoria segunda) reformó los Arts. 27, 28, 28.1, 32, 37, 45, 
 El director general y los provinciales ya no tienen período fijo. La edición está en imagen; se
 transcribió en `data/reformas/ley-seguridad-social.txt`, salvo el inciso del Art. 28.1. Hay
 demandas contra esa ley en la Corte Constitucional; no se encontró sentencia hasta el 25-XII-2026.
+
+La Ley Orgánica de Alivio Financiero para las Personas Afectadas y/o Damnificadas por el Fenómeno El
+Niño ([R.O.-7S. 439, 30-XII-2026](https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzc4MTRlMWQtMzI4MS00YmQ5LWI2YTItZGE4Njg3MDQyNDdkLnBkZiJ9),
+disposición reformatoria primera) agregó un inciso al Art. 11 y tres al Art. 236: los décimos tercero y
+cuarto aportan al IESS por lo devengado desde el 1-I-2027 (disposición general tercera) y no suben la
+base de la pensión. La edición es imagen; se leyó con OCR en español y se revisó contra la página 24.
+Las medidas temporales de los Arts. 1 a 10 no se formalizan. La ley no menciona el RIMPE ni reforma la
+LRTI.
 
 El Art. 109 lo derogó la ley del R.O.-3S. 68 (26-VI-2025), que la Corte declaró inconstitucional
 (52-25-IN/25), y otra vez la reforma a la ley de contratación pública (R.O.-4S. 140, 7-X-2025).

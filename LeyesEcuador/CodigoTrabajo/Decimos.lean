@@ -15,6 +15,10 @@ el Art. 115.
 Una fecha se escribe como mes y día. El Art. 113 mide el décimo cuarto con la
 remuneración básica unificada, referente que el Art. 130 prohíbe para
 reajustar ingresos: ver I-94.
+
+La ley de alivio por El Niño (R.O.-7S. 439, 30-XII-2026) quitó del Art. 112 los
+aportes al IESS. Los décimos aportan por lo devengado desde el 1 de enero de
+2027 (ver `LssPrestacionesYTransicion.lean`).
 -/
 
 namespace LeyesEcuador.CodigoTrabajo
@@ -57,15 +61,19 @@ example : decimoTerceroAcumuladoEnPlazo 3 30 = true := by decide
 /-! ## Art. 112: exclusión de la decimotercera remuneración -/
 
 /-- Art. 112: "El goce de la decimotercera remuneración no se considerará como
-parte de la remuneración anual para el efecto del pago de aportes al Instituto
-Ecuatoriano de Seguridad Social, ni para la determinación del fondo de reserva
-y Jubilación, ni para el pago de las indemnizaciones y vacaciones prescritas
-en este Código, ni para el cálculo del impuesto a la renta del trabajo." -/
-def decimoTerceroComputaPara : Efecto → Bool := fun _ => false
+parte de la remuneración anual para" cinco efectos: "la determinación del fondo
+de reserva y Jubilación, ni para el pago de las indemnizaciones y vacaciones
+prescritas en este Código, ni para el cálculo del impuesto a la renta del
+trabajo." Hasta la reforma de diciembre de 2026 también excluía los aportes al
+IESS. -/
+def decimoTerceroComputaPara : Efecto → Bool
+  | .aporteIess => true
+  | _ => false
 
-/-- El décimo tercero no cuenta para ninguno de los seis efectos. -/
-theorem decimo_tercero_no_computa (e : Efecto) : decimoTerceroComputaPara e = false :=
-  rfl
+/-- De los seis efectos, el décimo tercero solo cuenta para los aportes al IESS. -/
+theorem decimo_tercero_solo_para_aportes (e : Efecto) :
+    decimoTerceroComputaPara e = true ↔ e = .aporteIess := by
+  cases e <;> decide
 
 /-- La remuneración del Art. 95, base de las indemnizaciones, ya lo excluye. -/
 theorem decimo_tercero_fuera_de_indemnizaciones (r : Retribuciones) (x : Centavos) :
@@ -138,7 +146,7 @@ theorem todos_perciben (p : Perceptor) : percibeDecimoCuarto p = true := rfl
 las mismas garantías señaladas en el artículo 112 de este Código." -/
 def decimoCuartoComputaPara : Efecto → Bool := decimoTerceroComputaPara
 
-/-- El décimo cuarto y el tercero se excluyen de los mismos efectos. -/
+/-- El décimo cuarto y el tercero cuentan para lo mismo: solo para los aportes. -/
 theorem decimo_cuarto_como_tercero (e : Efecto) :
     decimoCuartoComputaPara e = decimoTerceroComputaPara e := rfl
 

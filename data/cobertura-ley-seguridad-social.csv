@@ -10,7 +10,7 @@ articulo,estado,archivo,nota
 8,sin_regla,,declaración general o remisión; sin regla computable
 9,sin_regla,,declaración general o remisión; sin regla computable
 10,formalizado,LeyesEcuador/LeySeguridadSocial/Cobertura.lean,
-11,formalizado,LeyesEcuador/LeySeguridadSocial/LssMoraYCertificados.lean,sueldo de aportación no menor al básico que corresponda; salario digno no gravado
+11,formalizado,LeyesEcuador/LeySeguridadSocial/LssMoraYCertificados.lean,sueldo de aportación no menor al básico que corresponda; salario digno no gravado; décimos gravados desde 2027
 12,sin_regla,,declaración general o remisión; sin regla computable
 13,sin_regla,,la base presuntiva la fija el IESS cada año para cada categoría; dato
 14,formalizado,LeyesEcuador/LeySeguridadSocial/LssMoraYCertificados.lean,exenciones de los numerales 1 a 5 hasta el 20 % de la retribución gravada
@@ -261,7 +261,7 @@ innumerado-tras-219-17,formalizado,LeyesEcuador/LeySeguridadSocial/TrabajoHogar.
 233,sin_regla,,revisión y aumentos de pensiones que fija el IESS
 234,formalizado,LeyesEcuador/LeySeguridadSocial/Jubilacion.lean,
 235,sin_regla,,revisión y aumentos de pensiones que fija el IESS
-236,formalizado,LeyesEcuador/LeySeguridadSocial/LssPrestacionesYTransicion.lean,decimotercera en diciembre; decimocuarta en abril o septiembre
+236,formalizado,LeyesEcuador/LeySeguridadSocial/LssPrestacionesYTransicion.lean,decimotercera en diciembre; decimocuarta en abril o septiembre; aporte sobre los décimos
 237,formalizado,LeyesEcuador/LeySeguridadSocial/LssPrestacionesYTransicion.lean,IESS 60 % y Estado 40 %
 238,sin_regla,,régimen de transición: remite a otros artículos o al reglamento
 239,formalizado,LeyesEcuador/LeySeguridadSocial/LssPrestacionesYTransicion.lean,sin límite del máximo imponible (último inciso)

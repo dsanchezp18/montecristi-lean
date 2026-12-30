@@ -839,14 +839,15 @@ CuadroValorativo.lean,151,codigo-trabajo,18,sí,sí,1.0,438,438,sí,en los músi
 CuadroValorativo.lean,177,codigo-trabajo,14,sí,sí,1.0,438,438,sí,disminución permanente de la agudeza visual cuando ya no puede ser mejorada con anteojos
 CuadroValorativo.lean,209,codigo-trabajo,22,sí,sí,1.0,438,438,sí,se sumará el porcentaje de incapacidad que corresponde a cada ojo considerando como si el otro tuviera visión igual a la
 CuadroValorativo.lean,232,codigo-trabajo,20,sí,sí,1.0,437,437,sí,podrán modificarse favorablemente al trabajador en la misma proporción en que lo fueren por el instituto ecuatoriano de
-Decimos.lean,31,codigo-trabajo,26,sí,,1.0,111,111,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el veinte y cuatr
-Decimos.lean,37,codigo-trabajo,23,sí,,1.0,95 111,111,sí,la remuneración a que se refiere el inciso anterior se calculará de acuerdo a lo dispuesto en el artículo 95 de este cód
-Decimos.lean,59,codigo-trabajo,62,sí,,1.0,112,112,sí,el goce de la decimotercera remuneración no se considerará como parte de la remuneración anual para el efecto del pago d
-Decimos.lean,84,codigo-trabajo,43,sí,,1.0,113,113,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el 15 de marzo en
-Decimos.lean,106,codigo-trabajo,33,sí,,1.0,113,113,sí,la bonificación a la que se refiere el inciso anterior se pagará también a los jubilados por sus empleadores a los jubil
-Decimos.lean,111,codigo-trabajo,33,sí,,1.0,113,113,sí,si un trabajador por cualquier causa saliere o fuese separado de su trabajo antes de las fechas mencionadas recibirá la
-Decimos.lean,137,codigo-trabajo,20,sí,,1.0,114,114,sí,la remuneración establecida en el artículo precedente gozará de las mismas garantías señaladas en el artículo 112 de est
-Decimos.lean,147,codigo-trabajo,18,sí,,1.0,115,115,sí,quedan excluidos de las gratificaciones a las que se refiere este parágrafo los operarios y aprendices de artesanos
+Decimos.lean,35,codigo-trabajo,26,sí,no,1.0,111,111,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el veinte y cuatr
+Decimos.lean,41,codigo-trabajo,23,sí,sí,1.0,95 111,111,sí,la remuneración a que se refiere el inciso anterior se calculará de acuerdo a lo dispuesto en el artículo 95 de este cód
+Decimos.lean,63,codigo-trabajo,16,sí,no,1.0,112,112,sí,el goce de la decimotercera remuneración no se considerará como parte de la remuneración anual para
+Decimos.lean,64,codigo-trabajo,32,sí,no,1.0,112,112,sí,la determinación del fondo de reserva y jubilación ni para el pago de las indemnizaciones y vacaciones prescritas en est
+Decimos.lean,92,codigo-trabajo,43,sí,no,1.0,113,113,sí,a pedido escrito de la trabajadora o el trabajador este valor podrá recibirse de forma acumulada hasta el 15 de marzo en
+Decimos.lean,114,codigo-trabajo,33,sí,sí,1.0,113,113,sí,la bonificación a la que se refiere el inciso anterior se pagará también a los jubilados por sus empleadores a los jubil
+Decimos.lean,119,codigo-trabajo,33,sí,no,1.0,113,113,sí,si un trabajador por cualquier causa saliere o fuese separado de su trabajo antes de las fechas mencionadas recibirá la
+Decimos.lean,145,codigo-trabajo,20,sí,sí,1.0,114,114,sí,la remuneración establecida en el artículo precedente gozará de las mismas garantías señaladas en el artículo 112 de est
+Decimos.lean,155,codigo-trabajo,18,sí,sí,1.0,115,115,sí,quedan excluidos de las gratificaciones a las que se refiere este parágrafo los operarios y aprendices de artesanos
 Descansos.lean,33,codigo-trabajo,19,sí,,1.0,50,50,sí,las jornadas de trabajo obligatorio no pueden exceder de cinco en la semana o sea de cuarenta horas hebdomadarias
 Descansos.lean,38,codigo-trabajo,9,sí,,1.0,50,50,sí,los días sábados y domingos serán de descanso forzoso
 Descansos.lean,45,codigo-trabajo,31,sí,,1.0,50,50 innumerado-tras-268-1,sí,si en razón de las circunstancias no pudiere interrumpirse el trabajo en tales días se designará otro tiempo igual de la
@@ -1914,45 +1915,46 @@ Jubilacion.lean,498,ley-seguridad-social,26,sí,,1.0,234,234,sí,las pensiones d
 LssMoraYCertificados.lean,22,ley-seguridad-social,14,sí,,1.0,1.1,1.1,sí,en los primeros treinta 30 días de cada ejercicio fiscal sus estados financieros detallados
 LssMoraYCertificados.lean,31,ley-seguridad-social,43,sí,,1.0,11,11,sí,para efecto del aporte en ningún caso el sueldo básico mensual será inferior al sueldo básico unificado al sueldo básico
 LssMoraYCertificados.lean,42,ley-seguridad-social,12,sí,,1.0,11,11,sí,la compensación económica para alcanzar el salario digno no será materia gravada
-LssMoraYCertificados.lean,52,ley-seguridad-social,41,sí,,1.0,14,14,sí,la suma de las exenciones comprendidas en los numerales 1 al 5 de este artículo no podrá superar en ningún caso una cuan
-LssMoraYCertificados.lean,69,ley-seguridad-social,18,sí,,1.0,15.1,15.1,sí,servirán para el computo de los períodos de aporte necesarios para acceder a las prestaciones económicas del sistema
-LssMoraYCertificados.lean,75,ley-seguridad-social,25,sí,,1.0,15.1,15.1,sí,la determinación del monto de la pensión se realizará aplicando la fórmula de cálculo que mas beneficie a la persona afi
-LssMoraYCertificados.lean,93,ley-seguridad-social,37,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,los plazos de concesión de los préstamos hipotecarios serán de hasta veinte y cinco años para el caso de adquisición o c
-LssMoraYCertificados.lean,105,ley-seguridad-social,26,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,en caso de incumplimiento por parte del beneficiario del préstamo en el pago de tres cuotas mensuales o más se declarará
-LssMoraYCertificados.lean,110,ley-seguridad-social,11,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,los afiliados y jubilados podrán acceder a un sólo crédito hipotecario
-LssMoraYCertificados.lean,111,ley-seguridad-social,26,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,aquellos afiliados que se encuentren en mora de sus obligaciones con el iess ni aquellos que tengan calificación d o e e
-LssMoraYCertificados.lean,118,ley-seguridad-social,15,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,estos serán obligados a solucionar sus deudas en un plazo no mayor de treinta días
-LssMoraYCertificados.lean,123,ley-seguridad-social,31,sí,,1.0,innumerado-tras-62-2,innumerado-tras-62-2,sí,los préstamos hipotecarios que conceda el iess a sus afiliados están exentos del pago de toda clase de impuestos sólo se
-LssMoraYCertificados.lean,131,ley-seguridad-social,22,sí,,1.0,80,80,sí,el instituto retendrá en concepto de multa los aportes personales y patronales así como los fondos de reserva que se hub
-LssMoraYCertificados.lean,141,ley-seguridad-social,24,sí,,1.0,83,83,sí,podrá ejercerlo en el pago siguiente o subsiguiente como plazo máximo si no lo hiciere esos aportes personales quedarán
-LssMoraYCertificados.lean,152,ley-seguridad-social,9,sí,,1.0,85,85,sí,dentro del término de cuarenta y ocho 48 horas
-LssMoraYCertificados.lean,156,ley-seguridad-social,27,sí,,1.0,85,85,sí,el reintegro del capital adeudado con un recargo equivalente a la tasa de interés interbancaria vigente a la fecha de la
-LssMoraYCertificados.lean,174,ley-seguridad-social,32,sí,,1.0,86 87,86,sí,ni el fisco ni los demás organismos y entidades que integran el sector público podrán abonar a los contratistas cantidad
-LssMoraYCertificados.lean,177,ley-seguridad-social,17,sí,,1.0,86 87,87,sí,la certificación que acredite estar al día en el pago de aportes fondos de reserva y descuentos
-LssMoraYCertificados.lean,183,ley-seguridad-social,32,sí,,1.0,86,86,sí,el fondo de garantía que se establezca en los contratos de ejecución de obras cualquiera sea su forma no podrá devolvers
-LssMoraYCertificados.lean,190,ley-seguridad-social,28,sí,,1.0,88,88,sí,en el plazo perentorio de quince 15 días contados desde la fecha de presentación de la respectiva solicitud y tendrá val
-LssMoraYCertificados.lean,198,ley-seguridad-social,10,sí,,1.0,88,88,sí,mediante certificación del iess que no se halla en mora
-LssMoraYCertificados.lean,205,ley-seguridad-social,17,sí,,1.0,97,97,sí,dentro del plazo de treinta 30 días a partir de la fecha de presentación de la solicitud
-LssMoraYCertificados.lean,212,ley-seguridad-social,15,sí,,1.0,90,90,sí,solamente se interrumpirán si tales entidades suscribieren convenios de purga de mora patronal debidamente garantizados
-LssMoraYCertificados.lean,218,ley-seguridad-social,11,sí,,1.0,91,91,sí,cuando el deudor incumpliere el pago de dos o más dividendos
-LssMoraYCertificados.lean,222,ley-seguridad-social,9,sí,,1.0,100,100,sí,prohíbese la exoneración de intereses multas y más recargos
-LssMoraYCertificados.lean,223,ley-seguridad-social,10,sí,,1.0,100,100,sí,se cuidará de incluir los intereses multas y más recargos
-LssMoraYCertificados.lean,231,ley-seguridad-social,17,sí,,1.0,93,93,sí,podrán ser de un valor igual al valor neto de la obligación con sus intereses y recargos
-LssMoraYCertificados.lean,239,ley-seguridad-social,14,sí,,1.0,98,98,sí,que estuvieren en mora en sus obligaciones patronales por más de noventa 90 días
-LssMoraYCertificados.lean,243,ley-seguridad-social,12,sí,,1.0,99,99,sí,analizará obligatoriamente cada tres 3 meses la situación de la mora patronal
-LssMoraYCertificados.lean,247,ley-seguridad-social,9,sí,,1.0,99,99,sí,acogerse a las prestaciones y beneficios del seguro social
-LssMoraYCertificados.lean,248,ley-seguridad-social,13,sí,,1.0,99,99,sí,se levantarán estas sanciones cuando se hubiere cancelado la obligación que las causó
-LssMoraYCertificados.lean,255,ley-seguridad-social,13,sí,,1.0,150,150,sí,antes de cumplidas las cinco jornadas por semana del trabajador de la construcción
-LssMoraYCertificados.lean,256,ley-seguridad-social,8,sí,,1.0,150,150,sí,por la parte proporcional de la semana integral
-LssMoraYCertificados.lean,266,ley-seguridad-social,29,sí,,1.0,177 223,223,sí,los aportes resultantes de la suma de los ingresos individuales que excedieren la suma de quinientos dólares de los esta
-LssMoraYCertificados.lean,276,ley-seguridad-social,28,sí,,1.0,223,223,sí,el afiliado tendrá un plazo de treinta 30 días para decidir el destino de ese aporte excedente si no lo hiciere esos apo
-LssMoraYCertificados.lean,284,ley-seguridad-social,8,sí,,1.0,247,247,sí,con una periodicidad no mayor de un año
-LssMoraYCertificados.lean,288,ley-seguridad-social,22,sí,,1.0,248,248,sí,dentro del plazo de sesenta 60 días desde la recepción de la notificación de la información el asegurado podrá consignar
-LssMoraYCertificados.lean,290,ley-seguridad-social,15,sí,,1.0,248,248,sí,conformidad con los datos registrados e informados salvo que se pruebe error u omisión evidentes
-LssMoraYCertificados.lean,300,ley-seguridad-social,18,sí,,1.0,287,287,sí,no se admitirán excepciones cualquiera fuera el motivo o fundamento de estas sino después de realizada la consignación
-LssMoraYCertificados.lean,306,ley-seguridad-social,18,sí,,1.0,307,307,sí,del cero punto cinco por ciento 0 5 sobre el valor de las primas netas de seguros directos
-LssMoraYCertificados.lean,308,ley-seguridad-social,8,sí,,1.0,307,307,sí,sobre el valor de las cuotas de afiliación
-LssMoraYCertificados.lean,308,ley-seguridad-social,25,sí,,1.0,307,307,sí,están exentos de esta contribución obligatoria al seguro social campesino los seguros que contraten por cuenta de sus af
+LssMoraYCertificados.lean,52,ley-seguridad-social,34,sí,,1.0,11,11,sí,para los afiliados del sector público y privado con relación de dependencia las decimotercera y decimocuarta remuneracio
+LssMoraYCertificados.lean,67,ley-seguridad-social,41,sí,,1.0,14,14,sí,la suma de las exenciones comprendidas en los numerales 1 al 5 de este artículo no podrá superar en ningún caso una cuan
+LssMoraYCertificados.lean,84,ley-seguridad-social,18,sí,,1.0,15.1,15.1,sí,servirán para el computo de los períodos de aporte necesarios para acceder a las prestaciones económicas del sistema
+LssMoraYCertificados.lean,90,ley-seguridad-social,25,sí,,1.0,15.1,15.1,sí,la determinación del monto de la pensión se realizará aplicando la fórmula de cálculo que mas beneficie a la persona afi
+LssMoraYCertificados.lean,108,ley-seguridad-social,37,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,los plazos de concesión de los préstamos hipotecarios serán de hasta veinte y cinco años para el caso de adquisición o c
+LssMoraYCertificados.lean,120,ley-seguridad-social,26,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,en caso de incumplimiento por parte del beneficiario del préstamo en el pago de tres cuotas mensuales o más se declarará
+LssMoraYCertificados.lean,125,ley-seguridad-social,11,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,los afiliados y jubilados podrán acceder a un sólo crédito hipotecario
+LssMoraYCertificados.lean,126,ley-seguridad-social,26,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,aquellos afiliados que se encuentren en mora de sus obligaciones con el iess ni aquellos que tengan calificación d o e e
+LssMoraYCertificados.lean,133,ley-seguridad-social,15,sí,,1.0,innumerado-tras-62-1,innumerado-tras-62-1,sí,estos serán obligados a solucionar sus deudas en un plazo no mayor de treinta días
+LssMoraYCertificados.lean,138,ley-seguridad-social,31,sí,,1.0,innumerado-tras-62-2,innumerado-tras-62-2,sí,los préstamos hipotecarios que conceda el iess a sus afiliados están exentos del pago de toda clase de impuestos sólo se
+LssMoraYCertificados.lean,146,ley-seguridad-social,22,sí,,1.0,80,80,sí,el instituto retendrá en concepto de multa los aportes personales y patronales así como los fondos de reserva que se hub
+LssMoraYCertificados.lean,156,ley-seguridad-social,24,sí,,1.0,83,83,sí,podrá ejercerlo en el pago siguiente o subsiguiente como plazo máximo si no lo hiciere esos aportes personales quedarán
+LssMoraYCertificados.lean,167,ley-seguridad-social,9,sí,,1.0,85,85,sí,dentro del término de cuarenta y ocho 48 horas
+LssMoraYCertificados.lean,171,ley-seguridad-social,27,sí,,1.0,85,85,sí,el reintegro del capital adeudado con un recargo equivalente a la tasa de interés interbancaria vigente a la fecha de la
+LssMoraYCertificados.lean,189,ley-seguridad-social,32,sí,,1.0,86 87,86,sí,ni el fisco ni los demás organismos y entidades que integran el sector público podrán abonar a los contratistas cantidad
+LssMoraYCertificados.lean,192,ley-seguridad-social,17,sí,,1.0,86 87,87,sí,la certificación que acredite estar al día en el pago de aportes fondos de reserva y descuentos
+LssMoraYCertificados.lean,198,ley-seguridad-social,32,sí,,1.0,86,86,sí,el fondo de garantía que se establezca en los contratos de ejecución de obras cualquiera sea su forma no podrá devolvers
+LssMoraYCertificados.lean,205,ley-seguridad-social,28,sí,,1.0,88,88,sí,en el plazo perentorio de quince 15 días contados desde la fecha de presentación de la respectiva solicitud y tendrá val
+LssMoraYCertificados.lean,213,ley-seguridad-social,10,sí,,1.0,88,88,sí,mediante certificación del iess que no se halla en mora
+LssMoraYCertificados.lean,220,ley-seguridad-social,17,sí,,1.0,97,97,sí,dentro del plazo de treinta 30 días a partir de la fecha de presentación de la solicitud
+LssMoraYCertificados.lean,227,ley-seguridad-social,15,sí,,1.0,90,90,sí,solamente se interrumpirán si tales entidades suscribieren convenios de purga de mora patronal debidamente garantizados
+LssMoraYCertificados.lean,233,ley-seguridad-social,11,sí,,1.0,91,91,sí,cuando el deudor incumpliere el pago de dos o más dividendos
+LssMoraYCertificados.lean,237,ley-seguridad-social,9,sí,,1.0,100,100,sí,prohíbese la exoneración de intereses multas y más recargos
+LssMoraYCertificados.lean,238,ley-seguridad-social,10,sí,,1.0,100,100,sí,se cuidará de incluir los intereses multas y más recargos
+LssMoraYCertificados.lean,246,ley-seguridad-social,17,sí,,1.0,93,93,sí,podrán ser de un valor igual al valor neto de la obligación con sus intereses y recargos
+LssMoraYCertificados.lean,254,ley-seguridad-social,14,sí,,1.0,98,98,sí,que estuvieren en mora en sus obligaciones patronales por más de noventa 90 días
+LssMoraYCertificados.lean,258,ley-seguridad-social,12,sí,,1.0,99,99,sí,analizará obligatoriamente cada tres 3 meses la situación de la mora patronal
+LssMoraYCertificados.lean,262,ley-seguridad-social,9,sí,,1.0,99,99,sí,acogerse a las prestaciones y beneficios del seguro social
+LssMoraYCertificados.lean,263,ley-seguridad-social,13,sí,,1.0,99,99,sí,se levantarán estas sanciones cuando se hubiere cancelado la obligación que las causó
+LssMoraYCertificados.lean,270,ley-seguridad-social,13,sí,,1.0,150,150,sí,antes de cumplidas las cinco jornadas por semana del trabajador de la construcción
+LssMoraYCertificados.lean,271,ley-seguridad-social,8,sí,,1.0,150,150,sí,por la parte proporcional de la semana integral
+LssMoraYCertificados.lean,281,ley-seguridad-social,29,sí,,1.0,177 223,223,sí,los aportes resultantes de la suma de los ingresos individuales que excedieren la suma de quinientos dólares de los esta
+LssMoraYCertificados.lean,291,ley-seguridad-social,28,sí,,1.0,223,223,sí,el afiliado tendrá un plazo de treinta 30 días para decidir el destino de ese aporte excedente si no lo hiciere esos apo
+LssMoraYCertificados.lean,299,ley-seguridad-social,8,sí,,1.0,247,247,sí,con una periodicidad no mayor de un año
+LssMoraYCertificados.lean,303,ley-seguridad-social,22,sí,,1.0,248,248,sí,dentro del plazo de sesenta 60 días desde la recepción de la notificación de la información el asegurado podrá consignar
+LssMoraYCertificados.lean,305,ley-seguridad-social,15,sí,,1.0,248,248,sí,conformidad con los datos registrados e informados salvo que se pruebe error u omisión evidentes
+LssMoraYCertificados.lean,315,ley-seguridad-social,18,sí,,1.0,287,287,sí,no se admitirán excepciones cualquiera fuera el motivo o fundamento de estas sino después de realizada la consignación
+LssMoraYCertificados.lean,321,ley-seguridad-social,18,sí,,1.0,307,307,sí,del cero punto cinco por ciento 0 5 sobre el valor de las primas netas de seguros directos
+LssMoraYCertificados.lean,323,ley-seguridad-social,8,sí,,1.0,307,307,sí,sobre el valor de las cuotas de afiliación
+LssMoraYCertificados.lean,323,ley-seguridad-social,25,sí,,1.0,307,307,sí,están exentos de esta contribución obligatoria al seguro social campesino los seguros que contraten por cuenta de sus af
 LssPrestacionesYTransicion.lean,22,ley-seguridad-social,34,sí,,1.0,156,156,sí,toda lesión corporal y todo estado mórbido originado con ocasión o por consecuencia del trabajo que realiza el afiliado
 LssPrestacionesYTransicion.lean,25,ley-seguridad-social,22,sí,,1.0,156,156,sí,no están amparados los accidentes que se originen por dolo o imprudencia temeraria del afiliado ni las enfermedades excl
 LssPrestacionesYTransicion.lean,32,ley-seguridad-social,14,sí,,1.0,158,158,sí,se les pagará el cien por ciento 100 de su remuneración el primer mes
@@ -1990,7 +1992,9 @@ LssPrestacionesYTransicion.lean,256,ley-seguridad-social,9,sí,,1.0,186 211,205 
 LssPrestacionesYTransicion.lean,257,ley-seguridad-social,18,sí,,1.0,186 211,211,sí,a la edad de setenta 70 años no hubiere configurado causal ordinaria de vejez o por edad avanzada
 LssPrestacionesYTransicion.lean,265,ley-seguridad-social,16,sí,,1.0,218,218,sí,igual al cuarenta y cinco por ciento 45 del promedio mensual de las remuneraciones imponibles actualizadas
 LssPrestacionesYTransicion.lean,281,ley-seguridad-social,19,sí,,1.0,236,236,sí,en el mes de diciembre y la decimocuarta pensión en el mes de abril o septiembre según la región
-LssPrestacionesYTransicion.lean,289,ley-seguridad-social,34,sí,,1.0,237,237,sí,el iess cubrirá el sesenta por ciento 60 de la pensión respectiva y el estado continuará financiando obligatoriamente el
+LssPrestacionesYTransicion.lean,289,ley-seguridad-social,31,sí,,1.0,236,236,sí,el iess recaudará la prima total de aportación obligatoria personal y patronal establecida para los afiliados del sector
+LssPrestacionesYTransicion.lean,301,ley-seguridad-social,19,sí,,1.0,236,236,sí,las decimotercera y decimocuarta remuneraciones no se considerarán para la determinación de la base de cálculo de las pe
+LssPrestacionesYTransicion.lean,316,ley-seguridad-social,34,sí,,1.0,237,237,sí,el iess cubrirá el sesenta por ciento 60 de la pensión respectiva y el estado continuará financiando obligatoriamente el
 Organizacion.lean,22,ley-seguridad-social,11,sí,,1.0,28,28,sí,el consejo directivo del iess estará integrado por tres miembros principales
 Organizacion.lean,26,ley-seguridad-social,16,sí,,1.0,28,28,sí,deberá instalar sus sesiones con la presencia de al menos dos de sus tres vocales miembros
 Organizacion.lean,30,ley-seguridad-social,16,sí,,1.0,28.3,28.3,sí,el quorum para la instalación de cada sesión estará conformado con mínimo 3 de sus miembros

@@ -66,7 +66,7 @@ o innumerados, solo se muestra el total de citas de esa norma.
 - `sitio/normas.json`: una entrada por norma (carpeta de Lean, ledger, prefijo
   de interpretaciones, tablas de referencias). Para sumar una ley a la página
   basta agregar su entrada.
-- `sitio/hallazgos.json`: los casos de la sección de hallazgos; el enunciado de
+- `sitio/hallazgos.json`: los casos de las secciones Hallazgos y Lo que viene (tipo `viene`); el enunciado de
   cada teorema se lee del código.
 - `sitio/extractos.json`: las declaraciones de Lean que la sección "Cómo
   funciona" muestra completas.
@@ -153,7 +153,7 @@ LeyesEcuador/
 ├── ContratacionPublica/            Contratación Pública: 12 módulos
 ├── LeyCompanias/                   Ley de Compañías: 25 módulos
 ├── LeySeguridadSocial/             Ley de Seguridad Social: 11 módulos
-├── RegimenTributario/              LRTI: 12 módulos
+├── RegimenTributario/              LRTI: 13 módulos
 ├── Acuerdos/
 │   └── SalarioBasico.lean          salario básico 2024-2026
 └── CodigoTrabajo/                  Código del Trabajo: 54 módulos
@@ -236,7 +236,7 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Ley de Compañías | 723 | 376 | 324 | 23 | 0 | 680 |
 | LRTI | 229 | 92 | 99 | 38 | 0 | 268 |
 | Botellas Plásticas | 13 | 5 | 8 | 0 | 0 | 7 |
-| Ley de Seguridad Social | 352 | 132 | 187 | 33 | 0 | 248 |
+| Ley de Seguridad Social | 352 | 132 | 187 | 33 | 0 | 251 |
 | Protección de Datos | 77 | 53 | 24 | 0 | 0 | 266 |
 | Transparencia y Acceso a la Información | 44 | 7 | 14 | 0 | 23 | 24 |
 | Contratación Pública | 122 | 88 | 34 | 0 | 0 | 233 |
@@ -260,7 +260,7 @@ una regla que aún no se formaliza. Para contar una ley: `python scripts/cobertu
 | Código del Ambiente | 367 | 128 | 238 | 1 | 0 | 198 |
 
 Suman 13.298 artículos: 6.677 formalizados, 5.974 sin regla, 624 derogados y 23
-pendientes, con 13.422 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
+pendientes, con 13.425 citas. Del Código Monetario y Financiero solo se cubre el Libro I.
 
 ## Cómo agregar un artículo
 

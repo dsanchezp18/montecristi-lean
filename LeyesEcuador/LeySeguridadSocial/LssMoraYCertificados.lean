@@ -49,6 +49,21 @@ def materiaGravadaDependiente (sueldoDeAportacion otrosIngresosGravados
 theorem compensacion_no_cambia_la_materia (s o c c' : Centavos) :
     materiaGravadaDependiente s o c = materiaGravadaDependiente s o c' := rfl
 
+/-- Art. 11, inciso agregado en diciembre de 2026: "Para los afiliados del sector público y
+privado con relación de dependencia, las decimotercera y decimocuarta remuneraciones
+constituyen materia gravada para el cálculo de las aportaciones, cualquiera sea la
+modalidad en que se perciban". La disposición general tercera de la ley de alivio (R.O.-7S.
+439) lo aplica a lo devengado desde el 1 de enero de 2027, así que cada décimo se separa
+en lo devengado antes y después de esa fecha. -/
+def decimosGravados (enDependencia : Bool) (_devengadoHasta2026 devengadoDesde2027 : Centavos) :
+    Centavos :=
+  if enDependencia then devengadoDesde2027 else 0
+
+/-- Lo devengado hasta 2026 no aporta, aunque se pague en 2027. -/
+theorem decimos_de_2026_no_aportan (d : Bool) (antes : Centavos) :
+    decimosGravados d antes 0 = 0 := by
+  cases d <;> rfl
+
 /-- Art. 14: "La suma de las exenciones comprendidas en los numerales 1 al 5 de
 este artículo no podrá superar en ningún caso una cuantía equivalente al veinte
 por ciento (20%) de la retribución monetaria del trabajador por conceptos que
